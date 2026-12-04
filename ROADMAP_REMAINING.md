@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-04 · `main` at `bbfd7489` (all Phase 2 / Phase 3 branches merged)
+Status date: 2026-12-04 · `main` at `b0b236e2` (all Phase 2 / Phase 3 branches merged) · R3 in progress on `phase3-r3`
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -38,7 +38,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | Stages 0, 1 | R3, R4, R5, R6, Phase 3 close |
+| Research (Stages 0–6) | Stages 0, 1; R3 built and validated offline | R3 hosted run and write-up, R4, R5, R6, Phase 3 close |
 | Product (Stages 7–17) | Prototype pieces only | All 11 stages |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
@@ -49,6 +49,21 @@ Rough effort: **~15–20% of the full roadmap complete.**
 ## Part A — Research completion
 
 ### Stage 2 — R3: Robustness to retrieval failures
+
+> **Status (2026-12-04): built and validated offline on branch `phase3-r3`; waiting for approval to freeze and run on Groq.**
+>
+> | Step | State |
+> |---|---|
+> | 1 Preregistration | ✅ [PREREGISTRATION_R3.md](PREREGISTRATION_R3.md), fixed before any model call |
+> | 2 Failure categories | ✅ 4 cases: R3a question-phrasing miss, R3b text miss with link visible, R3c metadata (Links) loss, R3d similar-but-wrong chunk at rank 1. "Ranked too low", "duplicates" and "node not reached" are covered or excluded with reasons (deviation D2) |
+> | 3 Dataset | ✅ `r3-1.0`, 32 items (ids 3001–3032), built by a deterministic rule in [build_r3_dataset.py](experiments/build_r3_dataset.py); file [retrieval_failures.json](benchmark_corpora/meridian/robustness/retrieval_failures.json) |
+> | 4 Runner and scorer | ✅ [retrieval_degradation.py](experiments/retrieval_degradation.py) (`degrade-1.0`), [robustness_r3.py](experiments/robustness_r3.py) (`r3-run-1.0`), [robustness_scoring_r3.py](rlm/robustness_scoring_r3.py) (`r3-score-1.0`); 21 unit tests pass |
+> | 5 Retrieval metrics (no model) | ✅ [experiment_r3_retrieval_meridian-transit-v1.json](experiment_r3_retrieval_meridian-transit-v1.json): each intervention does what it should. C's answer-carrier R@5: R3a 0.55→0.00; R3b 0.51→0.27 with the answer still in Links 8/8; R3c Links 8/8→0/8; R3d true evidence kept |
+> | 6 Freeze + Groq run + replays | ⏳ Waiting for approval. About 97k tokens (one day of Groq free tier) |
+> | 7 Analysis vs predictions P1–P6 | ⏳ After step 6 (computed by the `report` phase) |
+> | 8 Write-up in `RLM_EXPERIMENTS.md`, merge | ⏳ After step 7 |
+>
+> Offline validation V1–V8: 18/18 pass, including the Phase 2 regression through the wrapper. All earlier frozen results are byte-identical. Deviation D1: `core.autocrlf` rewrote source line endings during the merge, so source hashes are now taken with line endings normalised; content still matches the R2′ freeze exactly.
 
 **Goal:** find out how answers break when the retriever, rather than the graph, fails, and whether the RLM can recover.
 

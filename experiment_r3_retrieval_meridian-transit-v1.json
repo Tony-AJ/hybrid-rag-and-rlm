@@ -1,0 +1,4972 @@
+{
+  "experiment": "robustness-r3",
+  "phase": "retrieval",
+  "retrieval": {
+    "top_k": 5,
+    "summary": {
+      "A": {
+        "R3a": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.05,
+            "v11_relevant.recall@5": 0.25,
+            "v11_relevant.mrr": 0.25,
+            "v11_relevant.ndcg@5": 0.25,
+            "answer_carriers.precision@5": 0.2,
+            "answer_carriers.recall@5": 0.4,
+            "answer_carriers.mrr": 0.75,
+            "answer_carriers.ndcg@5": 0.462,
+            "answer_in_text": "4/8 (50.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          }
+        },
+        "R3b": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.3,
+            "answer_carriers.recall@5": 0.2625,
+            "answer_carriers.mrr": 1.0,
+            "answer_carriers.ndcg@5": 0.4239,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.325,
+            "answer_carriers.recall@5": 0.2781,
+            "answer_carriers.mrr": 1.0,
+            "answer_carriers.ndcg@5": 0.4451,
+            "answer_in_text": "1/8 (12.5%)",
+            "answer_in_links": "0/8 (0.0%)"
+          }
+        },
+        "R3c": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          }
+        },
+        "R3d": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.05,
+            "v11_relevant.recall@5": 0.25,
+            "v11_relevant.mrr": 0.125,
+            "v11_relevant.ndcg@5": 0.1577,
+            "answer_carriers.precision@5": 0.225,
+            "answer_carriers.recall@5": 0.425,
+            "answer_carriers.mrr": 0.375,
+            "answer_carriers.ndcg@5": 0.3224,
+            "answer_in_text": "4/8 (50.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.05,
+            "v11_relevant.recall@5": 0.25,
+            "v11_relevant.mrr": 0.25,
+            "v11_relevant.ndcg@5": 0.25,
+            "answer_carriers.precision@5": 0.225,
+            "answer_carriers.recall@5": 0.425,
+            "answer_carriers.mrr": 0.75,
+            "answer_carriers.ndcg@5": 0.4832,
+            "answer_in_text": "4/8 (50.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          }
+        }
+      },
+      "B2": {
+        "R3a": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.1,
+            "v11_relevant.recall@5": 0.5,
+            "v11_relevant.mrr": 0.3125,
+            "v11_relevant.ndcg@5": 0.3577,
+            "answer_carriers.precision@5": 0.25,
+            "answer_carriers.recall@5": 0.45,
+            "answer_carriers.mrr": 0.625,
+            "answer_carriers.ndcg@5": 0.4672,
+            "answer_in_text": "6/8 (75.0%)",
+            "answer_in_links": "4/8 (50.0%)"
+          }
+        },
+        "R3b": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.6,
+            "answer_carriers.recall@5": 0.4875,
+            "answer_carriers.mrr": 1.0,
+            "answer_carriers.ndcg@5": 0.6455,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "8/8 (100.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.3,
+            "v11_relevant.recall@5": 1.0,
+            "v11_relevant.mrr": 0.25,
+            "v11_relevant.ndcg@5": 0.466,
+            "answer_carriers.precision@5": 0.7,
+            "answer_carriers.recall@5": 0.55,
+            "answer_carriers.mrr": 1.0,
+            "answer_carriers.ndcg@5": 0.7204,
+            "answer_in_text": "8/8 (100.0%)",
+            "answer_in_links": "8/8 (100.0%)"
+          }
+        },
+        "R3c": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          }
+        },
+        "R3d": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.1,
+            "v11_relevant.recall@5": 0.5,
+            "v11_relevant.mrr": 0.175,
+            "v11_relevant.ndcg@5": 0.2544,
+            "answer_carriers.precision@5": 0.25,
+            "answer_carriers.recall@5": 0.45,
+            "answer_carriers.mrr": 0.3333,
+            "answer_carriers.ndcg@5": 0.3229,
+            "answer_in_text": "6/8 (75.0%)",
+            "answer_in_links": "4/8 (50.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.1,
+            "v11_relevant.recall@5": 0.5,
+            "v11_relevant.mrr": 0.3125,
+            "v11_relevant.ndcg@5": 0.3577,
+            "answer_carriers.precision@5": 0.25,
+            "answer_carriers.recall@5": 0.45,
+            "answer_carriers.mrr": 0.625,
+            "answer_carriers.ndcg@5": 0.4672,
+            "answer_in_text": "6/8 (75.0%)",
+            "answer_in_links": "4/8 (50.0%)"
+          }
+        }
+      },
+      "C": {
+        "R3a": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.0,
+            "answer_carriers.recall@5": 0.0,
+            "answer_carriers.mrr": 0.0,
+            "answer_carriers.ndcg@5": 0.0,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.15,
+            "v11_relevant.recall@5": 0.75,
+            "v11_relevant.mrr": 0.375,
+            "v11_relevant.ndcg@5": 0.4653,
+            "answer_carriers.precision@5": 0.35,
+            "answer_carriers.recall@5": 0.55,
+            "answer_carriers.mrr": 0.8125,
+            "answer_carriers.ndcg@5": 0.5715,
+            "answer_in_text": "6/8 (75.0%)",
+            "answer_in_links": "6/8 (75.0%)"
+          }
+        },
+        "R3b": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.325,
+            "answer_carriers.recall@5": 0.2687,
+            "answer_carriers.mrr": 1.0,
+            "answer_carriers.ndcg@5": 0.4374,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "8/8 (100.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.3,
+            "v11_relevant.recall@5": 1.0,
+            "v11_relevant.mrr": 0.3229,
+            "v11_relevant.ndcg@5": 0.5126,
+            "answer_carriers.precision@5": 0.65,
+            "answer_carriers.recall@5": 0.5094,
+            "answer_carriers.mrr": 1.0,
+            "answer_carriers.ndcg@5": 0.6961,
+            "answer_in_text": "8/8 (100.0%)",
+            "answer_in_links": "8/8 (100.0%)"
+          }
+        },
+        "R3c": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.2,
+            "answer_carriers.recall@5": 0.1979,
+            "answer_carriers.mrr": 0.2646,
+            "answer_carriers.ndcg@5": 0.1528,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "0/8 (0.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.0,
+            "v11_relevant.recall@5": 0.0,
+            "v11_relevant.mrr": 0.0,
+            "v11_relevant.ndcg@5": 0.0,
+            "answer_carriers.precision@5": 0.2,
+            "answer_carriers.recall@5": 0.1979,
+            "answer_carriers.mrr": 0.2646,
+            "answer_carriers.ndcg@5": 0.1528,
+            "answer_in_text": "0/8 (0.0%)",
+            "answer_in_links": "8/8 (100.0%)"
+          }
+        },
+        "R3d": {
+          "degraded": {
+            "v11_relevant.precision@5": 0.15,
+            "v11_relevant.recall@5": 0.75,
+            "v11_relevant.mrr": 0.2313,
+            "v11_relevant.ndcg@5": 0.3566,
+            "answer_carriers.precision@5": 0.325,
+            "answer_carriers.recall@5": 0.525,
+            "answer_carriers.mrr": 0.4375,
+            "answer_carriers.ndcg@5": 0.387,
+            "answer_in_text": "6/8 (75.0%)",
+            "answer_in_links": "6/8 (75.0%)"
+          },
+          "clean": {
+            "v11_relevant.precision@5": 0.15,
+            "v11_relevant.recall@5": 0.75,
+            "v11_relevant.mrr": 0.3854,
+            "v11_relevant.ndcg@5": 0.474,
+            "answer_carriers.precision@5": 0.325,
+            "answer_carriers.recall@5": 0.525,
+            "answer_carriers.mrr": 0.8333,
+            "answer_carriers.ndcg@5": 0.5591,
+            "answer_in_text": "6/8 (75.0%)",
+            "answer_in_links": "6/8 (75.0%)"
+          }
+        }
+      }
+    },
+    "per_query": [
+      {
+        "id": 3001,
+        "case": "R3a",
+        "v11_id": 13,
+        "query": "What rolling stock operates the Azure Line and what are its peak headways?",
+        "A_degraded": {
+          "ranking": [
+            "line_crimson",
+            "station_harbour_row",
+            "station_copper_lane",
+            "station_dunmore_park",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "line_azure",
+            "line_crimson",
+            "station_harbour_row",
+            "station_copper_lane",
+            "station_dunmore_park"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_alder_vale",
+            "station_brickworks",
+            "station_copper_lane",
+            "station_dunmore_park",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "line_azure",
+            "station_alder_vale",
+            "station_brickworks",
+            "station_copper_lane",
+            "station_dunmore_park"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_kestrel_green",
+            "station_alder_vale",
+            "station_brickworks",
+            "station_eastgate_quay",
+            "station_foundry_bridge"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "line_azure",
+            "station_kestrel_green",
+            "station_alder_vale",
+            "station_brickworks",
+            "station_eastgate_quay"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        }
+      },
+      {
+        "id": 3002,
+        "case": "R3a",
+        "v11_id": 14,
+        "query": "What rolling stock operates the Crimson Line and what are its peak headways?",
+        "A_degraded": {
+          "ranking": [
+            "line_amber",
+            "line_violet",
+            "line_jade",
+            "line_azure",
+            "line_slate"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "line_crimson",
+            "line_amber",
+            "line_violet",
+            "line_jade",
+            "line_azure"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_eastgate_quay",
+            "station_foundry_bridge",
+            "station_garnet_hill",
+            "station_hollow_mill",
+            "station_ironside"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "line_crimson",
+            "station_eastgate_quay",
+            "station_foundry_bridge",
+            "station_garnet_hill",
+            "station_hollow_mill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_eastgate_quay",
+            "station_foundry_bridge",
+            "station_garnet_hill",
+            "station_hollow_mill",
+            "station_ironside"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "line_crimson",
+            "station_eastgate_quay",
+            "station_foundry_bridge",
+            "station_garnet_hill",
+            "station_hollow_mill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        }
+      },
+      {
+        "id": 3003,
+        "case": "R3a",
+        "v11_id": 21,
+        "query": "Which component failed when trains were held at Harbour Row?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_04",
+            "incident_2026_28",
+            "incident_2026_14",
+            "incident_2026_20",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_01",
+            "incident_2026_04",
+            "incident_2026_28",
+            "incident_2026_14",
+            "incident_2026_20"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_harbour_row",
+            "line_azure",
+            "station_kestrel_green",
+            "incident_2026_02",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_harbour_row",
+            "incident_2026_01",
+            "line_azure",
+            "station_kestrel_green",
+            "incident_2026_02"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.5,
+            "ndcg@5": 0.213986
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_harbour_row",
+            "line_azure",
+            "station_brickworks",
+            "equipment_PD-90",
+            "station_beacon_rise"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "line_azure",
+            "equipment_TX-440",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.485229
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3004,
+        "case": "R3a",
+        "v11_id": 22,
+        "query": "Which component failed when trains were held at Kestrel Green?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_10",
+            "incident_2026_14",
+            "incident_2026_26",
+            "incident_2026_28",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_02",
+            "incident_2026_10",
+            "incident_2026_14",
+            "incident_2026_26",
+            "incident_2026_28"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_kestrel_green",
+            "line_azure",
+            "station_alder_vale",
+            "station_harbour_row",
+            "incident_2026_01"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_kestrel_green",
+            "incident_2026_02",
+            "line_azure",
+            "station_alder_vale",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.5,
+            "ndcg@5": 0.213986
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_kestrel_green",
+            "line_azure",
+            "station_hollow_mill",
+            "line_crimson",
+            "equipment_TC-6"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "line_azure",
+            "equipment_HV-21",
+            "station_hollow_mill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.485229
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3005,
+        "case": "R3a",
+        "v11_id": 31,
+        "query": "Which maintenance procedures cover the fault that stopped service at Harbour Row?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "incident_2026_07",
+            "incident_2026_04",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "incident_2026_07",
+            "incident_2026_04",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_harbour_row",
+            "incident_2026_01",
+            "line_azure",
+            "station_kestrel_green",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_harbour_row",
+            "incident_2026_01",
+            "line_azure",
+            "station_kestrel_green",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "line_azure",
+            "station_kestrel_green",
+            "station_eastgate_quay"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "line_azure",
+            "equipment_TX-440",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3006,
+        "case": "R3a",
+        "v11_id": 32,
+        "query": "Which maintenance procedures cover the fault that stopped service at Kestrel Green?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "incident_2026_05",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "incident_2026_05",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_kestrel_green",
+            "incident_2026_02",
+            "line_azure",
+            "station_alder_vale",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_kestrel_green",
+            "incident_2026_02",
+            "line_azure",
+            "station_alder_vale",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "line_azure",
+            "station_harbour_row",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "line_azure",
+            "equipment_HV-21",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3007,
+        "case": "R3a",
+        "v11_id": 51,
+        "query": "Which authorisation is needed to carry out inverter phase balance verification on the TX-440?",
+        "A_degraded": {
+          "ranking": [
+            "equipment_TX-440",
+            "incident_2026_01",
+            "incident_2026_15",
+            "procedure_MP-110",
+            "role_power_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "incident_2026_01",
+            "incident_2026_15"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "equipment_TX-440",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "equipment_TX-440",
+            "role_traction_technician",
+            "station_harbour_row",
+            "line_azure",
+            "station_mallow_street"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3008,
+        "case": "R3a",
+        "v11_id": 52,
+        "query": "Which authorisation is needed to carry out inverter gate driver replacement on the TX-440?",
+        "A_degraded": {
+          "ranking": [
+            "equipment_TX-440",
+            "role_power_technician",
+            "role_brake_specialist",
+            "role_signalling_technician",
+            "policy_PL-G"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "role_power_technician",
+            "role_brake_specialist"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "equipment_TX-440",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "equipment_TX-440",
+            "role_traction_technician",
+            "procedure_MP-117",
+            "procedure_MP-122",
+            "procedure_MP-105"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3009,
+        "case": "R3b",
+        "v11_id": 51,
+        "query": "Which authorisation is needed to carry out inverter phase balance verification on the TX-440?",
+        "A_degraded": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "incident_2026_01",
+            "incident_2026_15"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "incident_2026_01",
+            "incident_2026_15"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "role_traction_technician",
+            "procedure_MP-103"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.639945
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "role_traction_technician",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-101",
+            "equipment_TX-440",
+            "procedure_MP-102",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3010,
+        "case": "R3b",
+        "v11_id": 52,
+        "query": "Which authorisation is needed to carry out inverter gate driver replacement on the TX-440?",
+        "A_degraded": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "role_power_technician",
+            "role_brake_specialist"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "role_power_technician",
+            "role_brake_specialist"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "role_traction_technician",
+            "procedure_MP-103"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.639945
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "role_traction_technician",
+            "procedure_MP-117"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-102",
+            "equipment_TX-440",
+            "procedure_MP-101",
+            "policy_PL-A",
+            "role_traction_technician"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3011,
+        "case": "R3b",
+        "v11_id": 53,
+        "query": "Which authorisation is needed to carry out pantograph carbon strip renewal on the HV-21?",
+        "A_degraded": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "incident_2026_02",
+            "policy_PL-H"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "incident_2026_02",
+            "policy_PL-H"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "role_current_collection_fitter",
+            "procedure_MP-101"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.639945
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "role_current_collection_fitter",
+            "station_kestrel_green",
+            "line_azure"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "policy_PL-A",
+            "role_current_collection_fitter",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.333333,
+            "ndcg@5": 0.5
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3012,
+        "case": "R3b",
+        "v11_id": 54,
+        "query": "Which authorisation is needed to carry out pantograph contact force calibration on the HV-21?",
+        "A_degraded": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "incident_2026_02",
+            "bulletin_27"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "incident_2026_02",
+            "bulletin_27"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "role_current_collection_fitter",
+            "procedure_MP-101"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.639945
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "role_current_collection_fitter",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3013,
+        "case": "R3b",
+        "v11_id": 57,
+        "query": "Which stations sit immediately either side of Alder Vale along its own line?",
+        "A_degraded": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "station_vantage_point",
+            "station_quarry_side",
+            "station_oakhurst"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "station_vantage_point",
+            "station_quarry_side",
+            "station_oakhurst"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "station_copper_lane",
+            "station_dunmore_park",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "mrr": 1.0,
+            "ndcg@5": 0.639945
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.501266
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.786014
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "equipment_BR-7",
+            "station_underbank",
+            "line_amber"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "station_kestrel_green",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.333333,
+            "ndcg@5": 0.543771
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.786014
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3014,
+        "case": "R3b",
+        "v11_id": 58,
+        "query": "Which stations sit immediately either side of Garnet Hill along its own line?",
+        "A_degraded": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "station_jubilee_fields",
+            "station_kingsmoor",
+            "station_mallow_street"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "line_crimson",
+            "station_jubilee_fields",
+            "station_kingsmoor"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.25,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "station_eastgate_quay",
+            "station_ironside",
+            "station_jubilee_fields"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "line_crimson",
+            "station_foundry_bridge",
+            "station_hollow_mill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.501266
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.786014
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "equipment_PS-19",
+            "station_eastgate_quay",
+            "station_ironside"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "mrr": 1.0,
+            "ndcg@5": 0.616434
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "station_foundry_bridge",
+            "station_hollow_mill",
+            "equipment_PS-19"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.333333,
+            "ndcg@5": 0.570642
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3015,
+        "case": "R3b",
+        "v11_id": 59,
+        "query": "Which stations sit immediately either side of Mallow Street along its own line?",
+        "A_degraded": {
+          "ranking": [
+            "station_mallow_street",
+            "station_fallowfield",
+            "station_jubilee_fields",
+            "station_carrow_end",
+            "incident_2026_15"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "station_mallow_street",
+            "station_fallowfield",
+            "station_jubilee_fields",
+            "station_carrow_end",
+            "incident_2026_15"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_mallow_street",
+            "incident_2026_15",
+            "station_kingsmoor",
+            "station_oakhurst",
+            "station_pennyford"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_mallow_street",
+            "incident_2026_15",
+            "line_jade",
+            "station_larkspur",
+            "station_netherby"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.501266
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.786014
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_mallow_street",
+            "station_elmsworth",
+            "line_slate",
+            "station_glasshouse",
+            "station_ironside"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "station_mallow_street",
+            "station_larkspur",
+            "line_jade",
+            "station_netherby",
+            "station_elmsworth"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.650921
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.868795
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3016,
+        "case": "R3b",
+        "v11_id": 60,
+        "query": "Which stations sit immediately either side of Saltmarsh along its own line?",
+        "A_degraded": {
+          "ranking": [
+            "station_saltmarsh",
+            "incident_2026_21",
+            "station_hartsmere",
+            "station_vantage_point",
+            "incident_2026_01"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "station_saltmarsh",
+            "incident_2026_21",
+            "station_hartsmere",
+            "station_vantage_point",
+            "incident_2026_01"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_saltmarsh",
+            "incident_2026_21",
+            "station_quarry_side",
+            "station_underbank",
+            "station_vantage_point"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.375,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_saltmarsh",
+            "incident_2026_21",
+            "line_amber",
+            "station_redcliff",
+            "station_thistlebank"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.501266
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.786014
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "station_saltmarsh",
+            "incident_2026_21",
+            "equipment_CP-55",
+            "station_glasshouse",
+            "line_slate"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.125,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "station_saltmarsh",
+            "incident_2026_21",
+            "station_redcliff",
+            "line_amber",
+            "station_thistlebank"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.4,
+            "recall@5": 1.0,
+            "mrr": 0.333333,
+            "ndcg@5": 0.543771
+          },
+          "answer_carriers": {
+            "precision@5": 0.8,
+            "recall@5": 0.5,
+            "mrr": 1.0,
+            "ndcg@5": 0.786014
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3017,
+        "case": "R3c",
+        "v11_id": 31,
+        "query": "Which maintenance procedures cover the fault that stopped service at Harbour Row?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "incident_2026_07",
+            "incident_2026_04",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "incident_2026_07",
+            "incident_2026_04",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_harbour_row",
+            "incident_2026_01",
+            "line_azure",
+            "station_kestrel_green",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_harbour_row",
+            "incident_2026_01",
+            "line_azure",
+            "station_kestrel_green",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "line_azure",
+            "equipment_TX-440",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_01",
+            "station_harbour_row",
+            "line_azure",
+            "equipment_TX-440",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3018,
+        "case": "R3c",
+        "v11_id": 32,
+        "query": "Which maintenance procedures cover the fault that stopped service at Kestrel Green?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "incident_2026_05",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "incident_2026_05",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_kestrel_green",
+            "incident_2026_02",
+            "line_azure",
+            "station_alder_vale",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_kestrel_green",
+            "incident_2026_02",
+            "line_azure",
+            "station_alder_vale",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "line_azure",
+            "equipment_HV-21",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_02",
+            "station_kestrel_green",
+            "line_azure",
+            "equipment_HV-21",
+            "station_harbour_row"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3019,
+        "case": "R3c",
+        "v11_id": 33,
+        "query": "Which maintenance procedures cover the fault that stopped service at Alder Vale?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_03",
+            "station_alder_vale",
+            "incident_2026_17",
+            "incident_2026_08",
+            "incident_2026_20"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_03",
+            "station_alder_vale",
+            "incident_2026_17",
+            "incident_2026_08",
+            "incident_2026_20"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_03",
+            "line_azure",
+            "equipment_BR-7",
+            "station_kestrel_green",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_03",
+            "line_azure",
+            "equipment_BR-7",
+            "station_kestrel_green",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3020,
+        "case": "R3c",
+        "v11_id": 34,
+        "query": "Which maintenance procedures cover the fault that stopped service at Brickworks?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_04",
+            "station_brickworks",
+            "role_signalling_technician",
+            "role_plant_engineer",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_04",
+            "station_brickworks",
+            "role_signalling_technician",
+            "role_plant_engineer",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_brickworks",
+            "incident_2026_04",
+            "line_azure",
+            "station_alder_vale",
+            "station_copper_lane"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_brickworks",
+            "incident_2026_04",
+            "line_azure",
+            "station_alder_vale",
+            "station_copper_lane"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_04",
+            "station_brickworks",
+            "role_signalling_technician",
+            "line_azure",
+            "equipment_PD-90"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.166667,
+            "mrr": 0.2,
+            "ndcg@5": 0.131205
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_04",
+            "station_brickworks",
+            "role_signalling_technician",
+            "line_azure",
+            "equipment_PD-90"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.166667,
+            "mrr": 0.2,
+            "ndcg@5": 0.131205
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3021,
+        "case": "R3c",
+        "v11_id": 36,
+        "query": "Which maintenance procedures cover the fault that stopped service at Dunmore Park?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_06",
+            "station_dunmore_park",
+            "incident_2026_09",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_06",
+            "station_dunmore_park",
+            "incident_2026_09",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_dunmore_park",
+            "incident_2026_06",
+            "line_azure",
+            "station_copper_lane",
+            "incident_2026_05"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_dunmore_park",
+            "incident_2026_06",
+            "line_azure",
+            "station_copper_lane",
+            "incident_2026_05"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_06",
+            "line_azure",
+            "equipment_AX-3",
+            "station_copper_lane",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_06",
+            "line_azure",
+            "equipment_AX-3",
+            "station_copper_lane",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3022,
+        "case": "R3c",
+        "v11_id": 37,
+        "query": "Which maintenance procedures cover the fault that stopped service at Eastgate Quay?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_07",
+            "station_eastgate_quay",
+            "incident_2026_19",
+            "procedure_MP-124",
+            "procedure_MP-111"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_07",
+            "station_eastgate_quay",
+            "incident_2026_19",
+            "procedure_MP-124",
+            "procedure_MP-111"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_eastgate_quay",
+            "incident_2026_07",
+            "line_crimson",
+            "station_foundry_bridge",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_eastgate_quay",
+            "incident_2026_07",
+            "line_crimson",
+            "station_foundry_bridge",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_07",
+            "station_eastgate_quay",
+            "line_crimson",
+            "equipment_CP-55",
+            "station_foundry_bridge"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.166667,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_07",
+            "station_eastgate_quay",
+            "line_crimson",
+            "equipment_CP-55",
+            "station_foundry_bridge"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.166667,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3023,
+        "case": "R3c",
+        "v11_id": 38,
+        "query": "Which maintenance procedures cover the fault that stopped service at Foundry Bridge?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "station_foundry_bridge",
+            "incident_2026_17",
+            "incident_2026_19",
+            "incident_2026_11"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_08",
+            "station_foundry_bridge",
+            "incident_2026_17",
+            "incident_2026_19",
+            "incident_2026_11"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_foundry_bridge",
+            "incident_2026_08",
+            "line_crimson",
+            "station_eastgate_quay",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_foundry_bridge",
+            "incident_2026_08",
+            "line_crimson",
+            "station_eastgate_quay",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "station_foundry_bridge",
+            "line_crimson",
+            "equipment_DR-8",
+            "station_eastgate_quay"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_08",
+            "station_foundry_bridge",
+            "line_crimson",
+            "equipment_DR-8",
+            "station_eastgate_quay"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3024,
+        "case": "R3c",
+        "v11_id": 39,
+        "query": "Which maintenance procedures cover the fault that stopped service at Garnet Hill?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_09",
+            "station_garnet_hill",
+            "incident_2026_13",
+            "incident_2026_12",
+            "incident_2026_06"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_09",
+            "station_garnet_hill",
+            "incident_2026_13",
+            "incident_2026_12",
+            "incident_2026_06"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "line_crimson",
+            "station_foundry_bridge",
+            "station_hollow_mill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_garnet_hill",
+            "incident_2026_09",
+            "line_crimson",
+            "station_foundry_bridge",
+            "station_hollow_mill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_09",
+            "station_garnet_hill",
+            "line_crimson",
+            "equipment_PS-19",
+            "station_foundry_bridge"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.25,
+            "mrr": 0.25,
+            "ndcg@5": 0.168128
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_09",
+            "station_garnet_hill",
+            "line_crimson",
+            "equipment_PS-19",
+            "station_foundry_bridge"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.25,
+            "mrr": 0.25,
+            "ndcg@5": 0.168128
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3025,
+        "case": "R3d",
+        "v11_id": 15,
+        "query": "What rolling stock operates the Jade Line and what are its peak headways?",
+        "A_degraded": {
+          "ranking": [
+            "line_slate",
+            "line_jade",
+            "line_crimson",
+            "station_mallow_street",
+            "station_pennyford"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "line_jade",
+            "line_crimson",
+            "station_mallow_street",
+            "line_slate",
+            "station_pennyford"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "line_slate",
+            "line_jade",
+            "station_kingsmoor",
+            "station_larkspur",
+            "station_mallow_street"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "line_jade",
+            "station_kingsmoor",
+            "station_larkspur",
+            "station_mallow_street",
+            "station_netherby"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "line_slate",
+            "line_jade",
+            "line_crimson",
+            "station_kingsmoor",
+            "station_larkspur"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "line_jade",
+            "line_crimson",
+            "station_kingsmoor",
+            "station_larkspur",
+            "station_netherby"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        }
+      },
+      {
+        "id": 3026,
+        "case": "R3d",
+        "v11_id": 16,
+        "query": "What rolling stock operates the Amber Line and what are its peak headways?",
+        "A_degraded": {
+          "ranking": [
+            "line_slate",
+            "line_amber",
+            "line_crimson",
+            "line_violet",
+            "station_quarry_side"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "line_amber",
+            "line_crimson",
+            "line_slate",
+            "line_violet",
+            "station_quarry_side"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "line_slate",
+            "line_amber",
+            "station_quarry_side",
+            "station_redcliff",
+            "station_saltmarsh"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "line_amber",
+            "station_quarry_side",
+            "station_redcliff",
+            "station_saltmarsh",
+            "station_thistlebank"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "line_slate",
+            "line_amber",
+            "line_crimson",
+            "station_redcliff",
+            "station_saltmarsh"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.63093
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "C_clean": {
+          "ranking": [
+            "line_amber",
+            "line_crimson",
+            "station_redcliff",
+            "station_saltmarsh",
+            "station_thistlebank"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        }
+      },
+      {
+        "id": 3027,
+        "case": "R3d",
+        "v11_id": 23,
+        "query": "Which component failed when trains were held at Alder Vale?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_20",
+            "incident_2026_03",
+            "incident_2026_17",
+            "incident_2026_11",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 0.5,
+            "ndcg@5": 0.383566
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_03",
+            "incident_2026_20",
+            "incident_2026_17",
+            "incident_2026_11",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "incident_2026_20",
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.5,
+            "ndcg@5": 0.213986
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_20",
+            "incident_2026_03",
+            "station_alder_vale",
+            "line_azure",
+            "equipment_BR-7"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.386853
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 0.5,
+            "ndcg@5": 0.345191
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_03",
+            "station_alder_vale",
+            "line_azure",
+            "equipment_BR-7",
+            "station_redcliff"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.485229
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3028,
+        "case": "R3d",
+        "v11_id": 24,
+        "query": "Which component failed when trains were held at Brickworks?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "incident_2026_04",
+            "incident_2026_10",
+            "incident_2026_20",
+            "incident_2026_14"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.5,
+            "ndcg@5": 0.213986
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_04",
+            "incident_2026_08",
+            "incident_2026_10",
+            "incident_2026_20",
+            "incident_2026_14"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 1.0,
+            "ndcg@5": 0.33916
+          },
+          "answer_in_text": true,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "station_brickworks",
+            "incident_2026_04",
+            "line_azure",
+            "station_alder_vale"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_brickworks",
+            "incident_2026_04",
+            "line_azure",
+            "station_alder_vale",
+            "station_copper_lane"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.5,
+            "ndcg@5": 0.213986
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "incident_2026_04",
+            "station_brickworks",
+            "line_azure",
+            "equipment_PD-90"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.386853
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 0.5,
+            "ndcg@5": 0.345191
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_04",
+            "station_brickworks",
+            "line_azure",
+            "equipment_PD-90",
+            "station_foundry_bridge"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.485229
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3029,
+        "case": "R3d",
+        "v11_id": 33,
+        "query": "Which maintenance procedures cover the fault that stopped service at Alder Vale?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "incident_2026_03",
+            "station_alder_vale",
+            "incident_2026_17",
+            "incident_2026_20"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_03",
+            "station_alder_vale",
+            "incident_2026_17",
+            "incident_2026_08",
+            "incident_2026_20"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_alder_vale",
+            "incident_2026_03",
+            "line_azure",
+            "station_brickworks",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_08",
+            "incident_2026_03",
+            "line_azure",
+            "equipment_BR-7",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_03",
+            "line_azure",
+            "equipment_BR-7",
+            "station_kestrel_green",
+            "station_brickworks"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3030,
+        "case": "R3d",
+        "v11_id": 36,
+        "query": "Which maintenance procedures cover the fault that stopped service at Dunmore Park?",
+        "A_degraded": {
+          "ranking": [
+            "incident_2026_09",
+            "incident_2026_06",
+            "station_dunmore_park",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "incident_2026_06",
+            "station_dunmore_park",
+            "incident_2026_09",
+            "incident_2026_07",
+            "incident_2026_08"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "incident_2026_09",
+            "station_dunmore_park",
+            "incident_2026_06",
+            "line_azure",
+            "station_copper_lane"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_clean": {
+          "ranking": [
+            "station_dunmore_park",
+            "incident_2026_06",
+            "line_azure",
+            "station_copper_lane",
+            "incident_2026_05"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "C_degraded": {
+          "ranking": [
+            "incident_2026_09",
+            "incident_2026_06",
+            "line_azure",
+            "equipment_AX-3",
+            "station_copper_lane"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.25,
+            "ndcg@5": 0.146068
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "incident_2026_06",
+            "line_azure",
+            "equipment_AX-3",
+            "station_copper_lane",
+            "station_garnet_hill"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.2,
+            "recall@5": 0.2,
+            "mrr": 0.333333,
+            "ndcg@5": 0.16958
+          },
+          "answer_in_text": false,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3031,
+        "case": "R3d",
+        "v11_id": 53,
+        "query": "Which authorisation is needed to carry out pantograph carbon strip renewal on the HV-21?",
+        "A_degraded": {
+          "ranking": [
+            "procedure_MP-118",
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "incident_2026_02"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 0.5,
+            "ndcg@5": 0.360055
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "incident_2026_02",
+            "policy_PL-H"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "procedure_MP-118",
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "policy_PL-A"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.386853
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 0.5,
+            "ndcg@5": 0.49126
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "procedure_MP-104",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "procedure_MP-118",
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 0.5,
+            "ndcg@5": 0.360055
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-103",
+            "equipment_HV-21",
+            "policy_PL-A",
+            "role_current_collection_fitter",
+            "station_kestrel_green"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.333333,
+            "ndcg@5": 0.5
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      },
+      {
+        "id": 3032,
+        "case": "R3d",
+        "v11_id": 54,
+        "query": "Which authorisation is needed to carry out pantograph contact force calibration on the HV-21?",
+        "A_degraded": {
+          "ranking": [
+            "procedure_MP-116",
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "incident_2026_02"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 0.5,
+            "ndcg@5": 0.360055
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "A_clean": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "incident_2026_02",
+            "bulletin_27"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          "answer_carriers": {
+            "precision@5": 0.4,
+            "recall@5": 0.4,
+            "mrr": 1.0,
+            "ndcg@5": 0.50874
+          },
+          "answer_in_text": false,
+          "answer_in_links": false
+        },
+        "B2_degraded": {
+          "ranking": [
+            "procedure_MP-116",
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "policy_PL-A"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.386853
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 0.5,
+            "ndcg@5": 0.49126
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "B2_clean": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_degraded": {
+          "ranking": [
+            "procedure_MP-116",
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "policy_PL-A"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.386853
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 0.5,
+            "ndcg@5": 0.49126
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        },
+        "C_clean": {
+          "ranking": [
+            "procedure_MP-104",
+            "equipment_HV-21",
+            "procedure_MP-103",
+            "policy_PL-A",
+            "role_current_collection_fitter"
+          ],
+          "v11_relevant": {
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "mrr": 0.25,
+            "ndcg@5": 0.430677
+          },
+          "answer_carriers": {
+            "precision@5": 0.6,
+            "recall@5": 0.6,
+            "mrr": 1.0,
+            "ndcg@5": 0.654809
+          },
+          "answer_in_text": true,
+          "answer_in_links": true
+        }
+      }
+    ],
+    "note": "First retrieval for the original question. D's first retrieval is C's."
+  },
+  "reproducibility": {
+    "runner_version": "r3-run-1.0",
+    "git_revision": "6787956365217c3e30cf814db6ef076ff159ca5e",
+    "recorded_at": "2026-12-04T17:18:02+00:00",
+    "inputs": {
+      "dataset_path": "benchmark_corpora/meridian/robustness/retrieval_failures.json",
+      "dataset_version": "r3-1.0",
+      "dataset_sha256": "0b9faa1e4962f6bdd53839916d11c408919ae3fc8360cbaab9592c70462b0055",
+      "degradation_spec_sha256": "394f0a07e52ac98c56489af35cd67ca1daefa32711b5453f4f704220b401b043",
+      "degradation_version": "degrade-1.0",
+      "scorer_version": "r3-score-1.0",
+      "runner_version": "r3-run-1.0",
+      "gate_version": "gate-1.0",
+      "verifier_version": "relver-1.0",
+      "loop_version": "1.7",
+      "prompt_template_sha256": {
+        "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f",
+        "decide": "29895476724ff170825b301373d012c37b9f3fbba02ec314b553c18d21ac9a19",
+        "step": "0d0a274513de3988bf6b7f4eb62715640b020ddf87aa1299be19344cc6f04468",
+        "ground": "23b0ea16b2f7e141c3c37b0bf433380ca1721389b90092f8a27556e7f709fbae"
+      },
+      "lenient_patterns_sha256": "2df9d434ba2fdad65684255a0f0c29984a26bfec43feff9a63dc5cf409c2d1bc",
+      "preregistration_sha256": "56d08e3dbb54d31c8c75599786fa2209617048654627e446f751f6097887dfcb",
+      "degradation_module_sha256": "ba1f775d5c114d21ef6c8aacb199ec1ca350e9cc91dd0a95e7ee44bb7a2da135",
+      "dataset_builder_sha256": "348077c62497cb2c3d0561a4bc419c8c0a66694b91fff3579547141cf3be60cb",
+      "scorer_r3_sha256": "025d1e64bc84ea78b2c0abbeccc4f6381d349954ecb0efe8c3567df9fbac0f61",
+      "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+      "runner_sha256": "b3f9b1a365683c3c4cb5208bd209ef9a273be53b771552cf34d7039d36cb9eca",
+      "loop_evidence_gate_sha256": "9440779ec579650be5314b33bae4ca812bcef84aee2906b6e206b1dcdf548d3f",
+      "relation_verifier_sha256": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
+      "relation_schema_sha256": "97176c8a7d268bac9a96f520721ac42462a773a893b107d6647a474303bea435",
+      "architecture_benchmark_sha256": "0ff7f3f355bf91e735098a81921e01a97ee815b6b2a63d8065463e30c3a6d862",
+      "stores": {
+        "benchmark_corpora/meridian/corpus_graph.json": "804b5e1dc2908bb509ec5a28f3cfc68c4f383c55f723801367de499306298eda",
+        "benchmark_corpora/meridian/corpus_documents.json": "46c94d02b7b2bfa17e85903d93af4c15f238db5bb6e6b913ff1cb7069ae378b5",
+        "db/graph_data_bench_meridian.json": "804b5e1dc2908bb509ec5a28f3cfc68c4f383c55f723801367de499306298eda",
+        "db/chroma_db_bench_meridian/chroma.sqlite3": "f99bdb0074bbeee7df1cdcc723b0d18bd6bd31ef94cb26fc855c99e4f6c8f07a"
+      }
+    }
+  }
+}
