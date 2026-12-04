@@ -1,0 +1,487 @@
+# Hybrid RAG + RLM — Remaining Work
+
+Status date: 2026-12-04 · `main` at `bbfd7489` (all Phase 2 / Phase 3 branches merged)
+
+This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
+
+---
+
+## Where the project stands
+
+### Completed
+
+| Stage | Work | Result |
+|---|---|---|
+| Phase 1 | Fusion ablation, frozen retrieval config | Frozen hybrid config (`no_hop0_graph`) |
+| Phase 2 | 5-architecture benchmark (A, B, B2, C, D) on 60 queries | D (Hybrid + RLM) 100% accuracy; frozen `c70e8a41…` |
+| R1 | Missing evidence | Frozen `941f0d4a…`; D abstains 15/24 |
+| R1′ | Evidence gate | D-gate passes H1/H2/H3/H5, recommended |
+| R2 | Incorrect graph edges | Frozen `97d3e3af…`; gate misses wrong relations |
+| R2′ | Relation verifier `relver-1.0` | 0 false contradictions; H1 5/8 not met |
+| R2′b (= roadmap R2′-A) | Readable `maintained_by` contradictions | H1b 10/10, H2b 0/7, H3b 7→0; **verifier ready for production integration** (blocks wrong answers, does not repair) |
+| Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
+
+### Already in the codebase (product side, partial)
+
+- FastAPI backend: `app/main.py`, `app/service.py`, routers for nodes, edges, graph, search (vector / graph / hybrid), PDF search, stats, RLM.
+- ChromaDB vector store (`app/vector_db.py`), NetworkX graph (`graph_db/graph_db.py`).
+- RLM loop + providers (`rlm/loop.py`, `rlm/providers.py`, `rlm/loop_evidence.py`, `rlm/relation_verifier.py`).
+- React/Vite frontend: Dashboard, Search, GraphView, Nodes, Edges, PDFUpload, RLM, TestRunner pages.
+- Docker (`Dockerfile.backend`, `Dockerfile.frontend`, `docker-compose.yml`, `nginx.conf`).
+- Tests for research modules (`tests/`), one API compliance test.
+
+### Missing on the product side (summary)
+
+No persistent document ingestion pipeline (PDF route only does upload-and-search in one call), no knowledge-base concept, no auth or multi-user isolation, no CI, no structured logging, no production config split, no verifier in the answer path, no product evaluation set, no deployment.
+
+### Overall progress
+
+| Area | Done | Remaining |
+|---|---|---|
+| Research (Stages 0–6) | Stages 0, 1 | R3, R4, R5, R6, Phase 3 close |
+| Product (Stages 7–17) | Prototype pieces only | All 11 stages |
+| Acceptance checklist (34 items) | ~4–5 | ~29–30 |
+
+Rough effort: **~15–20% of the full roadmap complete.**
+
+---
+
+## Part A — Research completion
+
+### Stage 2 — R3: Robustness to retrieval failures
+
+**Goal:** find out how answers break when the retriever, rather than the graph, fails, and whether the RLM can recover.
+
+**Main features**
+- Controlled retrieval-failure conditions applied to the frozen retriever (masking / re-ranking interventions), corpus untouched.
+- Retrieval metrics recorded separately from answer metrics.
+- Comparison across architectures A, B2, C, D, D-gate, D-relation.
+
+**Steps**
+1. Write `PREREGISTRATION_R3.md` (hypotheses, sample size, acceptance criteria) before any code.
+2. Define failure categories, each with an exact intervention:
+   - relevant document not retrieved
+   - relevant chunk ranked too low
+   - relevant entity / graph node not reached
+   - evidence split across several chunks
+   - similar-but-wrong document retrieved
+   - duplicate / overlapping chunks
+   - evidence retrieved with missing metadata
+3. Build dataset `r3-1.0` in `benchmark_corpora/meridian/robustness/`, with clean and degraded pairs.
+4. Build `experiments/robustness_r3.py` (reuse `MaskedRetriever`, `RecordingProvider`, `--phase validate|answers|freeze`) and a scorer `rlm/robustness_scoring_r3.py` with unit tests.
+5. Record retrieval output before generation; compute Recall@K, Precision@K, MRR, NDCG, evidence coverage.
+6. Run offline validation, freeze, then the Groq run; replay D-gate and D-relation offline.
+7. Analyse: which failures cause wrong answers vs unnecessary abstentions; whether RLM `SEARCH` recovers; whether graph expansion helps or hurts; whether query reformulation would help.
+8. Add an R3 section to `RLM_EXPERIMENTS.md`, commit on branch `phase3-r3`, merge.
+
+**Done when:** each retrieval failure type is mapped to its effect on answers, and the recovery mechanisms worth building are identified.
+
+**Usage cost:** medium (one hosted run, the rest cached / offline).
+
+---
+
+### Stage 3 — R4: Corpus and domain generalisation
+
+**Goal:** show the system is not tuned only to the synthetic Meridian Transit corpus.
+
+**Main features**
+- A second, independent corpus from a different domain, with its own graph schema and ground truth.
+- The same frozen retrieval configuration and RLM loop run on it unchanged.
+- A clear split between what generalises and what needs domain adapters.
+
+**Steps**
+1. Pick the corpus (entities, relations, procedures, multi-hop answerable; licence allows use). Write `PREREGISTRATION_R4.md`.
+2. Ingestion: parse, extract metadata, chunk, stable doc/chunk IDs, embed, extract entities and relations, build graph, validate edges against source text, compute corpus fingerprint.
+3. Define the relation schema for the new domain (as `relation_schema.json` did for Meridian).
+4. Build a question dataset: factual, multi-hop, relationship, cross-document, insufficient-evidence.
+5. Run architectures A, B2, C, D (+ D-gate, D-relation where the schema supports verification).
+6. Compare with Meridian; record degradation per question type.
+7. Separate schema limitations from model limitations; document every domain-specific assumption.
+8. Document, commit on `phase3-r4`, merge.
+
+**Done when:** evidence shows which components work unchanged on a new domain and which need configuration.
+
+**Usage cost:** high (new corpus, graph, dataset, full hosted run). Biggest research item.
+
+---
+
+### Stage 4 — R5: Optional investigation
+
+**Goal:** run at most one extra experiment, and only if R3/R4 expose a specific open question.
+
+**Main features**
+- A written decision: either one justified experiment or an explicit close-out.
+
+**Steps**
+1. After R3 and R4, list open questions. Candidates: query reformulation, retrieval confidence, adaptive graph expansion, multi-hop completeness, cross-document contradiction, document versioning, **answer repair after relation verification** (strongest candidate, since R2′b showed blocking without repair), cost-aware RLM.
+2. For a chosen question: research question, hypothesis, baseline, controlled dataset, acceptance criteria, preregistration.
+3. Otherwise write a short "R5 closed: not necessary because…" note in `RLM_EXPERIMENTS.md`.
+
+**Done when:** one experiment is complete or R5 is closed with justification.
+
+**Usage cost:** zero if closed; medium if run.
+
+---
+
+### Stage 5 — R6: Final integrated robustness evaluation
+
+**Goal:** test the validated components together, not one at a time.
+
+**Main features**
+- One integrated configuration: frozen hybrid retrieval + RLM + evidence-grounded answers + D-gate + relation verifier (`relver-1.0`) + abstention policy + citations.
+- A mixed evaluation set covering every failure type studied so far.
+
+**Steps**
+1. Define the integrated system in a preregistration. Include only components validated by R1′, R2′b and R3.
+2. Build a mixed dataset: clean answerable, missing evidence, wrong graph edges, conflicting documents, multi-hop, incomplete evidence, unsupported claims, outdated versions, ambiguous questions, must-abstain questions.
+3. Run integrated vs frozen hybrid baseline vs plain RLM (D) vs each verification variant.
+4. Measure accuracy, evidence precision/recall, citation correctness, abstention quality, relation-verification precision/recall, latency, tokens.
+5. Write the robustness report: every hypothesis R1–R6 marked met / not met / inconclusive, negative results included.
+6. Declare the **production boundary**: approved components vs those kept disabled.
+
+**Done when:** the integrated architecture has a documented robustness profile and a production boundary.
+
+**Usage cost:** medium–high.
+
+---
+
+### Stage 6 — Close Phase 3
+
+**Goal:** freeze the research so product work can build on fixed findings.
+
+**Main features**
+- Complete `RLM_EXPERIMENTS.md` and a reproducibility package.
+- Final research claims answered.
+
+**Steps**
+1. Update `RLM_EXPERIMENTS.md`: all results, commit hashes, dataset versions/hashes, model and provider details, methodology, deviations from preregistration, threats to validity, final architecture comparison.
+2. Reproducibility package: one script per experiment replay, frozen configs, datasets, scorers, `requirements` / `poetry.lock`, setup steps, result manifest with hashes.
+3. Move experiment outputs out of the repo root (e.g. `results/phase2/`, `results/phase3/`) **only via a new commit that updates every path reference**. Frozen files keep their content and hashes.
+4. Answer the final research questions:
+   - What does hybrid retrieval add over vector?
+   - What does graph retrieval add?
+   - What does RLM add over single-pass?
+   - How does it handle missing evidence and wrong relations?
+   - What does relation verification prevent?
+   - What does it cost in latency and tokens?
+   - What is still unresolved?
+5. Tag the release `phase3-final`.
+
+**Done when:** Phase 3 is frozen, documented and reproducible from the repo alone.
+
+**Usage cost:** low (writing only).
+
+> **Shortcut option:** if usage is tight, skip R3/R4/R6 and close Phase 3 now on R1–R2′b, listing generalisation and retrieval failure as unvalidated limitations. This saves most of the research cost but weakens the claims.
+
+---
+
+## Part B — Product development
+
+### Stage 7 — Architecture and engineering foundation
+
+**Goal:** separate research code from the application, and give the app a clean, configurable base.
+
+**Main features**
+- Clear service boundaries: API, ingestion, parser, chunking, embedding, vector store, graph, retrieval, RLM, verification, answer, evaluation, storage.
+- Environment-based configuration (dev / test / prod).
+- Logging, health checks, CI.
+
+**Steps**
+1. **Repository cleanup** (new commits only; nothing frozen changes):
+   - Remove committed `__pycache__/`, `node_modules/`, `*.log`, and `*_output*.txt` files; add them to `.gitignore`.
+   - Move root scratch scripts (`debug_pipeline.py`, `final_test.py`, `demo_persistence.py`, `devforge_test_case.py`, `test_*.py` in the root) into `scripts/` or `tests/`, or delete them.
+   - Remove personal and private documents from `vector_db/books/` (resumes, invoice). If the repo is public, check whether they are still in git history.
+2. Review `app/main.py`, `app/service.py`, `app/vector_db.py`, `graph_db/graph_db.py`, `rlm/loop.py`, `rlm/providers.py`, the frontend, and Docker/Nginx. Classify each module as reusable, research-only or duplicate (for example `vector_db/vector.py` vs `vector1.py`, root `hybrid_retrieval.py` vs `app/service.py`).
+3. Write an architecture doc with module boundaries and interfaces (an ADR for each major choice: Postgres or SQLite, NetworkX or a graph DB, sync or async ingestion).
+4. Configuration via environment variables: provider, model, embedding model and dimensions, Chroma path, graph path, chunk size and overlap, top-K, RLM iteration limit, token limits, verifier feature flag. Extend `.env.example`; never commit secrets.
+5. Foundation: structured logging with request IDs, `/health` and `/ready`, a consistent error schema, timeout policy, `ruff` + formatter, GitHub Actions running `pytest` and the frontend build.
+
+**Done when:** the app runs from configuration alone, without benchmark code, and CI passes.
+
+---
+
+### Stage 8 — Document ingestion pipeline (first major product milestone)
+
+**Goal:** users upload their own documents and get a persistent, searchable vector + graph knowledge base.
+
+**Main features**
+- Upload of PDF, DOCX, TXT and Markdown, with validation and job status.
+- Parsing that keeps headings, page numbers and tables.
+- Stable chunk IDs with provenance (document, page, section).
+- Embeddings stored in ChromaDB per knowledge base.
+- Entity and relation extraction into the graph, with source provenance.
+- Lifecycle: status, retry, delete, re-ingest.
+
+**Steps**
+1. **Upload:** `POST /documents` with extension and MIME checks, size limit, unique document ID, original file stored, metadata stored, duplicate detection by content hash, job record.
+2. **Parsing:** PDF (pypdf / pdfplumber), DOCX, TXT, MD; keep headings, pages and tables; extract title and metadata; report extraction failures rather than storing empty text. OCR for scanned PDFs as a separate, later capability.
+3. **Chunking:** normalise whitespace; respect paragraph and heading boundaries; configurable size and overlap; stable chunk IDs (`doc_id` + offset hash); skip empty chunks and remove duplicates; test on long and short documents.
+4. **Embedding:** reuse the current model; batch requests; check dimensions; record the model version on the collection; refuse to mix models in one collection; measure throughput.
+5. **Graph construction:** extract entities and typed relations per chunk; normalise names; stable entity IDs; each edge linked to its source chunk; deduplicate; validate against source text using `relver`-style checks; store extraction confidence separately from verification status.
+6. **Lifecycle:** job states `pending`, `processing`, `completed` and `failed`; status endpoint; retry; deleting a document removes its chunks and embeddings and only the graph edges whose evidence is gone; re-ingest when the parser or embedding version changes; keep processing history.
+7. Tests for each step plus one end-to-end test: upload PDF → chunks → Chroma → graph.
+
+**Done when:** a user can upload supported files and reliably get a persistent vector + graph knowledge base.
+
+---
+
+### Stage 9 — Retrieval engine
+
+**Goal:** turn the frozen research retrieval into a configurable production service.
+
+**Main features**
+- Vector, graph and hybrid retrieval, filtered by knowledge base.
+- The frozen Phase 1 fusion as the default.
+- Traceable evidence: scores, sources, vector or graph origin.
+- A debug endpoint for developers.
+
+**Steps**
+1. **Vector:** embed the query, top-K from Chroma with scores and metadata, filter by knowledge base and document, handle empty results, record timing.
+2. **Graph:** resolve query entities to seed nodes; depth, node and edge limits; preserve edge direction and provenance; handle missing seeds; no unbounded traversal.
+3. **Hybrid:** combine candidates with the frozen `no_hop0_graph` fusion; deduplicate; rank; keep per-candidate vector/graph contribution; return evidence with source references.
+4. **Diagnostics:** `/retrieval/debug` showing chunks, nodes, edges, scores and final ranking; latency metrics.
+5. Tests: no relevant result, multi-hop, conflicting documents. Regression check: the 60 Meridian queries return the same evidence as the frozen config.
+
+**Done when:** retrieval returns relevant, traceable evidence with stable ranking and predictable latency.
+
+---
+
+### Stage 10 — RLM reasoning engine
+
+**Goal:** a bounded, observable production version of the research RLM loop, with relation verification behind a flag.
+
+**Main features**
+- Provider layer: Ollama locally, Groq or other hosted providers.
+- The `SEARCH` / `ANSWER` loop with hard limits.
+- Evidence grounding and citations.
+- Abstention when evidence is insufficient.
+- Relation verifier `relver-1.0` behind a feature flag.
+- A per-request execution trace.
+
+**Steps**
+1. **Providers:** health check, timeouts, retry on transient errors, rate-limit handling, context-window errors, fallback provider, usage recording.
+2. **Loop:** maximum iterations, maximum retrieval calls, input and output token budgets, block repeated identical searches, handle malformed model output, clean stop when evidence is sufficient, safe stop when it is not.
+3. **Grounding:** fetch text for cited IDs; check they exist; detect failed fetches; keep graph links and source text distinct (an entity name is not proof of a relation); track evidence per step.
+4. **Answers:** citations required for factual claims; multi-document answers; contradictions handled; abstain with a reason; facts kept separate from uncertainty.
+5. **Verification (validated by R2′b):** feature flag `RELATION_VERIFY=on`; verify each edge in a multi-hop path; keep the statuses supported, contradicted, unverified and graph-only; drop contradicted claims only if the remaining answer is complete, otherwise abstain; record decisions; tests for every path.
+6. **Observability:** log each step, search query, evidence ID, model usage, verification decision, abstention reason and final citation; developer-only trace endpoint.
+7. Regression gate: the Meridian 60 queries keep the Phase 2 D accuracy (100%), and the R2′b items still block.
+
+**Done when:** answers come from traceable evidence, within resource limits, and uncertainty is handled safely.
+
+---
+
+### Stage 11 — APIs and backend product features
+
+**Goal:** expose the whole knowledge-base and question-answering workflow through stable, documented APIs.
+
+**Main features**
+- Knowledge-base and document CRUD.
+- A question-answer API with citations, status and abstention reason.
+- Conversations, history and feedback.
+- Authentication, rate limits, versioning, OpenAPI docs.
+
+**Steps**
+1. **Knowledge bases:** create, list, get, update settings, delete; list, get and delete documents; ingestion job status.
+2. **Q&A:** `POST /v1/kb/{id}/ask` returns the answer, citations, status (`answered` / `abstained`) and reason; conversation IDs; safe conversation context; optional streaming (SSE).
+3. **History and feedback:** store questions, answers, citations and model/retrieval metadata; thumbs up/down; "report unsupported answer"; admin review list.
+4. **API quality:** Pydantic request and response schemas, auth, authorisation, rate limiting, pagination, `/v1` prefix, OpenAPI docs, consistent errors, integration tests.
+
+**Done when:** every main workflow can be completed through documented APIs.
+
+---
+
+### Stage 12 — Frontend application
+
+**Goal:** a usable product UI without developer tools.
+
+**Main features**
+- Auth screens, layout and navigation.
+- Dashboard.
+- Knowledge-base management with upload and status.
+- Chat with citations and source viewer.
+- Admin and developer views (retrieval inspector, graph explorer, RLM traces).
+
+**Steps**
+1. **Foundation:** reuse the existing Vite/React app; add routing for auth; loading and error states; shared components; an API client for the `/v1` endpoints.
+2. **Dashboard:** counts of knowledge bases and documents, ingestion status, recent questions and activity, system status.
+3. **Knowledge bases:** create, rename, delete, open; upload with progress; processing status and errors; document list and metadata; delete document. Turn the current `PDFUpload.tsx` into the persistent upload flow.
+4. **Chat:** question input; answer rendering (streaming if built); citations that open the source with page or section; abstention and insufficient-evidence messages; history; copy; feedback.
+5. **Admin/dev:** retrieval inspection (from `Search.tsx`), graph explorer (from `GraphView.tsx`), RLM trace (from `RLM.tsx`), model usage, job monitor, health; restricted to authorised roles. Remove `TestRunner.tsx` from the user build.
+
+**Done when:** users can create knowledge bases, upload, ask questions and inspect evidence in the UI.
+
+---
+
+### Stage 13 — Storage, multi-user support and security
+
+**Goal:** user data separated, protected and manageable.
+
+**Main features**
+- PostgreSQL (or SQLite to start) for metadata.
+- Users, workspaces, roles, knowledge-base ownership.
+- Isolation enforced in vector, graph and file access.
+- Upload security, prompt-injection defence, audit logs, backups.
+
+**Steps**
+1. **Data model:** users, workspaces, knowledge bases, documents, chunks, jobs, conversations, messages, feedback; file storage layout; Chroma partitioning (one collection per knowledge base, or a metadata filter); graph partitioning per knowledge base; deletion and retention rules; migrations (Alembic).
+2. **Isolation:** every retrieval filtered by authorised knowledge base; no cross-user vector search, graph traversal or document access; tests that attempt unauthorised access.
+3. **Security:** upload validation, size limits, path-traversal protection, secrets kept in env/secret store, secure auth (hashed passwords or OAuth, JWT/session), authorisation checks, rate limits; never expose system prompts; treat retrieved text as untrusted (prompt-injection defence); model output can never bypass authorisation; audit logs; backup and restore procedure.
+4. **Privacy:** log policy with no secrets or document bodies; deletion behaviour for documents and conversations; backup retention; an isolation statement.
+
+**Done when:** no user can reach another user's documents, graph, retrieval results or conversations.
+
+---
+
+### Stage 14 — Testing and quality assurance
+
+**Goal:** verify the whole application, not only the research modules.
+
+**Main features**
+- Unit, integration and end-to-end test suites in CI.
+- A product evaluation dataset separate from Meridian.
+
+**Steps**
+1. **Unit:** parser, chunking, embedding, vector, graph, hybrid scoring, RLM decisions, verifier, citations, API validation.
+2. **Integration:** upload → parse → chunk → embed → Chroma; extraction → graph; retrieval → RLM → verification → answer → citations; backend ↔ frontend.
+3. **End-to-end scenarios:**
+   - one PDF and a factual question
+   - a cross-document question
+   - a multi-hop question
+   - a question with no evidence
+   - conflicting documents
+   - delete a document, then confirm it is gone from retrieval
+   - updated document version
+   - long document
+   - malformed file
+   - concurrent uploads and questions
+   - provider outage
+4. **Quality:** build a product evaluation set from real-style documents and questions; measure correctness, evidence precision and recall, citation correctness, abstention, verifier precision and recall, latency and tokens; version the results.
+
+**Done when:** critical workflows pass automated tests and answer quality is measured independently of the benchmark.
+
+---
+
+### Stage 15 — Performance and cost
+
+**Goal:** known resource needs and cost per query at realistic load.
+
+**Main features**
+- Ingestion and query profiling.
+- Model cost and quality comparison.
+- Load tests.
+
+**Steps**
+1. **Ingestion:** batch embeddings, async workers, skip re-embedding unchanged chunks, profile parsing and graph construction, measure throughput on large files.
+2. **Query:** measure vector, graph, fusion, generation and verifier latency; cap traversal and iterations; remove redundant calls; cache safe computations.
+3. **Models:** Ollama vs hosted (quality, latency, cost); smaller models for sub-tasks; fallback provider; context-window monitoring; maximum cost per question.
+4. **Load:** concurrent users, ingestion and questions; memory, CPU and GPU; Chroma and graph under load; recovery after restart.
+
+**Done when:** performance, resource requirements and per-query cost are documented.
+
+---
+
+### Stage 16 — Deployment and operations
+
+**Goal:** a stable, monitored, recoverable deployment.
+
+**Main features**
+- Production containers with persistence.
+- HTTPS, secrets, monitoring, alerting, backups.
+- A staging-to-production release process with rollback.
+
+**Steps**
+1. **Containers:** production Dockerfiles for frontend and backend; persistent volumes for Chroma, graph, Postgres and files; environment configuration; health checks; Nginx reverse proxy; restart tests.
+2. **Environment:** choose a host; size RAM, CPU, disk (and GPU if running Ollama); domain and HTTPS; database backups; secrets; log collection; monitoring and alerting.
+3. **Release:** staging deploy; migrations; smoke tests (upload, ask, citations, delete, auth, provider failure); release tag; production deploy; rollback instructions.
+4. **Operations:** monitor API health, ingestion and model failures, latency, resources and storage growth; backups with a tested restore; incident runbook.
+
+**Done when:** the product is deployed, monitored and recoverable.
+
+---
+
+### Stage 17 — Final documentation and release
+
+**Goal:** another developer can understand, install, run, evaluate and extend the system.
+
+**Main features**
+- Research write-up.
+- Technical docs.
+- User and admin guides.
+- README, demo, licence and versioned release.
+
+**Steps**
+1. **Research:** problem statement; vector, graph, hybrid and RLM explained; methodology; datasets; results tables; ablations; robustness findings; limitations; how retrieval, reasoning and verification differ; reproduction steps.
+2. **Technical:** architecture diagrams (update `arch_image/arch.png`); ingestion, retrieval, RLM and verifier docs; API reference; database schema; environment, Ollama and Docker setup; troubleshooting.
+3. **Product:** user guide, admin guide, how knowledge bases, upload, citations and abstentions work; demo workflow; short demo video.
+4. **Release:** README update with screenshots, results summary, setup and limitations; licence; version tag; publish.
+
+**Done when:** documentation lets a new developer install, run, evaluate and extend the system.
+
+---
+
+## Stage 18 — Final acceptance checklist
+
+### Research
+- [x] R2′-A decision documented (R2′b)
+- [ ] R3–R6 completed or explicitly closed with justification
+- [x] Phase 1 and Phase 2 baselines preserved
+- [x] Robustness hypotheses reported honestly (so far, R1–R2′b)
+- [ ] Research results reproducible from a documented package
+- [ ] Phase 3 formally closed
+
+### Core product
+- [ ] Document upload and parsing
+- [ ] Chunking and embedding
+- [ ] Persistent vector storage per knowledge base
+- [ ] Graph construction from uploaded documents
+- [ ] Hybrid retrieval as a service
+- [ ] RLM reasoning with limits
+- [ ] Evidence citations
+- [ ] Abstention
+- [ ] Validated verification behind a flag
+
+### Application
+- [ ] Knowledge-base management
+- [ ] Chat interface
+- [ ] Document and answer history
+- [ ] APIs documented
+- [ ] Authentication and authorisation
+- [ ] Multi-user isolation tested
+
+### Production readiness
+- [ ] Automated tests pass in CI
+- [ ] Security tests pass
+- [ ] Performance measured
+- [ ] Cost per query measured
+- [ ] Deployment stable
+- [ ] Monitoring and backups configured
+- [ ] Recovery procedure tested
+
+### Release
+- [ ] Research documentation complete
+- [ ] Technical documentation complete
+- [ ] User guide complete
+- [ ] README updated
+- [ ] Demo recorded
+- [ ] Versioned release published
+
+**4 / 34 complete.**
+
+---
+
+## Recommended order and usage cost
+
+| Priority | Stages | Focus | Usage cost |
+|---|---|---|---|
+| 1 | 2 (R3) | Retrieval failures | Medium |
+| 2 | 3 (R4) | Second corpus | High |
+| 3 | 4–6 | R5 decision, R6, close Phase 3 | Low → medium |
+| 4 | 7–8 | Cleanup, foundation, **ingestion** | Medium |
+| 5 | 9–10 | Retrieval service, RLM + verifier | Medium |
+| 6 | 11–13 | APIs, frontend, security | High |
+| 7 | 14–15 | Testing, performance | Medium |
+| 8 | 16–17 | Deployment, docs | Medium |
+| 9 | 18 | Final acceptance | Low |
+
+**Cheapest path to a working product:** close Phase 3 now (Stage 6 with stated limitations), then Stages 7 → 8 → 9 → 10. Ingestion (Stage 8) is the most important product milestone: a RAG product that only works on a preloaded benchmark corpus is not complete.
