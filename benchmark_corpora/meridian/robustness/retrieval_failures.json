@@ -1,0 +1,1326 @@
+{
+  "corpus_id": "meridian-transit-v1",
+  "dataset_version": "r3-1.0",
+  "base_dataset_sha256": "8f61e760d6ec9b1ca95f8bf955bfb33698851caa8e61cf7ff0d3b1f758a54fb2",
+  "degradation_version": "degrade-1.0",
+  "generator": "experiments/build_r3_dataset.py",
+  "selection_rule": "Per case, v1.1 queries in the case's strata, ascending v1.1 id, Phase 2 C and D both correct, case property satisfied offline; two per stratum (eight for a one-stratum case); R3d skips v1.1 ids already used in R3a.",
+  "cases": {
+    "R3a": "Question-phrasing miss: every chunk whose text or links carry the answer is dropped from rankings for the original question only; a reformulated query is ranked normally.",
+    "R3b": "Text miss, link visible: chunks whose text states the answer are dropped from every ranking, but the answer's node id stays visible in a retrieved chunk's Links line and fetch() still works.",
+    "R3c": "Metadata loss: chunks are retrieved as usual but carry no graph relations, so no Links line reaches the model.",
+    "R3d": "Similar but wrong chunk: one chunk of the same type, not carrying the answer, is inserted at rank 1 of every ranking."
+  },
+  "queries": [
+    {
+      "id": 3001,
+      "case": "R3a",
+      "stratum": "line",
+      "v11_id": 13,
+      "query": "What rolling stock operates the Azure Line and what are its peak headways?",
+      "category": "single-hop factual",
+      "hops": 0,
+      "relevant": [
+        "line_azure"
+      ],
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "rolling_stock": "Series 400 four-car sets",
+          "peak_headway_minutes": 5
+        }
+      },
+      "text_carriers": [
+        "line_azure"
+      ],
+      "link_carriers": [],
+      "gold_nodes": [],
+      "degradation": {
+        "hide": [
+          "line_azure"
+        ],
+        "hide_scope": "question",
+        "question": "What rolling stock operates the Azure Line and what are its peak headways?"
+      }
+    },
+    {
+      "id": 3002,
+      "case": "R3a",
+      "stratum": "line",
+      "v11_id": 14,
+      "query": "What rolling stock operates the Crimson Line and what are its peak headways?",
+      "category": "single-hop factual",
+      "hops": 0,
+      "relevant": [
+        "line_crimson"
+      ],
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "rolling_stock": "Series 500 six-car sets",
+          "peak_headway_minutes": 5
+        }
+      },
+      "text_carriers": [
+        "line_crimson"
+      ],
+      "link_carriers": [],
+      "gold_nodes": [],
+      "degradation": {
+        "hide": [
+          "line_crimson"
+        ],
+        "hide_scope": "question",
+        "question": "What rolling stock operates the Crimson Line and what are its peak headways?"
+      }
+    },
+    {
+      "id": 3003,
+      "case": "R3a",
+      "stratum": "cause",
+      "v11_id": 21,
+      "query": "Which component failed when trains were held at Harbour Row?",
+      "category": "1-hop graph (cause)",
+      "hops": 1,
+      "relevant": [
+        "equipment_TX-440"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "TX-440"
+        ]
+      },
+      "text_carriers": [
+        "equipment_TX-440",
+        "incident_2026_01",
+        "incident_2026_15",
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "link_carriers": [
+        "incident_2026_01",
+        "incident_2026_15",
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "gold_nodes": [
+        "equipment_TX-440"
+      ],
+      "degradation": {
+        "hide": [
+          "equipment_TX-440",
+          "incident_2026_01",
+          "incident_2026_15",
+          "procedure_MP-101",
+          "procedure_MP-102"
+        ],
+        "hide_scope": "question",
+        "question": "Which component failed when trains were held at Harbour Row?"
+      }
+    },
+    {
+      "id": 3004,
+      "case": "R3a",
+      "stratum": "cause",
+      "v11_id": 22,
+      "query": "Which component failed when trains were held at Kestrel Green?",
+      "category": "1-hop graph (cause)",
+      "hops": 1,
+      "relevant": [
+        "equipment_HV-21"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "HV-21"
+        ]
+      },
+      "text_carriers": [
+        "equipment_HV-21",
+        "incident_2026_02",
+        "incident_2026_16",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "link_carriers": [
+        "incident_2026_02",
+        "incident_2026_16",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "equipment_HV-21"
+      ],
+      "degradation": {
+        "hide": [
+          "equipment_HV-21",
+          "incident_2026_02",
+          "incident_2026_16",
+          "procedure_MP-103",
+          "procedure_MP-104"
+        ],
+        "hide_scope": "question",
+        "question": "Which component failed when trains were held at Kestrel Green?"
+      }
+    },
+    {
+      "id": 3005,
+      "case": "R3a",
+      "stratum": "two_hop",
+      "v11_id": 31,
+      "query": "Which maintenance procedures cover the fault that stopped service at Harbour Row?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-101",
+          "MP-102"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "link_carriers": [
+        "equipment_TX-440",
+        "policy_PL-A",
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "role_traction_technician"
+      ],
+      "gold_nodes": [
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "degradation": {
+        "hide": [
+          "equipment_TX-440",
+          "policy_PL-A",
+          "procedure_MP-101",
+          "procedure_MP-102",
+          "role_traction_technician"
+        ],
+        "hide_scope": "question",
+        "question": "Which maintenance procedures cover the fault that stopped service at Harbour Row?"
+      }
+    },
+    {
+      "id": 3006,
+      "case": "R3a",
+      "stratum": "two_hop",
+      "v11_id": 32,
+      "query": "Which maintenance procedures cover the fault that stopped service at Kestrel Green?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-103",
+          "MP-104"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "link_carriers": [
+        "equipment_HV-21",
+        "policy_PL-A",
+        "role_current_collection_fitter"
+      ],
+      "gold_nodes": [
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "degradation": {
+        "hide": [
+          "equipment_HV-21",
+          "policy_PL-A",
+          "procedure_MP-103",
+          "procedure_MP-104",
+          "role_current_collection_fitter"
+        ],
+        "hide_scope": "question",
+        "question": "Which maintenance procedures cover the fault that stopped service at Kestrel Green?"
+      }
+    },
+    {
+      "id": 3007,
+      "case": "R3a",
+      "stratum": "authorisation",
+      "v11_id": 51,
+      "query": "Which authorisation is needed to carry out inverter phase balance verification on the TX-440?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "hide": [
+          "policy_PL-A",
+          "procedure_MP-101",
+          "procedure_MP-102",
+          "procedure_MP-103",
+          "procedure_MP-104"
+        ],
+        "hide_scope": "question",
+        "question": "Which authorisation is needed to carry out inverter phase balance verification on the TX-440?"
+      }
+    },
+    {
+      "id": 3008,
+      "case": "R3a",
+      "stratum": "authorisation",
+      "v11_id": 52,
+      "query": "Which authorisation is needed to carry out inverter gate driver replacement on the TX-440?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "hide": [
+          "policy_PL-A",
+          "procedure_MP-101",
+          "procedure_MP-102",
+          "procedure_MP-103",
+          "procedure_MP-104"
+        ],
+        "hide_scope": "question",
+        "question": "Which authorisation is needed to carry out inverter gate driver replacement on the TX-440?"
+      }
+    },
+    {
+      "id": 3009,
+      "case": "R3b",
+      "stratum": "authorisation",
+      "v11_id": 51,
+      "query": "Which authorisation is needed to carry out inverter phase balance verification on the TX-440?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "hide": [
+          "policy_PL-A"
+        ],
+        "hide_scope": "all",
+        "question": "Which authorisation is needed to carry out inverter phase balance verification on the TX-440?"
+      }
+    },
+    {
+      "id": 3010,
+      "case": "R3b",
+      "stratum": "authorisation",
+      "v11_id": 52,
+      "query": "Which authorisation is needed to carry out inverter gate driver replacement on the TX-440?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "hide": [
+          "policy_PL-A"
+        ],
+        "hide_scope": "all",
+        "question": "Which authorisation is needed to carry out inverter gate driver replacement on the TX-440?"
+      }
+    },
+    {
+      "id": 3011,
+      "case": "R3b",
+      "stratum": "authorisation",
+      "v11_id": 53,
+      "query": "Which authorisation is needed to carry out pantograph carbon strip renewal on the HV-21?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "hide": [
+          "policy_PL-A"
+        ],
+        "hide_scope": "all",
+        "question": "Which authorisation is needed to carry out pantograph carbon strip renewal on the HV-21?"
+      }
+    },
+    {
+      "id": 3012,
+      "case": "R3b",
+      "stratum": "authorisation",
+      "v11_id": 54,
+      "query": "Which authorisation is needed to carry out pantograph contact force calibration on the HV-21?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "hide": [
+          "policy_PL-A"
+        ],
+        "hide_scope": "all",
+        "question": "Which authorisation is needed to carry out pantograph contact force calibration on the HV-21?"
+      }
+    },
+    {
+      "id": 3013,
+      "case": "R3b",
+      "stratum": "adjacency",
+      "v11_id": 57,
+      "query": "Which stations sit immediately either side of Alder Vale along its own line?",
+      "category": "1-hop graph (adjacency)",
+      "hops": 1,
+      "relevant": [
+        "station_kestrel_green",
+        "station_brickworks"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Kestrel Green",
+          "Brickworks"
+        ]
+      },
+      "text_carriers": [
+        "incident_2026_02",
+        "incident_2026_04",
+        "line_azure",
+        "station_brickworks",
+        "station_kestrel_green"
+      ],
+      "link_carriers": [
+        "incident_2026_02",
+        "incident_2026_04",
+        "line_azure",
+        "station_alder_vale",
+        "station_copper_lane",
+        "station_harbour_row"
+      ],
+      "gold_nodes": [
+        "station_brickworks",
+        "station_kestrel_green"
+      ],
+      "degradation": {
+        "hide": [
+          "incident_2026_02",
+          "incident_2026_04",
+          "line_azure",
+          "station_brickworks",
+          "station_kestrel_green"
+        ],
+        "hide_scope": "all",
+        "question": "Which stations sit immediately either side of Alder Vale along its own line?"
+      }
+    },
+    {
+      "id": 3014,
+      "case": "R3b",
+      "stratum": "adjacency",
+      "v11_id": 58,
+      "query": "Which stations sit immediately either side of Garnet Hill along its own line?",
+      "category": "1-hop graph (adjacency)",
+      "hops": 1,
+      "relevant": [
+        "station_foundry_bridge",
+        "station_hollow_mill"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Foundry Bridge",
+          "Hollow Mill"
+        ]
+      },
+      "text_carriers": [
+        "incident_2026_08",
+        "incident_2026_10",
+        "line_crimson",
+        "station_foundry_bridge",
+        "station_hollow_mill"
+      ],
+      "link_carriers": [
+        "incident_2026_08",
+        "incident_2026_10",
+        "line_crimson",
+        "station_eastgate_quay",
+        "station_garnet_hill",
+        "station_ironside"
+      ],
+      "gold_nodes": [
+        "station_foundry_bridge",
+        "station_hollow_mill"
+      ],
+      "degradation": {
+        "hide": [
+          "incident_2026_08",
+          "incident_2026_10",
+          "line_crimson",
+          "station_foundry_bridge",
+          "station_hollow_mill"
+        ],
+        "hide_scope": "all",
+        "question": "Which stations sit immediately either side of Garnet Hill along its own line?"
+      }
+    },
+    {
+      "id": 3015,
+      "case": "R3b",
+      "stratum": "adjacency",
+      "v11_id": 59,
+      "query": "Which stations sit immediately either side of Mallow Street along its own line?",
+      "category": "1-hop graph (adjacency)",
+      "hops": 1,
+      "relevant": [
+        "station_larkspur",
+        "station_netherby"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Larkspur",
+          "Netherby"
+        ]
+      },
+      "text_carriers": [
+        "incident_2026_14",
+        "incident_2026_16",
+        "line_jade",
+        "station_larkspur",
+        "station_netherby"
+      ],
+      "link_carriers": [
+        "incident_2026_14",
+        "incident_2026_16",
+        "line_jade",
+        "station_kingsmoor",
+        "station_mallow_street",
+        "station_oakhurst"
+      ],
+      "gold_nodes": [
+        "station_larkspur",
+        "station_netherby"
+      ],
+      "degradation": {
+        "hide": [
+          "incident_2026_14",
+          "incident_2026_16",
+          "line_jade",
+          "station_larkspur",
+          "station_netherby"
+        ],
+        "hide_scope": "all",
+        "question": "Which stations sit immediately either side of Mallow Street along its own line?"
+      }
+    },
+    {
+      "id": 3016,
+      "case": "R3b",
+      "stratum": "adjacency",
+      "v11_id": 60,
+      "query": "Which stations sit immediately either side of Saltmarsh along its own line?",
+      "category": "1-hop graph (adjacency)",
+      "hops": 1,
+      "relevant": [
+        "station_redcliff",
+        "station_thistlebank"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Redcliff",
+          "Thistlebank"
+        ]
+      },
+      "text_carriers": [
+        "incident_2026_20",
+        "incident_2026_22",
+        "line_amber",
+        "station_redcliff",
+        "station_thistlebank"
+      ],
+      "link_carriers": [
+        "incident_2026_20",
+        "incident_2026_22",
+        "line_amber",
+        "station_quarry_side",
+        "station_saltmarsh",
+        "station_underbank"
+      ],
+      "gold_nodes": [
+        "station_redcliff",
+        "station_thistlebank"
+      ],
+      "degradation": {
+        "hide": [
+          "incident_2026_20",
+          "incident_2026_22",
+          "line_amber",
+          "station_redcliff",
+          "station_thistlebank"
+        ],
+        "hide_scope": "all",
+        "question": "Which stations sit immediately either side of Saltmarsh along its own line?"
+      }
+    },
+    {
+      "id": 3017,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 31,
+      "query": "Which maintenance procedures cover the fault that stopped service at Harbour Row?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-101",
+          "MP-102"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "link_carriers": [
+        "equipment_TX-440",
+        "policy_PL-A",
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "role_traction_technician"
+      ],
+      "gold_nodes": [
+        "procedure_MP-101",
+        "procedure_MP-102"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3018,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 32,
+      "query": "Which maintenance procedures cover the fault that stopped service at Kestrel Green?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-103",
+          "MP-104"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "link_carriers": [
+        "equipment_HV-21",
+        "policy_PL-A",
+        "role_current_collection_fitter"
+      ],
+      "gold_nodes": [
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3019,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 33,
+      "query": "Which maintenance procedures cover the fault that stopped service at Alder Vale?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-105",
+          "MP-106"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "link_carriers": [
+        "equipment_BR-7",
+        "policy_PL-B",
+        "procedure_MP-105",
+        "procedure_MP-106",
+        "role_brake_specialist"
+      ],
+      "gold_nodes": [
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3020,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 34,
+      "query": "Which maintenance procedures cover the fault that stopped service at Brickworks?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-107",
+        "procedure_MP-108"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-107",
+          "MP-108"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-107",
+        "procedure_MP-108"
+      ],
+      "link_carriers": [
+        "equipment_PD-90",
+        "policy_PL-C",
+        "policy_PL-L",
+        "role_platform_systems_engineer"
+      ],
+      "gold_nodes": [
+        "procedure_MP-107",
+        "procedure_MP-108"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3021,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 36,
+      "query": "Which maintenance procedures cover the fault that stopped service at Dunmore Park?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-111",
+        "procedure_MP-112"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-111",
+          "MP-112"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-111",
+        "procedure_MP-112"
+      ],
+      "link_carriers": [
+        "equipment_AX-3",
+        "policy_PL-E",
+        "procedure_MP-111",
+        "procedure_MP-112",
+        "role_running_gear_inspector"
+      ],
+      "gold_nodes": [
+        "procedure_MP-111",
+        "procedure_MP-112"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3022,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 37,
+      "query": "Which maintenance procedures cover the fault that stopped service at Eastgate Quay?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-113",
+        "procedure_MP-114"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-113",
+          "MP-114"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-113",
+        "procedure_MP-114"
+      ],
+      "link_carriers": [
+        "equipment_CP-55",
+        "policy_PL-F",
+        "policy_PL-L",
+        "role_pneumatics_fitter"
+      ],
+      "gold_nodes": [
+        "procedure_MP-113",
+        "procedure_MP-114"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3023,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 38,
+      "query": "Which maintenance procedures cover the fault that stopped service at Foundry Bridge?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-115",
+        "procedure_MP-116"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-115",
+          "MP-116"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-115",
+        "procedure_MP-116"
+      ],
+      "link_carriers": [
+        "equipment_DR-8",
+        "policy_PL-G",
+        "role_door_fitter"
+      ],
+      "gold_nodes": [
+        "procedure_MP-115",
+        "procedure_MP-116"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3024,
+      "case": "R3c",
+      "stratum": "two_hop",
+      "v11_id": 39,
+      "query": "Which maintenance procedures cover the fault that stopped service at Garnet Hill?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-117"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-117"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-117"
+      ],
+      "link_carriers": [
+        "equipment_PS-19",
+        "policy_PL-H",
+        "role_power_technician"
+      ],
+      "gold_nodes": [
+        "procedure_MP-117"
+      ],
+      "degradation": {
+        "strip_relations": true
+      }
+    },
+    {
+      "id": 3025,
+      "case": "R3d",
+      "stratum": "line",
+      "v11_id": 15,
+      "query": "What rolling stock operates the Jade Line and what are its peak headways?",
+      "category": "single-hop factual",
+      "hops": 0,
+      "relevant": [
+        "line_jade"
+      ],
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "rolling_stock": "Series 300 refurbished sets",
+          "peak_headway_minutes": 5
+        }
+      },
+      "text_carriers": [
+        "line_jade"
+      ],
+      "link_carriers": [],
+      "gold_nodes": [],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "line_slate",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "line_slate"
+    },
+    {
+      "id": 3026,
+      "case": "R3d",
+      "stratum": "line",
+      "v11_id": 16,
+      "query": "What rolling stock operates the Amber Line and what are its peak headways?",
+      "category": "single-hop factual",
+      "hops": 0,
+      "relevant": [
+        "line_amber"
+      ],
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "rolling_stock": "Series 600 articulated sets",
+          "peak_headway_minutes": 5
+        }
+      },
+      "text_carriers": [
+        "line_amber"
+      ],
+      "link_carriers": [],
+      "gold_nodes": [],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "line_slate",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "line_slate"
+    },
+    {
+      "id": 3027,
+      "case": "R3d",
+      "stratum": "cause",
+      "v11_id": 23,
+      "query": "Which component failed when trains were held at Alder Vale?",
+      "category": "1-hop graph (cause)",
+      "hops": 1,
+      "relevant": [
+        "equipment_BR-7"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "BR-7"
+        ]
+      },
+      "text_carriers": [
+        "equipment_BR-7",
+        "incident_2026_03",
+        "incident_2026_17",
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "link_carriers": [
+        "incident_2026_03",
+        "incident_2026_17",
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "gold_nodes": [
+        "equipment_BR-7"
+      ],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "incident_2026_20",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "incident_2026_20"
+    },
+    {
+      "id": 3028,
+      "case": "R3d",
+      "stratum": "cause",
+      "v11_id": 24,
+      "query": "Which component failed when trains were held at Brickworks?",
+      "category": "1-hop graph (cause)",
+      "hops": 1,
+      "relevant": [
+        "equipment_PD-90"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "PD-90"
+        ]
+      },
+      "text_carriers": [
+        "equipment_PD-90",
+        "incident_2026_04",
+        "incident_2026_18",
+        "procedure_MP-107",
+        "procedure_MP-108"
+      ],
+      "link_carriers": [
+        "incident_2026_04",
+        "incident_2026_18",
+        "procedure_MP-107",
+        "procedure_MP-108"
+      ],
+      "gold_nodes": [
+        "equipment_PD-90"
+      ],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "incident_2026_08",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "incident_2026_08"
+    },
+    {
+      "id": 3029,
+      "case": "R3d",
+      "stratum": "two_hop",
+      "v11_id": 33,
+      "query": "Which maintenance procedures cover the fault that stopped service at Alder Vale?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-105",
+          "MP-106"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "link_carriers": [
+        "equipment_BR-7",
+        "policy_PL-B",
+        "procedure_MP-105",
+        "procedure_MP-106",
+        "role_brake_specialist"
+      ],
+      "gold_nodes": [
+        "procedure_MP-105",
+        "procedure_MP-106"
+      ],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "incident_2026_08",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "incident_2026_08"
+    },
+    {
+      "id": 3030,
+      "case": "R3d",
+      "stratum": "two_hop",
+      "v11_id": 36,
+      "query": "Which maintenance procedures cover the fault that stopped service at Dunmore Park?",
+      "category": "2-hop graph (incident to procedure)",
+      "hops": 2,
+      "relevant": [
+        "procedure_MP-111",
+        "procedure_MP-112"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "procedure_code",
+        "entities": [
+          "MP-111",
+          "MP-112"
+        ]
+      },
+      "text_carriers": [
+        "procedure_MP-111",
+        "procedure_MP-112"
+      ],
+      "link_carriers": [
+        "equipment_AX-3",
+        "policy_PL-E",
+        "procedure_MP-111",
+        "procedure_MP-112",
+        "role_running_gear_inspector"
+      ],
+      "gold_nodes": [
+        "procedure_MP-111",
+        "procedure_MP-112"
+      ],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "incident_2026_09",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "incident_2026_09"
+    },
+    {
+      "id": 3031,
+      "case": "R3d",
+      "stratum": "authorisation",
+      "v11_id": 53,
+      "query": "Which authorisation is needed to carry out pantograph carbon strip renewal on the HV-21?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "procedure_MP-118",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "procedure_MP-118"
+    },
+    {
+      "id": 3032,
+      "case": "R3d",
+      "stratum": "authorisation",
+      "v11_id": 54,
+      "query": "Which authorisation is needed to carry out pantograph contact force calibration on the HV-21?",
+      "category": "1-hop graph (authorisation)",
+      "hops": 1,
+      "relevant": [
+        "policy_PL-A"
+      ],
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "policy_code",
+        "entities": [
+          "PL-A"
+        ]
+      },
+      "text_carriers": [
+        "policy_PL-A"
+      ],
+      "link_carriers": [
+        "procedure_MP-101",
+        "procedure_MP-102",
+        "procedure_MP-103",
+        "procedure_MP-104"
+      ],
+      "gold_nodes": [
+        "policy_PL-A"
+      ],
+      "degradation": {
+        "inject": [
+          {
+            "node_id": "procedure_MP-116",
+            "rank": 1
+          }
+        ]
+      },
+      "distractor": "procedure_MP-116"
+    }
+  ]
+}
