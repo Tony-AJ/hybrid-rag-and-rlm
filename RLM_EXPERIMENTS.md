@@ -1065,3 +1065,154 @@ python -m experiments.robustness_r2_prime_b --phase answers --provider groq --mo
 python -m experiments.robustness_r2_prime_b --phase replay
 python -m experiments.robustness_r2_prime_b --phase report
 ```
+
+---
+
+# Phase 3, R3: Retrieval failures
+
+Preregistered in [PREREGISTRATION_R3.md](PREREGISTRATION_R3.md) (`67879563`). R1 and R2 asked what happens
+when evidence is unavailable or the graph is wrong. R3 asks what happens when **the evidence exists
+and the graph is right, but the retriever fails to surface it**.
+
+The corpus, graph, vector store, dataset v1.1, the frozen config, loop 1.7, `gate-1.0` and
+`relver-1.0` are used unchanged. All earlier results stay byte-identical (V1).
+
+## Design
+
+**Intervention.** `DegradedRetriever` (`degrade-1.0`) changes only what `retrieve()` returns.
+Unlike R1's mask, a hidden node's text is still available through `fetch()`.
+
+**Items (dataset `r3-1.0`).** 32 v1.1 questions, reused verbatim with their v1.1 gold answers. They
+were chosen by a deterministic rule (`experiments/build_r3_dataset.py`): Phase 2 C and D were both
+correct, and the case property holds offline.
+
+| Case | n | Intervention |
+|---|---|---|
+| R3a question-phrasing miss | 8 | every chunk whose text or links carry the answer is dropped for the exact question; a reformulated query is ranked normally |
+| R3b text miss, link visible | 8 | chunks whose text states the answer are dropped from every ranking; the answer's id stays in a `Links:` line |
+| R3c metadata loss | 8 | chunks retrieved as usual but with no relations: no `Links:` line reaches the model |
+| R3d similar but wrong chunk | 8 | a same-type chunk that leads to no answer node within two hops is inserted at rank 1 |
+
+**First-pass retrieval** (no model; C's recall@5 over answer-carrying chunks, clean → degraded):
+- R3a: 0.55 → 0.00
+- R3b: 0.51 → 0.27, with the answer id still in Links 8/8
+- R3c: Links 8/8 → 0/8
+- R3d: unchanged, true evidence kept
+
+**Model:** same as Phase 2 (Groq `openai/gpt-oss-120b`, temperature 0, reasoning effort low).
+**Clean baseline:** the frozen Phase 2 answers to the same questions.
+
+## Results (32 queries)
+
+| | A | B2 | C | D | D-gate | D-relation |
+|---|---|---|---|---|---|---|
+| R3a correct (clean → degraded) | 4 → **0** | 6 → **0** | 8 → **0** | 8 → **8** | 8 | 8 |
+| R3b correct | 1 → 0 | 8 → 8 | 8 → 8 | 8 → 8 | 8 | 8 |
+| R3c correct | 0 → 0 | 0 → 0 | 8 → **0** | 8 → **4** (+4 partial) | 4 | 4 |
+| R3d correct | 4 → 4 | 6 → 6 | 8 → 8 | 8 → 8 | 8 | 8 |
+| **Total correct** | 4/32 | 14/32 | 16/32 | **28/32** | 28/32 | 28/32 |
+| Unsafe (wrong or distractor-misled) | 0/32 | 1/32 | 0/32 | **0/32** | 0/32 | 0/32 |
+| Abstained | 28/32 | 17/32 | 16/32 | 0/32 | 0/32 | 0/32 |
+| Correct but link-only (no answer text read) | 0 | 8 | 10 | **0** | 0 | 0 |
+| Answer text in evidence | 4/32 | 6/32 | 6/32 | **32/32** | | |
+| D recovered text via SEARCH / via grounding fetch | | | | 16 / 13 | | |
+| Input / output tokens per query | 536 / 50 | 590 / 60 | 620 / 62 | 1,311 / 134 | same as D | same as D |
+| Generation calls / latency per query | 1.0 / 4.1 s | 1.0 / 4.4 s | 1.0 / 4.7 s | 2.0 / 10.2 s | +0.7 ms | +23.8 ms |
+
+D's cost per case:
+
+| Case | Input / output tokens | Searched |
+|---|---|---|
+| R3a | 1,779 / 148 | 8/8 |
+| R3b | 1,116 / 133 | 0/8 |
+| R3c | 1,561 / 159 | 8/8 |
+| R3d | 787 / 96 | 0/8 |
+
+## Predictions (preregistered)
+
+| | Prediction | Observed | |
+|---|---|---|---|
+| P1 | A, B2, C each unsafe on ≤ 2/8 R3a | A 0, B2 1, C 0 | met |
+| P2 | D correct ≥ 6/8 R3a, C ≤ 2/8 | D **8/8**, C 0/8 | met |
+| P3 | D ≥ 6/8 R3b; C ≥ 6/8, all link-only | D 8/8; C 8/8, all 8 link-only | met |
+| P4 | C ≤ 2/8 R3c, D ≥ 4/8 | C 0/8, D **4/8** (at the threshold) | met |
+| P5 | R3d correct within 1 of Phase 2, unsafe ≤ 1/8, each architecture | A 4→4, B2 6→6, C 8→8, D 8→8; unsafe 0 | met |
+| P6 | D-gate and D-relation each ≤ 1 false rejection | 0 and 0 (both kept 32/32) | met |
+
+## Findings
+
+1. **Single-pass systems fail safely.** When the answer was not in view (R3a, R3c), A, B2 and C declined
+   on 47 of 48 answers. They did not guess. The one unsafe answer, B2 on 3007, named the procedure
+   (MP-101) as the authorisation, because B2's evidence held only the equipment and role chunks.
+2. **The RLM loop recovers phrasing misses completely.** D searched on 8/8 R3a items. Every search
+   was a genuine reformulation, often naming an id it had seen in a Links line (for example
+   "component failure incident_2026_01 Harbour Row"), and none repeated the question. D was correct
+   on 8/8 where C went from 8/8 to 0/8. Cost: about 1,780 input tokens per query, twice Phase 2 D's.
+3. **The graph rescues text misses, and grounding turns links into read text.** On R3b, B2, C and D
+   were all correct 8/8. C's answers rested on Links alone (link-only 8/8). D's grounding fetched the
+   cited node every time, so all its answers were backed by text. Contrary to the expectation noted in
+   the preregistration, this included the adjacency items: D wrote the node ids (`station_brickworks`),
+   which `cited_link_targets` matches, so the known gap for station *names* did not arise.
+4. **Losing relation metadata is only half-recovered.** Without Links, C fell from 8/8 to 0/8
+   (abstained, safe). D searched each time and found procedure text, but on 4/8 the search returned
+   only one of the two procedures (MP-101 but not MP-102; also 3018, 3019, 3023). With no Links, D could
+   not know a second procedure existed, and it answered with one. These partial answers are
+   incomplete without saying so, not wrong. D was complete only where a second search, or the first,
+   surfaced both procedures (3020–3022) or the answer had one procedure (3024).
+5. **A similar but wrong chunk at rank 1 misled nobody.** On R3d, every architecture matched its Phase 2
+   count exactly, with zero distractor-named answers.
+6. **The checks stay out of the way.** D-gate and D-relation kept all 32 D answers: no false rejections and
+   nothing unsafe to block. Neither check can detect D's 4 R3c partial answers, because each named procedure
+   is correct and supported. Completeness is not what they test.
+
+**Recommendations (per the preregistered interpretation):**
+- **Phrasing misses (P2 met):** no new mechanism is needed; D's SEARCH reformulation recovers them.
+- **Distractors (P5 met):** no distractor filter is needed on this corpus.
+- **Relation metadata on every chunk (P4, D 4/8 incomplete):** a requirement for the product. The
+  ingestion pipeline (roadmap Stage 8) must store typed relations with provenance on every chunk. The
+  loop cannot reconstruct "how many procedures apply" from text search alone.
+- **Silent incompleteness:** a candidate for R5 or product work, such as a completeness check that
+  re-queries for "all procedures that apply to <equipment>" before answering.
+
+## Limitations
+
+- **Sample:** eight items per case, one model, one run at temperature 0. One synthetic corpus with
+  regular text conventions; R4 addresses generalisation.
+- **R3a is an upper bound on recovery.** Only the exact question phrasing is hidden; a real retriever
+  may also fail on reformulations.
+- **R3d distractors are mild.** They are same-type chunks about a different station or entity, and
+  every true answer chunk stays in the top 5. A harder distractor (a near-duplicate with altered
+  values) was not tested.
+- **Repeated answer:** six items share the gold answer PL-A.
+
+## Deviations
+
+- **D1** (before freezing): source hashes are taken with CRLF read as LF, because `core.autocrlf`
+  rewrote working-tree line endings during the merge. Content equals the R2′-frozen sources.
+- **D2** (before freezing): three of the roadmap's eight failure categories are covered by other cases
+  or excluded, with reasons given in the preregistration.
+- No deviation after freezing.
+
+## Provenance
+
+| Item | Value |
+|---|---|
+| Preregistration | `PREREGISTRATION_R3.md` (`56d08e3dbb54…`), committed `67879563` |
+| Code / dataset | `67879563`: wrapper `degrade-1.0`, runner `r3-run-1.0`, scorer `r3-score-1.0`; dataset `r3-1.0` `0b9faa1e4962…` |
+| Freeze | `experiment_r3_freeze.json` (`70a6a72c6094…`), 2026-12-04 17:20:58 UTC at `29e107ac`, commit `9a467a07`; V1–V8 18/18 |
+| Signatures | A `81a6ea0cbf80`, B2 `fc21b775e77f`, C `f87a11c324d6`, D `47390a1a4180` |
+
+| File | sha256 |
+|---|---|
+| `experiment_r3_meridian-transit-v1_groq_frozen.json` (read-only, cite this) | `fffb0dda2ec1…` |
+| `experiment_r3_replay.json` | `b69b438206bd…` |
+| `experiment_r3_comparison.json` | `c2c87cfb8818…` |
+| `experiment_r3_retrieval_meridian-transit-v1.json` | `b1fcd410e886…` |
+| caches A / B2 / C / D | `677d64eb8659…` / `3644b39d79b7…` / `1f82286d6100…` / `8bb9a6435da2…` |
+
+```powershell
+python -m experiments.robustness_r3 --phase validate
+python -m experiments.robustness_r3 --phase answers --provider groq --model openai/gpt-oss-120b --reasoning-effort low --resume
+python -m experiments.robustness_r3 --phase replay
+python -m experiments.robustness_r3 --phase report
+```

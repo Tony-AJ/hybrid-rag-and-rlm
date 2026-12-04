@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-04 · `main` at `b0b236e2` (all Phase 2 / Phase 3 branches merged) · R3 in progress on `phase3-r3`
+Status date: 2026-12-04 · R3 (Stage 2) complete on `phase3-r3` · next: Stage 3 (R4)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -19,6 +19,7 @@ This document lists every piece of work still needed to take the project from it
 | R2 | Incorrect graph edges | Frozen `97d3e3af…`; gate misses wrong relations |
 | R2′ | Relation verifier `relver-1.0` | 0 false contradictions; H1 5/8 not met |
 | R2′b (= roadmap R2′-A) | Readable `maintained_by` contradictions | H1b 10/10, H2b 0/7, H3b 7→0; **verifier ready for production integration** (blocks wrong answers, does not repair) |
+| R3 (Stage 2) | Retrieval failures | Frozen `fffb0dda…`; P1–P6 all met. D 28/32 correct with 0 unsafe; recovers phrasing misses 8/8; lost Links leaves 4/8 silently incomplete |
 | Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
 
 ### Already in the codebase (product side, partial)
@@ -38,7 +39,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | Stages 0, 1; R3 built and validated offline | R3 hosted run and write-up, R4, R5, R6, Phase 3 close |
+| Research (Stages 0–6) | Stages 0, 1, 2 (R3) | R4, R5, R6, Phase 3 close |
 | Product (Stages 7–17) | Prototype pieces only | All 11 stages |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
@@ -50,7 +51,18 @@ Rough effort: **~15–20% of the full roadmap complete.**
 
 ### Stage 2 — R3: Robustness to retrieval failures
 
-> **Status (2026-12-04): built and validated offline on branch `phase3-r3`; waiting for approval to freeze and run on Groq.**
+> **Status (2026-12-04): ✅ COMPLETE. All 6 preregistered predictions met.** Write-up in [RLM_EXPERIMENTS.md](RLM_EXPERIMENTS.md) ("Phase 3, R3"); frozen result `experiment_r3_meridian-transit-v1_groq_frozen.json` (`fffb0dda2ec1…`).
+>
+> **Results:** D (Hybrid + RLM) was correct on 28/32 with 0 unsafe answers; C 16/32, B2 14/32, A 4/32. The single-pass systems declined instead of guessing (47 of 48 answers when the answer was out of view).
+> - **Phrasing miss (R3a):** D recovered 8/8 by reformulating its SEARCH; C fell from 8/8 to 0/8.
+> - **Text miss with link visible (R3b):** B2, C and D were all 8/8. D read the linked text through grounding, while C answered from links alone.
+> - **Lost Links (R3c):** C fell to 0/8. D got 4 correct and 4 silently incomplete: its search found one of two procedures and nothing told it a second existed.
+> - **Distractor at rank 1 (R3d):** no system was misled.
+> - **Checks:** D-gate and D-relation rejected no correct answer.
+>
+> **What this changes for the product:** Stage 8 must store typed relations with provenance on every chunk, because the loop cannot rebuild them. A completeness check ("all procedures for X") is the strongest R5 candidate. No reformulation or distractor mechanism is needed.
+>
+> Hosted run used about 61k tokens: 32 × (536+50 + 590+60 + 620+62 + 1,311+134).
 >
 > | Step | State |
 > |---|---|
@@ -59,9 +71,9 @@ Rough effort: **~15–20% of the full roadmap complete.**
 > | 3 Dataset | ✅ `r3-1.0`, 32 items (ids 3001–3032), built by a deterministic rule in [build_r3_dataset.py](experiments/build_r3_dataset.py); file [retrieval_failures.json](benchmark_corpora/meridian/robustness/retrieval_failures.json) |
 > | 4 Runner and scorer | ✅ [retrieval_degradation.py](experiments/retrieval_degradation.py) (`degrade-1.0`), [robustness_r3.py](experiments/robustness_r3.py) (`r3-run-1.0`), [robustness_scoring_r3.py](rlm/robustness_scoring_r3.py) (`r3-score-1.0`); 21 unit tests pass |
 > | 5 Retrieval metrics (no model) | ✅ [experiment_r3_retrieval_meridian-transit-v1.json](experiment_r3_retrieval_meridian-transit-v1.json): each intervention does what it should. C's answer-carrier R@5: R3a 0.55→0.00; R3b 0.51→0.27 with the answer still in Links 8/8; R3c Links 8/8→0/8; R3d true evidence kept |
-> | 6 Freeze + Groq run + replays | ⏳ Waiting for approval. About 97k tokens (one day of Groq free tier) |
-> | 7 Analysis vs predictions P1–P6 | ⏳ After step 6 (computed by the `report` phase) |
-> | 8 Write-up in `RLM_EXPERIMENTS.md`, merge | ⏳ After step 7 |
+> | 6 Freeze + Groq run + replays | ✅ Freeze `9a467a07` (V1–V8 18/18); Groq run complete 32/32, no quota stop; D-gate and D-relation replays done |
+> | 7 Analysis vs predictions P1–P6 | ✅ All 6 met ([experiment_r3_comparison.json](experiment_r3_comparison.json)) |
+> | 8 Write-up in `RLM_EXPERIMENTS.md`, merge | ✅ Written up; committed on `phase3-r3` |
 >
 > Offline validation V1–V8: 18/18 pass, including the Phase 2 regression through the wrapper. All earlier frozen results are byte-identical. Deviation D1: `core.autocrlf` rewrote source line endings during the merge, so source hashes are now taken with line endings normalised; content still matches the R2′ freeze exactly.
 
@@ -232,7 +244,7 @@ Rough effort: **~15–20% of the full roadmap complete.**
 2. **Parsing:** PDF (pypdf / pdfplumber), DOCX, TXT, MD; keep headings, pages and tables; extract title and metadata; report extraction failures rather than storing empty text. OCR for scanned PDFs as a separate, later capability.
 3. **Chunking:** normalise whitespace; respect paragraph and heading boundaries; configurable size and overlap; stable chunk IDs (`doc_id` + offset hash); skip empty chunks and remove duplicates; test on long and short documents.
 4. **Embedding:** reuse the current model; batch requests; check dimensions; record the model version on the collection; refuse to mix models in one collection; measure throughput.
-5. **Graph construction:** extract entities and typed relations per chunk; normalise names; stable entity IDs; each edge linked to its source chunk; deduplicate; validate against source text using `relver`-style checks; store extraction confidence separately from verification status.
+5. **Graph construction:** extract entities and typed relations per chunk; normalise names; stable entity IDs; each edge linked to its source chunk; deduplicate; validate against source text using `relver`-style checks; store extraction confidence separately from verification status. **Required by R3:** every chunk must carry its typed relations at retrieval time. Without them, D left 4/8 multi-procedure answers silently incomplete, and the loop cannot rebuild the relations from text search.
 6. **Lifecycle:** job states `pending`, `processing`, `completed` and `failed`; status endpoint; retry; deleting a document removes its chunks and embeddings and only the graph edges whose evidence is gone; re-ingest when the parser or embedding version changes; keep processing history.
 7. Tests for each step plus one end-to-end test: upload PDF → chunks → Chroma → graph.
 
