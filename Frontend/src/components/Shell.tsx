@@ -151,11 +151,9 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
           <Item to="/admin/review" icon={ShieldCheck}>
             Review queue
           </Item>
-          {server?.auth_enabled && (
-            <Item to="/admin/keys" icon={KeyRound}>
-              Access keys
-            </Item>
-          )}
+          <Item to="/admin/keys" icon={KeyRound}>
+            Access keys
+          </Item>
           {server?.debug_routes && (
             <Item to="/admin/traces" icon={ScrollText}>
               Traces and model

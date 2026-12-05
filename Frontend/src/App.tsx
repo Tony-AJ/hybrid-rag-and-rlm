@@ -9,9 +9,14 @@ import Library from './pages/Library'
 import KnowledgeBasePage from './pages/KnowledgeBase'
 import Ask from './pages/Ask'
 import History from './pages/History'
+import KbSearch from './pages/KbSearch'
+import Review from './pages/admin/Review'
+import Keys from './pages/admin/Keys'
+import Traces from './pages/admin/Traces'
 
 // the research lab is admin-only and heavy (vis-network): load it on demand
 const Lab = lazy(() => import('./pages/lab/LabRoutes'))
+const KbMap = lazy(() => import('./pages/KbMap'))
 
 function Splash({ children }: { children: ReactNode }) {
   return (
@@ -40,6 +45,18 @@ function AdminOnly({ children }: { children: ReactNode }) {
       <div className="mx-auto max-w-2xl px-6 py-16">
         <h1 className="font-read text-3xl font-semibold">For admins</h1>
         <p className="mt-2 text-graphite">This page needs an admin key. Connect with one to open it.</p>
+      </div>
+    )
+  return <>{children}</>
+}
+
+function DebugOnly({ children }: { children: ReactNode }) {
+  const { me } = useSession()
+  if (!me?.server.debug_routes)
+    return (
+      <div className="mx-auto max-w-2xl px-6 py-16">
+        <h1 className="font-read text-3xl font-semibold">Traces are off on this server</h1>
+        <p className="mt-2 text-graphite">Set ENABLE_DEBUG_ROUTES=true on the server to record and read answer traces.</p>
       </div>
     )
   return <>{children}</>
@@ -91,6 +108,41 @@ export default function App() {
               <Route path="/kb/:kbId/ask" element={<Ask />} />
               <Route path="/kb/:kbId/ask/:convId" element={<Ask />} />
               <Route path="/history" element={<History />} />
+              <Route
+                path="/kb/:kbId/map"
+                element={
+                  <Suspense fallback={<Loading label="Loading the map" />}>
+                    <KbMap />
+                  </Suspense>
+                }
+              />
+              <Route path="/kb/:kbId/search" element={<KbSearch />} />
+              <Route
+                path="/admin/review"
+                element={
+                  <AdminOnly>
+                    <Review />
+                  </AdminOnly>
+                }
+              />
+              <Route
+                path="/admin/keys"
+                element={
+                  <AdminOnly>
+                    <Keys />
+                  </AdminOnly>
+                }
+              />
+              <Route
+                path="/admin/traces"
+                element={
+                  <AdminOnly>
+                    <DebugOnly>
+                      <Traces />
+                    </DebugOnly>
+                  </AdminOnly>
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Shell>
@@ -99,5 +151,3 @@ export default function App() {
     </Routes>
   )
 }
-
-export { AdminOnly }
