@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stage 8 (ingestion) and Stage 9 (retrieval engine) complete on `stage8-ingestion` · next: Stage 10 (RLM over knowledge bases)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stage 8 (ingestion), Stage 9 (retrieval engine) and Stage 10 (reasoning over knowledge bases) complete and on `main` · next: Stage 11 (APIs and backend product features)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,17 +39,17 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-No answering over the ingested knowledge bases yet (Stage 10), no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+Answering over knowledge bases exists (`POST /answers`, Stage 10), but no conversations, history or versioned API yet (Stage 11), no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
-| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval) | Stages 10–17 |
-| Acceptance checklist (34 items) | 15 | 19 |
+| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval), Stage 10 (reasoning) | Stages 11–17 |
+| Acceptance checklist (34 items) | 16 | 18 |
 
-Rough effort: **~15–20% of the full roadmap complete.**
+Rough effort: **~25% of the full roadmap complete.**
 
 ---
 
@@ -427,6 +427,19 @@ Rough effort: **~15–20% of the full roadmap complete.**
 
 ### Stage 10 — RLM reasoning engine
 
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage10-rlm-kb` (merged to `main` module by module). Design, API, limits and results: [docs/REASONING.md](docs/REASONING.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Providers | ✅ `app/llm/providers.py`: Groq, Ollama, mock; health; timeouts and retries on transient errors; per-minute rate limits waited up to a budget, daily quota stopped at once; context-window errors; malformed replies; fallback provider (another account or provider); usage per call |
+> | 2 Loop | ✅ `app/reasoning/loop.py`: loop 1.7 templates byte for byte; steps, retrievals, evidence, input and output token limits; repeated searches blocked; malformed output handled; clean stop, safe stop with a reason |
+> | 3 Grounding | ✅ cited Links targets fetched, failed fetches recorded and not used as proof; graph links verified against source text by relver; evidence per step |
+> | 4 Answers | ✅ `POST /answers`: citations per sentence (document, page, section, quote), facts apart from uncertain sentences, multi-document answers grouped per document, conflicts and ambiguity stated, abstention with a reason; model failures mapped to 429/504/503/502/413 |
+> | 5 Verification | ✅ `app/reasoning/checks/`: gate, relver-1.1 (`RELATION_VERIFY`), amb-1.0, cf-1.1 ported; KB claim verdicts (supported / contradicted / unverified) from stored relations; contradicted claims dropped only if the rest is complete, else abstain; every decision recorded |
+> | 6 Observability | ✅ every answer and model failure stored as a trace (migration 3): steps, searches, evidence ids, prompts, usage, check decisions, abstention reason, citations; `GET /traces`, `GET /traces/{id}` developer-only; structured logs without question or prompt text |
+> | 7 Regression | ✅ offline: Phase 2 D episodes replayed through the product loop 60/60 identical; product checks equal the research checks on 192 recorded rows plus R7/R8 live rows, R2′b items still blocked. Live (Groq, Phase 2 D settings): **Meridian 60/60 correct** after checks, the Phase 2 D accuracy kept (loop alone 59/60; amb-1.0 completed item 31), `experiment_product_regression_live_groq.json` |
+
+
 **Goal:** a bounded, observable production version of the research RLM loop, with relation verification behind a flag.
 
 **Main features**
@@ -615,9 +628,9 @@ Rough effort: **~15–20% of the full roadmap complete.**
 - [x] Persistent vector storage per knowledge base
 - [x] Graph construction from uploaded documents
 - [x] Hybrid retrieval as a service
-- [ ] RLM reasoning with limits
-- [x] Evidence citations (research answer path)
-- [x] Abstention (research answer path)
+- [x] RLM reasoning with limits
+- [x] Evidence citations (research answer path; product path `POST /answers`, Stage 10)
+- [x] Abstention (research answer path; product path, Stage 10)
 - [x] Validated verification behind a flag (`VERIFIER_ENABLED`)
 
 ### Application

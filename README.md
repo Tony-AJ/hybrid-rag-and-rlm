@@ -18,6 +18,7 @@ By combining unstructured semantic similarity with structured multi-hop relation
 
 - [Complete System Architecture](#-complete-system-architecture)
 - [Key Features](#-key-features)
+- [Product Platform: Knowledge Bases, Retrieval and Answers](#-product-platform-knowledge-bases-retrieval-and-answers)
 - [Hybrid Retrieval Pipeline 2.0](#-hybrid-retrieval-pipeline-20)
   - [Mathematical Scoring Formulation](#mathematical-scoring-formulation)
   - [Full Explainability & Decomposition](#full-explainability--decomposition)
@@ -222,9 +223,88 @@ The system is organized into **8 decoupled, modular architectural layers**, ensu
 - **Explainable Pipeline 2.0**: Every retrieved document returns an itemized audit trail: vector similarity, normalized vector score, graph connectivity, distance penalty, vector contribution, graph contribution, and traversal hops.
 - **Dynamic PDF Pipeline**: Upload any PDF document to automatically extract text, generate overlapping chunks, link sequential passages with `next_chunk` graph edges, compute vector embeddings, and immediately perform hybrid search.
 - **Interactive Graph Visualizer**: Physics-driven graph canvas with node inspection, edge weight thickness, drag/zoom/pan, and real-time auto-refresh on mutations.
+- **Answers over Your Documents**: Upload documents into knowledge bases and ask questions; answers come with citations (document, page, section, quote), facts separated from uncertain statements, relation verification, ambiguity and conflict handling, and a full trace.
 - **Bounded Retrieve-and-Reason Loop (RLM)**: Iterative evidence-gathering loop that stops as soon as sufficient evidence is found or pre-configured step/retrieval caps are reached.
 - **Strict Benchmarking & Fusion Ablation**: Ground-truth datasets (`meridian-transit-v1`, `romeo-and-juliet-summary-v1`) scored against NDCG@5, MRR, Recall@5, Precision@5, and mean latency.
 - **Docker Compose Ready**: One-command deployment with Nginx frontend proxying to the FastAPI backend.
+
+---
+
+## 📚 Product Platform: Knowledge Bases, Retrieval and Answers
+
+The research system above is frozen. The product path (`app/ingestion`, `app/retrieval`, `app/llm`, `app/reasoning`) re-implements it over uploaded documents and imports nothing from `rlm/` or `experiments/` ([ADR-0001](docs/adr)). Regression tests prove it gives the research results.
+
+| Stage | What it does | Docs |
+|---|---|---|
+| 7 Foundation | settings and validation (`app/config.py`, `.env.example`), structured JSON logs with request ids, consistent error bodies, health and readiness, CI | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| 8 Ingestion | knowledge bases; PDF, DOCX, Markdown, HTML and text upload; validation, background jobs with retry; chunking with page and section; embeddings per KB (Chroma); entities and typed relations with evidence sentences and verification (SQLite) | [docs/INGESTION.md](docs/INGESTION.md) |
+| 9 Retrieval | vector, graph and hybrid retrieval per KB with the frozen `no_hop0_graph` fusion, exact-ID matches, filters, score breakdown, paths and sources; Meridian 60/60 and Northvale 44/44 return the frozen evidence | [docs/RETRIEVAL.md](docs/RETRIEVAL.md) |
+| 10 Reasoning | bounded SEARCH/ANSWER loop over a KB, with Groq, Ollama or mock providers and a fallback; answer checks (evidence gate, relation verification, ambiguity, conflicts); cited facts kept apart from uncertain sentences; per-answer traces | [docs/REASONING.md](docs/REASONING.md) |
+
+### Ask a question over your documents
+
+```bash
+# 1. Create a knowledge base and upload a document (processed in the background)
+curl -X POST localhost:8000/knowledge-bases -H 'Content-Type: application/json' -d '{"name": "ops"}'
+curl -X POST localhost:8000/documents -F kb_id=kb_… -F file=@manual.pdf
+curl localhost:8000/documents/doc_…            # status: pending -> processing -> completed
+
+# 2. Retrieve evidence (no model)
+curl -X POST localhost:8000/retrieval/search -H 'Content-Type: application/json' \
+     -d '{"kb_id": "kb_…", "query": "Which procedure applies to the TX-440?"}'
+
+# 3. Answer with citations (needs LLM_PROVIDER=groq and GROQ_API_KEY, or ollama)
+curl -X POST localhost:8000/answers -H 'Content-Type: application/json' \
+     -d '{"kb_id": "kb_…", "question": "Which procedure applies to the TX-440?"}'
+```
+
+An answer returns:
+
+- `status`: `answered`, `abstained`, `corrected`, `ambiguous` or `conflict`, with a `reason`;
+- `facts`: sentences that the cited chunks state;
+- `uncertain`: sentences no chunk states, each with a `why`;
+- `citations`: document, page, section and quote for each cited chunk;
+- `documents` and `multi_document`;
+- the record of every check, loop usage, and an `answer_id`.
+
+With developer routes on, the full trace is at `GET /traces/{answer_id}`.
+
+### Product endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST / GET | `/knowledge-bases`, `/knowledge-bases/{id}` | create, list, inspect knowledge bases |
+| GET | `/knowledge-bases/{id}/graph`, `/knowledge-bases/{id}/lookup?identifier=` | the KB's entities and relations; chunks stating an exact identifier |
+| POST / GET / DELETE | `/documents`, `/documents/{id}` | upload (202), status, delete |
+| GET / POST | `/documents/{id}/chunks`, `/history`, `/retry`, `/reingest`; `/jobs/{id}` | chunks, job history, recovery |
+| POST | `/retrieval/search` | ranked, traceable evidence |
+| GET | `/retrieval/config` | the frozen fusion and limits |
+| POST | `/answers` | answer with checks and citations |
+| GET | `/health`, `/ready` | liveness, readiness |
+| POST / GET | `/retrieval/debug`, `/traces`, `/traces/{id}`, `/llm/health`, `/llm/usage` | developer-only (`ENABLE_DEBUG_ROUTES`, off in prod) |
+
+### Key settings (`.env`, see `.env.example`)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `LLM_PROVIDER`, `LLM_MODEL` | `mock`, provider default | `groq` (`GROQ_API_KEY`), `ollama` or `mock` (not allowed in prod) |
+| `LLM_FALLBACK_PROVIDER`, `LLM_FALLBACK_KEY_ENV` | empty | a second provider or account tried on rate limit, quota, timeout or outage |
+| `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES`, `LLM_RATE_LIMIT_MAX_WAIT_S` | 60, 2, 90 | per-call limits |
+| `RLM_MAX_STEPS`, `RLM_MAX_RETRIEVALS` | 3, 3 | loop bounds (at most 10) |
+| `VERIFIER_ENABLED`, `RELATION_VERIFY` | true, true | answer checks; relation verification inside them |
+| `TRACE_STORE`, `TRACE_MAX_ROWS` | true, 5000 | answer traces |
+| `ENABLE_DEBUG_ROUTES` | on in dev/test, off in prod | developer endpoints |
+
+### Validation of the product path
+
+| Gate | Result |
+|---|---|
+| Retrieval engine vs frozen research retrieval | Meridian 60/60 and Northvale 44/44 queries return identical evidence |
+| Product loop replaying the Phase 2 D episodes | 60/60 identical searches, evidence, model calls and answers |
+| Product checks vs research checks | equal on 192 recorded rows plus R7/R8 live rows; wrong-relation (R2′b) items still blocked |
+| **Live: product loop + checks with Groq on Meridian 60** | **60/60 correct** (Phase 2 D: 60/60); p50 6.3 s per question, ~1.1k tokens per question |
+
+Details: [docs/REASONING.md](docs/REASONING.md#6-regression-gates).
 
 ---
 
@@ -775,6 +855,21 @@ poetry run python -m rlm.evaluate --provider mock --limit 5
 poetry run python -m rlm.evaluate --provider google --model gemini-2.5-flash
 ```
 
+### 7. Full Test Suite (research + product)
+```bash
+poetry run pytest -q          # all tests, including the product regression gates below
+poetry run ruff check . && poetry run ruff format --check .
+```
+
+### 8. Product Regression Gates (Stages 9-10)
+```bash
+poetry run pytest tests/test_retrieval_regression.py    # Meridian 60 / Northvale 44: frozen evidence
+poetry run pytest tests/test_reasoning_regression.py    # Phase 2 D episodes replayed through the product loop
+poetry run pytest tests/test_checks_equivalence.py      # product checks == research checks (192 + live rows)
+poetry run python scripts/product_regression.py --live  # product loop + checks with Groq on Meridian 60
+poetry run python scripts/retrieval_latency.py          # retrieval latency on a real KB
+```
+
 ---
 
 ## 📁 Project Directory Structure
@@ -787,6 +882,14 @@ hybrid-rag-and-rlm/
 │   ├── models.py                        # Pydantic schemas (Pipeline 2.0 & RLM)
 │   ├── service.py                       # Core HybridRetrievalService business logic
 │   ├── vector_db.py                     # ChromaDB wrapper with LangChain
+│   ├── config.py                        # Settings from .env, validated at startup
+│   ├── observability.py                 # Request ids, JSON logs, error bodies
+│   ├── storage/                         # SQLite metadata DB, migrations, repositories
+│   ├── ingestion/                       # Parsers, chunking, embeddings, extraction, jobs
+│   ├── retrieval/                       # Retrieval engine: frozen fusion, KB backends
+│   ├── llm/providers.py                 # Groq / Ollama / mock, retries, fallback, usage
+│   ├── reasoning/                       # Bounded loop, retrievers, answers, citations
+│   │   └── checks/                      # Gate, relver-1.1, amb-1.0, cf-1.1, KB verdicts
 │   └── routers/                         # API Endpoints
 │       ├── nodes.py                     # Node CRUD (/nodes)
 │       ├── edges.py                     # Edge CRUD (/edges)
@@ -794,6 +897,11 @@ hybrid-rag-and-rlm/
 │       ├── pdf.py                       # PDF Ingestion & Search (/pdf)
 │       ├── graph.py                     # Full graph visualization data (/graph)
 │       ├── stats.py                     # System metrics (/stats)
+│       ├── documents.py                 # Knowledge bases, documents, jobs
+│       ├── retrieval.py                 # /retrieval/search, /debug, /config
+│       ├── answers.py                   # /answers (loop + checks + citations)
+│       ├── traces.py                    # /traces (developer-only)
+│       ├── llm.py                       # /llm/health, /llm/usage (developer-only)
 │       └── rlm.py                       # Reasoning loop & experiments (/rlm)
 ├── rlm/                                 # Retrieve-and-Reason Subsystem
 │   ├── loop.py                          # Bounded retrieve-and-reason loop
@@ -823,8 +931,9 @@ hybrid-rag-and-rlm/
 │   │   └── index.css                    # Tailwind CSS design system
 │   ├── package.json
 │   └── vite.config.ts
-├── tests/                               # Automated Test Suites
-│   └── test_api_compliance.py          # Pytest API compliance test suite
+├── docs/                                # Architecture, ingestion, retrieval, reasoning, ADRs
+├── tests/                               # Research and product test suites, regression gates
+├── scripts/                             # Replay, latency, product regression
 ├── benchmark.py                         # Production retrieval benchmark harness
 ├── benchmark_dataset.json               # Ground truth labeled relevance dataset
 ├── scripts/legacy/devforge_test_case.py # Standalone API test runner

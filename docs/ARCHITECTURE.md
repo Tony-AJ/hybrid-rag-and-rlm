@@ -43,10 +43,10 @@ work. **legacy** means it is kept for reference only.
 | `app/vector_db.py` | Chroma wrapper and embedding | reusable | the embedding model is injectable; the default is the research model |
 | `app/models.py` | API schemas | reusable | |
 | `app/routers/{nodes,edges,search,graph,stats,pdf,health}.py` | HTTP endpoints | reusable | |
-| `app/routers/rlm.py` | RLM over the benchmark corpora, experiment viewer | research-only (dev) | imports `benchmark.py`. The product answer endpoint arrives in Stage 9 |
+| `app/routers/rlm.py` | RLM over the benchmark corpora, experiment viewer | research-only (dev) | imports `benchmark.py`. The product answer endpoint is `POST /answers` (Stage 10) |
 | `graph_db/` | NetworkX graph with JSON persistence | reusable | see [ADR-0003](adr/0003-graph-store.md) |
 | `rlm/loop.py`, `rlm/providers.py` | RLM loop 1.7 and LLM providers | research-only, imported | frozen. The product wraps them and does not edit them |
-| `rlm/loop_evidence.py` (gate-1.0), `rlm/relation_verifier.py` (relver-1.0) | evidence gate, relation verifier | research-only, imported | approved by R6 (relver with title/alias labels). Product rules come from the ingested schema (Stage 10) |
+| `rlm/loop_evidence.py` (gate-1.0), `rlm/relation_verifier.py` (relver-1.0) | evidence gate, relation verifier | research-only, imported by the research route | ported to `app/reasoning/checks/` (Stage 10); equivalence tested on the recorded rows |
 | `rlm/completeness.py`, 1.8-ea `ABSTAIN` | completeness check, loop variant | research-only, disabled | not adopted (R5, R1′) |
 | `rlm/evaluate.py`, `rlm/robustness_scoring*.py` | scorers | research-only | |
 | `experiments/`, `benchmark.py`, `benchmark_corpora/` | runners, benchmark harness, corpora | research-only | hashed by the freeze records |
@@ -75,9 +75,11 @@ implementation is in-process. Stage numbers refer to [ROADMAP_REMAINING.md](../R
 | Vector store | `upsert(chunks)`, `search(query, k, filter)`, `delete(ids)`, `count()` | `app/vector_db.py` | 7 ✅ (`count`) |
 | Graph store | entities, typed relations (chunk provenance, confidence, verification), mentions | `GraphRepo` + `app/ingestion/extraction.py`; chunk-graph traversal in `app/retrieval/backends.py` | 8 ✅, 9 ✅ |
 | Retrieval | `RetrievalEngine.run(backend, Request(query, mode, top_k, ...)) -> evidence`, frozen `no_hop0_graph` by default | `app/retrieval/` (`KBBackend`, `ServiceBackend`); `/retrieval/search`, `/retrieval/debug` ([RETRIEVAL.md](RETRIEVAL.md)) | 9 ✅ |
-| RLM | `answer(question, retriever, provider, bounds) -> Trace` | `rlm/loop.py` (frozen) | 9 |
-| Verification | gate → relver-1.1 → amb-1.0 → cf-1.1; flag `VERIFIER_ENABLED` | `app/answer_checks.py` over `rlm/` (research route) | 7 ✅ wired, 10 (product path) |
-| Answer | `Answer(text, citations, abstained, verification)` | `AskResponse` (research) | 9 |
+| LLM providers | `generate(prompt) -> Completion`, `health()`, `describe()`; typed failures; `FallbackProvider`; `UsageMeter` | `app/llm/providers.py` (Groq, Ollama, mock); `/llm/health`, `/llm/usage` | 10 ✅ |
+| RLM | `run_loop(retriever, provider, question, Limits) -> LoopResult` (loop 1.7 templates, hard limits) | `app/reasoning/loop.py`, `retrievers.py` (`KBRetriever`, `NodeStoreRetriever`); `rlm/loop.py` frozen | 10 ✅ ([REASONING.md](REASONING.md)) |
+| Verification | gate → relver-1.1 → amb-1.0 → cf-1.1; flags `VERIFIER_ENABLED`, `RELATION_VERIFY` | product: `app/reasoning/checks/` (KB verdicts from stored relations); research route: `app/answer_checks.py` over `rlm/` | 7 ✅, 10 ✅ |
+| Answer | `answer(ingestion, provider, AnswerRequest, Trace) -> {answer, status, facts, uncertain, citations, documents, checks, usage}` | `app/reasoning/answers.py`; `POST /answers` | 10 ✅ |
+| Traces | `TraceRepo.save/get/list` (migration 3) | `GET /traces`, `GET /traces/{id}` (developer-only) | 10 ✅ |
 | Evaluation | product eval set and scorer | research scorers | 14 |
 
 ## 4. Cross-cutting foundation (Stage 7)
