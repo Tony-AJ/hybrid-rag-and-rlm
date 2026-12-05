@@ -18,20 +18,24 @@ While an answer is being worked out, a progress trail shows each search and chec
 
 | Page | Route | What it does |
 | --- | --- | --- |
-| Connect | `/connect` | Enter an API key. Shown only when the server has `AUTH_ENABLED=true` and no valid key is stored. Also explains the two marks. |
+| Sign in | `/connect` | Sign in with email and password, create an account when the server allows sign-up (`GET /v1/auth/options`), or paste an access key. Shown only when the server has `AUTH_ENABLED=true` and nothing valid is stored. Also explains the two marks. |
 | Overview | `/` | Ask the current knowledge base straight away. Shows recent questions, knowledge bases and server health (`/ready`). On a new server, it shows a three-step start instead. |
-| Knowledge bases | `/library` | List, create (`?new=1` opens the form), and open knowledge bases. |
+| Knowledge bases | `/library` | Knowledge bases grouped by workspace. Create one in a chosen workspace (`?new=1` opens the form, `?workspace=` picks the workspace), and open them. |
 | Documents | `/kb/:id` | Drag-and-drop upload with per-file progress and checks for type, size and empty files. Reading status refreshes every 1.5 s until done. Open a document to see its passages, stated links and processing history. Also: try again, read again, remove, rename and delete the knowledge base (you type its name to confirm), and edit answer settings. |
 | Ask | `/kb/:id/ask[/:conversation]` | Conversations sidebar (rename, delete), streamed answers, follow-up questions, limiting the answer to chosen documents, stopping an answer, copying with sources, rating, and reporting a claim. |
 | Map | `/kb/:id/map` | Named things and their links (vis-network, loaded on demand). Find a name, show only links a passage states, and read the sentence behind each link. |
 | Search passages | `/kb/:id/search` | What retrieval returns for a query, without calling the model: rank, origin, score and its breakdown, and the links in each passage. |
 | History | `/history` | Every question you asked, filtered by knowledge base and outcome. |
+| Workspaces | `/workspaces`, `/workspaces/:id` | Your workspaces and your role in each. Owners add and remove members, change roles, rename and delete; anyone can leave a shared workspace. |
+| Account | `/account` | Who you are, your workspaces, password change (other devices are signed out), and your own access keys. |
+| People | `/admin/users` | Admin. Add a person (the first password is shown once), change the server role, disable, set a new password, erase (optionally with their personal knowledge bases). |
+| Audit log | `/admin/audit` | Admin. Sign-ins, account and access changes, deletions and refused requests, filtered by area and outcome; what retention keeps, and a purge. |
 | Review queue | `/admin/review` | Admin. Open and closed reports, with the claim marked in the answer, the cited sources and a review note. Also ratings. |
 | Access keys | `/admin/keys` | Admin. Create keys (each is shown once, with a copy button) and revoke them. |
 | Traces and model | `/admin/traces` | Admin, and only when the server has debug routes on. Model usage, a live model check, and each answer's events, prompts, loop steps and response. |
 | Research lab | `/lab/*` | Admin. The Phase 1–3 research pages, unchanged, on the legacy endpoints. |
 
-The menu adapts to the caller from `GET /v1/me`. Members see no admin pages, and opening one directly says that an admin key is needed.
+The menu adapts to the caller from `GET /v1/me`. Members see no admin pages, and opening one directly says that an admin key is needed. Inside a knowledge base, the controls follow the caller's role in its workspace: viewers read and ask, editors also upload, re-read and rename, owners also delete.
 
 ## Design
 
@@ -67,8 +71,8 @@ Every error is shown in the interface's voice, saying what happened and what to 
 | Situation | What the user sees |
 | --- | --- |
 | The backend is down, directly or behind the proxy | "The server is not answering", with a Try again button |
-| 401 (no key, wrong key, or key revoked while the app is open) | The Connect page, with the reason |
-| 403 | "Your key does not have access to this" |
+| 401 (signed out, session expired, wrong key, or key revoked while the app is open) | The sign-in page, with the reason |
+| 403 | "You do not have access to this. Ask the workspace owner or an admin." (for example, a viewer trying to change something) |
 | 404 | "It may have been removed" |
 | 409 | The server's message, for example "you already reported this answer" |
 | 429 | The wait time from `Retry-After` |

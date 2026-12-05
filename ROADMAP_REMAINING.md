@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API) and 12 (frontend application) complete and on `main` · next: Stage 13 (storage, multi-user support and security)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application) and 13 (storage, multi-user support and security) complete and on `main` · next: Stage 14 (testing and quality assurance)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,17 +39,17 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). The Gloss web app runs the whole workflow on that API (Stage 12). Still missing: user accounts and per-user isolation of knowledge bases (Stage 13), a product evaluation set, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). The Gloss web app runs the whole workflow on that API (Stage 12). Accounts, workspaces, per-workspace isolation, audit, retention and backups were added in Stage 13. Still missing: a product evaluation set, performance and cost measurement, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
-| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval), Stage 10 (reasoning), Stage 11 (API) | Stages 12–17 |
-| Acceptance checklist (34 items) | 19 | 15 |
+| Product (Stages 7–17) | Stages 7 (foundation), 8 (ingestion), 9 (retrieval), 10 (reasoning), 11 (API), 12 (frontend), 13 (security) | Stages 14–17 |
+| Acceptance checklist (34 items) | 25 | 9 |
 
-Rough effort: **~35% of the full roadmap complete.**
+Rough effort: **~60% of the full roadmap complete.**
 
 ---
 
@@ -539,6 +539,23 @@ Rough effort: **~35% of the full roadmap complete.**
 
 ### Stage 13 — Storage, multi-user support and security
 
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage13-security`, merged to `main` step by step. Policy: [docs/SECURITY.md](docs/SECURITY.md); data model: [ADR-0006](docs/adr/0006-users-workspaces-migrations.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Data model (`0e922569`) | ✅ Migration 8: users, workspaces, workspace members (viewer, editor, owner), sessions, audit events; knowledge bases owned by a workspace (names unique per workspace); each existing key gets a user and keeps working in the shared workspace; conversation and rating owners moved from key ids to user ids; foreign keys checked before each migration commits. SQLite stays; Postgres is Stage 16 |
+> | 2 Accounts (`a650c9f9`) | ✅ Email and password (scrypt, password policy), sign-up behind `ALLOW_SIGNUP`, session tokens stored as SHA-256, sign-out, password change ends other sessions, lockout after repeated failures, sign-in rate limit; own access keys whose role never exceeds the person's; workspaces and members API; admin users API |
+> | 3 Isolation (`9e0cbd57`) | ✅ One gate (`app/access.py`) on every route that names a knowledge base, document, job, conversation or message, through `/v1` and the old aliases: 404 outside the workspace, 403 for too low a role; lists filtered; the Phase 1 research routes admin-only; every 401 and 403 audited |
+> | 4 Security (`76061232`) | ✅ Audit log endpoint; retrieved text neutralised before the model sees it and prompt echoes refused (`prompt_echo`); backup create, verify and restore with a SHA-256 manifest (`scripts/backup.py`) |
+> | 5 Privacy (`453df323`) | ✅ No question, answer or document text in logs unless `LOG_CONTENT=true`; uvicorn access log off; retention purge at start and with `scripts/purge.py`; erasing a user with their keys, sessions, conversations, ratings and optionally personal knowledge bases; `docs/SECURITY.md` with the isolation statement |
+> | 6 Frontend (`dd344d68`) | ✅ Sign-in page (email and password, sign-up, or access key), workspaces and members, account page with password and own keys, admin People and Audit log with retention purge; knowledge bases grouped by workspace; upload, rename and delete shown only to roles that may use them |
+>
+> Tests that attempt unauthorised access: `tests/test_isolation.py` runs every id-bearing route as an outsider (404, nothing changed), a viewer (403 on every change), an editor and a just-removed member. Also `test_accounts.py` (16), `test_security.py` (9: injection with an obedient mock model, backup round trip to a new location), `test_privacy.py` (5: log redaction, retention, erasure) and `test_workspaces_storage.py` (5: migration from a Stage 12 database). **699 tests pass**, `ruff`, ESLint and the frontend build clean.
+>
+> Fixed along the way: an upload without `kb_id` created the default knowledge base before validating the file; it now validates first. The first push of step 1 failed CI on formatting and was fixed in the next commit.
+>
+> Known limits (also in SECURITY.md): no single sign-on, email verification, multi-factor authentication or self-service password reset; address rate limits are per process; one instance with SQLite.
+
 **Goal:** user data separated, protected and manageable.
 
 **Main features**
@@ -670,27 +687,27 @@ Rough effort: **~35% of the full roadmap complete.**
 - [x] Chat interface (Gloss, Stage 12)
 - [x] Document and answer history (API, Stage 11)
 - [x] APIs documented ([docs/API.md](docs/API.md), typed OpenAPI)
-- [ ] Authentication and authorisation (API keys, roles and conversation ownership done in Stage 11; user accounts and KB ownership in Stage 13)
-- [ ] Multi-user isolation tested
+- [x] Authentication and authorisation (keys and roles, Stage 11; accounts, sessions, workspaces and KB ownership, Stage 13)
+- [x] Multi-user isolation tested (`tests/test_isolation.py`, Stage 13)
 
 ### Production readiness
 - [x] Automated tests pass in CI
-- [ ] Security tests pass
+- [x] Security tests pass (`test_security.py`, `test_accounts.py`, `test_privacy.py`, Stage 13)
 - [ ] Performance measured
 - [ ] Cost per query measured
 - [ ] Deployment stable
 - [ ] Monitoring and backups configured
-- [ ] Recovery procedure tested
+- [x] Recovery procedure tested (backup, verify and restore round trip, `test_security.py`, Stage 13)
 
 ### Release
 - [ ] Research documentation complete
 - [ ] Technical documentation complete
 - [ ] User guide complete
-- [ ] README updated
+- [x] README updated (through Stage 13; refreshed again at release)
 - [ ] Demo recorded
 - [ ] Versioned release published
 
-**20 / 34 complete.**
+**25 / 34 complete.**
 
 ---
 

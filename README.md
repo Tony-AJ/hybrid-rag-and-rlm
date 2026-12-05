@@ -242,6 +242,7 @@ The research system above is frozen. The product path (`app/ingestion`, `app/ret
 | 10 Reasoning | bounded SEARCH/ANSWER loop over a KB, with Groq, Ollama or mock providers and a fallback; answer checks (evidence gate, relation verification, ambiguity, conflicts); cited facts kept apart from uncertain sentences; per-answer traces | [docs/REASONING.md](docs/REASONING.md) |
 | 11 API | `/v1` API: knowledge-base management with answer settings, conversations with safe follow-up context and streaming, history, ratings and unsupported-answer reports with an admin review queue, API keys with roles, rate limits, typed OpenAPI | [docs/API.md](docs/API.md) |
 | 12 Frontend | Gloss web app on `/v1`: connect with a key, knowledge bases and uploads with live status, streamed answers with marked sentences, margin sources and a source drawer, follow-ups, map, passage search, history, ratings and reports, admin review, keys and traces | [Frontend/README.md](Frontend/README.md) |
+| 13 Security | people with email and password (scrypt, sessions, lockout), workspaces with viewer, editor and owner roles, knowledge bases owned by a workspace and isolated on every route, audit log, prompt-injection defence for retrieved text, log redaction, retention and purge, user erasure, backup and restore | [docs/SECURITY.md](docs/SECURITY.md) |
 
 ### Ask a question over your documents
 
@@ -292,10 +293,33 @@ With developer routes on, the full trace is at `GET /traces/{answer_id}`.
 | POST | `/v1/messages/{id}/feedback`, `/v1/messages/{id}/report` | thumbs up/down; report an unsupported answer |
 | GET / PATCH | `/v1/admin/feedback` | review queue (admin) |
 | POST / GET / DELETE | `/v1/admin/api-keys` | API keys (admin) |
+| GET / POST | `/v1/auth/options`, `/v1/auth/register`, `/v1/auth/login` | sign-in options, sign-up (when `ALLOW_SIGNUP`), sign-in (open) |
+| POST / GET / DELETE | `/v1/auth/logout`, `/v1/auth/password`, `/v1/auth/api-keys` | sign out, change password, the caller's own keys |
+| POST / GET / PATCH / DELETE | `/v1/workspaces`, `/v1/workspaces/{id}`, `/v1/workspaces/{id}/members` | workspaces and their members with roles |
+| POST / GET / PATCH / DELETE | `/v1/admin/users`, `/v1/admin/users/{id}` | people: add, role, disable, reset password, erase (admin) |
+| GET / POST | `/v1/admin/audit`, `/v1/admin/retention`, `/v1/admin/retention/purge` | audit log and retention (admin) |
 | GET | `/health`, `/ready` | liveness, readiness (open) |
 | GET / POST | `/v1/traces`, `/v1/llm/health`, `/v1/llm/usage`, `/v1/retrieval/debug` | diagnostics: admin and `ENABLE_DEBUG_ROUTES` (off in prod) |
 
-With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: Bearer <key>`. The bootstrap admin key is `ADMIN_API_KEY`. Admins create user keys with `POST /v1/admin/api-keys`. Unversioned paths (`/answers`, `/documents`, …) still work as deprecated aliases.
+With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: Bearer <token>`: a session token from `POST /v1/auth/login` or an access key. The bootstrap admin key is `ADMIN_API_KEY`. Unversioned paths (`/answers`, `/documents`, …) still work as deprecated aliases.
+
+### Accounts, workspaces and security (Stage 13)
+
+- **People and sign-in.** An admin adds people (`POST /v1/admin/users`), or anyone signs up when `ALLOW_SIGNUP=true`. Passwords are hashed with scrypt. Sign-in returns a session token (`hrs_…`, only its SHA-256 is stored). Repeated failures lock the account for `LOGIN_LOCKOUT_MIN` minutes. Each person can create access keys (`hrr_…`) that act as them, never with more rights than they have.
+- **Workspaces.** Every knowledge base belongs to a workspace. Each person has a personal workspace; shared workspaces have members with the role viewer (read and ask), editor (upload and change) or owner (delete and manage members). Keys from before Stage 13 keep working in the shared workspace.
+- **Isolation.** Every route that names a knowledge base, document, job, conversation or message checks the caller's workspace role. Outside the workspace the answer is 404, the same as for an id that does not exist; too low a role is 403. Conversations stay private to the person who asked. Admins are operators and reach everything.
+- **Untrusted text.** Retrieved passages are neutralised before they reach the model, and an answer that only repeats the prompt is refused (`reason: prompt_echo`). The model cannot change who sees what: access is decided before retrieval.
+- **What is recorded.** The audit log keeps sign-ins, account, key, workspace and deletion events, and every refused request, with ids and outcomes only. Logs carry no questions, answers or document text unless `LOG_CONTENT=true`.
+- **Retention and erasure.** `RETENTION_DAYS` removes old conversations and traces, and `AUDIT_RETENTION_DAYS` old audit events, at startup or with `python scripts/purge.py`. `DELETE /v1/admin/users/{id}` erases a person with their keys, sessions, conversations, ratings and (with `delete_data=true`) their personal knowledge bases.
+- **Backup and restore.**
+
+  ```bash
+  python scripts/backup.py create --out backups --label before-upgrade
+  python scripts/backup.py verify  backups/backup-…-before-upgrade
+  python scripts/backup.py restore backups/backup-…-before-upgrade --force   # with the server stopped
+  ```
+
+The isolation statement, what is logged, the deployment checklist and the known limits are in [docs/SECURITY.md](docs/SECURITY.md); the data model in [ADR-0006](docs/adr/0006-users-workspaces-migrations.md).
 
 ### Key settings (`.env`, see `.env.example`)
 
@@ -310,6 +334,11 @@ With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: 
 | `AUTH_ENABLED`, `ADMIN_API_KEY` | off in dev/test, on in prod; empty | API keys on `/v1`; the bootstrap admin key |
 | `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_MODEL_PER_MIN` | 600, 30 | per-caller limits (0 = off) |
 | `ENABLE_DEBUG_ROUTES` | on in dev/test, off in prod | developer endpoints |
+| `ALLOW_SIGNUP` | false | let anyone create an account |
+| `SESSION_TTL_HOURS` | 168 | how long a sign-in lasts |
+| `LOGIN_MAX_FAILURES`, `LOGIN_LOCKOUT_MIN`, `RATE_LIMIT_LOGIN_PER_MIN` | 5, 15, 10 | lockout and sign-in rate limit |
+| `LOG_CONTENT` | false | put question, answer and document text in logs |
+| `RETENTION_DAYS`, `AUDIT_RETENTION_DAYS` | 0, 365 | how long conversations, traces and audit events are kept (0 = for good) |
 
 ### Validation of the product path
 
@@ -483,10 +512,13 @@ Answers stream. A progress trail shows each search and check while it runs, and 
 | Map | `/kb/:id/map` | Named things and links, with the sentence behind each link |
 | Search passages | `/kb/:id/search` | Retrieval results and score breakdown, without the model |
 | History | `/history` | Every question asked, by knowledge base and outcome |
+| Workspaces | `/workspaces`, `/workspaces/:id` | Shared workspaces, members and roles; add, remove, leave, rename, delete |
+| Account | `/account` | Profile, password change, your own access keys |
+| People, Audit log | `/admin/users`, `/admin/audit` | Admin only: add people, set roles, disable, reset passwords, erase; the audit log with filters, retention and purge |
 | Review queue, Access keys, Traces and model | `/admin/*` | Admin only: reports, API keys, answer traces and model usage |
 | Research lab | `/lab/*` | Admin only: the Phase 1–3 research pages (nodes, edges, search, PDF, graph, RLM) |
 
-With `AUTH_ENABLED=true`, Gloss opens on a Connect page asking for an API key. It shapes its menu from `GET /v1/me`, so members never see admin pages. Design, error handling and code layout: [Frontend/README.md](Frontend/README.md).
+With `AUTH_ENABLED=true`, Gloss opens on a sign-in page: email and password, sign-up when the server allows it, or an access key. It shapes its menu from `GET /v1/me`, so members never see admin pages, and viewers see no upload, rename or delete controls. Design, error handling and code layout: [Frontend/README.md](Frontend/README.md).
 
 --- | :--- | :--- |
 | **Dashboard** | `/` | Real-time counts of graph nodes, edges, vector documents, and quick links. |
