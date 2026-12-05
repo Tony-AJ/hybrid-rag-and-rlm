@@ -1,2 +1,5 @@
 # R4 inputs are hashed byte for byte; keep their LF bytes on every checkout.
 benchmark_corpora/northvale/** -text
+experiment_r4_*.json -text
+experiment_r5_*.json -text
+experiment_r6_*.json -text

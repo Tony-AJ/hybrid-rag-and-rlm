@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-04 · R3 (Stage 2) complete on `phase3-r3` · next: Stage 3 (R4)
+Status date: 2026-12-05 · R4 (Stage 3) complete on `phase3-r4` · next: Stage 4 (R5)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -20,6 +20,7 @@ This document lists every piece of work still needed to take the project from it
 | R2′ | Relation verifier `relver-1.0` | 0 false contradictions; H1 5/8 not met |
 | R2′b (= roadmap R2′-A) | Readable `maintained_by` contradictions | H1b 10/10, H2b 0/7, H3b 7→0; **verifier ready for production integration** (blocks wrong answers, does not repair) |
 | R3 (Stage 2) | Retrieval failures | Frozen `fffb0dda…`; P1–P6 all met. D 28/32 correct with 0 unsafe; recovers phrasing misses 8/8; lost Links leaves 4/8 silently incomplete |
+| R4 (Stage 3) | Domain generalisation (Northvale Hospital corpus) | Frozen `2b515ffe…`; P1, P2, P4–P6 met, P3/P7/P8 not. D 32/38 answerable, 6/6 abstentions, 1 unsafe; hybrid + RLM transfer unchanged; B2 and gate-1.0 extractor Meridian-bound; dense retrieval misses exact IDs |
 | Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
 
 ### Already in the codebase (product side, partial)
@@ -39,7 +40,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | Stages 0, 1, 2 (R3) | R4, R5, R6, Phase 3 close |
+| Research (Stages 0–6) | Stages 0, 1, 2 (R3), 3 (R4) | R5, R6, Phase 3 close |
 | Product (Stages 7–17) | Prototype pieces only | All 11 stages |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
@@ -127,6 +128,39 @@ Rough effort: **~15–20% of the full roadmap complete.**
 8. Document, commit on `phase3-r4`, merge.
 
 **Done when:** evidence shows which components work unchanged on a new domain and which need configuration.
+
+> **Status: COMPLETE (2026-12-05, branch `phase3-r4`).** Preregistered (`PREREGISTRATION_R4.md`), frozen (`experiment_r4_freeze.json`), results in `RLM_EXPERIMENTS.md` → "Phase 3, R4".
+>
+> **Corpus:** `northvale-hospital-v1`, a synthetic hospital clinical-engineering domain:
+> - 112 chunks, 270 edges and 44 questions in 7 families, including 6 insufficient-evidence questions;
+> - new entity types, code formats and relations;
+> - no text matches a Meridian code pattern.
+>
+> **Results (answerable 38):** D 32 (84.2%), C 25, A 18, B2 0. All four abstained on 6/6 unanswerable questions with no fabrication. Meridian Phase 2 for comparison: D 60/60, C 56/60, A 33/60.
+>
+> **Predictions:**
+> - Met: P1 (C ≥ A+5), P2 (D ≥ 32), P4 (abstention), P5 (B2 does not transfer), P6 (gate port).
+> - Not met:
+>   - P3: multi-hop D 11/16;
+>   - P7: relver-1.0 made 5 false rejections;
+>   - P8: D at 84.2% against a threshold of 85%.
+>
+> **What generalises:**
+>
+> | Component | Verdict |
+> |---|---|
+> | Frozen hybrid retrieval, RLM loop 1.7, abstention | transfer unchanged |
+> | gate-1.0 rule | transfers if its identifier list is read from the corpus schema (0 false rejections); the hard-coded Meridian regexes check nothing |
+> | relver-1.0 | transfers with a schema file (all 270 clean edges verify, 0 contradictions) but abstains when a question names an entity by title (5 false rejections); needs title and alias labels |
+> | B2 entity linking | Meridian-bound |
+>
+> **New weakness:** dense retrieval does not resolve exact identifiers. Questions keyed by "AE-2026-005" retrieve neighbouring events, and this caused 5 of D's 6 misses.
+>
+> **What this changes for the product:**
+> - **Stage 8/9:** add an exact-ID or keyword (BM25) index alongside vectors.
+> - **Stage 8:** generate the gate and verifier identifier rules from the ingested schema, and store titles and aliases as entity labels.
+>
+> Hosted run used about 129k Groq tokens.
 
 **Usage cost:** high (new corpus, graph, dataset, full hosted run). Biggest research item.
 
