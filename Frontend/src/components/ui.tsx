@@ -87,7 +87,7 @@ export function Problem({ error, onRetry, compact }: { error: unknown; onRetry?:
   if (e?.status === 0) hint = 'Start the backend (uvicorn app.main:app) and try again.'
   else if (e?.status === 429) hint = e.retryAfter ? `Try again in ${e.retryAfter} s.` : 'Try again in a minute.'
   else if (e?.status === 401) hint = 'Check the key, or ask an admin for a new one.'
-  else if (e?.status === 403) hint = 'Your key does not have access to this. Ask an admin.'
+  else if (e?.status === 403) hint = 'You do not have access to this. Ask the workspace owner or an admin.'
   else if (e?.status === 404) hint = 'It may have been removed.'
   else if (e?.status && e.status >= 500) hint = 'The server could not finish this. Try again, or check the server log.'
   return (
