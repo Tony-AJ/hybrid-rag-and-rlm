@@ -164,10 +164,20 @@ function ReportDialog({ open, onClose, messageId, answer }: { open: boolean; onC
       <label className="g-label mt-4 text-ink" htmlFor="report-comment">
         What is wrong
       </label>
-      <textarea id="report-comment" className="g-input min-h-20" maxLength={2000} value={comment} onChange={(e) => setComment(e.target.value)} placeholder="For example: page 2 gives 400 kW, not 440 kW." />
+      <textarea
+        id="report-comment"
+        className="g-input min-h-20"
+        maxLength={2000}
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+        placeholder="For example: page 2 gives 400 kW, not 440 kW."
+      />
       {send.error ? (
         <div className="mt-3">
-          <Problem error={(send.error as ApiError).status === 409 ? { message: 'You already reported this answer. It is waiting for review.' } : send.error} compact />
+          <Problem
+            error={(send.error as ApiError).status === 409 ? { message: 'You already reported this answer. It is waiting for review.' } : send.error}
+            compact
+          />
         </div>
       ) : null}
     </Dialog>
@@ -207,10 +217,20 @@ function Actions({ turn }: { turn: TurnData }) {
       {turn.messageId && (
         <>
           <span className="mx-1 h-4 w-px bg-rule" aria-hidden />
-          <button className={clsx(btn, rating === 'up' && 'bg-viridian-wash text-viridian-deep')} aria-pressed={rating === 'up'} aria-label="Helpful" onClick={() => rate.mutate('up')}>
+          <button
+            className={clsx(btn, rating === 'up' && 'bg-viridian-wash text-viridian-deep')}
+            aria-pressed={rating === 'up'}
+            aria-label="Helpful"
+            onClick={() => rate.mutate('up')}
+          >
             <ThumbsUp size={15} />
           </button>
-          <button className={clsx(btn, rating === 'down' && 'bg-madder-wash text-madder')} aria-pressed={rating === 'down'} aria-label="Not helpful" onClick={() => rate.mutate('down')}>
+          <button
+            className={clsx(btn, rating === 'down' && 'bg-madder-wash text-madder')}
+            aria-pressed={rating === 'down'}
+            aria-label="Not helpful"
+            onClick={() => rate.mutate('down')}
+          >
             <ThumbsDown size={15} />
           </button>
           <button className={btn} onClick={() => setReporting(true)}>
@@ -231,7 +251,13 @@ export default function Turn({ turn, onRetry }: { turn: TurnData; onRetry?: () =
   const a = turn.answer
   const status = a?.status
   const copy = status ? STATUS_COPY[status] : undefined
-  const earlier = turn.contextFrom && turn.effective && turn.effective !== turn.question ? turn.effective.slice(turn.question.length).replace(/^\s*\(Earlier question in this conversation:\s*/, '').replace(/\)\s*$/, '') : null
+  const earlier =
+    turn.contextFrom && turn.effective && turn.effective !== turn.question
+      ? turn.effective
+          .slice(turn.question.length)
+          .replace(/^\s*\(Earlier question in this conversation:\s*/, '')
+          .replace(/\)\s*$/, '')
+      : null
 
   return (
     <article className="border-b border-rule py-10 last:border-b-0">

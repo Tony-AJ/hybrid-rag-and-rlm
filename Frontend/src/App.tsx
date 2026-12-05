@@ -13,6 +13,10 @@ import KbSearch from './pages/KbSearch'
 import Review from './pages/admin/Review'
 import Keys from './pages/admin/Keys'
 import Traces from './pages/admin/Traces'
+import Users from './pages/admin/Users'
+import Audit from './pages/admin/Audit'
+import Account from './pages/Account'
+import { WorkspacePage, Workspaces } from './pages/Workspaces'
 
 // the research lab is admin-only and heavy (vis-network): load it on demand
 const Lab = lazy(() => import('./pages/lab/LabRoutes'))
@@ -44,7 +48,7 @@ function AdminOnly({ children }: { children: ReactNode }) {
     return (
       <div className="mx-auto max-w-2xl px-6 py-16">
         <h1 className="font-read text-3xl font-semibold">For admins</h1>
-        <p className="mt-2 text-graphite">This page needs an admin key. Connect with one to open it.</p>
+        <p className="mt-2 text-graphite">This page is for admins. Sign in with an admin account to open it.</p>
       </div>
     )
   return <>{children}</>
@@ -117,6 +121,25 @@ export default function App() {
                 }
               />
               <Route path="/kb/:kbId/search" element={<KbSearch />} />
+              <Route path="/workspaces" element={<Workspaces />} />
+              <Route path="/workspaces/:wsId" element={<WorkspacePage />} />
+              <Route path="/account" element={<Account />} />
+              <Route
+                path="/admin/users"
+                element={
+                  <AdminOnly>
+                    <Users />
+                  </AdminOnly>
+                }
+              />
+              <Route
+                path="/admin/audit"
+                element={
+                  <AdminOnly>
+                    <Audit />
+                  </AdminOnly>
+                }
+              />
               <Route
                 path="/admin/review"
                 element={

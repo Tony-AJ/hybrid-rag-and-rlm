@@ -8,7 +8,7 @@ import { FileText, MoreHorizontal, Upload } from 'lucide-react'
 import { ApiError, del, get, patch, request, upload, type Chunk, type DocumentRow, type KBSettings, type KnowledgeBase } from '../lib/api'
 import { keys, useDocs, useKb } from '../lib/queries'
 import { useSession } from '../lib/session'
-import { ago, bytes, count, DOC_STATUS_COPY, humanise, sentence } from '../lib/format'
+import { ago, bytes, count, DOC_STATUS_COPY, humanise, ROLE_COPY, sentence } from '../lib/format'
 import { Confirm, Dialog, Dot, Drawer, Empty, Field, Loading, PageHead, Problem, Tabs, useToast } from '../components/ui'
 
 const EXTENSIONS = ['.pdf', '.docx', '.md', '.markdown', '.txt']
@@ -207,18 +207,20 @@ function DocumentDrawer({ id, onClose }: { id: string | null; onClose: () => voi
                     <p className="whitespace-pre-wrap font-read text-[15px] leading-7">{c.text}</p>
                     {c.relations && c.relations.some((r) => r.relation !== 'co_mentioned') && (
                       <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Links stated in this passage">
-                        {c.relations.filter((r) => r.relation !== 'co_mentioned').map((r, i) => (
-                          <li
-                            key={i}
-                            title={r.verification === 'supported' ? 'Stated in this passage' : 'Extracted, not confirmed by the text'}
-                            className={clsx(
-                              'rounded-[3px] border px-1.5 py-px text-xs',
-                              r.verification === 'supported' ? 'border-viridian/40 text-viridian-deep' : 'border-rule text-graphite',
-                            )}
-                          >
-                            {r.subject} <span className="text-graphite">{humanise(r.relation).toLowerCase()}</span> {r.object}
-                          </li>
-                        ))}
+                        {c.relations
+                          .filter((r) => r.relation !== 'co_mentioned')
+                          .map((r, i) => (
+                            <li
+                              key={i}
+                              title={r.verification === 'supported' ? 'Stated in this passage' : 'Extracted, not confirmed by the text'}
+                              className={clsx(
+                                'rounded-[3px] border px-1.5 py-px text-xs',
+                                r.verification === 'supported' ? 'border-viridian/40 text-viridian-deep' : 'border-rule text-graphite',
+                              )}
+                            >
+                              {r.subject} <span className="text-graphite">{humanise(r.relation).toLowerCase()}</span> {r.object}
+                            </li>
+                          ))}
                       </ul>
                     )}
                   </li>
@@ -234,7 +236,7 @@ function DocumentDrawer({ id, onClose }: { id: string | null; onClose: () => voi
 
 // ------------------------------------------------------------------ document list
 
-function DocMenu({ doc, onOpen, onDelete }: { doc: DocumentRow; onOpen: () => void; onDelete: () => void }) {
+function DocMenu({ doc, onOpen, onDelete, canEdit }: { doc: DocumentRow; onOpen: () => void; onDelete: () => void; canEdit: boolean }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const client = useQueryClient()
@@ -265,20 +267,26 @@ function DocMenu({ doc, onOpen, onDelete }: { doc: DocumentRow; onOpen: () => vo
           <button className="block w-full px-3 py-1.5 text-left hover:bg-paper" onClick={onOpen}>
             Open
           </button>
-          {doc.status === 'failed' && (
+          {canEdit && doc.status === 'failed' && (
             <button className="block w-full px-3 py-1.5 text-left hover:bg-paper" onClick={() => run.mutate('retry')}>
               Try again
             </button>
           )}
-          {doc.status === 'completed' && (
+          {canEdit && doc.status === 'completed' && (
             <button className="block w-full px-3 py-1.5 text-left hover:bg-paper" onClick={() => run.mutate('reingest')}>
               Read again
             </button>
           )}
-          <button className="block w-full px-3 py-1.5 text-left text-madder hover:bg-madder-wash disabled:opacity-50" disabled={doc.status === 'processing'} onClick={onDelete}>
-            Remove
-          </button>
-          {busy && <p className="px-3 pb-1 pt-1 text-xs text-graphite">Removing is possible once reading finishes.</p>}
+          {canEdit && (
+            <button
+              className="block w-full px-3 py-1.5 text-left text-madder hover:bg-madder-wash disabled:opacity-50"
+              disabled={doc.status === 'processing'}
+              onClick={onDelete}
+            >
+              Remove
+            </button>
+          )}
+          {canEdit && busy && <p className="px-3 pb-1 pt-1 text-xs text-graphite">Removing is possible once reading finishes.</p>}
         </div>
       )}
     </div>
@@ -295,7 +303,7 @@ function StatusCell({ doc }: { doc: DocumentRow }) {
   )
 }
 
-function Documents({ kbId }: { kbId: string }) {
+function Documents({ kbId, canEdit }: { kbId: string; canEdit: boolean }) {
   const { data, isLoading, error, refetch } = useDocs(kbId)
   const [openId, setOpenId] = useState<string | null>(null)
   const [removing, setRemoving] = useState<DocumentRow | null>(null)
@@ -324,10 +332,18 @@ function Documents({ kbId }: { kbId: string }) {
 
   return (
     <>
-      <DropZone kbId={kbId} />
+      {canEdit ? (
+        <DropZone kbId={kbId} />
+      ) : (
+        <p className="mb-6 rounded-md border border-rule bg-sheet px-4 py-3 text-sm text-graphite">
+          You can read these documents and ask about them. Adding or removing documents needs the editor role in this workspace.
+        </p>
+      )}
       {isLoading && <Loading />}
       {error ? <Problem error={error} onRetry={refetch} /> : null}
-      {data && data.documents.length === 0 && <Empty title="No documents yet">Drop files above. Each is split into passages, indexed, and its named things and links extracted.</Empty>}
+      {data && data.documents.length === 0 && (
+        <Empty title="No documents yet">Drop files above. Each is split into passages, indexed, and its named things and links extracted.</Empty>
+      )}
       {data && data.documents.length > 0 && (
         <>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -337,7 +353,13 @@ function Documents({ kbId }: { kbId: string }) {
               {failed > 0 && <span className="text-madder">, {failed} failed</span>}
             </p>
             {data.documents.length > 6 && (
-              <input className="g-input w-56 py-1.5 text-sm" placeholder="Filter by name" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter documents" />
+              <input
+                className="g-input w-56 py-1.5 text-sm"
+                placeholder="Filter by name"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                aria-label="Filter documents"
+              />
             )}
           </div>
           <div className="overflow-x-auto rounded-lg border border-rule bg-sheet">
@@ -364,7 +386,11 @@ function Documents({ kbId }: { kbId: string }) {
                           {d.title && d.title !== d.filename && <span className="block truncate text-xs text-graphite">{d.filename}</span>}
                         </span>
                       </button>
-                      {d.error && <p className="truncate pl-6 text-xs text-madder" title={d.error}>{d.error}</p>}
+                      {d.error && (
+                        <p className="truncate pl-6 text-xs text-madder" title={d.error}>
+                          {d.error}
+                        </p>
+                      )}
                     </td>
                     <td className="px-4 py-2.5">
                       <StatusCell doc={d} />
@@ -374,7 +400,7 @@ function Documents({ kbId }: { kbId: string }) {
                     <td className="hidden px-4 py-2.5 text-right tabular-nums text-graphite sm:table-cell">{bytes(d.size_bytes)}</td>
                     <td className="hidden px-4 py-2.5 text-graphite lg:table-cell">{ago(d.created_at)}</td>
                     <td className="px-2">
-                      <DocMenu doc={d} onOpen={() => setOpenId(d.id)} onDelete={() => setRemoving(d)} />
+                      <DocMenu doc={d} canEdit={canEdit} onOpen={() => setOpenId(d.id)} onDelete={() => setRemoving(d)} />
                     </td>
                   </tr>
                 ))}
@@ -396,7 +422,8 @@ function Documents({ kbId }: { kbId: string }) {
         error={remove.error}
         onConfirm={() => removing && remove.mutate(removing)}
       >
-        <span className="font-medium text-ink">{removing?.filename}</span> and its passages leave the knowledge base. Links between things that only this document stated go too. Past answers keep their text.
+        <span className="font-medium text-ink">{removing?.filename}</span> and its passages leave the knowledge base. Links between things that only this
+        document stated go too. Past answers keep their text.
       </Confirm>
     </>
   )
@@ -418,15 +445,44 @@ function TriSelect({ id, value, onChange }: { id: string; value: Tri; onChange: 
   )
 }
 
-function NumberField({ id, label, hint, value, onChange, min, max, step = 1 }: { id: string; label: string; hint: string; value: string; onChange: (v: string) => void; min: number; max: number; step?: number }) {
+function NumberField({
+  id,
+  label,
+  hint,
+  value,
+  onChange,
+  min,
+  max,
+  step = 1,
+}: {
+  id: string
+  label: string
+  hint: string
+  value: string
+  onChange: (v: string) => void
+  min: number
+  max: number
+  step?: number
+}) {
   return (
     <Field label={label} htmlFor={id} hint={hint}>
-      <input id={id} className="g-input" type="number" inputMode="decimal" min={min} max={max} step={step} placeholder="Server default" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input
+        id={id}
+        className="g-input"
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        step={step}
+        placeholder="Server default"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
     </Field>
   )
 }
 
-function Settings({ kb }: { kb: KnowledgeBase }) {
+function Settings({ kb, canEdit }: { kb: KnowledgeBase; canEdit: boolean }) {
   const s = kb.settings || {}
   const str = (v?: number) => (v == null ? '' : String(v))
   const [form, setForm] = useState({
@@ -470,14 +526,47 @@ function Settings({ kb }: { kb: KnowledgeBase }) {
       <p className="text-sm text-graphite">
         Defaults for questions asked of {kb.name}. Leave a field empty to use the server's value. A question can still set its own.
       </p>
-      <fieldset className="grid gap-5 sm:grid-cols-2">
+      <fieldset className="grid gap-5 sm:grid-cols-2" disabled={!canEdit}>
         <legend className="mb-3 font-read text-lg font-semibold">Searching</legend>
-        <NumberField id="top_k" label="Passages per search" hint="1 to 20. More gives the model more to read." value={form.top_k} onChange={set('top_k')} min={1} max={20} />
-        <NumberField id="max_retrievals" label="Searches per question" hint="1 to 10." value={form.max_retrievals} onChange={set('max_retrievals')} min={1} max={10} />
-        <NumberField id="max_steps" label="Reasoning steps" hint="1 to 10. Each step may search again." value={form.max_steps} onChange={set('max_steps')} min={1} max={10} />
-        <NumberField id="min_confidence" label="Lowest link confidence" hint="0 to 1. Graph links below it are ignored." value={form.min_confidence} onChange={set('min_confidence')} min={0} max={1} step={0.05} />
+        <NumberField
+          id="top_k"
+          label="Passages per search"
+          hint="1 to 20. More gives the model more to read."
+          value={form.top_k}
+          onChange={set('top_k')}
+          min={1}
+          max={20}
+        />
+        <NumberField
+          id="max_retrievals"
+          label="Searches per question"
+          hint="1 to 10."
+          value={form.max_retrievals}
+          onChange={set('max_retrievals')}
+          min={1}
+          max={10}
+        />
+        <NumberField
+          id="max_steps"
+          label="Reasoning steps"
+          hint="1 to 10. Each step may search again."
+          value={form.max_steps}
+          onChange={set('max_steps')}
+          min={1}
+          max={10}
+        />
+        <NumberField
+          id="min_confidence"
+          label="Lowest link confidence"
+          hint="0 to 1. Graph links below it are ignored."
+          value={form.min_confidence}
+          onChange={set('min_confidence')}
+          min={0}
+          max={1}
+          step={0.05}
+        />
       </fieldset>
-      <fieldset className="grid gap-5 sm:grid-cols-2">
+      <fieldset className="grid gap-5 sm:grid-cols-2" disabled={!canEdit}>
         <legend className="mb-3 font-read text-lg font-semibold">Checking</legend>
         <Field label="Check each sentence" htmlFor="verify" hint="Mark sentences no passage states, and remove unsupported answers.">
           <TriSelect id="verify" value={form.verify as Tri} onChange={set('verify')} />
@@ -490,9 +579,13 @@ function Settings({ kb }: { kb: KnowledgeBase }) {
         </Field>
       </fieldset>
       {save.error ? <Problem error={save.error} compact /> : null}
-      <button className="g-btn-ink" disabled={save.isPending}>
-        {save.isPending ? 'Saving…' : 'Save settings'}
-      </button>
+      {canEdit ? (
+        <button className="g-btn-ink" disabled={save.isPending}>
+          {save.isPending ? 'Saving…' : 'Save settings'}
+        </button>
+      ) : (
+        <p className="text-sm text-graphite">Changing these needs the editor role in this workspace.</p>
+      )}
     </form>
   )
 }
@@ -590,7 +683,8 @@ function DeleteKb({ kb, open, onClose }: { kb: KnowledgeBase; open: boolean; onC
       }
     >
       <p>
-        This removes {count(kb.stats?.documents, 'document')}, their passages and links, and every conversation, answer and rating in this knowledge base. It cannot be undone.
+        This removes {count(kb.stats?.documents, 'document')}, their passages and links, and every conversation, answer and rating in this knowledge base. It
+        cannot be undone.
       </p>
       <label className="g-label mt-4 text-ink" htmlFor="confirm-name">
         Type <span className="font-semibold">{kb.name}</span> to confirm
@@ -607,7 +701,7 @@ function DeleteKb({ kb, open, onClose }: { kb: KnowledgeBase; open: boolean; onC
 
 export default function KnowledgeBasePage() {
   const { kbId = '' } = useParams()
-  const { setKbId, kbId: current } = useSession()
+  const { setKbId, kbId: current, can, me } = useSession()
   const { data: kb, isLoading, error, refetch } = useKb(kbId)
   const [tab, setTab] = useState<'documents' | 'settings'>('documents')
   const [renaming, setRenaming] = useState(false)
@@ -616,14 +710,23 @@ export default function KnowledgeBasePage() {
     if (kbId && kbId !== current) setKbId(kbId)
   }, [kbId, current, setKbId])
 
-  if (isLoading) return <div className="px-12 py-10"><Loading /></div>
+  if (isLoading)
+    return (
+      <div className="px-12 py-10">
+        <Loading />
+      </div>
+    )
   if (error || !kb)
     return (
       <div className="mx-auto max-w-2xl px-6 py-16">
         <Problem error={error || { message: 'Knowledge base not found' }} onRetry={refetch} />
-        <Link to="/library" className="mt-4 inline-block text-sm text-viridian-deep underline">All knowledge bases</Link>
+        <Link to="/library" className="mt-4 inline-block text-sm text-viridian-deep underline">
+          All knowledge bases
+        </Link>
       </div>
     )
+  const canEdit = can(kb, 'editor')
+  const workspace = me?.workspaces.find((w) => w.id === kb.workspace_id)
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 lg:px-12">
       <PageHead
@@ -631,8 +734,18 @@ export default function KnowledgeBasePage() {
         lead={
           <>
             {kb.description && <span className="block">{kb.description}</span>}
+            {workspace && (
+              <span className="block text-sm">
+                In{' '}
+                <Link to={`/workspaces/${workspace.id}`} className="underline-offset-2 hover:underline">
+                  {workspace.personal_of ? 'your personal workspace' : workspace.name}
+                </Link>
+                , where you are {ROLE_COPY[workspace.role].label.toLowerCase()}.
+              </span>
+            )}
             <span className="text-sm">
-              {count(kb.stats?.documents, 'document')}, {count(kb.stats?.chunks, 'passage')}, {count(kb.stats?.entities, 'named thing')}, {count(kb.stats?.relations, 'link')}.
+              {count(kb.stats?.documents, 'document')}, {count(kb.stats?.chunks, 'passage')}, {count(kb.stats?.entities, 'named thing')},{' '}
+              {count(kb.stats?.relations, 'link')}.
             </span>
           </>
         }
@@ -641,12 +754,16 @@ export default function KnowledgeBasePage() {
             <Link to={`/kb/${kb.id}/ask`} className="g-btn-ink">
               Ask {kb.name}
             </Link>
-            <button className="g-btn-line" onClick={() => setRenaming(true)}>
-              Rename
-            </button>
-            <button className="g-btn-danger" onClick={() => setDeleting(true)}>
-              Delete
-            </button>
+            {canEdit && (
+              <button className="g-btn-line" onClick={() => setRenaming(true)}>
+                Rename
+              </button>
+            )}
+            {can(kb, 'owner') && (
+              <button className="g-btn-danger" onClick={() => setDeleting(true)}>
+                Delete
+              </button>
+            )}
           </>
         }
       />
@@ -658,7 +775,7 @@ export default function KnowledgeBasePage() {
           { id: 'settings', label: 'Answer settings' },
         ]}
       />
-      {tab === 'documents' ? <Documents kbId={kb.id} /> : <Settings key={kb.updated_at} kb={kb} />}
+      {tab === 'documents' ? <Documents kbId={kb.id} canEdit={canEdit} /> : <Settings key={kb.updated_at} kb={kb} canEdit={canEdit} />}
       <RenameDialog kb={kb} open={renaming} onClose={() => setRenaming(false)} />
       <DeleteKb kb={kb} open={deleting} onClose={() => setDeleting(false)} />
     </div>

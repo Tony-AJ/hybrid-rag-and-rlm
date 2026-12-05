@@ -95,7 +95,10 @@ export default function Keys() {
   const [revoking, setRevoking] = useState<ApiKey | null>(null)
   const client = useQueryClient()
   const toast = useToast()
-  const { data, isLoading, error, refetch } = useQuery({ queryKey: ['keys'], queryFn: () => get<Page<'api_keys', ApiKey>>('/v1/admin/api-keys', { limit: 500 }) })
+  const { data, isLoading, error, refetch } = useQuery({
+    queryKey: ['keys'],
+    queryFn: () => get<Page<'api_keys', ApiKey>>('/v1/admin/api-keys', { limit: 500 }),
+  })
   const revoke = useMutation({
     mutationFn: (k: ApiKey) => del(`/v1/admin/api-keys/${k.id}`),
     onSuccess: (_, k) => {
@@ -116,7 +119,9 @@ export default function Keys() {
           </button>
         }
       />
-      {!me?.server.auth_enabled && <p className="mb-6 rounded-md bg-ochre-wash px-4 py-3 text-sm">This server runs with open access (AUTH_ENABLED is off), so keys are not checked yet.</p>}
+      {!me?.server.auth_enabled && (
+        <p className="mb-6 rounded-md bg-ochre-wash px-4 py-3 text-sm">This server runs with open access (AUTH_ENABLED is off), so keys are not checked yet.</p>
+      )}
       {isLoading && <Loading />}
       {error ? <Problem error={error} onRetry={refetch} /> : null}
       {data && data.api_keys.length === 0 && <Empty title="No keys yet">The server's ADMIN_API_KEY works until you create keys for people.</Empty>}

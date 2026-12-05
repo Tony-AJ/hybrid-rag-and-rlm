@@ -39,7 +39,10 @@ function ReportCard({ item }: { item: Item }) {
   return (
     <article className="rounded-lg border border-rule bg-sheet p-6">
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-graphite">
-        <Stamp label={item.status === 'open' ? 'Open' : item.status === 'reviewed' ? 'Reviewed' : 'Dismissed'} tone={item.status === 'open' ? 'uncertain' : 'neutral'} />
+        <Stamp
+          label={item.status === 'open' ? 'Open' : item.status === 'reviewed' ? 'Reviewed' : 'Dismissed'}
+          tone={item.status === 'open' ? 'uncertain' : 'neutral'}
+        />
         <span>Reported {ago(item.created_at)}</span>
         {item.owner && <span>by {item.owner}</span>}
         <span>
@@ -121,7 +124,10 @@ export default function Review() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-10 lg:px-12">
-      <PageHead title="Review queue" lead="Readers report sentences their sources do not back. Check each against its sources, then mark it reviewed or dismiss it." />
+      <PageHead
+        title="Review queue"
+        lead="Readers report sentences their sources do not back. Check each against its sources, then mark it reviewed or dismiss it."
+      />
       {s && (
         <Tabs
           value={tab}
@@ -135,7 +141,9 @@ export default function Review() {
       )}
       {isLoading && <Loading />}
       {error ? <Problem error={error} onRetry={refetch} /> : null}
-      {data && items.length === 0 && <Empty title={tab === 'open' ? 'Nothing waiting for review' : tab === 'closed' ? 'No closed reports yet' : 'No ratings yet'} />}
+      {data && items.length === 0 && (
+        <Empty title={tab === 'open' ? 'Nothing waiting for review' : tab === 'closed' ? 'No closed reports yet' : 'No ratings yet'} />
+      )}
       {tab === 'ratings' && s && items.length > 0 && (
         <>
           <p className="mb-4 text-sm text-graphite">
@@ -144,7 +152,9 @@ export default function Review() {
           <ul className="divide-y divide-rule border-y border-rule">
             {items.map((f) => (
               <li key={f.id} className="grid gap-x-6 py-3 sm:grid-cols-[3rem_1fr_8rem]">
-                <span className={clsx('text-sm font-medium', f.rating === 'up' ? 'text-viridian-deep' : 'text-madder')}>{f.rating === 'up' ? 'Helpful' : 'Not'}</span>
+                <span className={clsx('text-sm font-medium', f.rating === 'up' ? 'text-viridian-deep' : 'text-madder')}>
+                  {f.rating === 'up' ? 'Helpful' : 'Not'}
+                </span>
                 <span className="min-w-0">
                   <span className="block truncate font-read">{f.question}</span>
                   {f.comment && <span className="block text-sm text-graphite">{f.comment}</span>}

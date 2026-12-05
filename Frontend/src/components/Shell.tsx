@@ -3,7 +3,26 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import clsx from 'clsx'
-import { BookOpen, ChevronsUpDown, Clock, FlaskConical, Home, KeyRound, Library, Menu, MessageSquare, Network, ScrollText, ShieldCheck, Search, X } from 'lucide-react'
+import {
+  BookOpen,
+  ChevronsUpDown,
+  Clock,
+  FileClock,
+  FlaskConical,
+  Home,
+  KeyRound,
+  Library,
+  Menu,
+  MessageSquare,
+  Network,
+  ScrollText,
+  ShieldCheck,
+  Search,
+  UserRound,
+  Users,
+  UsersRound,
+  X,
+} from 'lucide-react'
 import { useSession } from '../lib/session'
 import { useKbs } from '../lib/queries'
 import { count } from '../lib/format'
@@ -18,13 +37,24 @@ export function Wordmark({ className }: { className?: string }) {
 }
 
 function KbSwitcher() {
-  const { kbId, setKbId } = useSession()
+  const { kbId, setKbId, me } = useSession()
   const { data } = useKbs()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const kbs = useMemo(() => data?.knowledge_bases || [], [data])
   const current = kbs.find((k) => k.id === kbId) || null
+  // knowledge bases under their workspace, in the order of /v1/me (personal first)
+  const groups = useMemo(() => {
+    const names = new Map((me?.workspaces || []).map((w) => [w.id, w.personal_of ? 'Personal' : w.name]))
+    const order = (me?.workspaces || []).map((w) => w.id)
+    const by = new Map<string, typeof kbs>()
+    for (const k of kbs) by.set(k.workspace_id, [...(by.get(k.workspace_id) || []), k])
+    return [...by.entries()]
+      .sort(([a], [b]) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999))
+      .map(([id, items]) => ({ id, name: names.get(id) || 'Other workspace', items }))
+  }, [kbs, me])
+  const grouped = groups.length > 1
 
   useEffect(() => {
     // the remembered KB was deleted: forget it
@@ -53,28 +83,38 @@ function KbSwitcher() {
         onClick={() => setOpen((o) => !o)}
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium">{current ? current.name : kbs.length ? 'Choose a knowledge base' : 'No knowledge base yet'}</span>
+          <span className="block truncate text-sm font-medium">
+            {current ? current.name : kbs.length ? 'Choose a knowledge base' : 'No knowledge base yet'}
+          </span>
           {current?.stats && <span className="block text-xs text-graphite">{count(current.stats.documents, 'document')}</span>}
         </span>
         <ChevronsUpDown size={15} className="shrink-0 text-graphite" />
       </button>
       {open && (
         <div role="listbox" className="absolute left-0 right-0 z-30 mt-1 max-h-80 overflow-y-auto rounded-md border border-rule bg-sheet py-1 shadow-lift">
-          {kbs.map((k) => (
-            <button
-              key={k.id}
-              role="option"
-              aria-selected={k.id === kbId}
-              onClick={() => {
-                setKbId(k.id)
-                setOpen(false)
-                navigate(`/kb/${k.id}/ask`)
-              }}
-              className={clsx('flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-paper', k.id === kbId && 'font-medium')}
-            >
-              <span className="truncate">{k.name}</span>
-              <span className="shrink-0 text-xs text-graphite">{k.stats?.documents ?? 0}</span>
-            </button>
+          {groups.map((g) => (
+            <div key={g.id} role="group" aria-label={g.name}>
+              {grouped && <p className="px-3 pb-1 pt-2 text-xs text-graphite">{g.name}</p>}
+              {g.items.map((k) => (
+                <button
+                  key={k.id}
+                  role="option"
+                  aria-selected={k.id === kbId}
+                  onClick={() => {
+                    setKbId(k.id)
+                    setOpen(false)
+                    navigate(`/kb/${k.id}/ask`)
+                  }}
+                  className={clsx(
+                    'flex w-full items-baseline justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-paper',
+                    k.id === kbId && 'font-medium',
+                  )}
+                >
+                  <span className="truncate">{k.name}</span>
+                  <span className="shrink-0 text-xs text-graphite">{k.stats?.documents ?? 0}</span>
+                </button>
+              ))}
+            </div>
           ))}
           <Link to="/library?new=1" onClick={() => setOpen(false)} className="block border-t border-rule px-3 py-2 text-sm text-viridian-deep hover:bg-paper">
             New knowledge base
@@ -143,6 +183,9 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
         <Item to="/history" icon={Clock}>
           History
         </Item>
+        <Item to="/workspaces" icon={UsersRound}>
+          Workspaces
+        </Item>
       </nav>
 
       {isAdmin && (
@@ -151,8 +194,14 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
           <Item to="/admin/review" icon={ShieldCheck}>
             Review queue
           </Item>
+          <Item to="/admin/users" icon={Users}>
+            People
+          </Item>
           <Item to="/admin/keys" icon={KeyRound}>
             Access keys
+          </Item>
+          <Item to="/admin/audit" icon={FileClock}>
+            Audit log
           </Item>
           {server?.debug_routes && (
             <Item to="/admin/traces" icon={ScrollText}>
@@ -166,15 +215,26 @@ function Rail({ onNavigate }: { onNavigate?: () => void }) {
       )}
 
       <div className="mt-auto border-t border-rule px-2 pt-4 text-xs text-graphite">
-        <p className="text-sm font-medium text-ink">{me?.name}</p>
-        <p>
+        {me?.user ? (
+          <Link to="/account" className="group flex items-center gap-2">
+            <UserRound size={15} className="shrink-0 text-graphite group-hover:text-ink" />
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-medium text-ink group-hover:underline">{me.user.name}</span>
+              {me.user.email && <span className="block truncate">{me.user.email}</span>}
+            </span>
+          </Link>
+        ) : (
+          <p className="text-sm font-medium text-ink">{me?.kind === 'bootstrap' ? 'Bootstrap admin' : me?.name}</p>
+        )}
+        <p className="mt-1">
           {me?.role === 'admin' ? 'Admin' : 'Member'}
+          {me?.kind === 'api_key' ? ' with an access key' : ''}
           {server && !server.auth_enabled ? ', open access' : ''}
           {server ? `, ${server.env} server` : ''}
         </p>
         {server?.auth_enabled && (
           <button className="mt-2 text-graphite underline-offset-2 hover:text-ink hover:underline" onClick={disconnect}>
-            Disconnect
+            Sign out
           </button>
         )}
       </div>

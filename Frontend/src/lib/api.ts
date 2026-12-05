@@ -45,8 +45,7 @@ async function decode(res: Response): Promise<never> {
   const err = body?.error
   // a proxy (Vite in development, nginx in Docker) answers 500/502/503/504 without the API's
   // JSON error body when the backend itself is down
-  if (!err && [500, 502, 503, 504].includes(res.status) && !body)
-    throw new ApiError(0, 'unreachable', 'The backend is not reachable through the proxy.')
+  if (!err && [500, 502, 503, 504].includes(res.status) && !body) throw new ApiError(0, 'unreachable', 'The backend is not reachable through the proxy.')
   if (res.status === 401) window.dispatchEvent(new Event('gloss:locked'))
   const retry = Number(res.headers.get('Retry-After')) || undefined
   let message: string = err?.message || res.statusText || 'Request failed'
@@ -73,10 +72,11 @@ export async function request<T>(method: string, path: string, body?: unknown, q
   return res.json() as Promise<T>
 }
 
-export const get = <T,>(path: string, query?: Record<string, unknown>) => request<T>('GET', path, undefined, query)
-export const post = <T,>(path: string, body?: unknown) => request<T>('POST', path, body ?? {})
-export const patch = <T,>(path: string, body: unknown) => request<T>('PATCH', path, body)
-export const del = <T,>(path: string) => request<T>('DELETE', path)
+export const get = <T>(path: string, query?: Record<string, unknown>) => request<T>('GET', path, undefined, query)
+export const post = <T>(path: string, body?: unknown) => request<T>('POST', path, body ?? {})
+export const patch = <T>(path: string, body: unknown) => request<T>('PATCH', path, body)
+export const put = <T>(path: string, body: unknown) => request<T>('PUT', path, body)
+export const del = <T>(path: string) => request<T>('DELETE', path)
 
 export interface Readiness {
   status: 'ready' | 'not_ready'
@@ -165,14 +165,113 @@ export async function stream(path: string, body: unknown, onEvent: (event: strin
 
 export type AnswerStatus = 'answered' | 'abstained' | 'corrected' | 'ambiguous' | 'conflict'
 
+export type WorkspaceRole = 'viewer' | 'editor' | 'owner'
+
+export interface User {
+  id: string
+  email: string | null
+  name: string
+  role: 'admin' | 'user'
+  created_at: string
+  last_login_at?: string | null
+  disabled_at?: string | null
+  password?: string | null
+}
+
+export interface Workspace {
+  id: string
+  name: string
+  personal_of: string | null
+  role: WorkspaceRole
+  members?: number
+  knowledge_bases?: number
+  created_at: string
+  updated_at: string
+}
+
+export interface Member {
+  user_id: string
+  name: string
+  email: string | null
+  role: WorkspaceRole
+  created_at: string
+  disabled_at?: string | null
+}
+
+export interface WorkspaceDetail extends Workspace {
+  member_list: Member[]
+}
+
+export interface SignedIn {
+  token: string
+  expires_at: string
+  user: User
+}
+
+export interface AuthOptions {
+  auth_enabled: boolean
+  signup: boolean
+  password_min: number
+  password_max: number
+}
+
+export interface AuditEvent {
+  id: string
+  at: string
+  actor_id: string | null
+  actor_kind: string | null
+  action: string
+  outcome: 'ok' | 'denied' | 'locked'
+  target_type: string | null
+  target_id: string | null
+  workspace_id: string | null
+  ip: string | null
+  request_id: string | null
+  details: Record<string, unknown>
+}
+
+/** GET /v1/auth/options: open, so the sign-in page can ask before anyone signs in. */
+export async function authOptions(): Promise<AuthOptions | null> {
+  try {
+    const res = await fetch(`${API_BASE}/v1/auth/options`)
+    return res.ok ? ((await res.json()) as AuthOptions) : null
+  } catch {
+    return null
+  }
+}
+
+/** Sign-in and sign-up take no credential; a 401 here is a wrong password, not a lost session. */
+export async function signInRequest(path: '/v1/auth/login' | '/v1/auth/register', body: unknown): Promise<SignedIn> {
+  let res: Response
+  try {
+    res = await fetch(API_BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  } catch {
+    throw new ApiError(0, 'unreachable', 'The server is not reachable. Check that the backend is running.')
+  }
+  if (res.ok) return (await res.json()) as SignedIn
+  let data: any = null
+  try {
+    data = await res.json()
+  } catch {
+    /* not JSON */
+  }
+  const err = data?.error
+  const retry = Number(res.headers.get('Retry-After')) || undefined
+  throw new ApiError(res.status, err?.code || 'error', err?.message || res.statusText || 'Request failed', err?.request_id, err?.details, retry)
+}
+
 export interface Me {
   id: string
   name: string
   role: 'admin' | 'user'
-  kind: string
+  kind: 'anonymous' | 'bootstrap' | 'api_key' | 'session'
+  user: User | null
+  workspaces: Workspace[]
+  default_workspace: string
   server: {
     env: string
     auth_enabled: boolean
+    signup: boolean
     debug_routes: boolean
     research_routes: boolean
     verifier_enabled: boolean
@@ -193,6 +292,7 @@ export interface KBSettings {
 
 export interface KnowledgeBase {
   id: string
+  workspace_id: string
   name: string
   description: string
   embedding_model: string
@@ -357,6 +457,7 @@ export interface ApiKey {
   id: string
   name: string
   role: 'admin' | 'user'
+  user_id?: string | null
   prefix: string
   created_at: string
   last_used_at?: string | null

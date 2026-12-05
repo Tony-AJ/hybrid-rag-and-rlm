@@ -409,11 +409,9 @@ export interface RlmExperimentSummary {
 export const rlmApi = {
   status: () => api.get<RlmStatus>('/rlm/status'),
   dataset: (corpusId = 'meridian-transit-v1') =>
-    api.get<{ corpus_id: string; dataset_version: string; count: number; queries: RlmDatasetQuery[] }>(
-      '/rlm/dataset', { params: { corpus_id: corpusId } }),
+    api.get<{ corpus_id: string; dataset_version: string; count: number; queries: RlmDatasetQuery[] }>('/rlm/dataset', { params: { corpus_id: corpusId } }),
   ask: (body: RlmAskRequest) => api.post<RlmAskResponse>('/rlm/ask', body),
   experiments: () => api.get<{ count: number; experiments: RlmExperimentSummary[] }>('/rlm/experiments'),
   experimentDetail: (file: string) => api.get<any>(`/rlm/experiments/${file}`),
-  ablation: (corpusId = 'meridian-transit-v1') =>
-    api.get<any>('/rlm/ablation', { params: { corpus_id: corpusId } }),
+  ablation: (corpusId = 'meridian-transit-v1') => api.get<any>('/rlm/ablation', { params: { corpus_id: corpusId } }),
 }

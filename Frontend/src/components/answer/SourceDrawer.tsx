@@ -38,7 +38,17 @@ function Highlighted({ text, quote, claims }: { text: string; quote: string; cla
   )
 }
 
-export default function SourceDrawer({ citations, claims, openId, onChange }: { citations: Citation[]; claims: Map<number, string[]>; openId: number | null; onChange: (id: number | null) => void }) {
+export default function SourceDrawer({
+  citations,
+  claims,
+  openId,
+  onChange,
+}: {
+  citations: Citation[]
+  claims: Map<number, string[]>
+  openId: number | null
+  onChange: (id: number | null) => void
+}) {
   const index = citations.findIndex((c) => c.id === openId)
   const c = index >= 0 ? citations[index] : undefined
   const chunks = useQuery({
@@ -83,7 +93,12 @@ export default function SourceDrawer({ citations, claims, openId, onChange }: { 
                 <span className="text-xs tabular-nums">
                   {index + 1} of {citations.length}
                 </span>
-                <button className="g-btn-quiet p-1.5" aria-label="Next source" disabled={index >= citations.length - 1} onClick={() => onChange(citations[index + 1].id)}>
+                <button
+                  className="g-btn-quiet p-1.5"
+                  aria-label="Next source"
+                  disabled={index >= citations.length - 1}
+                  onClick={() => onChange(citations[index + 1].id)}
+                >
                   <ChevronRight size={16} />
                 </button>
               </div>

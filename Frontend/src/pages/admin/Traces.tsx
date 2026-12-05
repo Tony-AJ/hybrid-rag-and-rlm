@@ -9,11 +9,26 @@ import { ago, count, ms, progressLabel } from '../../lib/format'
 import { Drawer, Empty, Loading, PageHead, Problem, Stamp } from '../../components/ui'
 
 interface Usage {
-  providers: { provider: string; model: string; calls: number; input_tokens: number; output_tokens: number; latency_ms: number; errors: Record<string, number> }[]
+  providers: {
+    provider: string
+    model: string
+    calls: number
+    input_tokens: number
+    output_tokens: number
+    latency_ms: number
+    errors: Record<string, number>
+  }[]
   totals: { calls: number; input_tokens: number; output_tokens: number; errors: number }
 }
 interface TraceDetail extends TraceRow {
-  record: { events?: { event: string; t_ms?: number; [k: string]: unknown }[]; prompts?: string[]; evidence?: unknown[]; steps?: unknown[]; request?: unknown; response?: Record<string, unknown> }
+  record: {
+    events?: { event: string; t_ms?: number; [k: string]: unknown }[]
+    prompts?: string[]
+    evidence?: unknown[]
+    steps?: unknown[]
+    request?: unknown
+    response?: Record<string, unknown>
+  }
 }
 
 function Model() {
@@ -46,7 +61,13 @@ function Model() {
                 <tr key={p.provider + p.model}>
                   <td className="py-2">
                     {p.model} <span className="text-graphite">({p.provider})</span>
-                    {Object.keys(p.errors).length > 0 && <span className="block text-xs text-madder">{Object.entries(p.errors).map(([k, v]) => `${v} ${k}`).join(', ')}</span>}
+                    {Object.keys(p.errors).length > 0 && (
+                      <span className="block text-xs text-madder">
+                        {Object.entries(p.errors)
+                          .map(([k, v]) => `${v} ${k}`)
+                          .join(', ')}
+                      </span>
+                    )}
                   </td>
                   <td className="py-2 text-right tabular-nums">{p.calls}</td>
                   <td className="py-2 text-right tabular-nums">
@@ -70,7 +91,9 @@ function Model() {
             <Problem error={health.error} compact />
           </div>
         ) : null}
-        {health.data && <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded bg-paper p-2 text-xs">{JSON.stringify(health.data, null, 2)}</pre>}
+        {health.data && (
+          <pre className="mt-3 max-h-48 overflow-auto whitespace-pre-wrap rounded bg-paper p-2 text-xs">{JSON.stringify(health.data, null, 2)}</pre>
+        )}
       </div>
     </section>
   )
@@ -120,7 +143,9 @@ function TraceDrawer({ id, onClose }: { id: string | null; onClose: () => void }
             (k) =>
               r?.[k] != null && (
                 <details key={k}>
-                  <summary className="cursor-pointer font-read text-lg font-semibold">{k === 'steps' ? 'Loop steps' : k === 'response' ? 'Response' : 'Request'}</summary>
+                  <summary className="cursor-pointer font-read text-lg font-semibold">
+                    {k === 'steps' ? 'Loop steps' : k === 'response' ? 'Response' : 'Request'}
+                  </summary>
                   <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded bg-paper p-3 text-xs leading-5">{JSON.stringify(r[k], null, 2)}</pre>
                 </details>
               ),

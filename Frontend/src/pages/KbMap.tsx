@@ -56,7 +56,12 @@ export default function KbMap() {
         id: e.id,
         label: e.name,
         title: `${e.name} (${humanise(e.type).toLowerCase()}), mentioned ${e.mentions}×`,
-        color: { background: colour(e.type), border: colour(e.type), highlight: { background: '#1F7A6B', border: '#135247' }, hover: { background: colour(e.type), border: '#1C2333' } },
+        color: {
+          background: colour(e.type),
+          border: colour(e.type),
+          highlight: { background: '#1F7A6B', border: '#135247' },
+          hover: { background: colour(e.type), border: '#1C2333' },
+        },
         font: { color: '#1C2333', face: 'Schibsted Grotesk Variable, system-ui', size: 13 },
         size: 6 + Math.min(14, Math.sqrt(e.mentions) * 3),
         shape: 'dot',
@@ -80,7 +85,12 @@ export default function KbMap() {
       box.current,
       { nodes, edges },
       {
-        physics: { enabled: !reduce, solver: 'forceAtlas2Based', forceAtlas2Based: { gravitationalConstant: -40, springLength: 90 }, stabilization: { iterations: 250 } },
+        physics: {
+          enabled: !reduce,
+          solver: 'forceAtlas2Based',
+          forceAtlas2Based: { gravitationalConstant: -40, springLength: 90 },
+          stabilization: { iterations: 250 },
+        },
         interaction: { hover: true, tooltipDelay: 150, navigationButtons: false, keyboard: { enabled: true, bindToWindow: false } },
         edges: { smooth: { enabled: true, type: 'continuous', roundness: 0.3 } },
       },
@@ -130,7 +140,9 @@ export default function KbMap() {
       </div>
       {isLoading && <Loading label="Drawing the map" />}
       {error ? <Problem error={error} onRetry={refetch} /> : null}
-      {data && entities.length === 0 && <Empty title="Nothing linked yet">Links appear when documents name things and say how they relate, for example which line serves a station.</Empty>}
+      {data && entities.length === 0 && (
+        <Empty title="Nothing linked yet">Links appear when documents name things and say how they relate, for example which line serves a station.</Empty>
+      )}
       <div className={clsx('grid gap-6 lg:grid-cols-[1fr_20rem]', (!data || entities.length === 0) && 'hidden')}>
         <div ref={box} className="h-[620px] rounded-lg border border-rule bg-sheet" role="img" aria-label="Graph of named things and their links" />
         <aside className="max-h-[620px] overflow-y-auto">
@@ -154,7 +166,9 @@ export default function KbMap() {
                       </button>
                     </p>
                     {r.evidence && <p className="mt-1 font-read text-[14.5px] leading-6 text-graphite">“{r.evidence}”</p>}
-                    <p className="mt-1 text-xs text-graphite">{r.verification === 'supported' ? 'Stated in the passage' : 'Extracted, not confirmed by the text'}</p>
+                    <p className="mt-1 text-xs text-graphite">
+                      {r.verification === 'supported' ? 'Stated in the passage' : 'Extracted, not confirmed by the text'}
+                    </p>
                   </li>
                 ))}
               </ul>

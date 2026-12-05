@@ -11,7 +11,7 @@ export default function Nodes() {
   const queryClient = useQueryClient()
 
   const createMutation = useMutation({
-    mutationFn: (data: NodeCreate) => nodeApi.create(data).then(res => res.data),
+    mutationFn: (data: NodeCreate) => nodeApi.create(data).then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['nodes'] })
       queryClient.invalidateQueries({ queryKey: ['graph-data'] }) // Refresh graph
@@ -21,8 +21,7 @@ export default function Nodes() {
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: NodeUpdate }) =>
-      nodeApi.update(id, data).then(res => res.data),
+    mutationFn: ({ id, data }: { id: string; data: NodeUpdate }) => nodeApi.update(id, data).then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['nodes'] })
       setEditingNode(null)
@@ -55,7 +54,7 @@ export default function Nodes() {
   // Fetch node details when selected
   const { data: selectedNode } = useQuery({
     queryKey: ['node', selectedNodeId],
-    queryFn: () => nodeApi.get(selectedNodeId!).then(res => res.data),
+    queryFn: () => nodeApi.get(selectedNodeId!).then((res) => res.data),
     enabled: !!selectedNodeId,
   })
 
@@ -66,10 +65,7 @@ export default function Nodes() {
           <h1 className="text-3xl font-bold text-gray-900">Nodes</h1>
           <p className="text-gray-600 mt-2">Manage graph nodes and their content</p>
         </div>
-        <button
-          onClick={() => setShowCreateModal(true)}
-          className="btn btn-primary flex items-center space-x-2"
-        >
+        <button onClick={() => setShowCreateModal(true)} className="btn btn-primary flex items-center space-x-2">
           <Plus className="h-5 w-5" />
           <span>Create Node</span>
         </button>
@@ -103,17 +99,11 @@ export default function Nodes() {
               <p className="text-sm text-gray-500 mt-1">ID: {selectedNode.id}</p>
             </div>
             <div className="flex space-x-2">
-              <button
-                onClick={() => setEditingNode(selectedNode)}
-                className="btn btn-secondary flex items-center space-x-1"
-              >
+              <button onClick={() => setEditingNode(selectedNode)} className="btn btn-secondary flex items-center space-x-1">
                 <Edit className="h-4 w-4" />
                 <span>Edit</span>
               </button>
-              <button
-                onClick={() => handleDelete(selectedNode.id)}
-                className="btn btn-danger flex items-center space-x-1"
-              >
+              <button onClick={() => handleDelete(selectedNode.id)} className="btn btn-danger flex items-center space-x-1">
                 <Trash2 className="h-4 w-4" />
                 <span>Delete</span>
               </button>
@@ -128,9 +118,7 @@ export default function Nodes() {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Metadata</label>
-              <pre className="text-sm bg-gray-50 p-3 rounded-lg overflow-auto">
-                {JSON.stringify(selectedNode.metadata, null, 2)}
-              </pre>
+              <pre className="text-sm bg-gray-50 p-3 rounded-lg overflow-auto">{JSON.stringify(selectedNode.metadata, null, 2)}</pre>
             </div>
 
             {selectedNode.edges && selectedNode.edges.length > 0 && (
@@ -140,16 +128,11 @@ export default function Nodes() {
                   {selectedNode.edges.map((edge, idx) => (
                     <div key={idx} className="bg-gray-50 p-3 rounded-lg flex items-center justify-between">
                       <div>
-                        <span className="text-sm font-medium text-gray-900">
-                          → {edge.target.slice(0, 8)}...
-                        </span>
+                        <span className="text-sm font-medium text-gray-900">→ {edge.target.slice(0, 8)}...</span>
                         <span className="ml-2 text-xs text-gray-500">({edge.type})</span>
                         <span className="ml-2 text-xs text-gray-500">weight: {edge.weight}</span>
                       </div>
-                      <a
-                        href={`/edges/${edge.edge_id}`}
-                        className="text-primary-600 hover:text-primary-700 text-sm flex items-center space-x-1"
-                      >
+                      <a href={`/edges/${edge.edge_id}`} className="text-primary-600 hover:text-primary-700 text-sm flex items-center space-x-1">
                         <span>View Edge</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
@@ -163,13 +146,7 @@ export default function Nodes() {
       )}
 
       {/* Create Modal */}
-      {showCreateModal && (
-        <NodeModal
-          onClose={() => setShowCreateModal(false)}
-          onSubmit={handleCreate}
-          isLoading={createMutation.isPending}
-        />
-      )}
+      {showCreateModal && <NodeModal onClose={() => setShowCreateModal(false)} onSubmit={handleCreate} isLoading={createMutation.isPending} />}
 
       {/* Edit Modal */}
       {editingNode && (
@@ -220,23 +197,14 @@ function NodeModal({ node, onClose, onSubmit, isLoading }: NodeModalProps) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">
-          {node ? 'Edit Node' : 'Create Node'}
-        </h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">{node ? 'Edit Node' : 'Create Node'}</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           {!node && (
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Node ID <span className="text-red-500">*</span>
               </label>
-              <input
-                type="text"
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-                className="input"
-                required
-                placeholder="Enter unique node ID"
-              />
+              <input type="text" value={id} onChange={(e) => setId(e.target.value)} className="input" required placeholder="Enter unique node ID" />
               <p className="text-xs text-gray-500 mt-1">Must be a unique identifier</p>
             </div>
           )}
@@ -253,9 +221,7 @@ function NodeModal({ node, onClose, onSubmit, isLoading }: NodeModalProps) {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Metadata (JSON)
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Metadata (JSON)</label>
             <textarea
               value={metadata}
               onChange={(e) => setMetadata(e.target.value)}
@@ -276,12 +242,7 @@ function NodeModal({ node, onClose, onSubmit, isLoading }: NodeModalProps) {
             </label>
           </div>
           <div className="flex justify-end space-x-3 pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn btn-secondary"
-              disabled={isLoading}
-            >
+            <button type="button" onClick={onClose} className="btn btn-secondary" disabled={isLoading}>
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={isLoading}>

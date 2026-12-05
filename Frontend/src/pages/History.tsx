@@ -48,7 +48,9 @@ export default function History() {
       {isLoading && <Loading />}
       {error ? <Problem error={error} onRetry={refetch} /> : null}
       {data && data.messages.length === 0 && (
-        <Empty title={status || kbId ? 'Nothing matches these filters' : 'No questions yet'}>{status || kbId ? 'Try another outcome or knowledge base.' : 'Ask a question and it will be listed here.'}</Empty>
+        <Empty title={status || kbId ? 'Nothing matches these filters' : 'No questions yet'}>
+          {status || kbId ? 'Try another outcome or knowledge base.' : 'Ask a question and it will be listed here.'}
+        </Empty>
       )}
       {data && data.messages.length > 0 && (
         <>

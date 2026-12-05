@@ -4,16 +4,20 @@ import { statsApi, graphApi } from '../../services/api'
 
 export default function Dashboard() {
   // Fetch real-time stats from backend
-  const { data: stats, isLoading: statsLoading, refetch: refetchStats } = useQuery({
+  const {
+    data: stats,
+    isLoading: statsLoading,
+    refetch: refetchStats,
+  } = useQuery({
     queryKey: ['stats'],
-    queryFn: () => statsApi.get().then(res => res.data),
+    queryFn: () => statsApi.get().then((res) => res.data),
     refetchInterval: 5000, // Refetch every 5 seconds for real-time updates
   })
 
   // Also fetch graph data for more detailed stats
   const { data: graphData } = useQuery({
     queryKey: ['graph-data'],
-    queryFn: () => graphApi.get().then(res => res.data),
+    queryFn: () => graphApi.get().then((res) => res.data),
     refetchInterval: 5000,
   })
 
@@ -27,33 +31,33 @@ export default function Dashboard() {
   }
 
   const statCards = [
-    { 
-      label: 'Total Nodes', 
-      value: statsData.nodes, 
-      icon: Database, 
+    {
+      label: 'Total Nodes',
+      value: statsData.nodes,
+      icon: Database,
       color: 'bg-blue-500',
-      loading: statsLoading && !stats
+      loading: statsLoading && !stats,
     },
-    { 
-      label: 'Total Edges', 
-      value: statsData.edges, 
-      icon: Network, 
+    {
+      label: 'Total Edges',
+      value: statsData.edges,
+      icon: Network,
       color: 'bg-green-500',
-      loading: statsLoading && !stats
+      loading: statsLoading && !stats,
     },
-    { 
-      label: 'Vector Documents', 
-      value: statsData.vectorDocuments, 
-      icon: Search, 
+    {
+      label: 'Vector Documents',
+      value: statsData.vectorDocuments,
+      icon: Search,
       color: 'bg-purple-500',
-      loading: statsLoading && !stats
+      loading: statsLoading && !stats,
     },
-    { 
-      label: 'Graph Connections', 
-      value: statsData.edges, 
-      icon: FileText, 
+    {
+      label: 'Graph Connections',
+      value: statsData.edges,
+      icon: FileText,
       color: 'bg-orange-500',
-      loading: statsLoading && !stats
+      loading: statsLoading && !stats,
     },
   ]
 
@@ -64,16 +68,8 @@ export default function Dashboard() {
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
           <p className="text-gray-600 mt-2">Overview of your hybrid vector + graph database</p>
         </div>
-        <button
-          onClick={() => refetchStats()}
-          disabled={statsLoading}
-          className="btn btn-secondary flex items-center space-x-2"
-        >
-          {statsLoading ? (
-            <Loader className="h-5 w-5 animate-spin" />
-          ) : (
-            <span>Refresh</span>
-          )}
+        <button onClick={() => refetchStats()} disabled={statsLoading} className="btn btn-secondary flex items-center space-x-2">
+          {statsLoading ? <Loader className="h-5 w-5 animate-spin" /> : <span>Refresh</span>}
         </button>
       </div>
 
@@ -108,26 +104,17 @@ export default function Dashboard() {
       <div className="card">
         <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <a
-            href="/lab/nodes"
-            className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors"
-          >
+          <a href="/lab/nodes" className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors">
             <Database className="h-6 w-6 text-primary-600 mb-2" />
             <h3 className="font-medium text-gray-900">Create Node</h3>
             <p className="text-sm text-gray-600 mt-1">Add a new node to the graph</p>
           </a>
-          <a
-            href="/lab/search"
-            className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors"
-          >
+          <a href="/lab/search" className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors">
             <Search className="h-6 w-6 text-primary-600 mb-2" />
             <h3 className="font-medium text-gray-900">Search</h3>
             <p className="text-sm text-gray-600 mt-1">Perform vector, graph, or hybrid search</p>
           </a>
-          <a
-            href="/lab/pdf"
-            className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors"
-          >
+          <a href="/lab/pdf" className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors">
             <FileText className="h-6 w-6 text-primary-600 mb-2" />
             <h3 className="font-medium text-gray-900">Upload PDF</h3>
             <p className="text-sm text-gray-600 mt-1">Process and index a PDF document</p>
@@ -164,9 +151,7 @@ export default function Dashboard() {
           </div>
           <div className="flex items-center justify-between">
             <span className="text-gray-600">Last Updated</span>
-            <span className="text-gray-900">
-              {stats ? new Date().toLocaleTimeString() : 'Never'}
-            </span>
+            <span className="text-gray-900">{stats ? new Date().toLocaleTimeString() : 'Never'}</span>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ export default function Edges() {
   const queryClient = useQueryClient()
 
   const createMutation = useMutation({
-    mutationFn: (data: EdgeCreate) => edgeApi.create(data).then(res => res.data),
+    mutationFn: (data: EdgeCreate) => edgeApi.create(data).then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['edges'] })
       queryClient.invalidateQueries({ queryKey: ['graph-data'] }) // Refresh graph
@@ -21,8 +21,7 @@ export default function Edges() {
   })
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: EdgeUpdate }) =>
-      edgeApi.update(id, data).then(res => res.data),
+    mutationFn: ({ id, data }: { id: string; data: EdgeUpdate }) => edgeApi.update(id, data).then((res) => res.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['edges'] })
       setEditingEdge(null)
@@ -56,7 +55,7 @@ export default function Edges() {
   // Fetch edge details when selected
   const { data: selectedEdge } = useQuery({
     queryKey: ['edge', selectedEdgeId],
-    queryFn: () => edgeApi.get(selectedEdgeId!).then(res => res.data),
+    queryFn: () => edgeApi.get(selectedEdgeId!).then((res) => res.data),
     enabled: !!selectedEdgeId,
   })
 
@@ -67,10 +66,7 @@ export default function Edges() {
           <h1 className="text-3xl font-bold text-gray-900">Edges</h1>
           <p className="text-gray-600 mt-2">Manage relationships between nodes</p>
         </div>
-        <button
-          onClick={() => setShowCreateModal(true)}
-          className="btn btn-primary flex items-center space-x-2"
-        >
+        <button onClick={() => setShowCreateModal(true)} className="btn btn-primary flex items-center space-x-2">
           <Plus className="h-5 w-5" />
           <span>Create Edge</span>
         </button>
@@ -104,39 +100,29 @@ export default function Edges() {
               <p className="text-sm text-gray-500 mt-1">ID: {selectedEdge.edge_id}</p>
             </div>
             <div className="flex space-x-2">
-              <button
-                onClick={() => setEditingEdge(selectedEdge)}
-                className="btn btn-secondary flex items-center space-x-1"
-              >
+              <button onClick={() => setEditingEdge(selectedEdge)} className="btn btn-secondary flex items-center space-x-1">
                 <Edit className="h-4 w-4" />
                 <span>Edit</span>
               </button>
-              <button
-                onClick={() => handleDelete(selectedEdge.edge_id)}
-                className="btn btn-danger flex items-center space-x-1"
-              >
+              <button onClick={() => handleDelete(selectedEdge.edge_id)} className="btn btn-danger flex items-center space-x-1">
                 <Trash2 className="h-4 w-4" />
                 <span>Delete</span>
               </button>
             </div>
           </div>
-          
+
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Source Node</label>
-                <p className="text-gray-900 bg-gray-50 p-3 rounded-lg font-mono text-sm">
-                  {selectedEdge.source}
-                </p>
+                <p className="text-gray-900 bg-gray-50 p-3 rounded-lg font-mono text-sm">{selectedEdge.source}</p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Target Node</label>
-                <p className="text-gray-900 bg-gray-50 p-3 rounded-lg font-mono text-sm">
-                  {selectedEdge.target}
-                </p>
+                <p className="text-gray-900 bg-gray-50 p-3 rounded-lg font-mono text-sm">{selectedEdge.target}</p>
               </div>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
@@ -152,13 +138,7 @@ export default function Edges() {
       )}
 
       {/* Create Modal */}
-      {showCreateModal && (
-        <EdgeModal
-          onClose={() => setShowCreateModal(false)}
-          onSubmit={handleCreate}
-          isLoading={createMutation.isPending}
-        />
-      )}
+      {showCreateModal && <EdgeModal onClose={() => setShowCreateModal(false)} onSubmit={handleCreate} isLoading={createMutation.isPending} />}
 
       {/* Edit Modal */}
       {editingEdge && (
@@ -199,27 +179,13 @@ function EdgeModal({ onClose, onSubmit, isLoading }: EdgeModalProps) {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Source Node ID <span className="text-red-500">*</span>
             </label>
-            <input
-              type="text"
-              value={source}
-              onChange={(e) => setSource(e.target.value)}
-              className="input"
-              required
-              placeholder="Enter source node ID"
-            />
+            <input type="text" value={source} onChange={(e) => setSource(e.target.value)} className="input" required placeholder="Enter source node ID" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Target Node ID <span className="text-red-500">*</span>
             </label>
-            <input
-              type="text"
-              value={target}
-              onChange={(e) => setTarget(e.target.value)}
-              className="input"
-              required
-              placeholder="Enter target node ID"
-            />
+            <input type="text" value={target} onChange={(e) => setTarget(e.target.value)} className="input" required placeholder="Enter target node ID" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -235,26 +201,11 @@ function EdgeModal({ onClose, onSubmit, isLoading }: EdgeModalProps) {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Weight: {weight.toFixed(2)}
-            </label>
-            <input
-              type="range"
-              value={weight}
-              onChange={(e) => setWeight(parseFloat(e.target.value))}
-              min="0"
-              max="2"
-              step="0.1"
-              className="w-full"
-            />
+            <label className="block text-sm font-medium text-gray-700 mb-2">Weight: {weight.toFixed(2)}</label>
+            <input type="range" value={weight} onChange={(e) => setWeight(parseFloat(e.target.value))} min="0" max="2" step="0.1" className="w-full" />
           </div>
           <div className="flex justify-end space-x-3 pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn btn-secondary"
-              disabled={isLoading}
-            >
+            <button type="button" onClick={onClose} className="btn btn-secondary" disabled={isLoading}>
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={isLoading}>
@@ -302,26 +253,11 @@ function EdgeEditModal({ edge, onClose, onSubmit, isLoading }: EdgeEditModalProp
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Weight: {weight.toFixed(2)}
-            </label>
-            <input
-              type="range"
-              value={weight}
-              onChange={(e) => setWeight(parseFloat(e.target.value))}
-              min="0"
-              max="2"
-              step="0.1"
-              className="w-full"
-            />
+            <label className="block text-sm font-medium text-gray-700 mb-2">Weight: {weight.toFixed(2)}</label>
+            <input type="range" value={weight} onChange={(e) => setWeight(parseFloat(e.target.value))} min="0" max="2" step="0.1" className="w-full" />
           </div>
           <div className="flex justify-end space-x-3 pt-4">
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn btn-secondary"
-              disabled={isLoading}
-            >
+            <button type="button" onClick={onClose} className="btn btn-secondary" disabled={isLoading}>
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={isLoading}>

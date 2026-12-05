@@ -158,10 +158,17 @@ def test_sign_in_is_rate_limited_per_address(api):
 
 def test_signup_closed_by_default_and_open_when_allowed(api):
     http, svc, _, state = api
+    assert http.get("/v1/auth/options").json() == {
+        "auth_enabled": True,
+        "signup": False,
+        "password_min": 10,
+        "password_max": 256,
+    }
     body = {"email": "ben@example.com", "name": "Ben", "password": PASSWORD}
     closed = http.post("/v1/auth/register", json=body)
     assert closed.status_code == 403 and "ask an admin" in closed.json()["error"]["message"]
     state["settings"] = dataclasses.replace(state["settings"], allow_signup=True)
+    assert http.get("/v1/auth/options").json()["signup"] is True
     res = http.post("/v1/auth/register", json=body)
     assert res.status_code == 201 and res.json()["user"]["role"] == "user"
     assert http.get("/v1/me", headers=bearer(res.json()["token"])).json()["workspaces"][0]["name"] == "Ben's workspace"

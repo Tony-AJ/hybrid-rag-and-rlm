@@ -9,8 +9,7 @@ export default function PDFUpload() {
   const [dragActive, setDragActive] = useState(false)
 
   const uploadMutation = useMutation({
-    mutationFn: ({ file, query }: { file: File; query: string }) =>
-      pdfApi.upload(file, query).then(res => res.data),
+    mutationFn: ({ file, query }: { file: File; query: string }) => pdfApi.upload(file, query).then((res) => res.data),
   })
 
   const handleDrag = (e: React.DragEvent) => {
@@ -55,7 +54,7 @@ export default function PDFUpload() {
   // Fetch node details for the result
   const { data: resultNode } = useQuery({
     queryKey: ['node', uploadMutation.data?.node_id],
-    queryFn: () => nodeApi.get(uploadMutation.data!.node_id).then(res => res.data),
+    queryFn: () => nodeApi.get(uploadMutation.data!.node_id).then((res) => res.data),
     enabled: !!uploadMutation.data?.node_id,
   })
 
@@ -69,51 +68,31 @@ export default function PDFUpload() {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* File Upload */}
         <div className="card">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            PDF File
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">PDF File</label>
           <div
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
             onDragOver={handleDrag}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${dragActive
-                ? 'border-primary-500 bg-primary-50'
-                : 'border-gray-300 hover:border-gray-400'
-              }`}
+            className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+              dragActive ? 'border-primary-500 bg-primary-50' : 'border-gray-300 hover:border-gray-400'
+            }`}
           >
             <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             {file ? (
               <div className="space-y-2">
                 <FileText className="h-8 w-8 text-primary-600 mx-auto" />
                 <p className="text-sm font-medium text-gray-900">{file.name}</p>
-                <p className="text-xs text-gray-500">
-                  {(file.size / 1024 / 1024).toFixed(2)} MB
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setFile(null)}
-                  className="text-sm text-red-600 hover:text-red-700"
-                >
+                <p className="text-xs text-gray-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                <button type="button" onClick={() => setFile(null)} className="text-sm text-red-600 hover:text-red-700">
                   Remove
                 </button>
               </div>
             ) : (
               <div>
-                <p className="text-sm text-gray-600 mb-2">
-                  Drag and drop a PDF file here, or click to browse
-                </p>
-                <input
-                  type="file"
-                  accept=".pdf"
-                  onChange={handleFileChange}
-                  className="hidden"
-                  id="file-upload"
-                />
-                <label
-                  htmlFor="file-upload"
-                  className="btn btn-secondary inline-block cursor-pointer"
-                >
+                <p className="text-sm text-gray-600 mb-2">Drag and drop a PDF file here, or click to browse</p>
+                <input type="file" accept=".pdf" onChange={handleFileChange} className="hidden" id="file-upload" />
+                <label htmlFor="file-upload" className="btn btn-secondary inline-block cursor-pointer">
                   Browse Files
                 </label>
               </div>
@@ -123,9 +102,7 @@ export default function PDFUpload() {
 
         {/* Search Query */}
         <div className="card">
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Search Query
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-2">Search Query</label>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
@@ -137,9 +114,7 @@ export default function PDFUpload() {
               required
             />
           </div>
-          <p className="text-xs text-gray-500 mt-2">
-            The PDF will be processed, chunked, and indexed. Then a hybrid search will be performed.
-          </p>
+          <p className="text-xs text-gray-500 mt-2">The PDF will be processed, chunked, and indexed. Then a hybrid search will be performed.</p>
         </div>
 
         {/* Submit Button */}
@@ -166,18 +141,13 @@ export default function PDFUpload() {
       {uploadMutation.data && (
         <div className="card">
           <h2 className="text-xl font-semibold text-gray-900 mb-4">Search Result</h2>
-          <SearchResultCard
-            result={uploadMutation.data}
-            nodeData={resultNode}
-          />
+          <SearchResultCard result={uploadMutation.data} nodeData={resultNode} />
         </div>
       )}
 
       {uploadMutation.isError && (
         <div className="card bg-red-50 border-red-200">
-          <p className="text-red-700">
-            Error: {uploadMutation.error instanceof Error ? uploadMutation.error.message : 'Failed to process PDF'}
-          </p>
+          <p className="text-red-700">Error: {uploadMutation.error instanceof Error ? uploadMutation.error.message : 'Failed to process PDF'}</p>
         </div>
       )}
     </div>
@@ -191,21 +161,14 @@ function SearchResultCard({ result, nodeData }: { result: HybridSearchResult; no
         <div className="flex-1">
           <div className="flex items-center space-x-2 mb-2">
             <span className="text-xs font-mono text-gray-500">ID: {result.node_id}</span>
-            <span className="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded">
-              Hybrid Search Result
-            </span>
+            <span className="px-2 py-1 bg-primary-100 text-primary-700 text-xs rounded">Hybrid Search Result</span>
           </div>
-          {nodeData ? (
-            <p className="text-gray-900">{nodeData.text}</p>
-          ) : (
-            <p className="text-gray-900">{result.text || 'Loading node details...'}</p>
-          )}
+          {nodeData ? <p className="text-gray-900">{nodeData.text}</p> : <p className="text-gray-900">{result.text || 'Loading node details...'}</p>}
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <div className="text-primary-600 font-semibold">
-          <span className="font-medium">Cosine Similarity:</span>{' '}
-          {result.cosine_similarity.toFixed(4)}
+          <span className="font-medium">Cosine Similarity:</span> {result.cosine_similarity.toFixed(4)}
         </div>
         <div className="text-gray-600">
           <span className="font-medium">Graph Score:</span> {result.graph_score.toFixed(4)}
@@ -215,19 +178,14 @@ function SearchResultCard({ result, nodeData }: { result: HybridSearchResult; no
         </div>
       </div>
       <p className="mt-1 text-xs text-gray-500">
-        Cosine similarity is the absolute match quality. Rank score is normalized within a
-        single query, so the top result is always 1.0000 — it orders results, it does not
-        measure them.
+        Cosine similarity is the absolute match quality. Rank score is normalized within a single query, so the top result is always 1.0000 — it orders results,
+        it does not measure them.
       </p>
       {nodeData?.metadata && Object.keys(nodeData.metadata).length > 0 && (
         <div className="mt-2 pt-2 border-t border-gray-100">
           <details className="text-xs">
-            <summary className="cursor-pointer text-gray-500 hover:text-gray-700">
-              Metadata
-            </summary>
-            <pre className="mt-2 text-xs bg-gray-50 p-2 rounded overflow-auto">
-              {JSON.stringify(nodeData.metadata, null, 2)}
-            </pre>
+            <summary className="cursor-pointer text-gray-500 hover:text-gray-700">Metadata</summary>
+            <pre className="mt-2 text-xs bg-gray-50 p-2 rounded overflow-auto">{JSON.stringify(nodeData.metadata, null, 2)}</pre>
           </details>
         </div>
       )}

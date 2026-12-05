@@ -62,13 +62,19 @@ function ConversationItem({ c, kbId, active }: { c: Conversation; kbId: string; 
     <li className="group relative">
       <Link
         to={`/kb/${kbId}/ask/${c.id}`}
-        className={clsx('block rounded-md py-2 pl-3 pr-8 text-sm', active ? 'bg-sheet font-medium text-ink shadow-[inset_2px_0_0_#1C2333]' : 'text-graphite hover:bg-sheet/70 hover:text-ink')}
+        className={clsx(
+          'block rounded-md py-2 pl-3 pr-8 text-sm',
+          active ? 'bg-sheet font-medium text-ink shadow-[inset_2px_0_0_#1C2333]' : 'text-graphite hover:bg-sheet/70 hover:text-ink',
+        )}
       >
         <span className="line-clamp-2">{c.title}</span>
         <span className="mt-0.5 block text-xs font-normal text-graphite">{ago(c.updated_at)}</span>
       </Link>
       <button
-        className={clsx('absolute right-1 top-1.5 rounded p-1 text-graphite hover:bg-rule/60 focus:opacity-100', menu ? 'opacity-100' : 'opacity-0 group-hover:opacity-100')}
+        className={clsx(
+          'absolute right-1 top-1.5 rounded p-1 text-graphite hover:bg-rule/60 focus:opacity-100',
+          menu ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+        )}
         aria-label={`Options for ${c.title}`}
         onClick={() => setMenu((m) => !m)}
         onBlur={() => setTimeout(() => setMenu(false), 150)}
@@ -100,10 +106,25 @@ function ConversationItem({ c, kbId, active }: { c: Conversation; kbId: string; 
           </>
         }
       >
-        <input className="g-input text-ink" maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && title.trim() && rename.mutate()} aria-label="Title" />
+        <input
+          className="g-input text-ink"
+          maxLength={200}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && title.trim() && rename.mutate()}
+          aria-label="Title"
+        />
         {rename.error ? <Problem error={rename.error} compact /> : null}
       </Dialog>
-      <Confirm open={deleting} onClose={() => setDeleting(false)} title="Delete this conversation?" action="Delete conversation" busy={remove.isPending} error={remove.error} onConfirm={() => remove.mutate()}>
+      <Confirm
+        open={deleting}
+        onClose={() => setDeleting(false)}
+        title="Delete this conversation?"
+        action="Delete conversation"
+        busy={remove.isPending}
+        error={remove.error}
+        onConfirm={() => remove.mutate()}
+      >
         Its questions, answers and your ratings are removed. Reports already sent stay with the admins until reviewed.
       </Confirm>
     </li>
@@ -139,7 +160,12 @@ function Scope({ kbId, value, onChange }: { kbId: string; value: string[]; onCha
   const { data } = useDocs(kbId)
   const [open, setOpen] = useState(false)
   const docs = (data?.documents || []).filter((d) => d.status === 'completed')
-  const label = value.length === 0 ? 'All documents' : value.length === 1 ? docs.find((d) => d.id === value[0])?.title || docs.find((d) => d.id === value[0])?.filename || '1 document' : `${value.length} documents`
+  const label =
+    value.length === 0
+      ? 'All documents'
+      : value.length === 1
+        ? docs.find((d) => d.id === value[0])?.title || docs.find((d) => d.id === value[0])?.filename || '1 document'
+        : `${value.length} documents`
   return (
     <>
       <button type="button" className="g-btn-quiet px-2 py-1 text-xs text-graphite" onClick={() => setOpen(true)}>
@@ -166,7 +192,12 @@ function Scope({ kbId, value, onChange }: { kbId: string; value: string[]; onCha
           {docs.map((d) => (
             <li key={d.id}>
               <label className="flex cursor-pointer items-center gap-2.5 text-ink">
-                <input type="checkbox" className="accent-ink" checked={value.includes(d.id)} onChange={(e) => onChange(e.target.checked ? [...value, d.id] : value.filter((x) => x !== d.id))} />
+                <input
+                  type="checkbox"
+                  className="accent-ink"
+                  checked={value.includes(d.id)}
+                  onChange={(e) => onChange(e.target.checked ? [...value, d.id] : value.filter((x) => x !== d.id))}
+                />
                 <span className="truncate">{d.title || d.filename}</span>
               </label>
             </li>
@@ -249,7 +280,9 @@ export default function Ask() {
           },
           controller.signal,
         )
-        setPending((p) => (p && p.pending ? { ...p, pending: false, error: new ApiError(0, 'interrupted', 'The connection closed before the answer arrived.') } : p))
+        setPending((p) =>
+          p && p.pending ? { ...p, pending: false, error: new ApiError(0, 'interrupted', 'The connection closed before the answer arrived.') } : p,
+        )
       } catch (e) {
         if ((e as Error).name === 'AbortError') update({ pending: false, error: { message: 'Stopped. Ask again when ready.' } })
         else update({ pending: false, error: e })
@@ -299,7 +332,12 @@ export default function Ask() {
 
   return (
     <div className="flex h-[calc(100vh-3.5rem)] lg:h-screen">
-      <aside className={clsx('w-64 shrink-0 border-r border-rule bg-paper', listOpen ? 'fixed inset-y-0 left-0 z-30 pt-14 shadow-lift lg:static lg:pt-0 lg:shadow-none' : 'hidden xl:block')}>
+      <aside
+        className={clsx(
+          'w-64 shrink-0 border-r border-rule bg-paper',
+          listOpen ? 'fixed inset-y-0 left-0 z-30 pt-14 shadow-lift lg:static lg:pt-0 lg:shadow-none' : 'hidden xl:block',
+        )}
+      >
         <Conversations kbId={kbId} activeId={convId} />
       </aside>
 
@@ -312,7 +350,12 @@ export default function Ask() {
             <Link to={`/kb/${kbId}`} className="hover:text-ink">
               {kb?.name || 'Knowledge base'}
             </Link>
-            {conv.data && <span className="text-ink">{' / '}{conv.data.title}</span>}
+            {conv.data && (
+              <span className="text-ink">
+                {' / '}
+                {conv.data.title}
+              </span>
+            )}
           </p>
         </div>
 
@@ -327,7 +370,14 @@ export default function Ask() {
             {turns.length === 0 && !conv.isLoading && (
               <div className="py-16">
                 {noPassages ? (
-                  <Empty title={`${kb?.name} has no readable passages yet`} action={<Link to={`/kb/${kbId}`} className="g-btn-ink">Add documents</Link>}>
+                  <Empty
+                    title={`${kb?.name} has no readable passages yet`}
+                    action={
+                      <Link to={`/kb/${kbId}`} className="g-btn-ink">
+                        Add documents
+                      </Link>
+                    }
+                  >
                     Questions are answered only from documents in this knowledge base.
                   </Empty>
                 ) : (

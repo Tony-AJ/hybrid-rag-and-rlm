@@ -1,5 +1,7 @@
 // Plain-language formatting shared by every page.
 
+import type { WorkspaceRole } from './api'
+
 export function ago(iso?: string | null): string {
   if (!iso) return ''
   const then = new Date(iso).getTime()
@@ -127,4 +129,43 @@ export function sentence(text: string): string {
   const t = text.trim()
   if (!t) return t
   return t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?…]$/.test(t) ? '' : '.')
+}
+
+/** Workspace roles in words: what each one can do. */
+export const ROLE_COPY: Record<WorkspaceRole, { label: string; explain: string }> = {
+  viewer: { label: 'Viewer', explain: 'Reads documents and asks questions.' },
+  editor: { label: 'Editor', explain: 'Also uploads and removes documents, and changes settings.' },
+  owner: { label: 'Owner', explain: 'Also deletes knowledge bases and manages people.' },
+}
+
+/** Audit actions in words, by outcome. */
+const AUDIT_COPY: Record<string, [string, string?]> = {
+  'auth.login': ['Signed in', 'Sign-in refused'],
+  'auth.register': ['Created an account', 'Sign-up refused'],
+  'auth.logout': ['Signed out'],
+  'auth.password': ['Changed their password', 'Password change refused'],
+  'user.create': ['Created an account'],
+  'user.update': ['Changed an account'],
+  'user.erase': ['Erased an account'],
+  'key.create': ['Created an access key'],
+  'key.revoke': ['Revoked an access key'],
+  'workspace.create': ['Created a workspace'],
+  'workspace.rename': ['Renamed a workspace'],
+  'workspace.delete': ['Deleted a workspace'],
+  'workspace.member.set': ['Set a member role'],
+  'workspace.member.remove': ['Removed a member'],
+  'kb.create': ['Created a knowledge base'],
+  'kb.update': ['Changed a knowledge base'],
+  'kb.delete': ['Deleted a knowledge base'],
+  'document.upload': ['Uploaded a document'],
+  'document.delete': ['Removed a document'],
+  'feedback.review': ['Reviewed a report'],
+  'retention.purge': ['Purged old data'],
+  'access.denied': ['Refused', 'Refused'],
+}
+export function auditText(action: string, outcome: string): string {
+  const copy = AUDIT_COPY[action]
+  if (!copy) return humanise(action.replace(/\./g, ' '))
+  if (outcome === 'locked') return 'Sign-in refused: account locked'
+  return outcome === 'ok' ? copy[0] : copy[1] || `${copy[0]} (refused)`
 }

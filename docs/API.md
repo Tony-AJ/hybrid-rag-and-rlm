@@ -49,6 +49,7 @@ People sign in with an email address and a password and get a session token (`hr
 
 | Method | Path | Body | Returns |
 |---|---|---|---|
+| GET | `/v1/auth/options` | – | `{"auth_enabled", "signup", "password_min", "password_max"}`; open, for the sign-in page |
 | POST | `/v1/auth/login` | `{"email", "password"}` | `{"token", "expires_at", "user"}`. A wrong password and an unknown email give the same 401. A locked account gives 429 with `Retry-After`. A disabled account gives 403. |
 | POST | `/v1/auth/register` | `{"email", "name", "password"}` | 201, signed in, with a personal workspace. 403 unless `ALLOW_SIGNUP=true`. 409 if the email is taken. |
 | POST | `/v1/auth/logout` | – | ends the current session (400 for an API key: revoke it instead) |

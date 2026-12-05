@@ -32,9 +32,13 @@ export default function GraphView() {
   const [selectedNode, setSelectedNode] = useState<string | null>(null)
 
   // Fetch graph data from backend
-  const { data: graphData, isLoading, refetch } = useQuery<GraphData>({
+  const {
+    data: graphData,
+    isLoading,
+    refetch,
+  } = useQuery<GraphData>({
     queryKey: ['graph-data'],
-    queryFn: () => graphApi.get().then(res => res.data),
+    queryFn: () => graphApi.get().then((res) => res.data),
     refetchOnWindowFocus: false,
   })
 
@@ -60,7 +64,7 @@ export default function GraphView() {
         },
         shape: 'dot',
         size: 20,
-      }))
+      })),
     )
 
     // Prepare edges for vis-network
@@ -81,7 +85,7 @@ export default function GraphView() {
           type: 'continuous',
           roundness: 0.5,
         },
-      }))
+      })),
     )
 
     const data = { nodes, edges }
@@ -188,16 +192,8 @@ export default function GraphView() {
           <h1 className="text-3xl font-bold text-gray-900">Graph Visualization</h1>
           <p className="text-gray-600 mt-2">Interactive visualization of the knowledge graph</p>
         </div>
-        <button
-          onClick={handleRefresh}
-          disabled={isLoading}
-          className="btn btn-secondary flex items-center space-x-2"
-        >
-          {isLoading ? (
-            <Loader className="h-5 w-5 animate-spin" />
-          ) : (
-            <RefreshCw className="h-5 w-5" />
-          )}
+        <button onClick={handleRefresh} disabled={isLoading} className="btn btn-secondary flex items-center space-x-2">
+          {isLoading ? <Loader className="h-5 w-5 animate-spin" /> : <RefreshCw className="h-5 w-5" />}
           <span>Refresh</span>
         </button>
       </div>
@@ -236,11 +232,7 @@ export default function GraphView() {
             </div>
           </div>
         )}
-        <div
-          ref={containerRef}
-          className="w-full h-[600px] bg-gray-50"
-          style={{ minHeight: '600px' }}
-        />
+        <div ref={containerRef} className="w-full h-[600px] bg-gray-50" style={{ minHeight: '600px' }} />
       </div>
 
       {/* Selected Node Details */}
@@ -248,10 +240,7 @@ export default function GraphView() {
         <div className="card">
           <div className="flex justify-between items-start mb-4">
             <h2 className="text-xl font-semibold text-gray-900">Node Details</h2>
-            <button
-              onClick={() => setSelectedNode(null)}
-              className="text-gray-400 hover:text-gray-600"
-            >
+            <button onClick={() => setSelectedNode(null)} className="text-gray-400 hover:text-gray-600">
               ×
             </button>
           </div>
@@ -271,9 +260,7 @@ export default function GraphView() {
                 {node.metadata && Object.keys(node.metadata).length > 0 && (
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Metadata</label>
-                    <pre className="text-sm bg-gray-50 p-3 rounded-lg overflow-auto">
-                      {JSON.stringify(node.metadata, null, 2)}
-                    </pre>
+                    <pre className="text-sm bg-gray-50 p-3 rounded-lg overflow-auto">{JSON.stringify(node.metadata, null, 2)}</pre>
                   </div>
                 )}
                 <div>

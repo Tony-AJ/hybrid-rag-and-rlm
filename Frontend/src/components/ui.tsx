@@ -119,7 +119,19 @@ function useEscape(open: boolean, onClose: () => void) {
   }, [open, onClose])
 }
 
-export function Drawer({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; wide?: boolean }) {
+export function Drawer({
+  open,
+  onClose,
+  title,
+  children,
+  wide,
+}: {
+  open: boolean
+  onClose: () => void
+  title: ReactNode
+  children: ReactNode
+  wide?: boolean
+}) {
   useEscape(open, onClose)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -152,7 +164,19 @@ export function Drawer({ open, onClose, title, children, wide }: { open: boolean
   )
 }
 
-export function Dialog({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer: ReactNode }) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+}: {
+  open: boolean
+  onClose: () => void
+  title: string
+  children: ReactNode
+  footer: ReactNode
+}) {
   useEscape(open, onClose)
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {

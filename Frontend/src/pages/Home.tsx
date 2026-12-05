@@ -44,7 +44,11 @@ function AskBox() {
       </div>
       {!ready && (
         <p className="mt-2 text-sm text-graphite">
-          {kb.name} has no readable passages yet. <Link className="text-viridian-deep underline underline-offset-2" to={`/kb/${kb.id}`}>Add documents</Link>.
+          {kb.name} has no readable passages yet.{' '}
+          <Link className="text-viridian-deep underline underline-offset-2" to={`/kb/${kb.id}`}>
+            Add documents
+          </Link>
+          .
         </p>
       )}
     </form>
@@ -151,32 +155,32 @@ export default function Home() {
     <div className="mx-auto max-w-6xl px-6 py-10 lg:px-12">
       {none ? (
         <div className="grid items-start gap-16 xl:grid-cols-[1fr_26rem]">
-        <div className="max-w-2xl">
-          <h1 className="font-read text-4xl font-semibold tracking-tight">Start with your documents.</h1>
-          <p className="mt-3 text-graphite">Three steps, then every answer comes back marked against its sources.</p>
-          <ol className="mt-10 space-y-6">
-            {[
-              ['Create a knowledge base', 'A named collection, such as “Product sheets” or “Contracts 2026”.'],
-              ['Add documents', 'PDF, Word, Markdown or plain text. They are read into passages in the background.'],
-              ['Ask a question', 'The answer cites passages. Sentences no passage states are marked.'],
-            ].map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[2.5rem_1fr] items-baseline">
-                <span className="font-read text-2xl text-graphite">{i + 1}</span>
-                <span>
-                  <span className="block font-medium">{t}</span>
-                  <span className="text-sm text-graphite">{d}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <Link to="/library?new=1" className="g-btn-ink mt-10">
-            Create a knowledge base
-          </Link>
-        </div>
-        <aside className="hidden rounded-lg border border-rule bg-sheet p-6 xl:block">
-          <p className="mb-5 text-sm text-graphite">What an answer looks like</p>
-          <Specimen />
-        </aside>
+          <div className="max-w-2xl">
+            <h1 className="font-read text-4xl font-semibold tracking-tight">Start with your documents.</h1>
+            <p className="mt-3 text-graphite">Three steps, then every answer comes back marked against its sources.</p>
+            <ol className="mt-10 space-y-6">
+              {[
+                ['Create a knowledge base', 'A named collection, such as “Product sheets” or “Contracts 2026”.'],
+                ['Add documents', 'PDF, Word, Markdown or plain text. They are read into passages in the background.'],
+                ['Ask a question', 'The answer cites passages. Sentences no passage states are marked.'],
+              ].map(([t, d], i) => (
+                <li key={t} className="grid grid-cols-[2.5rem_1fr] items-baseline">
+                  <span className="font-read text-2xl text-graphite">{i + 1}</span>
+                  <span>
+                    <span className="block font-medium">{t}</span>
+                    <span className="text-sm text-graphite">{d}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <Link to="/library?new=1" className="g-btn-ink mt-10">
+              Create a knowledge base
+            </Link>
+          </div>
+          <aside className="hidden rounded-lg border border-rule bg-sheet p-6 xl:block">
+            <p className="mb-5 text-sm text-graphite">What an answer looks like</p>
+            <Specimen />
+          </aside>
         </div>
       ) : (
         <>

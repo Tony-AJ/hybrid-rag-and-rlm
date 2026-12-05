@@ -13,7 +13,12 @@ import { Empty, Field, PageHead, Problem, Toggle } from '../components/ui'
 interface Result {
   query: string
   mode: string
-  evidence: (Evidence & { scores?: Record<string, number>; similarity?: number; relations?: { subject: string; relation: string; object: string; verification: string }[]; path?: unknown[] })[]
+  evidence: (Evidence & {
+    scores?: Record<string, number>
+    similarity?: number
+    relations?: { subject: string; relation: string; object: string; verification: string }[]
+    path?: unknown[]
+  })[]
   warnings: string[]
   truncated: boolean
   timings_ms: Record<string, number>
@@ -55,7 +60,10 @@ export default function KbSearch() {
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-10 lg:px-12">
-      <PageHead title="Search passages" lead={`See which passages of ${kb.data?.name || 'this knowledge base'} a question reaches, and why, without asking the model.`} />
+      <PageHead
+        title="Search passages"
+        lead={`See which passages of ${kb.data?.name || 'this knowledge base'} a question reaches, and why, without asking the model.`}
+      />
       <form onSubmit={submit} className="mb-8 space-y-4">
         <div className="flex gap-3">
           <input className="g-input font-read text-lg" placeholder="Search for…" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search" />
@@ -72,7 +80,15 @@ export default function KbSearch() {
             </select>
           </Field>
           <Field label="Passages" htmlFor="topk">
-            <input id="topk" type="number" min={1} max={20} className="g-input w-24 py-1.5" value={topK} onChange={(e) => setTopK(Math.max(1, Math.min(20, Number(e.target.value) || 1)))} />
+            <input
+              id="topk"
+              type="number"
+              min={1}
+              max={20}
+              className="g-input w-24 py-1.5"
+              value={topK}
+              onChange={(e) => setTopK(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
+            />
           </Field>
           <div className="pb-2">
             <Toggle id="vo" checked={verifiedOnly} onChange={setVerifiedOnly} label="Follow only stated links" />
@@ -86,8 +102,7 @@ export default function KbSearch() {
         <>
           <p className="mb-3 text-sm text-graphite">
             {count(r.evidence.length, 'passage')} in {ms(r.timings_ms.total)}
-            {r.counts?.candidates != null && `, chosen from ${r.counts.candidates} candidates`}.
-            {r.truncated && ' The graph walk stopped at its size limit.'}
+            {r.counts?.candidates != null && `, chosen from ${r.counts.candidates} candidates`}.{r.truncated && ' The graph walk stopped at its size limit.'}
           </p>
           {r.warnings.length > 0 && (
             <ul className="mb-4 text-sm text-ochre">
@@ -117,7 +132,10 @@ export default function KbSearch() {
                     </p>
                   </div>
                   <p className={clsx('mt-2 font-read text-[15.5px] leading-7 text-ink', !expanded && 'line-clamp-3')}>{e.text}</p>
-                  <button className="mt-1 text-xs text-graphite underline-offset-2 hover:text-ink hover:underline" onClick={() => setOpen(expanded ? null : e.node_id)}>
+                  <button
+                    className="mt-1 text-xs text-graphite underline-offset-2 hover:text-ink hover:underline"
+                    onClick={() => setOpen(expanded ? null : e.node_id)}
+                  >
                     {expanded ? 'Less' : 'Why this passage'}
                   </button>
                   {expanded && (

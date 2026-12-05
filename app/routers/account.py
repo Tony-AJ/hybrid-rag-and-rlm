@@ -1,5 +1,6 @@
 """Sign-up, sign-in, sign-out, password change and the caller's own API keys (Stage 13).
 
+    GET  /auth/options       what the sign-in page needs before anyone signs in (open)
     POST /auth/register      create an account (when ALLOW_SIGNUP=true), signed in at once
     POST /auth/login         email and password; returns a session token, shown once
     POST /auth/logout        end the current session
@@ -23,6 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app import schemas as S
 from app.accounts import (
     MAX_PASSWORD,
+    MIN_PASSWORD,
     LoginRefused,
     audit,
     check_login,
@@ -87,6 +89,18 @@ def create_account(svc: IngestionService, email: str, name: str, password: str, 
     user = svc.repos.users.create(name, role, email, hash_password(password))
     svc.repos.workspaces.create(f"{name}'s workspace", user["id"], personal=True)
     return user
+
+
+@public.get("/options")
+def options() -> Dict[str, Any]:
+    """Whether credentials are checked, sign-up is open, and the password rule (no credential needed)."""
+    settings = get_settings()
+    return {
+        "auth_enabled": settings.auth_enabled,
+        "signup": settings.allow_signup,
+        "password_min": MIN_PASSWORD,
+        "password_max": MAX_PASSWORD,
+    }
 
 
 @public.post("/register", status_code=201, response_model=S.SessionOut, responses=S.error_responses(403, 409, 429))
