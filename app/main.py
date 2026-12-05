@@ -32,6 +32,7 @@ from app.routers import (
     graph,
     health,
     llm,
+    me,
     nodes,
     pdf,
     retrieval,
@@ -111,6 +112,7 @@ PRODUCT_ROUTERS = (
     feedback.router,
     traces.router,
     llm.router,
+    me.router,
 )
 # Every product route authenticates the caller and applies the general rate limit (app/auth.py).
 GUARD = [Depends(authenticate)]

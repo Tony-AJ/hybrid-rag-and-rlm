@@ -32,6 +32,9 @@ def api(kb, monkeypatch):  # noqa: F811
     }
     monkeypatch.setattr(auth, "get_settings", lambda: state["settings"])
     monkeypatch.setattr(dependencies, "get_settings", lambda: state["settings"])
+    from app.routers import me as me_router
+
+    monkeypatch.setattr(me_router, "get_settings", lambda: state["settings"])
     monkeypatch.setattr(auth, "bootstrap_key", lambda: BOOT)
     auth.LIMITER.reset()
     app.dependency_overrides[dependencies.get_ingestion] = lambda: svc
@@ -175,3 +178,14 @@ def test_auth_settings():
     with pytest.raises(SettingsError):
         load_settings({"RATE_LIMIT_PER_MIN": "-1"})
     auth.bootstrap_key.cache_clear()
+
+
+def test_me_reports_the_caller_and_features(api):  # noqa: F811
+    http, _, _, _ = api
+    user = make_key(http, "alice")["key"]
+    me = http.get("/v1/me", headers=bearer(user)).json()
+    assert me["role"] == "user" and me["name"] == "alice" and me["server"]["auth_enabled"] is True
+    assert me["server"]["debug_routes"] is False  # not offered to users
+    admin = http.get("/v1/me", headers=bearer(BOOT)).json()
+    assert admin["role"] == "admin" and admin["server"]["debug_routes"] is True
+    assert http.get("/v1/me").status_code == 401
