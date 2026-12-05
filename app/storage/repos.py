@@ -8,7 +8,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
-from app.storage.db import Database
+from app.storage.db import SHARED_WORKSPACE, Database
 
 JOB_STATES = ("pending", "processing", "completed", "failed")
 DOCUMENT_STATES = ("pending", "processing", "completed", "failed", "deleting")
@@ -48,10 +48,12 @@ class KnowledgeBaseRepo:
         embedding_dim: int,
         description: str = "",
         settings: Optional[Dict[str, Any]] = None,
+        workspace_id: str = SHARED_WORKSPACE,
     ) -> Dict[str, Any]:
         stamp = now()
         kb = {
             "id": new_id("kb"),
+            "workspace_id": workspace_id,
             "name": name,
             "description": description,
             "embedding_model": embedding_model,
@@ -61,9 +63,9 @@ class KnowledgeBaseRepo:
             "updated_at": stamp,
         }
         self.db.execute(
-            "INSERT INTO knowledge_bases (id, name, description, embedding_model, embedding_dim, created_at,"
-            " settings, updated_at) VALUES (:id, :name, :description, :embedding_model, :embedding_dim,"
-            " :created_at, :settings, :updated_at)",
+            "INSERT INTO knowledge_bases (id, workspace_id, name, description, embedding_model, embedding_dim,"
+            " created_at, settings, updated_at) VALUES (:id, :workspace_id, :name, :description, :embedding_model,"
+            " :embedding_dim, :created_at, :settings, :updated_at)",
             kb,
         )
         return self.get(kb["id"])
@@ -71,19 +73,38 @@ class KnowledgeBaseRepo:
     def get(self, kb_id: str) -> Optional[Dict[str, Any]]:
         return self._row(self.db.one("SELECT * FROM knowledge_bases WHERE id = ?", (kb_id,)))
 
-    def by_name(self, name: str) -> Optional[Dict[str, Any]]:
-        return self._row(self.db.one("SELECT * FROM knowledge_bases WHERE name = ?", (name,)))
+    def by_name(self, name: str, workspace_id: str = SHARED_WORKSPACE) -> Optional[Dict[str, Any]]:
+        return self._row(
+            self.db.one("SELECT * FROM knowledge_bases WHERE workspace_id = ? AND name = ?", (workspace_id, name))
+        )
 
-    def list(self, limit: Optional[int] = None, offset: int = 0) -> List[Dict[str, Any]]:
-        sql = "SELECT * FROM knowledge_bases ORDER BY created_at, rowid"
-        params: tuple = ()
+    @staticmethod
+    def _scope(workspace_ids: Optional[Iterable[str]]) -> tuple:
+        """WHERE clause for "these workspaces only"; None means every workspace."""
+        if workspace_ids is None:
+            return "", ()
+        ids = tuple(workspace_ids)
+        if not ids:
+            return " WHERE 1 = 0", ()
+        return f" WHERE workspace_id IN ({', '.join('?' * len(ids))})", ids
+
+    def list(
+        self, limit: Optional[int] = None, offset: int = 0, workspace_ids: Optional[Iterable[str]] = None
+    ) -> List[Dict[str, Any]]:
+        where, params = self._scope(workspace_ids)
+        sql = f"SELECT * FROM knowledge_bases{where} ORDER BY created_at, rowid"
         if limit is not None:
             sql += " LIMIT ? OFFSET ?"
-            params = (limit, offset)
+            params = params + (limit, offset)
         return [self._row(r) for r in self.db.query(sql, params)]
 
-    def count(self) -> int:
-        return self.db.one("SELECT COUNT(*) AS n FROM knowledge_bases")["n"]
+    def count(self, workspace_ids: Optional[Iterable[str]] = None) -> int:
+        where, params = self._scope(workspace_ids)
+        return self.db.one(f"SELECT COUNT(*) AS n FROM knowledge_bases{where}", params)["n"]
+
+    def ids_in(self, workspace_ids: Iterable[str]) -> List[str]:
+        where, params = self._scope(workspace_ids)
+        return [r["id"] for r in self.db.query(f"SELECT id FROM knowledge_bases{where}", params)]
 
     def update(self, kb_id: str, **fields: Any) -> Dict[str, Any]:
         if "settings" in fields:
@@ -600,7 +621,7 @@ class ConversationRepo:
 class ApiKeyRepo:
     """API keys: the key itself is shown once at creation; only its SHA-256 is stored."""
 
-    PUBLIC = "id, name, role, prefix, created_at, last_used_at, revoked_at"
+    PUBLIC = "id, name, role, user_id, prefix, created_at, last_used_at, revoked_at"
 
     def __init__(self, db: Database):
         self.db = db
@@ -609,18 +630,19 @@ class ApiKeyRepo:
     def digest(key: str) -> str:
         return hashlib.sha256(key.encode("utf-8")).hexdigest()
 
-    def create(self, name: str, role: str, key: str) -> Dict[str, Any]:
+    def create(self, name: str, role: str, key: str, user_id: Optional[str] = None) -> Dict[str, Any]:
         row = {
             "id": new_id("key"),
             "name": name,
             "role": role,
+            "user_id": user_id,
             "key_hash": self.digest(key),
             "prefix": key[:12],
             "created_at": now(),
         }
         self.db.execute(
-            "INSERT INTO api_keys (id, name, role, key_hash, prefix, created_at)"
-            " VALUES (:id, :name, :role, :key_hash, :prefix, :created_at)",
+            "INSERT INTO api_keys (id, name, role, user_id, key_hash, prefix, created_at)"
+            " VALUES (:id, :name, :role, :user_id, :key_hash, :prefix, :created_at)",
             row,
         )
         return self.get(row["id"])
@@ -631,12 +653,19 @@ class ApiKeyRepo:
     def by_key(self, key: str) -> Optional[Dict[str, Any]]:
         return as_dict(self.db.one(f"SELECT {self.PUBLIC} FROM api_keys WHERE key_hash = ?", (self.digest(key),)))
 
-    def list(self, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
-        total = self.db.one("SELECT COUNT(*) AS n FROM api_keys")["n"]
+    def list(self, limit: int = 100, offset: int = 0, user_id: Optional[str] = None) -> Dict[str, Any]:
+        where, params = ("", ()) if user_id is None else (" WHERE user_id = ?", (user_id,))
+        total = self.db.one(f"SELECT COUNT(*) AS n FROM api_keys{where}", params)["n"]
         rows = self.db.query(
-            f"SELECT {self.PUBLIC} FROM api_keys ORDER BY created_at, rowid LIMIT ? OFFSET ?", (limit, offset)
+            f"SELECT {self.PUBLIC} FROM api_keys{where} ORDER BY created_at, rowid LIMIT ? OFFSET ?",
+            params + (limit, offset),
         )
         return {"total": total, "items": [dict(r) for r in rows]}
+
+    def revoke_for_user(self, user_id: str) -> int:
+        return self.db.execute(
+            "UPDATE api_keys SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL", (now(), user_id)
+        )
 
     def touch(self, key_id: str, stamp: str) -> None:
         self.db.execute("UPDATE api_keys SET last_used_at = ? WHERE id = ?", (stamp, key_id))
@@ -769,6 +798,319 @@ class FeedbackRepo:
         return self.get(feedback_id)
 
 
+WORKSPACE_ROLES = ("viewer", "editor", "owner")  # each includes the ones before it
+
+
+class UserRepo:
+    """People and service accounts. The password hash never leaves this repository."""
+
+    PUBLIC = "id, email, name, role, created_at, updated_at, last_login_at, disabled_at"
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def create(
+        self, name: str, role: str, email: Optional[str] = None, password_hash: Optional[str] = None
+    ) -> Dict[str, Any]:
+        stamp = now()
+        row = {
+            "id": new_id("usr"),
+            "email": email.lower() if email else None,
+            "name": name,
+            "role": role,
+            "password_hash": password_hash,
+            "created_at": stamp,
+            "updated_at": stamp,
+        }
+        self.db.execute(
+            "INSERT INTO users (id, email, name, role, password_hash, created_at, updated_at)"
+            " VALUES (:id, :email, :name, :role, :password_hash, :created_at, :updated_at)",
+            row,
+        )
+        return self.get(row["id"])
+
+    def get(self, user_id: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one(f"SELECT {self.PUBLIC} FROM users WHERE id = ?", (user_id,)))
+
+    def credentials(self, email: str) -> Optional[Dict[str, Any]]:
+        """The row for sign-in, including the password hash and the lockout counters."""
+        return as_dict(self.db.one("SELECT * FROM users WHERE email = ?", (email.lower(),)))
+
+    def by_email(self, email: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one(f"SELECT {self.PUBLIC} FROM users WHERE email = ?", (email.lower(),)))
+
+    def count(self, with_password: bool = False) -> int:
+        where = " WHERE password_hash IS NOT NULL" if with_password else ""
+        return self.db.one(f"SELECT COUNT(*) AS n FROM users{where}")["n"]
+
+    def admins(self) -> int:
+        return self.db.one("SELECT COUNT(*) AS n FROM users WHERE role = 'admin' AND disabled_at IS NULL")["n"]
+
+    def list(self, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
+        total = self.db.one("SELECT COUNT(*) AS n FROM users")["n"]
+        rows = self.db.query(
+            f"SELECT {self.PUBLIC} FROM users ORDER BY created_at, rowid LIMIT ? OFFSET ?", (limit, offset)
+        )
+        return {"total": total, "items": [dict(r) for r in rows]}
+
+    def update(self, user_id: str, **fields: Any) -> Optional[Dict[str, Any]]:
+        if "email" in fields and fields["email"]:
+            fields["email"] = fields["email"].lower()
+        fields["updated_at"] = now()
+        sets = ", ".join(f"{k} = :{k}" for k in fields)
+        self.db.execute(f"UPDATE users SET {sets} WHERE id = :id", {**fields, "id": user_id})
+        return self.get(user_id)
+
+    def login_failed(self, user_id: str, locked_until: Optional[str]) -> int:
+        """Count a failed sign-in; returns the count. A lock is set by the caller's policy."""
+        self.db.execute(
+            "UPDATE users SET failed_logins = failed_logins + 1, locked_until = COALESCE(?, locked_until)"
+            " WHERE id = ?",
+            (locked_until, user_id),
+        )
+        return self.db.one("SELECT failed_logins FROM users WHERE id = ?", (user_id,))["failed_logins"]
+
+    def login_succeeded(self, user_id: str) -> None:
+        self.db.execute(
+            "UPDATE users SET failed_logins = 0, locked_until = NULL, last_login_at = ? WHERE id = ?", (now(), user_id)
+        )
+
+
+class WorkspaceRepo:
+    """Workspaces and their members. A member's role: viewer < editor < owner."""
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def create(self, name: str, owner_id: Optional[str], personal: bool = False) -> Dict[str, Any]:
+        stamp = now()
+        ws = {
+            "id": new_id("ws"),
+            "name": name,
+            "personal_of": owner_id if personal else None,
+            "created_at": stamp,
+            "updated_at": stamp,
+        }
+        with self.db.transaction() as cur:
+            cur.execute(
+                "INSERT INTO workspaces (id, name, personal_of, created_at, updated_at)"
+                " VALUES (:id, :name, :personal_of, :created_at, :updated_at)",
+                ws,
+            )
+            if owner_id:
+                cur.execute(
+                    "INSERT INTO workspace_members (workspace_id, user_id, role, created_at) VALUES (?, ?, 'owner', ?)",
+                    (ws["id"], owner_id, stamp),
+                )
+        return self.get(ws["id"])
+
+    def get(self, workspace_id: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one("SELECT * FROM workspaces WHERE id = ?", (workspace_id,)))
+
+    def list(self, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
+        total = self.db.one("SELECT COUNT(*) AS n FROM workspaces")["n"]
+        rows = self.db.query(
+            "SELECT w.*, (SELECT COUNT(*) FROM workspace_members m WHERE m.workspace_id = w.id) AS members,"
+            " (SELECT COUNT(*) FROM knowledge_bases k WHERE k.workspace_id = w.id) AS knowledge_bases"
+            " FROM workspaces w ORDER BY w.created_at, w.rowid LIMIT ? OFFSET ?",
+            (limit, offset),
+        )
+        return {"total": total, "items": [dict(r) for r in rows]}
+
+    def for_user(self, user_id: str) -> List[Dict[str, Any]]:
+        """The user's workspaces with their role in each, personal first."""
+        rows = self.db.query(
+            "SELECT w.*, m.role,"
+            " (SELECT COUNT(*) FROM workspace_members x WHERE x.workspace_id = w.id) AS members,"
+            " (SELECT COUNT(*) FROM knowledge_bases k WHERE k.workspace_id = w.id) AS knowledge_bases"
+            " FROM workspace_members m JOIN workspaces w ON w.id = m.workspace_id WHERE m.user_id = ?"
+            " ORDER BY CASE WHEN w.personal_of = ? THEN 0 ELSE 1 END, w.created_at, w.rowid",
+            (user_id, user_id),
+        )
+        return [dict(r) for r in rows]
+
+    def roles(self, user_id: str) -> Dict[str, str]:
+        rows = self.db.query("SELECT workspace_id, role FROM workspace_members WHERE user_id = ?", (user_id,))
+        return {r["workspace_id"]: r["role"] for r in rows}
+
+    def personal(self, user_id: str) -> Optional[Dict[str, Any]]:
+        return as_dict(
+            self.db.one("SELECT * FROM workspaces WHERE personal_of = ? ORDER BY created_at LIMIT 1", (user_id,))
+        )
+
+    def rename(self, workspace_id: str, name: str) -> Optional[Dict[str, Any]]:
+        self.db.execute("UPDATE workspaces SET name = ?, updated_at = ? WHERE id = ?", (name, now(), workspace_id))
+        return self.get(workspace_id)
+
+    def delete(self, workspace_id: str) -> None:
+        with self.db.transaction() as cur:
+            cur.execute("DELETE FROM workspace_members WHERE workspace_id = ?", (workspace_id,))
+            cur.execute("DELETE FROM workspaces WHERE id = ?", (workspace_id,))
+
+    def members(self, workspace_id: str) -> List[Dict[str, Any]]:
+        rows = self.db.query(
+            "SELECT m.user_id, m.role, m.created_at, u.name, u.email, u.disabled_at FROM workspace_members m"
+            " JOIN users u ON u.id = m.user_id WHERE m.workspace_id = ?"
+            " ORDER BY CASE m.role WHEN 'owner' THEN 0 WHEN 'editor' THEN 1 ELSE 2 END, m.created_at, m.rowid",
+            (workspace_id,),
+        )
+        return [dict(r) for r in rows]
+
+    def member_role(self, workspace_id: str, user_id: str) -> Optional[str]:
+        row = self.db.one(
+            "SELECT role FROM workspace_members WHERE workspace_id = ? AND user_id = ?", (workspace_id, user_id)
+        )
+        return row["role"] if row else None
+
+    def set_member(self, workspace_id: str, user_id: str, role: str) -> None:
+        if self.member_role(workspace_id, user_id) is None:
+            self.db.execute(
+                "INSERT INTO workspace_members (workspace_id, user_id, role, created_at) VALUES (?, ?, ?, ?)",
+                (workspace_id, user_id, role, now()),
+            )
+        else:
+            self.db.execute(
+                "UPDATE workspace_members SET role = ? WHERE workspace_id = ? AND user_id = ?",
+                (role, workspace_id, user_id),
+            )
+
+    def remove_member(self, workspace_id: str, user_id: str) -> int:
+        return self.db.execute(
+            "DELETE FROM workspace_members WHERE workspace_id = ? AND user_id = ?", (workspace_id, user_id)
+        )
+
+    def owners(self, workspace_id: str) -> int:
+        return self.db.one(
+            "SELECT COUNT(*) AS n FROM workspace_members WHERE workspace_id = ? AND role = 'owner'", (workspace_id,)
+        )["n"]
+
+
+class SessionRepo:
+    """Sign-in sessions. The token is shown once; only its SHA-256 is stored."""
+
+    PUBLIC = "id, user_id, created_at, expires_at, last_used_at, revoked_at, client"
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def create(self, user_id: str, token: str, expires_at: str, client: Optional[str] = None) -> Dict[str, Any]:
+        row = {
+            "id": new_id("ses"),
+            "user_id": user_id,
+            "token_hash": ApiKeyRepo.digest(token),
+            "created_at": now(),
+            "expires_at": expires_at,
+            "client": (client or "")[:200] or None,
+        }
+        self.db.execute(
+            "INSERT INTO sessions (id, user_id, token_hash, created_at, expires_at, client)"
+            " VALUES (:id, :user_id, :token_hash, :created_at, :expires_at, :client)",
+            row,
+        )
+        return as_dict(self.db.one(f"SELECT {self.PUBLIC} FROM sessions WHERE id = ?", (row["id"],)))
+
+    def by_token(self, token: str) -> Optional[Dict[str, Any]]:
+        return as_dict(
+            self.db.one(f"SELECT {self.PUBLIC} FROM sessions WHERE token_hash = ?", (ApiKeyRepo.digest(token),))
+        )
+
+    def touch(self, session_id: str, stamp: str) -> None:
+        self.db.execute("UPDATE sessions SET last_used_at = ? WHERE id = ?", (stamp, session_id))
+
+    def revoke(self, session_id: str) -> int:
+        return self.db.execute(
+            "UPDATE sessions SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL", (now(), session_id)
+        )
+
+    def revoke_for_user(self, user_id: str) -> int:
+        return self.db.execute(
+            "UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL", (now(), user_id)
+        )
+
+    def purge(self, before: str) -> int:
+        """Delete sessions that expired or were revoked before `before`."""
+        return self.db.execute(
+            "DELETE FROM sessions WHERE expires_at < ? OR (revoked_at IS NOT NULL AND revoked_at < ?)", (before, before)
+        )
+
+
+class AuditRepo:
+    """Security events: who did what to which thing, and whether it was allowed. Never the content."""
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def log(
+        self,
+        action: str,
+        outcome: str = "ok",
+        actor_id: Optional[str] = None,
+        actor_kind: Optional[str] = None,
+        target_type: Optional[str] = None,
+        target_id: Optional[str] = None,
+        workspace_id: Optional[str] = None,
+        ip: Optional[str] = None,
+        request_id: Optional[str] = None,
+        details: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        row = {
+            "id": new_id("aud"),
+            "at": now(),
+            "actor_id": actor_id,
+            "actor_kind": actor_kind,
+            "action": action,
+            "outcome": outcome,
+            "target_type": target_type,
+            "target_id": target_id,
+            "workspace_id": workspace_id,
+            "ip": ip,
+            "request_id": request_id,
+            "details": json.dumps(details or {}, sort_keys=True, default=str),
+        }
+        self.db.execute(
+            "INSERT INTO audit_events (id, at, actor_id, actor_kind, action, outcome, target_type, target_id,"
+            " workspace_id, ip, request_id, details) VALUES (:id, :at, :actor_id, :actor_kind, :action, :outcome,"
+            " :target_type, :target_id, :workspace_id, :ip, :request_id, :details)",
+            row,
+        )
+        return {**row, "details": details or {}}
+
+    def list(
+        self,
+        action: Optional[str] = None,
+        actor_id: Optional[str] = None,
+        outcome: Optional[str] = None,
+        since: Optional[str] = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> Dict[str, Any]:
+        clauses, params = [], []
+        if action:
+            clauses.append("(action = ? OR action LIKE ?)")
+            params += [action, action + ".%"]
+        for column, value in (("actor_id", actor_id), ("outcome", outcome)):
+            if value:
+                clauses.append(f"{column} = ?")
+                params.append(value)
+        if since:
+            clauses.append("at >= ?")
+            params.append(since)
+        where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
+        total = self.db.one(f"SELECT COUNT(*) AS n FROM audit_events{where}", params)["n"]
+        rows = self.db.query(
+            f"SELECT * FROM audit_events{where} ORDER BY at DESC, rowid DESC LIMIT ? OFFSET ?", params + [limit, offset]
+        )
+        items = []
+        for r in rows:
+            item = dict(r)
+            item["details"] = json.loads(item["details"] or "{}")
+            items.append(item)
+        return {"total": total, "items": items}
+
+    def purge(self, before: str) -> int:
+        return self.db.execute("DELETE FROM audit_events WHERE at < ?", (before,))
+
+
 class Repos:
     """All repositories over one database."""
 
@@ -783,6 +1125,10 @@ class Repos:
         self.conversations = ConversationRepo(db)
         self.api_keys = ApiKeyRepo(db)
         self.feedback = FeedbackRepo(db)
+        self.users = UserRepo(db)
+        self.workspaces = WorkspaceRepo(db)
+        self.sessions = SessionRepo(db)
+        self.audit = AuditRepo(db)
 
     def delete_chunks(self, document_id: str) -> int:
         with self.db.transaction() as cur:

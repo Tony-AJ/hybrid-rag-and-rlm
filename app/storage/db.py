@@ -223,7 +223,102 @@ MIGRATIONS: List[str] = [
     CREATE INDEX feedback_queue ON feedback(kind, status, created_at);
     CREATE INDEX feedback_kb ON feedback(kb_id);
     """,
+    # 8: users, workspaces, sessions and the audit log (Stage 13 step 1).
+    # Every knowledge base now belongs to a workspace; names are unique per workspace,
+    # so one user's names reveal nothing to another. Existing knowledge bases move to
+    # the "Shared" workspace and each existing API key gets a user of its own, a member
+    # of "Shared", so a deployment keeps working as before until an admin moves things.
+    """
+    CREATE TABLE users (
+        id TEXT PRIMARY KEY,
+        email TEXT UNIQUE,
+        name TEXT NOT NULL,
+        role TEXT NOT NULL,
+        password_hash TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        last_login_at TEXT,
+        failed_logins INTEGER NOT NULL DEFAULT 0,
+        locked_until TEXT,
+        disabled_at TEXT
+    );
+    CREATE TABLE workspaces (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        personal_of TEXT REFERENCES users(id),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    );
+    CREATE TABLE workspace_members (
+        workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+        user_id TEXT NOT NULL REFERENCES users(id),
+        role TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        PRIMARY KEY (workspace_id, user_id)
+    );
+    CREATE INDEX workspace_members_user ON workspace_members(user_id);
+    CREATE TABLE sessions (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES users(id),
+        token_hash TEXT NOT NULL UNIQUE,
+        created_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL,
+        last_used_at TEXT,
+        revoked_at TEXT,
+        client TEXT
+    );
+    CREATE INDEX sessions_user ON sessions(user_id);
+    CREATE TABLE audit_events (
+        id TEXT PRIMARY KEY,
+        at TEXT NOT NULL,
+        actor_id TEXT,
+        actor_kind TEXT,
+        action TEXT NOT NULL,
+        outcome TEXT NOT NULL,
+        target_type TEXT,
+        target_id TEXT,
+        workspace_id TEXT,
+        ip TEXT,
+        request_id TEXT,
+        details TEXT NOT NULL DEFAULT '{}'
+    );
+    CREATE INDEX audit_at ON audit_events(at);
+    CREATE INDEX audit_actor ON audit_events(actor_id, at);
+    CREATE INDEX audit_action ON audit_events(action, at);
+    INSERT INTO workspaces (id, name, personal_of, created_at, updated_at)
+        VALUES ('ws_shared', 'Shared', NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+    CREATE TABLE knowledge_bases_v8 (
+        id TEXT PRIMARY KEY,
+        workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+        name TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
+        embedding_model TEXT NOT NULL,
+        embedding_dim INTEGER NOT NULL,
+        created_at TEXT NOT NULL,
+        settings TEXT NOT NULL DEFAULT '{}',
+        updated_at TEXT,
+        UNIQUE (workspace_id, name)
+    );
+    INSERT INTO knowledge_bases_v8 (id, workspace_id, name, description, embedding_model, embedding_dim,
+        created_at, settings, updated_at)
+        SELECT id, 'ws_shared', name, description, embedding_model, embedding_dim, created_at, settings, updated_at
+        FROM knowledge_bases;
+    DROP TABLE knowledge_bases;
+    ALTER TABLE knowledge_bases_v8 RENAME TO knowledge_bases;
+    CREATE INDEX knowledge_bases_workspace ON knowledge_bases(workspace_id);
+    ALTER TABLE api_keys ADD COLUMN user_id TEXT REFERENCES users(id);
+    INSERT INTO users (id, email, name, role, created_at, updated_at)
+        SELECT 'usr_' || substr(id, 5), NULL, name, role, created_at, created_at FROM api_keys;
+    UPDATE api_keys SET user_id = 'usr_' || substr(id, 5);
+    INSERT INTO workspace_members (workspace_id, user_id, role, created_at)
+        SELECT 'ws_shared', id, CASE WHEN role = 'admin' THEN 'owner' ELSE 'editor' END, created_at FROM users;
+    UPDATE conversations SET owner = 'usr_' || substr(owner, 5) WHERE owner LIKE 'key\\_%' ESCAPE '\\';
+    UPDATE feedback SET owner = 'usr_' || substr(owner, 5) WHERE owner LIKE 'key\\_%' ESCAPE '\\';
+    UPDATE feedback SET reviewed_by = 'usr_' || substr(reviewed_by, 5) WHERE reviewed_by LIKE 'key\\_%' ESCAPE '\\'
+    """,
 ]
+
+SHARED_WORKSPACE = "ws_shared"
 
 
 def sqlite_path(url: str) -> str:
@@ -254,15 +349,26 @@ class Database:
                 "CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY, applied_at TEXT)"
             )
             current = self._conn.execute("SELECT COALESCE(MAX(version), 0) FROM schema_version").fetchone()[0]
-            for version, script in enumerate(MIGRATIONS, start=1):
-                if version <= current:
-                    continue
-                with self.transaction() as cur:
-                    for statement in filter(None, (s.strip() for s in script.split(";"))):
-                        cur.execute(statement)
-                    cur.execute(
-                        "INSERT INTO schema_version VALUES (?, ?)", (version, datetime.now(timezone.utc).isoformat())
-                    )
+            if current >= len(MIGRATIONS):
+                return len(MIGRATIONS)
+            # A migration may rebuild a table (SQLite cannot drop a constraint in place). The documented
+            # procedure: foreign keys off outside the transaction, rebuild, check every reference, commit.
+            self._conn.execute("PRAGMA foreign_keys = OFF")
+            try:
+                for version, script in enumerate(MIGRATIONS, start=1):
+                    if version <= current:
+                        continue
+                    with self.transaction() as cur:
+                        for statement in filter(None, (s.strip() for s in script.split(";"))):
+                            cur.execute(statement)
+                        broken = cur.execute("PRAGMA foreign_key_check").fetchall()
+                        if broken:
+                            raise RuntimeError(f"migration {version} left broken references: {broken[:5]}")
+                        cur.execute(
+                            "INSERT INTO schema_version VALUES (?, ?)", (version, datetime.now(timezone.utc).isoformat())
+                        )
+            finally:
+                self._conn.execute("PRAGMA foreign_keys = ON")
             return len(MIGRATIONS)
 
     @contextmanager

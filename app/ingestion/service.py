@@ -25,6 +25,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from app.ingestion import chunking, extraction, parsers
 from app.ingestion.embedding import Embedder, KBVectorStore
 from app.ingestion.validation import UploadRejected, detect_media_type, safe_name
+from app.storage.db import SHARED_WORKSPACE
 from app.storage.repos import Repos
 
 log = logging.getLogger("app.ingestion")
@@ -71,18 +72,28 @@ class IngestionService:
         }
 
     # ------------------------------------------------------------ knowledge bases
-    def create_kb(self, name: str, description: str = "", settings: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    def create_kb(
+        self,
+        name: str,
+        description: str = "",
+        settings: Optional[Dict[str, Any]] = None,
+        workspace_id: str = SHARED_WORKSPACE,
+    ) -> Dict[str, Any]:
+        """A new knowledge base in a workspace; names are unique within the workspace."""
         name = name.strip()
         if not name:
             raise UploadRejected("a knowledge base needs a name")
-        if self.repos.kbs.by_name(name):
-            raise Conflict(f"a knowledge base named {name!r} already exists")
-        return self.repos.kbs.create(name, self.embedder.model, self.embedder.dim, description, settings)
+        if self.repos.workspaces.get(workspace_id) is None:
+            raise NotFound(f"no workspace {workspace_id}")
+        if self.repos.kbs.by_name(name, workspace_id):
+            raise Conflict(f"a knowledge base named {name!r} already exists in this workspace")
+        return self.repos.kbs.create(name, self.embedder.model, self.embedder.dim, description, settings, workspace_id)
 
-    def kb(self, kb_id: Optional[str]) -> Dict[str, Any]:
+    def kb(self, kb_id: Optional[str], workspace_id: str = SHARED_WORKSPACE) -> Dict[str, Any]:
+        """A knowledge base by id; None means the workspace's "default" one, created on first use."""
         if kb_id is None:
-            return self.repos.kbs.by_name(DEFAULT_KB) or self.repos.kbs.create(
-                DEFAULT_KB, self.embedder.model, self.embedder.dim, "created on first upload"
+            return self.repos.kbs.by_name(DEFAULT_KB, workspace_id) or self.repos.kbs.create(
+                DEFAULT_KB, self.embedder.model, self.embedder.dim, "created on first upload", None, workspace_id
             )
         kb = self.repos.kbs.get(kb_id)
         if kb is None:
@@ -103,9 +114,9 @@ class IngestionService:
             name = name.strip()
             if not name:
                 raise UploadRejected("a knowledge base needs a name")
-            other = self.repos.kbs.by_name(name)
+            other = self.repos.kbs.by_name(name, kb["workspace_id"])
             if other and other["id"] != kb_id:
-                raise Conflict(f"a knowledge base named {name!r} already exists")
+                raise Conflict(f"a knowledge base named {name!r} already exists in this workspace")
             fields["name"] = name
         if description is not None:
             fields["description"] = description
@@ -137,10 +148,12 @@ class IngestionService:
         return {"kb_id": kb["id"], "name": kb["name"], **totals, **rest}
 
     # ------------------------------------------------------------ upload
-    def upload(self, filename: str, data: bytes, kb_id: Optional[str] = None) -> Tuple[Dict, Dict, bool]:
+    def upload(
+        self, filename: str, data: bytes, kb_id: Optional[str] = None, workspace_id: str = SHARED_WORKSPACE
+    ) -> Tuple[Dict, Dict, bool]:
         name = safe_name(filename)
         media_type = detect_media_type(name, data, self.max_upload_bytes)
-        kb = self.kb(kb_id)
+        kb = self.kb(kb_id, workspace_id)
         if kb["embedding_model"] != self.embedder.model:
             raise Conflict(
                 f"knowledge base {kb['name']} uses {kb['embedding_model']}; this server embeds with "
