@@ -133,8 +133,8 @@ class IngestionService:
         if folder.is_dir():
             shutil.rmtree(folder, ignore_errors=True)
         rest = self.repos.kbs.delete(kb["id"])
-        totals["entities_removed"] += rest["entities_removed"]
-        return {"kb_id": kb["id"], "name": kb["name"], **totals, "traces_removed": rest["traces_removed"]}
+        totals["entities_removed"] += rest.pop("entities_removed")
+        return {"kb_id": kb["id"], "name": kb["name"], **totals, **rest}
 
     # ------------------------------------------------------------ upload
     def upload(self, filename: str, data: bytes, kb_id: Optional[str] = None) -> Tuple[Dict, Dict, bool]:

@@ -32,9 +32,9 @@ logger = logging.getLogger("app.answers")
 router = APIRouter(prefix="/answers", tags=["answers"])
 
 
-class AnswerIn(BaseModel):
-    question: str = Field(min_length=1, max_length=answers.MAX_QUESTION_CHARS)
-    kb_id: Optional[str] = Field(default=None, description="knowledge base id; omitted means the default KB")
+class AnswerOptions(BaseModel):
+    """Per-request answer options; omitted values come from the KB's settings, then the server's."""
+
     document_ids: Optional[List[str]] = Field(default=None, max_length=500, description="answer from these only")
     verified_only: Optional[bool] = Field(default=None, description="default: KB setting, else false")
     min_confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="default: KB setting, else 0.5")
@@ -43,6 +43,11 @@ class AnswerIn(BaseModel):
     max_retrievals: Optional[int] = Field(default=None, ge=1, le=10, description="default RLM_MAX_RETRIEVALS")
     verify: Optional[bool] = Field(default=None, description="default VERIFIER_ENABLED")
     relation_verify: Optional[bool] = Field(default=None, description="default RELATION_VERIFY")
+
+
+class AnswerIn(AnswerOptions):
+    question: str = Field(min_length=1, max_length=answers.MAX_QUESTION_CHARS)
+    kb_id: Optional[str] = Field(default=None, description="knowledge base id; omitted means the default KB")
 
 
 def provider_error(exc: providers.LLMError) -> HTTPException:
@@ -77,16 +82,21 @@ def store_trace(svc: IngestionService, row: Dict[str, Any]) -> bool:
         return False
 
 
-def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
-    """Validate, answer, store the trace, map model failures to HTTP statuses."""
-    if body.kb_id is None:
+def resolve_kb(svc: IngestionService, kb_id: Optional[str]) -> Dict[str, Any]:
+    if kb_id is None:
         kb = svc.repos.kbs.by_name("default")
         if kb is None:
             raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
-    else:
-        kb = svc.repos.kbs.get(body.kb_id)
-        if kb is None:
-            raise HTTPException(status_code=404, detail=f"no knowledge base {body.kb_id}")
+        return kb
+    kb = svc.repos.kbs.get(kb_id)
+    if kb is None:
+        raise HTTPException(status_code=404, detail=f"no knowledge base {kb_id}")
+    return kb
+
+
+def prepare(body: AnswerIn, svc: IngestionService, question: Optional[str] = None) -> answers.AnswerRequest:
+    """The answer request: the body's values, then the knowledge base's settings, then the server settings."""
+    kb = resolve_kb(svc, body.kb_id)
     asked = {
         "verified_only": body.verified_only,
         "min_confidence": body.min_confidence,
@@ -96,15 +106,29 @@ def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
         "verify": body.verify,
         "relation_verify": body.relation_verify,
     }
-    # Precedence: the request, then the knowledge base's settings, then the server settings.
     overrides = {**(kb.get("settings") or {}), **{k: v for k, v in asked.items() if v is not None}}
     try:
-        request = answers.request_from_settings(
-            get_settings(), question=body.question, kb_id=kb["id"], document_ids=body.document_ids, **overrides
+        return answers.request_from_settings(
+            get_settings(),
+            question=question if question is not None else body.question,
+            kb_id=kb["id"],
+            document_ids=body.document_ids,
+            **overrides,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    trace = answers.Trace(answers.new_id())
+
+
+def execute(
+    svc: IngestionService,
+    provider: Any,
+    request: answers.AnswerRequest,
+    trace: Optional[answers.Trace] = None,
+    request_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Answer, store the trace, map model failures to HTTP statuses."""
+    trace = trace or answers.Trace(answers.new_id())
+    request_id = request_id if request_id is not None else request_id_var.get()
     try:
         result = answers.answer(svc, provider, request, trace)
     except LookupError as exc:
@@ -114,12 +138,14 @@ def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
     except providers.LLMError as exc:
         logger.warning("answer failed: %s", exc.kind, extra={"answer_id": trace.answer_id, "provider": exc.provider})
         trace.log("failed", error=exc.kind, provider=exc.provider, message=str(exc)[:300])
-        store_trace(svc, answers.trace_row(trace, request, error=exc.kind, request_id=request_id_var.get()))
+        store_trace(svc, answers.trace_row(trace, request, error=exc.kind, request_id=request_id))
         raise provider_error(exc) from exc
-    result["trace_stored"] = store_trace(
-        svc, answers.trace_row(trace, request, result, request_id=request_id_var.get())
-    )
+    result["trace_stored"] = store_trace(svc, answers.trace_row(trace, request, result, request_id=request_id))
     return result
+
+
+def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
+    return execute(svc, provider, prepare(body, svc))
 
 
 @router.post("")

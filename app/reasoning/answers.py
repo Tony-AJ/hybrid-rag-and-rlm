@@ -82,10 +82,16 @@ class Trace:
     events: List[Dict[str, Any]] = field(default_factory=list)
     started: float = field(default_factory=time.perf_counter)
     run: Optional[rloop.LoopResult] = None  # the loop record (prompts, steps), for the trace store
+    listener: Optional[Callable[[Dict[str, Any]], None]] = None  # progress streaming (SSE)
 
     def log(self, event: str, **fields: Any) -> None:
         entry = {"event": event, "t_ms": round((time.perf_counter() - self.started) * 1000, 3), **fields}
         self.events.append(entry)
+        if self.listener is not None:
+            try:
+                self.listener(entry)
+            except Exception:  # noqa: BLE001 - a lost progress event never fails the answer
+                logger.debug("trace listener failed", exc_info=True)
         logger.info("answer %s", event, extra={"answer_id": self.answer_id, **_flat(fields)})
 
 

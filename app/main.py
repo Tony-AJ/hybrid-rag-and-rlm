@@ -21,7 +21,21 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import observability
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
-from app.routers import answers, documents, edges, graph, health, llm, nodes, pdf, retrieval, search, stats, traces
+from app.routers import (
+    answers,
+    conversations,
+    documents,
+    edges,
+    graph,
+    health,
+    llm,
+    nodes,
+    pdf,
+    retrieval,
+    search,
+    stats,
+    traces,
+)
 
 settings = get_settings()
 observability.configure_logging(settings.log_level, settings.log_format)
@@ -85,7 +99,14 @@ app.include_router(stats.router)
 # Product API, versioned under /v1 (Stage 11). The unversioned paths stay as
 # deprecated aliases for existing clients: hidden from the OpenAPI schema and
 # answered with `Deprecation: true` and a Link to the /v1 path.
-PRODUCT_ROUTERS = (documents.router, retrieval.router, answers.router, traces.router, llm.router)
+PRODUCT_ROUTERS = (
+    documents.router,
+    retrieval.router,
+    answers.router,
+    conversations.router,
+    traces.router,
+    llm.router,
+)
 for product_router in PRODUCT_ROUTERS:
     app.include_router(product_router, prefix=API_PREFIX)
 for product_router in PRODUCT_ROUTERS:

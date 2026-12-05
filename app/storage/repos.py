@@ -98,8 +98,15 @@ class KnowledgeBaseRepo:
         with self.db.transaction() as cur:
             entities = cur.execute("DELETE FROM entities WHERE kb_id = ?", (kb_id,)).rowcount
             traces = cur.execute("DELETE FROM traces WHERE kb_id = ?", (kb_id,)).rowcount
+            messages = cur.execute("DELETE FROM messages WHERE kb_id = ?", (kb_id,)).rowcount
+            conversations = cur.execute("DELETE FROM conversations WHERE kb_id = ?", (kb_id,)).rowcount
             cur.execute("DELETE FROM knowledge_bases WHERE id = ?", (kb_id,))
-        return {"entities_removed": entities, "traces_removed": traces}
+        return {
+            "entities_removed": entities,
+            "traces_removed": traces,
+            "conversations_removed": conversations,
+            "messages_removed": messages,
+        }
 
     def stats(self, kb_id: str) -> Dict[str, int]:
         row = self.db.one(
@@ -434,6 +441,119 @@ class TraceRepo:
         return {"total": total, "items": [dict(r) for r in rows]}
 
 
+class ConversationRepo:
+    """Conversations and their messages (Stage 11). A message is one question with its checked answer."""
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def create(self, kb_id: str, title: str, owner: Optional[str] = None) -> Dict[str, Any]:
+        stamp = now()
+        row = {
+            "id": new_id("conv"),
+            "kb_id": kb_id,
+            "title": title,
+            "owner": owner,
+            "message_count": 0,
+            "created_at": stamp,
+            "updated_at": stamp,
+        }
+        self.db.execute(
+            "INSERT INTO conversations VALUES (:id, :kb_id, :title, :owner, :message_count, :created_at, :updated_at)",
+            row,
+        )
+        return row
+
+    def get(self, conversation_id: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one("SELECT * FROM conversations WHERE id = ?", (conversation_id,)))
+
+    def list(
+        self, kb_id: Optional[str] = None, owner: Optional[str] = None, limit: int = 50, offset: int = 0
+    ) -> Dict[str, Any]:
+        where, params = [], []
+        if kb_id is not None:
+            where.append("kb_id = ?")
+            params.append(kb_id)
+        if owner is not None:
+            where.append("owner = ?")
+            params.append(owner)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
+        total = self.db.one(f"SELECT COUNT(*) AS n FROM conversations{clause}", tuple(params))["n"]
+        rows = self.db.query(
+            f"SELECT * FROM conversations{clause} ORDER BY updated_at DESC, id LIMIT ? OFFSET ?",
+            (*params, limit, offset),
+        )
+        return {"total": total, "items": [dict(r) for r in rows]}
+
+    def rename(self, conversation_id: str, title: str) -> Optional[Dict[str, Any]]:
+        self.db.execute(
+            "UPDATE conversations SET title = ?, updated_at = ? WHERE id = ?", (title, now(), conversation_id)
+        )
+        return self.get(conversation_id)
+
+    def delete(self, conversation_id: str) -> int:
+        with self.db.transaction() as cur:
+            removed = cur.execute("DELETE FROM messages WHERE conversation_id = ?", (conversation_id,)).rowcount
+            cur.execute("DELETE FROM conversations WHERE id = ?", (conversation_id,))
+        return removed
+
+    def add_message(self, message: Dict[str, Any]) -> Dict[str, Any]:
+        row = {
+            "id": new_id("msg"),
+            "created_at": now(),
+            "context_from": None,
+            "reason": None,
+            "provider": None,
+            "model": None,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": None,
+            "trace_id": None,
+            **message,
+        }
+        row["response"] = json.dumps(row.get("response") or {}, ensure_ascii=False, default=str)
+        with self.db.transaction() as cur:
+            cur.execute(
+                "INSERT INTO messages (id, conversation_id, kb_id, question, effective_question, context_from,"
+                " answer, status, reason, response, provider, model, input_tokens, output_tokens, latency_ms,"
+                " trace_id, created_at) VALUES (:id, :conversation_id, :kb_id, :question, :effective_question,"
+                " :context_from, :answer, :status, :reason, :response, :provider, :model, :input_tokens,"
+                " :output_tokens, :latency_ms, :trace_id, :created_at)",
+                row,
+            )
+            cur.execute(
+                "UPDATE conversations SET message_count = message_count + 1, updated_at = ? WHERE id = ?",
+                (row["created_at"], row["conversation_id"]),
+            )
+        return self.message(row["id"])
+
+    @staticmethod
+    def _message(row: Any) -> Optional[Dict[str, Any]]:
+        msg = as_dict(row)
+        if msg is not None:
+            msg["response"] = json.loads(msg["response"])
+        return msg
+
+    def message(self, message_id: str) -> Optional[Dict[str, Any]]:
+        return self._message(self.db.one("SELECT * FROM messages WHERE id = ?", (message_id,)))
+
+    def messages(self, conversation_id: str, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
+        total = self.db.one("SELECT COUNT(*) AS n FROM messages WHERE conversation_id = ?", (conversation_id,))["n"]
+        rows = self.db.query(
+            "SELECT * FROM messages WHERE conversation_id = ? ORDER BY created_at, id LIMIT ? OFFSET ?",
+            (conversation_id, limit, offset),
+        )
+        return {"total": total, "items": [self._message(r) for r in rows]}
+
+    def recent_questions(self, conversation_id: str, limit: int = 5) -> List[Dict[str, Any]]:
+        """The latest user questions, newest first (follow-up context reads questions, never answers)."""
+        rows = self.db.query(
+            "SELECT id, question FROM messages WHERE conversation_id = ? ORDER BY created_at DESC, id DESC LIMIT ?",
+            (conversation_id, limit),
+        )
+        return [dict(r) for r in rows]
+
+
 class Repos:
     """All repositories over one database."""
 
@@ -445,6 +565,7 @@ class Repos:
         self.chunks = ChunkRepo(db)
         self.graph = GraphRepo(db)
         self.traces = TraceRepo(db)
+        self.conversations = ConversationRepo(db)
 
     def delete_chunks(self, document_id: str) -> int:
         with self.db.transaction() as cur:

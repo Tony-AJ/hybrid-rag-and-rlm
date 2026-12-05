@@ -152,6 +152,41 @@ MIGRATIONS: List[str] = [
     UPDATE knowledge_bases SET updated_at = created_at;
     CREATE INDEX entities_kb ON entities(kb_id);
     """,
+    # 5: conversations and their messages (Stage 11 step 2)
+    """
+    CREATE TABLE conversations (
+        id TEXT PRIMARY KEY,
+        kb_id TEXT NOT NULL REFERENCES knowledge_bases(id),
+        title TEXT NOT NULL,
+        owner TEXT,
+        message_count INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    );
+    CREATE INDEX conversations_kb ON conversations(kb_id, updated_at);
+    CREATE INDEX conversations_owner ON conversations(owner, updated_at);
+    CREATE TABLE messages (
+        id TEXT PRIMARY KEY,
+        conversation_id TEXT NOT NULL REFERENCES conversations(id),
+        kb_id TEXT NOT NULL,
+        question TEXT NOT NULL,
+        effective_question TEXT NOT NULL,
+        context_from TEXT,
+        answer TEXT NOT NULL,
+        status TEXT NOT NULL,
+        reason TEXT,
+        response TEXT NOT NULL,
+        provider TEXT,
+        model TEXT,
+        input_tokens INTEGER NOT NULL DEFAULT 0,
+        output_tokens INTEGER NOT NULL DEFAULT 0,
+        latency_ms REAL,
+        trace_id TEXT,
+        created_at TEXT NOT NULL
+    );
+    CREATE INDEX messages_conversation ON messages(conversation_id, created_at);
+    CREATE INDEX messages_kb ON messages(kb_id, created_at);
+    """,
 ]
 
 
