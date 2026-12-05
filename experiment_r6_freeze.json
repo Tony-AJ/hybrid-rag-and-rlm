@@ -1,0 +1,72 @@
+{
+  "experiment": "integrated-r6",
+  "frozen_at": "2026-12-05T00:30:57+00:00",
+  "git_revision": "2303ad78eea2c440e6256e5b21be5a2c7b2a1994",
+  "inputs": {
+    "runner_version": "r6-run-1.0",
+    "gate_version": "gate-1.0",
+    "verifier_version": "relver-1.0",
+    "loop_version": "1.7",
+    "prompt_template_sha256": {
+      "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f",
+      "decide": "29895476724ff170825b301373d012c37b9f3fbba02ec314b553c18d21ac9a19",
+      "step": "0d0a274513de3988bf6b7f4eb62715640b020ddf87aa1299be19344cc6f04468",
+      "ground": "23b0ea16b2f7e141c3c37b0bf433380ca1721389b90092f8a27556e7f709fbae"
+    },
+    "preregistration_sha256": "db67978c499dba6fa4e02740c564bd7406e7adb2cf76ceeef9d335aa958030ff",
+    "runner_sha256": "29de6ce760d76cffb0bf6448214fec88a8042a610b7d77e984d9928c0cfa1fa2",
+    "loop_sha256": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+    "loop_evidence_gate_sha256": "9440779ec579650be5314b33bae4ca812bcef84aee2906b6e206b1dcdf548d3f",
+    "relation_verifier_sha256": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
+    "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+    "scorer_r2_sha256": "6a49c44d1fbebca1d1e9706c9ad2d5ee0afe51dcfaf89635ba689c56d5ac73e0",
+    "scorer_r3_sha256": "025d1e64bc84ea78b2c0abbeccc4f6381d349954ecb0efe8c3567df9fbac0f61",
+    "scorer_r4_sha256": "0a44fb9a688f26a15a4c8986320b7d77f03a1d5323eff73fc4437b5b513f3d3e",
+    "meridian_schema_sha256": "97176c8a7d268bac9a96f520721ac42462a773a893b107d6647a474303bea435",
+    "northvale_schema_sha256": "2a190ee4f9fd1496cc65bddf1adee7eeb5634a4e8d766bebdb6ea918f3e4b34c",
+    "sources": {
+      "phase2": "c70e8a416b1259387c8cf47bf47a415aefa4812ca2e4bd93ad1a0687f7a31407",
+      "R1": "941f0d4a710a3af4e88b2020b578221edeee7b6a155ee90488bc848aaa417d14",
+      "R2": "97d3e3af4b808e46030330f6d2fa985917c623d327de58fd6d411c89b56781c3",
+      "R3": "fffb0dda2ec1b1939ecd31ac8811a358fd3ec2db4944be4de7b63354aa081ef1",
+      "R4": "2b515ffe338f2787ed389164c4104a504a679a96b6f38b73320d773edd567904"
+    }
+  },
+  "validation": [
+    {
+      "check": "V1 source result files as frozen",
+      "status": "passed",
+      "detail": {}
+    },
+    {
+      "check": "V2 re-scoring recorded C and D answers reproduces their outcomes",
+      "status": "passed",
+      "detail": {
+        "rows": {
+          "phase2": 60,
+          "R1": 24,
+          "R2": 32,
+          "R3": 32,
+          "R4": 44
+        },
+        "mismatch": []
+      }
+    },
+    {
+      "check": "V3 Phase 2 evidence ids all fetchable for the prompt rebuild",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V4 Part B: 5 supersession items, 5 lines with >= 2 incidents and >= 2 components",
+      "status": "passed",
+      "detail": {
+        "types": {
+          "outdated": 5,
+          "ambiguous": 5
+        },
+        "bad": []
+      }
+    }
+  ]
+}
