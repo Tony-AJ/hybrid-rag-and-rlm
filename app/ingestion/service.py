@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import shutil
 import time
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, List, Optional, Tuple
@@ -70,13 +71,13 @@ class IngestionService:
         }
 
     # ------------------------------------------------------------ knowledge bases
-    def create_kb(self, name: str, description: str = "") -> Dict[str, Any]:
+    def create_kb(self, name: str, description: str = "", settings: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         name = name.strip()
         if not name:
             raise UploadRejected("a knowledge base needs a name")
         if self.repos.kbs.by_name(name):
             raise Conflict(f"a knowledge base named {name!r} already exists")
-        return self.repos.kbs.create(name, self.embedder.model, self.embedder.dim, description)
+        return self.repos.kbs.create(name, self.embedder.model, self.embedder.dim, description, settings)
 
     def kb(self, kb_id: Optional[str]) -> Dict[str, Any]:
         if kb_id is None:
@@ -87,6 +88,53 @@ class IngestionService:
         if kb is None:
             raise NotFound(f"no knowledge base {kb_id}")
         return kb
+
+    def update_kb(
+        self,
+        kb_id: str,
+        name: Optional[str] = None,
+        description: Optional[str] = None,
+        settings: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Rename, describe, or replace the answer defaults (`settings`) of a knowledge base."""
+        kb = self.kb(kb_id)
+        fields: Dict[str, Any] = {}
+        if name is not None:
+            name = name.strip()
+            if not name:
+                raise UploadRejected("a knowledge base needs a name")
+            other = self.repos.kbs.by_name(name)
+            if other and other["id"] != kb_id:
+                raise Conflict(f"a knowledge base named {name!r} already exists")
+            fields["name"] = name
+        if description is not None:
+            fields["description"] = description
+        if settings is not None:
+            fields["settings"] = settings
+        return self.repos.kbs.update(kb["id"], **fields) if fields else kb
+
+    def delete_kb(self, kb_id: str) -> Dict[str, Any]:
+        """Delete a knowledge base with its documents, files, vectors, graph and traces."""
+        kb = self.kb(kb_id)
+        docs = self.repos.documents.list(kb["id"])
+        busy = [d["id"] for d in docs if d["status"] == "processing"]
+        if busy:
+            raise Conflict(f"documents are being processed: {busy}; delete when their jobs have finished")
+        totals = dict.fromkeys(
+            ("documents_removed", "chunks_removed", "vectors_removed", "relations_removed", "entities_removed"), 0
+        )
+        for doc in docs:
+            removed = self.delete(doc["id"])
+            totals["documents_removed"] += 1
+            for key in totals:
+                totals[key] += removed.get(key, 0)
+        totals["vectors_removed"] += self.vectors.drop(kb["id"])
+        folder = self.upload_dir / kb["id"]
+        if folder.is_dir():
+            shutil.rmtree(folder, ignore_errors=True)
+        rest = self.repos.kbs.delete(kb["id"])
+        totals["entities_removed"] += rest["entities_removed"]
+        return {"kb_id": kb["id"], "name": kb["name"], **totals, "traces_removed": rest["traces_removed"]}
 
     # ------------------------------------------------------------ upload
     def upload(self, filename: str, data: bytes, kb_id: Optional[str] = None) -> Tuple[Dict, Dict, bool]:

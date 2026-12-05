@@ -237,7 +237,7 @@ The research system above is frozen. The product path (`app/ingestion`, `app/ret
 | Stage | What it does | Docs |
 |---|---|---|
 | 7 Foundation | settings and validation (`app/config.py`, `.env.example`), structured JSON logs with request ids, consistent error bodies, health and readiness, CI | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| 8 Ingestion | knowledge bases; PDF, DOCX, Markdown, HTML and text upload; validation, background jobs with retry; chunking with page and section; embeddings per KB (Chroma); entities and typed relations with evidence sentences and verification (SQLite) | [docs/INGESTION.md](docs/INGESTION.md) |
+| 8 Ingestion | knowledge bases; PDF, DOCX, Markdown and text upload; validation, background jobs with retry; chunking with page and section; embeddings per KB (Chroma); entities and typed relations with evidence sentences and verification (SQLite) | [docs/INGESTION.md](docs/INGESTION.md) |
 | 9 Retrieval | vector, graph and hybrid retrieval per KB with the frozen `no_hop0_graph` fusion, exact-ID matches, filters, score breakdown, paths and sources; Meridian 60/60 and Northvale 44/44 return the frozen evidence | [docs/RETRIEVAL.md](docs/RETRIEVAL.md) |
 | 10 Reasoning | bounded SEARCH/ANSWER loop over a KB, with Groq, Ollama or mock providers and a fallback; answer checks (evidence gate, relation verification, ambiguity, conflicts); cited facts kept apart from uncertain sentences; per-answer traces | [docs/REASONING.md](docs/REASONING.md) |
 

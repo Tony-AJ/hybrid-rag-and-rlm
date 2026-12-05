@@ -34,30 +34,72 @@ class KnowledgeBaseRepo:
     def __init__(self, db: Database):
         self.db = db
 
-    def create(self, name: str, embedding_model: str, embedding_dim: int, description: str = "") -> Dict[str, Any]:
+    @staticmethod
+    def _row(row: Any) -> Optional[Dict[str, Any]]:
+        kb = as_dict(row)
+        if kb is not None:
+            kb["settings"] = json.loads(kb.get("settings") or "{}")
+        return kb
+
+    def create(
+        self,
+        name: str,
+        embedding_model: str,
+        embedding_dim: int,
+        description: str = "",
+        settings: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        stamp = now()
         kb = {
             "id": new_id("kb"),
             "name": name,
             "description": description,
             "embedding_model": embedding_model,
             "embedding_dim": embedding_dim,
-            "created_at": now(),
+            "created_at": stamp,
+            "settings": json.dumps(settings or {}, sort_keys=True),
+            "updated_at": stamp,
         }
         self.db.execute(
-            "INSERT INTO knowledge_bases VALUES (:id, :name, :description, :embedding_model, "
-            ":embedding_dim, :created_at)",
+            "INSERT INTO knowledge_bases (id, name, description, embedding_model, embedding_dim, created_at,"
+            " settings, updated_at) VALUES (:id, :name, :description, :embedding_model, :embedding_dim,"
+            " :created_at, :settings, :updated_at)",
             kb,
         )
-        return kb
+        return self.get(kb["id"])
 
     def get(self, kb_id: str) -> Optional[Dict[str, Any]]:
-        return as_dict(self.db.one("SELECT * FROM knowledge_bases WHERE id = ?", (kb_id,)))
+        return self._row(self.db.one("SELECT * FROM knowledge_bases WHERE id = ?", (kb_id,)))
 
     def by_name(self, name: str) -> Optional[Dict[str, Any]]:
-        return as_dict(self.db.one("SELECT * FROM knowledge_bases WHERE name = ?", (name,)))
+        return self._row(self.db.one("SELECT * FROM knowledge_bases WHERE name = ?", (name,)))
 
-    def list(self) -> List[Dict[str, Any]]:
-        return [dict(r) for r in self.db.query("SELECT * FROM knowledge_bases ORDER BY created_at")]
+    def list(self, limit: Optional[int] = None, offset: int = 0) -> List[Dict[str, Any]]:
+        sql = "SELECT * FROM knowledge_bases ORDER BY created_at, id"
+        params: tuple = ()
+        if limit is not None:
+            sql += " LIMIT ? OFFSET ?"
+            params = (limit, offset)
+        return [self._row(r) for r in self.db.query(sql, params)]
+
+    def count(self) -> int:
+        return self.db.one("SELECT COUNT(*) AS n FROM knowledge_bases")["n"]
+
+    def update(self, kb_id: str, **fields: Any) -> Dict[str, Any]:
+        if "settings" in fields:
+            fields["settings"] = json.dumps(fields["settings"] or {}, sort_keys=True)
+        fields["updated_at"] = now()
+        sets = ", ".join(f"{k} = :{k}" for k in fields)
+        self.db.execute(f"UPDATE knowledge_bases SET {sets} WHERE id = :id", {**fields, "id": kb_id})
+        return self.get(kb_id)
+
+    def delete(self, kb_id: str) -> Dict[str, int]:
+        """Rows left after the documents were deleted: entities, traces, the KB itself."""
+        with self.db.transaction() as cur:
+            entities = cur.execute("DELETE FROM entities WHERE kb_id = ?", (kb_id,)).rowcount
+            traces = cur.execute("DELETE FROM traces WHERE kb_id = ?", (kb_id,)).rowcount
+            cur.execute("DELETE FROM knowledge_bases WHERE id = ?", (kb_id,))
+        return {"entities_removed": entities, "traces_removed": traces}
 
     def stats(self, kb_id: str) -> Dict[str, int]:
         row = self.db.one(
@@ -108,6 +150,23 @@ class DocumentRepo:
         else:
             rows = self.db.query("SELECT * FROM documents ORDER BY created_at")
         return [dict(r) for r in rows]
+
+    def page(
+        self, kb_id: Optional[str] = None, status: Optional[str] = None, limit: int = 50, offset: int = 0
+    ) -> Dict[str, Any]:
+        where, params = [], []
+        if kb_id:
+            where.append("kb_id = ?")
+            params.append(kb_id)
+        if status:
+            where.append("status = ?")
+            params.append(status)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
+        total = self.db.one(f"SELECT COUNT(*) AS n FROM documents{clause}", tuple(params))["n"]
+        rows = self.db.query(
+            f"SELECT * FROM documents{clause} ORDER BY created_at, id LIMIT ? OFFSET ?", (*params, limit, offset)
+        )
+        return {"total": total, "items": [dict(r) for r in rows]}
 
     def update(self, doc_id: str, **fields: Any) -> None:
         fields["updated_at"] = now()

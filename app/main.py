@@ -53,7 +53,17 @@ async def lifespan(app: FastAPI):
     stop_worker()
 
 
-app = FastAPI(title="Hybrid Retrieval System", lifespan=lifespan)
+API_PREFIX = "/v1"
+
+app = FastAPI(
+    title="Hybrid RAG + RLM",
+    version="1.0.0",
+    description=(
+        "Knowledge bases from your documents; hybrid retrieval; bounded reasoning with checked, cited answers. "
+        "Product endpoints are under /v1. See docs/API.md."
+    ),
+    lifespan=lifespan,
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -72,11 +82,28 @@ app.include_router(search.router)
 app.include_router(pdf.router)
 app.include_router(graph.router)
 app.include_router(stats.router)
-app.include_router(documents.router)
-app.include_router(retrieval.router)
-app.include_router(llm.router)
-app.include_router(answers.router)
-app.include_router(traces.router)
+# Product API, versioned under /v1 (Stage 11). The unversioned paths stay as
+# deprecated aliases for existing clients: hidden from the OpenAPI schema and
+# answered with `Deprecation: true` and a Link to the /v1 path.
+PRODUCT_ROUTERS = (documents.router, retrieval.router, answers.router, traces.router, llm.router)
+for product_router in PRODUCT_ROUTERS:
+    app.include_router(product_router, prefix=API_PREFIX)
+for product_router in PRODUCT_ROUTERS:
+    app.include_router(product_router, include_in_schema=False)
+LEGACY_PREFIXES = tuple(
+    sorted({"/" + route.path.strip("/").split("/")[0] for r in PRODUCT_ROUTERS for route in r.routes})
+)
+
+
+@app.middleware("http")
+async def legacy_paths(request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if not path.startswith(API_PREFIX + "/") and path.startswith(LEGACY_PREFIXES):
+        response.headers["Deprecation"] = "true"
+        response.headers["Link"] = f'<{API_PREFIX}{path}>; rel="successor-version"'
+    return response
+
 
 if settings.enable_research_routes:
     # Benchmark-corpus RLM and experiment viewer. Imports the research code

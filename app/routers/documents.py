@@ -1,4 +1,7 @@
-"""Knowledge bases, documents and ingestion jobs (Stage 8).
+"""Knowledge bases, documents and ingestion jobs (Stages 8 and 11).
+
+Knowledge bases: create, list (paged), get, update (name, description, answer
+settings), delete (documents, files, vectors, graph and traces with it).
 
 Uploads return 202 with a job; the in-process worker processes it (ADR-0004) and
 `GET /jobs/{id}` or `GET /documents/{id}` report progress. A re-upload of the same
@@ -8,11 +11,11 @@ content into the same knowledge base returns the existing document (200,
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.dependencies import get_ingestion
 from app.ingestion.service import Conflict, IngestionService, NotFound
@@ -21,9 +24,32 @@ from app.ingestion.validation import UploadRejected
 router = APIRouter(tags=["ingestion"])
 
 
+class KBSettings(BaseModel):
+    """Answer defaults for one knowledge base; a request's own values win. Omitted: server settings."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    top_k: Optional[int] = Field(default=None, ge=1, le=20)
+    min_confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0)
+    verified_only: Optional[bool] = None
+    max_steps: Optional[int] = Field(default=None, ge=1, le=10)
+    max_retrievals: Optional[int] = Field(default=None, ge=1, le=10)
+    verify: Optional[bool] = None
+    relation_verify: Optional[bool] = None
+
+
 class KnowledgeBaseIn(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     description: str = Field(default="", max_length=1000)
+    settings: KBSettings = Field(default_factory=KBSettings)
+
+
+class KnowledgeBasePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    description: Optional[str] = Field(default=None, max_length=1000)
+    settings: Optional[KBSettings] = Field(default=None, description="replaces the stored settings")
 
 
 def _errors(fn):
@@ -40,21 +66,64 @@ def _errors(fn):
 # ------------------------------------------------------------------ knowledge bases
 
 
+def _settings(settings: Optional[KBSettings]) -> Optional[Dict[str, Any]]:
+    return None if settings is None else settings.model_dump(exclude_none=True)
+
+
 @router.post("/knowledge-bases", status_code=201)
 def create_kb(body: KnowledgeBaseIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _errors(lambda: svc.create_kb(body.name, body.description))
+    return _errors(lambda: svc.create_kb(body.name, body.description, _settings(body.settings)))
 
 
 @router.get("/knowledge-bases")
-def list_kbs(svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    kbs = [{**kb, "stats": svc.repos.kbs.stats(kb["id"])} for kb in svc.repos.kbs.list()]
-    return {"count": len(kbs), "knowledge_bases": kbs}
+def list_kbs(
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    svc: IngestionService = Depends(get_ingestion),
+) -> Dict[str, Any]:
+    kbs = [{**kb, "stats": svc.repos.kbs.stats(kb["id"])} for kb in svc.repos.kbs.list(limit, offset)]
+    return {"count": len(kbs), "total": svc.repos.kbs.count(), "limit": limit, "offset": offset, "knowledge_bases": kbs}
 
 
 @router.get("/knowledge-bases/{kb_id}")
 def get_kb(kb_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     kb = _errors(lambda: svc.kb(kb_id))
     return {**kb, "stats": {**svc.repos.kbs.stats(kb_id), "vectors": svc.vectors.count(kb_id)}}
+
+
+@router.patch("/knowledge-bases/{kb_id}")
+def update_kb(kb_id: str, body: KnowledgeBasePatch, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    return _errors(lambda: svc.update_kb(kb_id, body.name, body.description, _settings(body.settings)))
+
+
+@router.delete("/knowledge-bases/{kb_id}")
+def delete_kb(kb_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    return _errors(lambda: svc.delete_kb(kb_id))
+
+
+@router.get("/knowledge-bases/{kb_id}/documents")
+def kb_documents(
+    kb_id: str,
+    status: Optional[Literal["pending", "processing", "completed", "failed"]] = None,
+    limit: int = Query(50, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    svc: IngestionService = Depends(get_ingestion),
+) -> Dict[str, Any]:
+    _errors(lambda: svc.kb(kb_id))
+    return _documents(svc, kb_id, status, limit, offset)
+
+
+def _documents(svc: IngestionService, kb_id, status, limit: int, offset: int) -> Dict[str, Any]:
+    page = svc.repos.documents.page(kb_id, status, limit, offset)
+    for doc in page["items"]:
+        doc["stale"] = svc.stale(doc) if doc["status"] == "completed" else []
+    return {
+        "count": len(page["items"]),
+        "total": page["total"],
+        "limit": limit,
+        "offset": offset,
+        "documents": page["items"],
+    }
 
 
 @router.get("/knowledge-bases/{kb_id}/graph")
@@ -100,11 +169,14 @@ async def upload(
 
 
 @router.get("/documents")
-def list_documents(kb_id: Optional[str] = None, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    docs = svc.repos.documents.list(kb_id)
-    for doc in docs:
-        doc["stale"] = svc.stale(doc) if doc["status"] == "completed" else []
-    return {"count": len(docs), "documents": docs}
+def list_documents(
+    kb_id: Optional[str] = None,
+    status: Optional[Literal["pending", "processing", "completed", "failed"]] = None,
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    svc: IngestionService = Depends(get_ingestion),
+) -> Dict[str, Any]:
+    return _documents(svc, kb_id, status, limit, offset)
 
 
 @router.get("/documents/{doc_id}")

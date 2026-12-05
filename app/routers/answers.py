@@ -36,9 +36,9 @@ class AnswerIn(BaseModel):
     question: str = Field(min_length=1, max_length=answers.MAX_QUESTION_CHARS)
     kb_id: Optional[str] = Field(default=None, description="knowledge base id; omitted means the default KB")
     document_ids: Optional[List[str]] = Field(default=None, max_length=500, description="answer from these only")
-    verified_only: bool = False
-    min_confidence: float = Field(default=0.5, ge=0.0, le=1.0)
-    top_k: int = Field(default=5, ge=1, le=20)
+    verified_only: Optional[bool] = Field(default=None, description="default: KB setting, else false")
+    min_confidence: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="default: KB setting, else 0.5")
+    top_k: Optional[int] = Field(default=None, ge=1, le=20, description="default: KB setting, else 5")
     max_steps: Optional[int] = Field(default=None, ge=1, le=10, description="default RLM_MAX_STEPS")
     max_retrievals: Optional[int] = Field(default=None, ge=1, le=10, description="default RLM_MAX_RETRIEVALS")
     verify: Optional[bool] = Field(default=None, description="default VERIFIER_ENABLED")
@@ -83,22 +83,24 @@ def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
         kb = svc.repos.kbs.by_name("default")
         if kb is None:
             raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
-        kb_id = kb["id"]
     else:
-        kb_id = body.kb_id
+        kb = svc.repos.kbs.get(body.kb_id)
+        if kb is None:
+            raise HTTPException(status_code=404, detail=f"no knowledge base {body.kb_id}")
+    asked = {
+        "verified_only": body.verified_only,
+        "min_confidence": body.min_confidence,
+        "top_k": body.top_k,
+        "max_steps": body.max_steps,
+        "max_retrievals": body.max_retrievals,
+        "verify": body.verify,
+        "relation_verify": body.relation_verify,
+    }
+    # Precedence: the request, then the knowledge base's settings, then the server settings.
+    overrides = {**(kb.get("settings") or {}), **{k: v for k, v in asked.items() if v is not None}}
     try:
         request = answers.request_from_settings(
-            get_settings(),
-            question=body.question,
-            kb_id=kb_id,
-            document_ids=body.document_ids,
-            verified_only=body.verified_only,
-            min_confidence=body.min_confidence,
-            top_k=body.top_k,
-            max_steps=body.max_steps,
-            max_retrievals=body.max_retrievals,
-            verify=body.verify,
-            relation_verify=body.relation_verify,
+            get_settings(), question=body.question, kb_id=kb["id"], document_ids=body.document_ids, **overrides
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

@@ -145,6 +145,13 @@ MIGRATIONS: List[str] = [
     CREATE INDEX traces_created ON traces(created_at);
     CREATE INDEX traces_kb ON traces(kb_id, created_at);
     """,
+    # 4: knowledge-base settings (answer defaults) and update time (Stage 11)
+    """
+    ALTER TABLE knowledge_bases ADD COLUMN settings TEXT NOT NULL DEFAULT '{}';
+    ALTER TABLE knowledge_bases ADD COLUMN updated_at TEXT;
+    UPDATE knowledge_bases SET updated_at = created_at;
+    CREATE INDEX entities_kb ON entities(kb_id);
+    """,
 ]
 
 

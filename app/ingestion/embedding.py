@@ -123,6 +123,16 @@ class KBVectorStore:
             col.delete(ids=ids[start : start + 256])
         return before - col.count()
 
+    def drop(self, kb_id: str) -> int:
+        """Delete the KB's collection; returns how many vectors it held."""
+        col = self.collection(kb_id)
+        if col is None:
+            return 0
+        held = col.count()
+        with self._lock:
+            self.client.delete_collection(self.name(kb_id))
+        return held
+
     def count(self, kb_id: str) -> int:
         col = self.collection(kb_id)
         return col.count() if col is not None else 0
