@@ -20,8 +20,9 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from app import access
 from app import schemas as S
-from app.auth import limit_model_calls
+from app.auth import Principal, limit_model_calls
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_llm
 from app.ingestion.embedding import EmbeddingMismatch
@@ -84,21 +85,21 @@ def store_trace(svc: IngestionService, row: Dict[str, Any]) -> bool:
         return False
 
 
-def resolve_kb(svc: IngestionService, kb_id: Optional[str]) -> Dict[str, Any]:
+def resolve_kb(svc: IngestionService, kb_id: Optional[str], principal: Principal) -> Dict[str, Any]:
+    """The knowledge base to answer from, if the caller may read it (app/access.py); None: the default one."""
     if kb_id is None:
-        kb = svc.repos.kbs.by_name("default")
-        if kb is None:
-            raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
-        return kb
-    kb = svc.repos.kbs.get(kb_id)
-    if kb is None:
-        raise HTTPException(status_code=404, detail=f"no knowledge base {kb_id}")
-    return kb
+        return access.default_kb(svc, principal)
+    return access.kb(svc, principal, kb_id)
 
 
-def prepare(body: AnswerIn, svc: IngestionService, question: Optional[str] = None) -> answers.AnswerRequest:
-    """The answer request: the body's values, then the knowledge base's settings, then the server settings."""
-    kb = resolve_kb(svc, body.kb_id)
+def prepare(
+    body: AnswerIn, svc: IngestionService, principal: Principal, question: Optional[str] = None
+) -> answers.AnswerRequest:
+    """The answer request: the body's values, then the knowledge base's settings, then the server settings.
+
+    `document_ids` outside the knowledge base are never searched (the answer's scope is the KB's documents).
+    """
+    kb = resolve_kb(svc, body.kb_id, principal)
     asked = {
         "verified_only": body.verified_only,
         "min_confidence": body.min_confidence,
@@ -146,17 +147,19 @@ def execute(
     return result
 
 
-def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
-    return execute(svc, provider, prepare(body, svc))
+def run(body: AnswerIn, svc: IngestionService, provider: Any, principal: Principal) -> Dict[str, Any]:
+    return execute(svc, provider, prepare(body, svc, principal))
 
 
 @router.post(
     "",
-    dependencies=[Depends(limit_model_calls)],
     response_model=S.AnswerOut,
     responses=S.error_responses(404, 409, 413, 502, 503, 504),
 )
 def create_answer(
-    body: AnswerIn, svc: IngestionService = Depends(get_ingestion), provider: Any = Depends(get_llm)
+    body: AnswerIn,
+    svc: IngestionService = Depends(get_ingestion),
+    provider: Any = Depends(get_llm),
+    principal: Principal = Depends(limit_model_calls),
 ) -> Dict[str, Any]:
-    return run(body, svc, provider)
+    return run(body, svc, provider, principal)

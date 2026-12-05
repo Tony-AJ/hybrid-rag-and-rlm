@@ -6,7 +6,8 @@
 - `POST /messages/{id}/report`: "this answer is not supported by the sources", optionally naming the
   claim; it joins the admin review queue (`GET /admin/feedback`).
 
-A user reaches only messages in their own conversations; another user's are reported as missing.
+A user reaches only messages in their own conversations, in knowledge bases they can still read;
+anything else is reported as missing.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from typing import Any, Dict, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import access
 from app import schemas as S
 from app.auth import Principal, authenticate, owner_filter
 from app.dependencies import get_ingestion
@@ -43,7 +45,13 @@ class ReportIn(BaseModel):
 def _message(svc: IngestionService, message_id: str, principal: Principal) -> Dict[str, Any]:
     owner = owner_filter(principal)
     found = svc.repos.conversations.owner_of(message_id)
-    if found is None or (owner is not None and found["owner"] != owner):
+    kb = svc.repos.kbs.get(found["kb_id"]) if found else None
+    if (
+        found is None
+        or (owner is not None and found["owner"] != owner)
+        or kb is None
+        or access.role_in(principal, kb["workspace_id"]) is None
+    ):
         raise HTTPException(status_code=404, detail=f"no message {message_id}")
     return found
 
@@ -57,7 +65,8 @@ def history(
     svc: IngestionService = Depends(get_ingestion),
     principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    page = svc.repos.conversations.history(owner_filter(principal), kb_id, status, limit, offset)
+    scope = access.kb_ids(svc, principal)
+    page = svc.repos.conversations.history(owner_filter(principal), kb_id, status, limit, offset, scope)
     return {"total": page["total"], "limit": limit, "offset": offset, "messages": page["items"]}
 
 

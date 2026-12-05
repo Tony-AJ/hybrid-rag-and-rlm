@@ -7,17 +7,25 @@ Uploads return 202 with a job; the in-process worker processes it (ADR-0004) and
 `GET /jobs/{id}` or `GET /documents/{id}` report progress. A re-upload of the same
 content into the same knowledge base returns the existing document (200,
 `duplicate: true`) instead of creating a copy.
+
+Isolation (Stage 13, app/access.py): a knowledge base belongs to a workspace.
+Reading needs the viewer role there; uploading, retrying, reading again,
+removing documents and editing settings need editor; deleting the knowledge base
+needs owner. Outside the workspace, every id answers 404.
 """
 
 from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import access
 from app import schemas as S
+from app.accounts import audit
+from app.auth import Principal, authenticate
 from app.dependencies import get_ingestion
 from app.ingestion.service import Conflict, IngestionService, NotFound
 from app.ingestion.validation import UploadRejected
@@ -41,6 +49,7 @@ class KBSettings(BaseModel):
 
 class KnowledgeBaseIn(BaseModel):
     name: str = Field(min_length=1, max_length=100)
+    workspace_id: Optional[str] = Field(default=None, description="omitted: the caller's default workspace")
     description: str = Field(default="", max_length=1000)
     settings: KBSettings = Field(default_factory=KBSettings)
 
@@ -71,35 +80,87 @@ def _settings(settings: Optional[KBSettings]) -> Optional[Dict[str, Any]]:
     return None if settings is None else settings.model_dump(exclude_none=True)
 
 
-@router.post("/knowledge-bases", status_code=201, response_model=S.KnowledgeBaseOut, responses=S.error_responses(409))
-def create_kb(body: KnowledgeBaseIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _errors(lambda: svc.create_kb(body.name, body.description, _settings(body.settings)))
+@router.post(
+    "/knowledge-bases", status_code=201, response_model=S.KnowledgeBaseOut, responses=S.error_responses(403, 404, 409)
+)
+def create_kb(
+    body: KnowledgeBaseIn,
+    request: Request,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
+) -> Dict[str, Any]:
+    workspace_id = body.workspace_id or access.default_workspace(svc, principal)
+    access.check_workspace(svc, principal, workspace_id, "editor")
+    kb = _errors(lambda: svc.create_kb(body.name, body.description, _settings(body.settings), workspace_id))
+    audit(svc, request, "kb.create", target_type="kb", target_id=kb["id"], workspace_id=workspace_id)
+    return kb
 
 
 @router.get("/knowledge-bases", response_model=S.KnowledgeBaseList)
 def list_kbs(
+    workspace_id: Optional[str] = Query(None, description="only this workspace"),
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
     svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    kbs = [{**kb, "stats": svc.repos.kbs.stats(kb["id"])} for kb in svc.repos.kbs.list(limit, offset)]
-    return {"count": len(kbs), "total": svc.repos.kbs.count(), "limit": limit, "offset": offset, "knowledge_bases": kbs}
+    scope = access.workspace_ids(principal)
+    if workspace_id is not None:
+        access.check_workspace(svc, principal, workspace_id)
+        scope = [workspace_id]
+    kbs = [{**kb, "stats": svc.repos.kbs.stats(kb["id"])} for kb in svc.repos.kbs.list(limit, offset, scope)]
+    total = svc.repos.kbs.count(scope)
+    return {"count": len(kbs), "total": total, "limit": limit, "offset": offset, "knowledge_bases": kbs}
 
 
 @router.get("/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseOut, responses=S.error_responses(404))
-def get_kb(kb_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    kb = _errors(lambda: svc.kb(kb_id))
+def get_kb(
+    kb_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    kb = access.kb(svc, principal, kb_id)
     return {**kb, "stats": {**svc.repos.kbs.stats(kb_id), "vectors": svc.vectors.count(kb_id)}}
 
 
-@router.patch("/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseOut, responses=S.error_responses(400, 404, 409))
-def update_kb(kb_id: str, body: KnowledgeBasePatch, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _errors(lambda: svc.update_kb(kb_id, body.name, body.description, _settings(body.settings)))
+@router.patch(
+    "/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseOut, responses=S.error_responses(400, 403, 404, 409)
+)
+def update_kb(
+    kb_id: str,
+    body: KnowledgeBasePatch,
+    request: Request,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
+) -> Dict[str, Any]:
+    kb = access.kb(svc, principal, kb_id, "editor")
+    out = _errors(lambda: svc.update_kb(kb_id, body.name, body.description, _settings(body.settings)))
+    changed = sorted(k for k in ("name", "description", "settings") if getattr(body, k) is not None)
+    audit(
+        svc, request, "kb.update", target_type="kb", target_id=kb_id, workspace_id=kb["workspace_id"], changed=changed
+    )
+    return out
 
 
-@router.delete("/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseDeleted, responses=S.error_responses(404, 409))
-def delete_kb(kb_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _errors(lambda: svc.delete_kb(kb_id))
+@router.delete(
+    "/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseDeleted, responses=S.error_responses(403, 404, 409)
+)
+def delete_kb(
+    kb_id: str,
+    request: Request,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
+) -> Dict[str, Any]:
+    kb = access.kb(svc, principal, kb_id, "owner")
+    out = _errors(lambda: svc.delete_kb(kb_id))
+    audit(
+        svc,
+        request,
+        "kb.delete",
+        target_type="kb",
+        target_id=kb_id,
+        workspace_id=kb["workspace_id"],
+        documents=out.get("documents_removed"),
+    )
+    return out
 
 
 @router.get("/knowledge-bases/{kb_id}/documents", response_model=S.DocumentList, responses=S.error_responses(404))
@@ -109,13 +170,14 @@ def kb_documents(
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
     svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    _errors(lambda: svc.kb(kb_id))
+    access.kb(svc, principal, kb_id)
     return _documents(svc, kb_id, status, limit, offset)
 
 
-def _documents(svc: IngestionService, kb_id, status, limit: int, offset: int) -> Dict[str, Any]:
-    page = svc.repos.documents.page(kb_id, status, limit, offset)
+def _documents(svc: IngestionService, kb_id, status, limit: int, offset: int, kb_ids=None) -> Dict[str, Any]:
+    page = svc.repos.documents.page(kb_id, status, limit, offset, kb_ids)
     for doc in page["items"]:
         doc["stale"] = svc.stale(doc) if doc["status"] == "completed" else []
     return {
@@ -127,14 +189,15 @@ def _documents(svc: IngestionService, kb_id, status, limit: int, offset: int) ->
     }
 
 
-@router.get("/knowledge-bases/{kb_id}/graph")
+@router.get("/knowledge-bases/{kb_id}/graph", responses=S.error_responses(404))
 def kb_graph(
     kb_id: str,
     limit: int = Query(500, ge=1, le=5000),
     verified_only: bool = False,
     svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    _errors(lambda: svc.kb(kb_id))
+    access.kb(svc, principal, kb_id)
     relations = svc.repos.graph.relations(kb_id)
     if verified_only:
         relations = [r for r in relations if r["verification"] == "supported"]
@@ -146,12 +209,15 @@ def kb_graph(
     }
 
 
-@router.get("/knowledge-bases/{kb_id}/lookup")
+@router.get("/knowledge-bases/{kb_id}/lookup", responses=S.error_responses(404))
 def lookup(
-    kb_id: str, identifier: str = Query(min_length=1, max_length=100), svc: IngestionService = Depends(get_ingestion)
+    kb_id: str,
+    identifier: str = Query(min_length=1, max_length=100),
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
     """Exact-identifier index: chunks that state the identifier (TX-440, 2026/01)."""
-    _errors(lambda: svc.kb(kb_id))
+    access.kb(svc, principal, kb_id)
     chunks = svc.lookup(kb_id, identifier)
     return {"identifier": identifier, "count": len(chunks), "chunks": chunks}
 
@@ -159,12 +225,35 @@ def lookup(
 # ------------------------------------------------------------------ documents
 
 
-@router.post("/documents", status_code=202, response_model=S.UploadOut, responses=S.error_responses(404, 409, 413, 415))
+@router.post(
+    "/documents", status_code=202, response_model=S.UploadOut, responses=S.error_responses(403, 404, 409, 413, 415)
+)
 async def upload(
-    file: UploadFile = File(...), kb_id: Optional[str] = Form(None), svc: IngestionService = Depends(get_ingestion)
+    request: Request,
+    file: UploadFile = File(...),
+    kb_id: Optional[str] = Form(None),
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ):
+    if kb_id:
+        workspace_id = access.kb(svc, principal, kb_id, "editor")["workspace_id"]
+    else:  # the "default" knowledge base of the caller's default workspace, created by the first valid upload
+        workspace_id = access.default_workspace(svc, principal)
+        access.check_workspace(svc, principal, workspace_id, "editor")
     data = await file.read(svc.max_upload_bytes + 1)
-    doc, job, duplicate = _errors(lambda: svc.upload(file.filename or "", data, kb_id))
+    doc, job, duplicate = _errors(lambda: svc.upload(file.filename or "", data, kb_id, workspace_id))
+    kb = {"id": doc["kb_id"], "workspace_id": workspace_id}
+    if not duplicate:
+        audit(
+            svc,
+            request,
+            "document.upload",
+            target_type="document",
+            target_id=doc["id"],
+            workspace_id=kb["workspace_id"],
+            kb_id=kb["id"],
+            size_bytes=doc["size_bytes"],
+        )
     body = {"document": doc, "job": job, "duplicate": duplicate}
     return JSONResponse(body, status_code=200 if duplicate else 202)
 
@@ -176,49 +265,82 @@ def list_documents(
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
     svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    return _documents(svc, kb_id, status, limit, offset)
+    if kb_id:
+        access.kb(svc, principal, kb_id)
+        return _documents(svc, kb_id, status, limit, offset)
+    return _documents(svc, None, status, limit, offset, access.kb_ids(svc, principal))
 
 
-@router.get("/documents/{doc_id}")
-def get_document(doc_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    doc = _errors(lambda: svc.document(doc_id))
+@router.get("/documents/{doc_id}", responses=S.error_responses(404))
+def get_document(
+    doc_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    doc = access.document(svc, principal, doc_id)
     stale = svc.stale(doc) if doc["status"] == "completed" else []
     return {**doc, "stale": stale, "jobs": svc.repos.jobs.for_document(doc_id)}
 
 
-@router.get("/documents/{doc_id}/chunks")
+@router.get("/documents/{doc_id}/chunks", responses=S.error_responses(404))
 def document_chunks(
-    doc_id: str, with_relations: bool = True, svc: IngestionService = Depends(get_ingestion)
+    doc_id: str,
+    with_relations: bool = True,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
+    access.document(svc, principal, doc_id)
     chunks: List[Dict[str, Any]] = _errors(lambda: svc.chunks(doc_id, with_relations))
     return {"count": len(chunks), "chunks": chunks}
 
 
-@router.get("/documents/{doc_id}/history")
-def document_history(doc_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    _errors(lambda: svc.document(doc_id))
+@router.get("/documents/{doc_id}/history", responses=S.error_responses(404))
+def document_history(
+    doc_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    access.document(svc, principal, doc_id)
     return {"document_id": doc_id, "events": svc.repos.jobs.history(doc_id)}
 
 
-@router.post("/documents/{doc_id}/retry", status_code=202)
-def retry(doc_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+@router.post("/documents/{doc_id}/retry", status_code=202, responses=S.error_responses(403, 404, 409))
+def retry(
+    doc_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    access.document(svc, principal, doc_id, "editor")
     return {"job": _errors(lambda: svc.retry(doc_id))}
 
 
-@router.post("/documents/{doc_id}/reingest", status_code=202)
-def reingest(doc_id: str, force: bool = False, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+@router.post("/documents/{doc_id}/reingest", status_code=202, responses=S.error_responses(403, 404, 409))
+def reingest(
+    doc_id: str,
+    force: bool = False,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
+) -> Dict[str, Any]:
+    access.document(svc, principal, doc_id, "editor")
     return {"job": _errors(lambda: svc.reingest(doc_id, force))}
 
 
-@router.delete("/documents/{doc_id}")
-def delete_document(doc_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _errors(lambda: svc.delete(doc_id))
+@router.delete("/documents/{doc_id}", responses=S.error_responses(403, 404, 409))
+def delete_document(
+    doc_id: str,
+    request: Request,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
+) -> Dict[str, Any]:
+    doc = access.document(svc, principal, doc_id, "editor")
+    out = _errors(lambda: svc.delete(doc_id))
+    audit(svc, request, "document.delete", target_type="document", target_id=doc_id, kb_id=doc["kb_id"])
+    return out
 
 
 @router.get("/jobs/{job_id}", response_model=S.JobOut, responses=S.error_responses(404))
-def get_job(job_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+def get_job(
+    job_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
     job = svc.repos.jobs.get(job_id)
-    if job is None:
+    doc = svc.repos.documents.get(job["document_id"]) if job else None
+    kb = svc.repos.kbs.get(doc["kb_id"]) if doc else None
+    if job is None or kb is None or access.role_in(principal, kb["workspace_id"]) is None:
         raise HTTPException(status_code=404, detail=f"no job {job_id}")
     return job

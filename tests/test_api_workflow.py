@@ -82,7 +82,9 @@ def test_complete_workflow(api):  # noqa: F811
 
     # cleanup
     assert http.delete(f"/v1/conversations/{first['conversation_id']}", headers=h).json()["messages_removed"] == 2
-    out = http.delete(f"/v1/knowledge-bases/{kb_id}", headers=h).json()
+    # deleting a knowledge base needs the owner role in its workspace; the analyst is an editor of Shared
+    assert http.delete(f"/v1/knowledge-bases/{kb_id}", headers=h).status_code == 403
+    out = http.delete(f"/v1/knowledge-bases/{kb_id}", headers=bearer(BOOT)).json()
     assert out["documents_removed"] == 2
     assert http.get(f"/v1/knowledge-bases/{kb_id}", headers=h).status_code == 404
 

@@ -72,6 +72,8 @@ Every knowledge base belongs to a workspace. Knowledge base names are unique wit
 | editor | viewer, plus upload, retry, read again, remove documents, create knowledge bases and edit their settings |
 | owner | editor, plus delete knowledge bases, rename the workspace and manage its members |
 
+Isolation. Every route that names a knowledge base, document, job, conversation or message checks the caller's role in the workspace it belongs to (`app/access.py`). A caller with no role there gets 404, exactly as for an id that does not exist. Lists (`/v1/knowledge-bases`, `/v1/documents`, `/v1/conversations`, `/v1/history`) leave out what the caller cannot read. Retrieval and answers never search `document_ids` outside the requested knowledge base. Conversations and feedback stay personal even inside a shared workspace. Someone removed from a workspace loses access at once, including to their own conversations there. The Phase 1 research routes (`/nodes`, `/edges`, `/search`, `/pdf`, `/graph`, `/stats`, `/rlm`) sit outside any workspace and are admin only.
+
 | Method | Path | Body | Returns |
 |---|---|---|---|
 | GET | `/v1/workspaces` | – | the caller's workspaces with `role`, `members` and `knowledge_bases` (an admin sees every workspace) |
@@ -104,11 +106,11 @@ curl -X POST localhost:8000/v1/admin/api-keys -H "Authorization: Bearer $ADMIN_A
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | `/v1/knowledge-bases` | `{"name", "description", "settings"}`. 201. 409 if the name is taken. |
-| GET | `/v1/knowledge-bases` | paged, with per-KB stats |
+| POST | `/v1/knowledge-bases` | `{"name", "description", "settings", "workspace_id"?}`. 201. Without `workspace_id`, it goes in the caller's default workspace. Needs editor. 409 if the name is taken in that workspace. |
+| GET | `/v1/knowledge-bases` | the knowledge bases the caller can read, paged, with per-KB stats; `workspace_id` filter |
 | GET | `/v1/knowledge-bases/{id}` | with stats (documents, chunks, entities, relations, vectors) |
-| PATCH | `/v1/knowledge-bases/{id}` | any of `name`, `description`, `settings`. `settings` replaces the stored settings. |
-| DELETE | `/v1/knowledge-bases/{id}` | Removes the KB with its documents, files, vectors, graph, traces, conversations, messages and feedback. Returns counts. 409 while a document is processing. |
+| PATCH | `/v1/knowledge-bases/{id}` | any of `name`, `description`, `settings`. `settings` replaces the stored settings. Needs editor. |
+| DELETE | `/v1/knowledge-bases/{id}` | Removes the KB with its documents, files, vectors, graph, traces, conversations, messages and feedback. Returns counts. 409 while a document is processing. Needs owner. |
 | GET | `/v1/knowledge-bases/{id}/documents` | paged; `status` filter |
 | GET | `/v1/knowledge-bases/{id}/graph` | entities and relations (`limit`, `verified_only`) |
 | GET | `/v1/knowledge-bases/{id}/lookup?identifier=` | chunks that state an exact identifier |

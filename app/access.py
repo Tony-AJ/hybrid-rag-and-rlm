@@ -92,17 +92,12 @@ def default_workspace(svc, principal: Principal) -> str:
     return SHARED_WORKSPACE
 
 
-def default_kb(svc, principal: Principal, need: str = "viewer", create: bool = False) -> Dict[str, Any]:
+def default_kb(svc, principal: Principal) -> Dict[str, Any]:
     """The "default" knowledge base of the caller's default workspace (requests that omit kb_id)."""
-    workspace_id = default_workspace(svc, principal)
-    if create:
-        check_workspace(svc, principal, workspace_id, "editor")
-        found = svc.kb(None, workspace_id)
-    else:
-        found = svc.repos.kbs.by_name("default", workspace_id)
-        if found is None:
-            raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
-    return check_kb(svc, principal, found, found["id"], need)
+    found = svc.repos.kbs.by_name("default", default_workspace(svc, principal))
+    if found is None:
+        raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
+    return check_kb(svc, principal, found, found["id"])
 
 
 def document(svc, principal: Principal, doc_id: str, need: str = "viewer") -> Dict[str, Any]:

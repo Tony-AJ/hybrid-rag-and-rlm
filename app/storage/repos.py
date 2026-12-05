@@ -30,6 +30,18 @@ def as_dict(row: Any) -> Optional[Dict[str, Any]]:
     return dict(row) if row is not None else None
 
 
+def within(column: str, ids: Optional[Iterable[str]], where: List[str], params: List[Any]) -> None:
+    """Add "column IN (ids)" to a WHERE list; None adds nothing, an empty list matches nothing."""
+    if ids is None:
+        return
+    ids = list(ids)
+    if not ids:
+        where.append("1 = 0")
+        return
+    where.append(f"{column} IN ({', '.join('?' * len(ids))})")
+    params.extend(ids)
+
+
 class KnowledgeBaseRepo:
     def __init__(self, db: Database):
         self.db = db
@@ -182,12 +194,18 @@ class DocumentRepo:
         return [dict(r) for r in rows]
 
     def page(
-        self, kb_id: Optional[str] = None, status: Optional[str] = None, limit: int = 50, offset: int = 0
+        self,
+        kb_id: Optional[str] = None,
+        status: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0,
+        kb_ids: Optional[Iterable[str]] = None,
     ) -> Dict[str, Any]:
         where, params = [], []
         if kb_id:
             where.append("kb_id = ?")
             params.append(kb_id)
+        within("kb_id", kb_ids, where, params)
         if status:
             where.append("status = ?")
             params.append(status)
@@ -494,12 +512,18 @@ class ConversationRepo:
         return as_dict(self.db.one("SELECT * FROM conversations WHERE id = ?", (conversation_id,)))
 
     def list(
-        self, kb_id: Optional[str] = None, owner: Optional[str] = None, limit: int = 50, offset: int = 0
+        self,
+        kb_id: Optional[str] = None,
+        owner: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0,
+        kb_ids: Optional[Iterable[str]] = None,
     ) -> Dict[str, Any]:
         where, params = [], []
         if kb_id is not None:
             where.append("kb_id = ?")
             params.append(kb_id)
+        within("kb_id", kb_ids, where, params)
         if owner is not None:
             where.append("owner = ?")
             params.append(owner)
@@ -579,9 +603,11 @@ class ConversationRepo:
         status: Optional[str] = None,
         limit: int = 50,
         offset: int = 0,
+        kb_ids: Optional[Iterable[str]] = None,
     ) -> Dict[str, Any]:
         """Messages across conversations, newest first; `owner` None means everyone's."""
         where, params = [], []
+        within("m.kb_id", kb_ids, where, params)
         if owner is not None:
             where.append("c.owner = ?")
             params.append(owner)

@@ -12,8 +12,9 @@ from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from app import access
 from app import schemas as S
-from app.auth import require_admin
+from app.auth import Principal, authenticate, require_admin
 from app.dependencies import get_ingestion, require_debug_routes
 from app.ingestion.embedding import EmbeddingMismatch
 from app.ingestion.service import IngestionService
@@ -38,15 +39,9 @@ class RetrievalIn(BaseModel):
     exact_ids: bool = True
 
 
-def _run(body: RetrievalIn, svc: IngestionService, debug: bool) -> Dict[str, Any]:
-    if body.kb_id is None:
-        kb = svc.repos.kbs.by_name("default")
-        if kb is None:
-            raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
-    else:
-        kb = svc.repos.kbs.get(body.kb_id)
-        if kb is None:
-            raise HTTPException(status_code=404, detail=f"no knowledge base {body.kb_id}")
+def _run(body: RetrievalIn, svc: IngestionService, principal: Principal, debug: bool) -> Dict[str, Any]:
+    # the caller must be able to read the knowledge base (app/access.py); document_ids outside it are ignored
+    kb = access.default_kb(svc, principal) if body.kb_id is None else access.kb(svc, principal, body.kb_id)
     backend = KBBackend(svc, kb["id"], body.document_ids, body.verified_only, body.min_confidence)
     request = engine.Request(
         query=body.query,
@@ -78,13 +73,17 @@ def _run(body: RetrievalIn, svc: IngestionService, debug: bool) -> Dict[str, Any
 
 
 @router.post("/search", response_model=S.RetrievalOut, responses=S.error_responses(400, 404, 409))
-def search(body: RetrievalIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _run(body, svc, debug=False)
+def search(
+    body: RetrievalIn, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    return _run(body, svc, principal, debug=False)
 
 
 @router.post("/debug", dependencies=[Depends(require_debug_routes), Depends(require_admin)])
-def debug(body: RetrievalIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    return _run(body, svc, debug=True)
+def debug(
+    body: RetrievalIn, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    return _run(body, svc, principal, debug=True)
 
 
 @router.get("/config")

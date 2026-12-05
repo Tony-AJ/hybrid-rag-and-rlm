@@ -26,6 +26,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import access
 from app import schemas as S
 from app.auth import Principal, authenticate, limit_model_calls, owner_filter
 from app.dependencies import get_ingestion, get_llm
@@ -56,10 +57,19 @@ class ConversationPatch(BaseModel):
 
 
 def _conversation(svc: IngestionService, conversation_id: str, principal: Principal) -> Dict[str, Any]:
-    """The conversation if the caller may see it; another user's conversation is reported as missing."""
+    """The conversation if the caller may see it: their own, in a knowledge base they can still read.
+
+    Anything else is reported as missing.
+    """
     conv = svc.repos.conversations.get(conversation_id)
     owner = owner_filter(principal)
-    if conv is None or (owner is not None and conv["owner"] != owner):
+    kb = svc.repos.kbs.get(conv["kb_id"]) if conv else None
+    if (
+        conv is None
+        or (owner is not None and conv["owner"] != owner)
+        or kb is None
+        or access.role_in(principal, kb["workspace_id"]) is None
+    ):
         raise HTTPException(status_code=404, detail=f"no conversation {conversation_id}")
     return conv
 
@@ -127,7 +137,7 @@ def ask(
     provider: Any = Depends(get_llm),
     principal: Principal = Depends(limit_model_calls),
 ):
-    kb = resolve_kb(svc, kb_id)
+    kb = resolve_kb(svc, kb_id, principal)
     if body.conversation_id is not None:
         conv = _conversation(svc, body.conversation_id, principal)
         if conv["kb_id"] != kb["id"]:
@@ -139,7 +149,7 @@ def ask(
     registry = pipeline.kb_context(svc, kb["id"]).registry
     effective, context_from = contextualise(question, earlier, registry, answers.MAX_QUESTION_CHARS)
     options = body.model_dump(exclude={"question", "conversation_id", "stream"})
-    request = prepare(AnswerIn(question=question, kb_id=kb["id"], **options), svc, effective)
+    request = prepare(AnswerIn(question=question, kb_id=kb["id"], **options), svc, principal, effective)
 
     def finish(result: Dict[str, Any]) -> Dict[str, Any]:
         # A new conversation is created with its first stored message, so a failed answer leaves none behind.
@@ -205,7 +215,7 @@ def list_conversations(
     svc: IngestionService = Depends(get_ingestion),
     principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    page = svc.repos.conversations.list(kb_id, owner_filter(principal), limit, offset)
+    page = svc.repos.conversations.list(kb_id, owner_filter(principal), limit, offset, access.kb_ids(svc, principal))
     return {"total": page["total"], "limit": limit, "offset": offset, "conversations": page["items"]}
 
 

@@ -19,7 +19,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import observability
-from app.auth import authenticate
+from app.auth import authenticate, require_admin
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
 from app.routers import (
@@ -97,12 +97,10 @@ app.add_middleware(
 observability.install(app, request_timeout_s=settings.request_timeout_s)
 
 app.include_router(health.router)
-app.include_router(nodes.router)
-app.include_router(edges.router)
-app.include_router(search.router)
-app.include_router(pdf.router)
-app.include_router(graph.router)
-app.include_router(stats.router)
+# Phase 1 research store (one global graph and vector index, outside any workspace): admin only (Stage 13).
+RESEARCH_GUARD = [Depends(require_admin)]
+for research_router in (nodes.router, edges.router, search.router, pdf.router, graph.router, stats.router):
+    app.include_router(research_router, dependencies=RESEARCH_GUARD)
 # Product API, versioned under /v1 (Stage 11). The unversioned paths stay as
 # deprecated aliases for existing clients: hidden from the OpenAPI schema and
 # answered with `Deprecation: true` and a Link to the /v1 path.
@@ -150,7 +148,7 @@ if settings.enable_research_routes:
     # (benchmark.py, rlm/), so it is only mounted when that code is present.
     from app.routers import rlm
 
-    app.include_router(rlm.router)
+    app.include_router(rlm.router, dependencies=RESEARCH_GUARD)
 
 
 @app.get("/")
