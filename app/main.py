@@ -1,4 +1,5 @@
 import os
+
 os.environ["ANONYMIZED_TELEMETRY"] = "False"
 os.environ["CHROMA_TELEMETRY_ENABLED"] = "false"
 
@@ -6,46 +7,70 @@ os.environ["CHROMA_TELEMETRY_ENABLED"] = "false"
 # but posthog v7+ only accepts capture(event, **kwargs) — signature mismatch
 # We disable telemetry AND replace capture to prevent the TypeError
 import posthog
+
 posthog.disabled = True
 posthog.capture = lambda *args, **kwargs: None
 
+import logging
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import nodes, edges, search, pdf, graph, stats, rlm
+
+from app import observability
+from app.config import get_settings
 from app.dependencies import get_service
+from app.routers import edges, graph, health, nodes, pdf, search, stats
+
+settings = get_settings()
+observability.configure_logging(settings.log_level, settings.log_format)
+logger = logging.getLogger("app")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Load embedding model + Chroma once at startup so startup fails loudly
     # instead of the first burst of requests racing to build it.
+    logger.info(
+        "starting",
+        extra={
+            "env": settings.app_env,
+            "research_routes": settings.enable_research_routes,
+            "verifier_enabled": settings.verifier_enabled,
+        },
+    )
     get_service()
+    logger.info("ready")
     yield
+
 
 app = FastAPI(title="Hybrid Retrieval System", lifespan=lifespan)
 
-# Add CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",    # Docker frontend
-        "http://localhost:3001",    # Dev server
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:3001",
-        "http://frontend:80",      # Docker internal
-    ],
-    allow_credentials=True,
+    allow_origins=list(settings.cors_origins),
+    allow_credentials="*" not in settings.cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
+observability.install(app, request_timeout_s=settings.request_timeout_s)
 
+app.include_router(health.router)
 app.include_router(nodes.router)
 app.include_router(edges.router)
 app.include_router(search.router)
 app.include_router(pdf.router)
 app.include_router(graph.router)
 app.include_router(stats.router)
-app.include_router(rlm.router)
+
+if settings.enable_research_routes:
+    # Benchmark-corpus RLM and experiment viewer. Imports the research code
+    # (benchmark.py, rlm/), so it is only mounted when that code is present.
+    from app.routers import rlm
+
+    app.include_router(rlm.router)
+
 
 @app.get("/")
 def root():

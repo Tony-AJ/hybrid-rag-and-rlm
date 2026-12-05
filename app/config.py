@@ -1,0 +1,212 @@
+"""Application settings, read from environment variables only.
+
+Every tunable the application uses is defined here, with its variable name, its
+default, and the check it must pass. Nothing else in `app/` reads `os.environ`
+for configuration. `.env.example` lists every variable.
+
+Profiles (`APP_ENV`):
+  dev   defaults below; research routes on; text logs
+  test  research routes off; stores default under a temp dir unless set
+  prod  research routes off; JSON logs; refuses to start with the mock provider
+        or with wildcard CORS
+
+Secrets (provider API keys) are not settings. They are read where used, by
+`rlm.providers.resolve_key`, and are never logged or returned by an endpoint.
+"""
+
+from __future__ import annotations
+
+import os
+import tempfile
+from dataclasses import asdict, dataclass, field, fields
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, Mapping, Optional, Tuple
+
+ROOT = Path(__file__).resolve().parent.parent
+PROFILES = ("dev", "test", "prod")
+PROVIDERS = ("mock", "groq", "anthropic", "google")
+
+
+def _dotenv(path: Path) -> Dict[str, str]:
+    if not path.exists():
+        return {}
+    from dotenv import dotenv_values
+
+    return {key: value for key, value in dotenv_values(path).items() if value is not None}
+
+
+class SettingsError(ValueError):
+    """A setting is missing, malformed or inconsistent with its profile."""
+
+
+def _bool(raw: str, name: str) -> bool:
+    lowered = raw.strip().lower()
+    if lowered in ("1", "true", "yes", "on"):
+        return True
+    if lowered in ("0", "false", "no", "off"):
+        return False
+    raise SettingsError(f"{name} must be a boolean (true/false), got {raw!r}")
+
+
+@dataclass(frozen=True)
+class Settings:
+    # Profile and logging
+    app_env: str = "dev"
+    log_level: str = "INFO"
+    log_format: str = "text"  # text | json
+
+    # Storage
+    vector_db_path: str = str(ROOT / "db" / "chroma_db_service")
+    graph_db_path: str = str(ROOT / "db" / "graph_data_service.json")
+    upload_dir: str = str(ROOT / "vector_db" / "books")
+    max_upload_mb: int = 25
+
+    # Embedding and chunking
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_dim: int = 384
+    chunk_size: int = 400
+    chunk_overlap: int = 40
+
+    # Retrieval (frozen research configuration: no_hop0_graph, top 5, depth 2)
+    retrieval_top_k: int = 5
+    retrieval_max_depth: int = 2
+
+    # Answer generation
+    llm_provider: str = "mock"
+    llm_model: str = ""  # empty: provider default
+    llm_temperature: float = 0.0
+    llm_max_tokens: int = 512
+    llm_reasoning_effort: str = "low"
+    llm_timeout_s: float = 60.0
+
+    # RLM loop bounds (loop 1.7)
+    rlm_max_steps: int = 3
+    rlm_max_retrievals: int = 3
+
+    # Feature flags
+    verifier_enabled: bool = True  # evidence gate + relver (R6 production boundary)
+    enable_research_routes: bool = True  # /rlm benchmark and experiment endpoints
+
+    # HTTP
+    cors_origins: Tuple[str, ...] = field(
+        default=(
+            "http://localhost:3000",
+            "http://localhost:3001",
+            "http://127.0.0.1:3000",
+            "http://127.0.0.1:3001",
+            "http://frontend:80",
+        )
+    )
+    request_timeout_s: float = 120.0
+
+    def public(self) -> Dict[str, Any]:
+        """Settings safe to expose (no secrets are stored here, paths included for ops)."""
+        data = asdict(self)
+        data["cors_origins"] = list(self.cors_origins)
+        return data
+
+
+# Environment variable name for each field is its upper-case name.
+ENV_NAMES = {f.name: f.name.upper() for f in fields(Settings)}
+
+
+def load_settings(env: Optional[Mapping[str, str]] = None) -> Settings:
+    """Build Settings from an environment mapping and validate.
+
+    Default mapping: the repository's `.env` file (if any) overlaid by the real
+    environment, which always wins.
+    """
+    if env is None:
+        env = {**_dotenv(ROOT / ".env"), **os.environ}
+    profile = env.get("APP_ENV", "dev").strip().lower()
+    if profile not in PROFILES:
+        raise SettingsError(f"APP_ENV must be one of {PROFILES}, got {profile!r}")
+
+    defaults = Settings()
+    values: Dict[str, Any] = {"app_env": profile}
+    if profile != "dev":
+        values["enable_research_routes"] = False
+    if profile == "prod":
+        values["log_format"] = "json"
+    if profile == "test":
+        scratch = Path(tempfile.gettempdir()) / "hybrid-rag-test"
+        values.update(
+            vector_db_path=str(scratch / "chroma"),
+            graph_db_path=str(scratch / "graph.json"),
+            upload_dir=str(scratch / "uploads"),
+        )
+
+    for f in fields(Settings):
+        if f.name == "app_env":
+            continue
+        raw = env.get(ENV_NAMES[f.name])
+        if raw is None or raw.strip() == "":
+            continue
+        default = getattr(defaults, f.name)
+        try:
+            if isinstance(default, bool):
+                values[f.name] = _bool(raw, ENV_NAMES[f.name])
+            elif isinstance(default, int):
+                values[f.name] = int(raw)
+            elif isinstance(default, float):
+                values[f.name] = float(raw)
+            elif isinstance(default, tuple):
+                values[f.name] = tuple(item.strip() for item in raw.split(",") if item.strip())
+            else:
+                values[f.name] = raw.strip()
+        except ValueError as exc:
+            raise SettingsError(f"{ENV_NAMES[f.name]}: cannot parse {raw!r} ({exc})") from exc
+
+    settings = Settings(**{**asdict(defaults), **values})
+    validate(settings)
+    return settings
+
+
+def validate(s: Settings) -> None:
+    problems = []
+    if s.log_level.upper() not in ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"):
+        problems.append(f"LOG_LEVEL {s.log_level!r} is not a logging level")
+    if s.log_format not in ("text", "json"):
+        problems.append("LOG_FORMAT must be text or json")
+    if s.llm_provider not in PROVIDERS:
+        problems.append(f"LLM_PROVIDER must be one of {PROVIDERS}")
+    if s.llm_reasoning_effort not in ("low", "medium", "high"):
+        problems.append("LLM_REASONING_EFFORT must be low, medium or high")
+    for name in (
+        "max_upload_mb",
+        "embedding_dim",
+        "chunk_size",
+        "retrieval_top_k",
+        "llm_max_tokens",
+        "rlm_max_steps",
+        "rlm_max_retrievals",
+    ):
+        if getattr(s, name) <= 0:
+            problems.append(f"{ENV_NAMES[name]} must be positive")
+    if not 0 <= s.chunk_overlap < s.chunk_size:
+        problems.append("CHUNK_OVERLAP must be >= 0 and smaller than CHUNK_SIZE")
+    if s.retrieval_max_depth < 0:
+        problems.append("RETRIEVAL_MAX_DEPTH must be >= 0")
+    if not 0.0 <= s.llm_temperature <= 2.0:
+        problems.append("LLM_TEMPERATURE must be within [0, 2]")
+    for name in ("llm_timeout_s", "request_timeout_s"):
+        if getattr(s, name) <= 0:
+            problems.append(f"{ENV_NAMES[name]} must be positive")
+    if s.app_env == "prod":
+        if s.llm_provider == "mock":
+            problems.append("APP_ENV=prod requires a real LLM_PROVIDER (not mock)")
+        if "*" in s.cors_origins:
+            problems.append("APP_ENV=prod does not allow wildcard CORS_ORIGINS")
+    if problems:
+        raise SettingsError("; ".join(problems))
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return load_settings()
+
+
+def reset_settings() -> None:
+    """Forget cached settings (tests change the environment between cases)."""
+    get_settings.cache_clear()

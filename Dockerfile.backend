@@ -23,13 +23,20 @@ COPY graph_db/ ./graph_db/
 COPY vector_db/ ./vector_db/
 COPY hybrid_retrieval.py ./
 COPY ingest_data.py ./
-COPY .env ./
+# Secrets are never baked into the image: docker-compose passes .env with env_file.
+
+# The image carries the application only (no benchmark.py / rlm/ research code),
+# so the research routes are off. Every other setting comes from the environment.
+ENV APP_ENV=dev     ENABLE_RESEARCH_ROUTES=false     VECTOR_DB_PATH=/app/db/chroma_db_service     GRAPH_DB_PATH=/app/db/graph_data_service.json     UPLOAD_DIR=/app/vector_db/books
 
 # Create runtime directories
 RUN mkdir -p /app/db /app/vector_db/books
 
 # Expose FastAPI port
 EXPOSE 8000
+
+# Liveness: /health touches no dependency. Readiness (/ready) is for orchestrators.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3     CMD python -c "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status != 200)"
 
 # Run the application
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

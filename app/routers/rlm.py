@@ -23,6 +23,8 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from app.config import get_settings
+
 ROOT = Path(__file__).resolve().parents[2]
 
 import benchmark as bench  # noqa: E402
@@ -77,16 +79,22 @@ def dataset_size(corpus_id: str) -> Optional[int]:
 # ================================= Models ===================================
 
 
+def _setting(name: str):
+    return lambda: getattr(get_settings(), name)
+
+
 class AskRequest(BaseModel):
+    """Omitted fields take the deployment's settings (LLM_*, RETRIEVAL_TOP_K, RLM_*)."""
+
     question: str = Field(min_length=1)
-    provider: str = "mock"
-    model: Optional[str] = None
+    provider: str = Field(default_factory=_setting("llm_provider"))
+    model: Optional[str] = Field(default_factory=lambda: get_settings().llm_model or None)
     corpus_id: str = DEFAULT_CORPUS
-    top_k: int = 5
-    max_steps: int = 3
-    max_retrievals: int = 3
-    temperature: float = 0.0
-    max_tokens: int = 512
+    top_k: int = Field(default_factory=_setting("retrieval_top_k"))
+    max_steps: int = Field(default_factory=_setting("rlm_max_steps"))
+    max_retrievals: int = Field(default_factory=_setting("rlm_max_retrievals"))
+    temperature: float = Field(default_factory=_setting("llm_temperature"))
+    max_tokens: int = Field(default_factory=_setting("llm_max_tokens"))
     query_id: Optional[int] = None
 
 
@@ -153,11 +161,10 @@ def status() -> Dict[str, Any]:
     for name in sorted(PROVIDERS):
         entry: Dict[str, Any] = {"name": name, "hosted": name in HOSTED_PROVIDERS}
         if name == "mock":
-            entry.update({"ready": True, "key_present": True, "models": ["mock-deterministic-1"],
-                          "evaluative": False})
+            entry.update({"ready": True, "key_present": True, "models": ["mock-deterministic-1"], "evaluative": False})
             providers.append(entry)
             continue
-        key_name = "ANTHROPIC_API_KEY" if name == "anthropic" else "GOOGLE_API_KEY"
+        key_name = {"anthropic": "ANTHROPIC_API_KEY", "groq": "GROQ_API_KEY"}.get(name, "GOOGLE_API_KEY")
         entry["key_present"] = bool(resolve_key(key_name))
         entry["evaluative"] = True
         if not entry["key_present"]:
@@ -173,13 +180,15 @@ def status() -> Dict[str, Any]:
 
     corpora = []
     for corpus_id, entry in bench.CORPUS_REGISTRY.items():
-        corpora.append({
-            "corpus_id": corpus_id,
-            "description": entry.get("description"),
-            "has_dataset": bool(entry.get("dataset")),
-            "privacy_restricted": corpus_id in PRIVACY_RESTRICTED_CORPORA,
-            "vector_doc_count": entry.get("vector_doc_count"),
-        })
+        corpora.append(
+            {
+                "corpus_id": corpus_id,
+                "description": entry.get("description"),
+                "has_dataset": bool(entry.get("dataset")),
+                "privacy_restricted": corpus_id in PRIVACY_RESTRICTED_CORPORA,
+                "vector_doc_count": entry.get("vector_doc_count"),
+            }
+        )
 
     return {
         "retrieval": retrieval,
@@ -250,24 +259,26 @@ def experiments() -> Dict[str, Any]:
             if not complete and status == "valid":
                 status = "partial"
 
-        rows.append({
-            "file": path.name,
-            "status": status,
-            "status_derived": derived,
-            "recorded_status": payload.get("status"),
-            "evaluative": payload.get("evaluative"),
-            "complete": complete,
-            "queries_evaluated": evaluated,
-            "queries_in_dataset": in_dataset,
-            "quota_stop": payload.get("quota_stop"),
-            "caveat": payload.get("caveat") or payload.get("partial_caveat"),
-            "provider": generation.get("provider"),
-            "model": generation.get("model"),
-            "corpus_id": reproducibility.get("corpus_id"),
-            "retrieval_variant": (reproducibility.get("retrieval") or {}).get("variant"),
-            "recorded_at": reproducibility.get("recorded_at"),
-            "aggregate": payload.get("aggregate"),
-        })
+        rows.append(
+            {
+                "file": path.name,
+                "status": status,
+                "status_derived": derived,
+                "recorded_status": payload.get("status"),
+                "evaluative": payload.get("evaluative"),
+                "complete": complete,
+                "queries_evaluated": evaluated,
+                "queries_in_dataset": in_dataset,
+                "quota_stop": payload.get("quota_stop"),
+                "caveat": payload.get("caveat") or payload.get("partial_caveat"),
+                "provider": generation.get("provider"),
+                "model": generation.get("model"),
+                "corpus_id": reproducibility.get("corpus_id"),
+                "retrieval_variant": (reproducibility.get("retrieval") or {}).get("variant"),
+                "recorded_at": reproducibility.get("recorded_at"),
+                "aggregate": payload.get("aggregate"),
+            }
+        )
     return {"count": len(rows), "experiments": rows}
 
 
@@ -303,7 +314,9 @@ def ablation(corpus_id: str = DEFAULT_CORPUS) -> Dict[str, Any]:
             for name, run in payload.get("runs", {}).items()
         },
         "comparisons": payload.get("comparisons"),
-        "frozen": None if frozen is None else {
+        "frozen": None
+        if frozen is None
+        else {
             "selected": frozen["selected"],
             "selection_rule": frozen["selection_rule"],
             "decisions": frozen["decisions"],
@@ -401,9 +414,7 @@ def ask(request: AskRequest) -> AskResponse:
             from rlm.evaluate import score_answer, station_universe
 
             gold_answer = match["gold_answer"]
-            answer_evaluation = score_answer(
-                run.answer, gold_answer, station_universe(service), request.question
-            )
+            answer_evaluation = score_answer(run.answer, gold_answer, station_universe(service), request.question)
 
     record = run.as_record()
     return AskResponse(

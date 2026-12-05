@@ -9,15 +9,21 @@ from rlm.providers import GenerationConfig, GenerationResult
 UNIVERSE = ["Harbour Row", "Kestrel Green", "Alder Vale"]
 
 NODES = {
-    "incident_2026_01": ("Service incident 2026/01: trains were held at Harbour Row after a TX-440 "
-                         "traction inverter suffered a phase imbalance trip.",
-                         {"caused_by": ["equipment_TX-440"]}),
-    "equipment_TX-440": ("The TX-440 traction inverter has a design life of 9 years.",
-                         {"maintained_by": ["procedure_MP-101", "procedure_MP-102"]}),
+    "incident_2026_01": (
+        "Service incident 2026/01: trains were held at Harbour Row after a TX-440 "
+        "traction inverter suffered a phase imbalance trip.",
+        {"caused_by": ["equipment_TX-440"]},
+    ),
+    "equipment_TX-440": (
+        "The TX-440 traction inverter has a design life of 9 years.",
+        {"maintained_by": ["procedure_MP-101", "procedure_MP-102"]},
+    ),
     "procedure_MP-101": ("Maintenance procedure MP-101: Inverter phase balance verification.", {}),
     "procedure_MP-102": ("Maintenance procedure MP-102: Inverter gate driver replacement.", {}),
-    "station_alder_vale": ("Alder Vale is a through station with 2 platforms.",
-                           {"next_station": ["station_kestrel_green"]}),
+    "station_alder_vale": (
+        "Alder Vale is a through station with 2 platforms.",
+        {"next_station": ["station_kestrel_green"]},
+    ),
     "station_kestrel_green": ("Kestrel Green is a through station with 2 platforms.", {}),
     "procedure_MP-999": ("", {}),
 }
@@ -50,8 +56,13 @@ class ScriptedProvider:
 
     def generate(self, prompt: str) -> GenerationResult:
         self.prompts.append(prompt)
-        return GenerationResult(text=self.replies.pop(0), model="scripted", provider="scripted",
-                                input_tokens=len(prompt) // 4, output_tokens=5)
+        return GenerationResult(
+            text=self.replies.pop(0),
+            model="scripted",
+            provider="scripted",
+            input_tokens=len(prompt) // 4,
+            output_tokens=5,
+        )
 
 
 LEAN = rlm_loop.LoopBounds(max_steps=3, max_retrievals=3, top_k=5, grounding="lean")
@@ -99,8 +110,15 @@ def test_gate_passes_when_endpoint_text_fetched():
 def test_adjacency_answer_passes_gate_when_neighbour_chunk_retrieved():
     retriever = FakeRetriever(["station_alder_vale", "station_kestrel_green"])
     provider = ScriptedProvider(["ANSWER: Kestrel Green."])
-    run = ea.run_loop_ea(retriever, provider, "Which station is next to Alder Vale?", LEAN,
-                         gate=True, abstain_option=True, universe=UNIVERSE)
+    run = ea.run_loop_ea(
+        retriever,
+        provider,
+        "Which station is next to Alder Vale?",
+        LEAN,
+        gate=True,
+        abstain_option=True,
+        universe=UNIVERSE,
+    )
     assert steps_of(run, "gate")[0]["decision"] == "pass"
     assert run.answer.startswith("Kestrel Green")
 
@@ -111,8 +129,15 @@ def test_station_named_only_through_a_link_is_not_fetched_and_is_gated():
     # station. Measured on v1.1 adjacency (H3), not patched.
     retriever = FakeRetriever(["station_alder_vale"])
     provider = ScriptedProvider(["ANSWER: Kestrel Green."])
-    run = ea.run_loop_ea(retriever, provider, "Which station is next to Alder Vale?", LEAN,
-                         gate=True, abstain_option=True, universe=UNIVERSE)
+    run = ea.run_loop_ea(
+        retriever,
+        provider,
+        "Which station is next to Alder Vale?",
+        LEAN,
+        gate=True,
+        abstain_option=True,
+        universe=UNIVERSE,
+    )
     assert not steps_of(run, "grounding")
     assert steps_of(run, "gate")[0]["reasons"] == {"station:Kestrel Green": "not_in_received_text"}
 
@@ -123,11 +148,15 @@ def test_empty_text_fetch_is_a_failure():
         retriever = FakeRetriever(EVIDENCE)
         provider = ScriptedProvider(["ANSWER: MP-999."])
         run = ea.run_loop_ea(retriever, provider, QUESTION, LEAN, gate=True, abstain_option=True, universe=UNIVERSE)
-        assert steps_of(run, "grounding")[0]["fetch_failures"] == [{"node_id": "procedure_MP-999", "reason": "empty_text"}]
+        assert steps_of(run, "grounding")[0]["fetch_failures"] == [
+            {"node_id": "procedure_MP-999", "reason": "empty_text"}
+        ]
         assert run.answer == ea.ABSTAIN_ANSWER
     finally:
-        NODES["equipment_TX-440"] = (NODES["equipment_TX-440"][0],
-                                     {"maintained_by": ["procedure_MP-101", "procedure_MP-102"]})
+        NODES["equipment_TX-440"] = (
+            NODES["equipment_TX-440"][0],
+            {"maintained_by": ["procedure_MP-101", "procedure_MP-102"]},
+        )
 
 
 def test_truncated_citations_are_recorded():
@@ -144,8 +173,9 @@ def test_truncated_citations_are_recorded():
 def test_abstain_decision_is_parsed():
     retriever = FakeRetriever(["incident_2026_01"])
     provider = ScriptedProvider(["ABSTAIN: no staff names in the evidence."])
-    run = ea.run_loop_ea(retriever, provider, "Who manages Harbour Row?", LEAN, gate=True,
-                         abstain_option=True, universe=UNIVERSE)
+    run = ea.run_loop_ea(
+        retriever, provider, "Who manages Harbour Row?", LEAN, gate=True, abstain_option=True, universe=UNIVERSE
+    )
     assert run.answer == ea.ABSTAIN_ANSWER
     assert run.stop_reason == "model_abstained"
     assert run.steps[0]["abstain_reason"].startswith("no staff names")
@@ -161,9 +191,11 @@ def test_abstain_option_off_uses_loop17_step_template():
 
 
 def test_equivalence_with_loop17_when_gate_and_abstain_off():
-    scripts = [["ANSWER: MP-101 and MP-102.", "MP-101 and MP-102."],
-               ["SEARCH: procedures for TX-440", "ANSWER: MP-101.", "MP-101."],
-               ["SEARCH: a", "SEARCH: b", "INSUFFICIENT EVIDENCE"]]
+    scripts = [
+        ["ANSWER: MP-101 and MP-102.", "MP-101 and MP-102."],
+        ["SEARCH: procedures for TX-440", "ANSWER: MP-101.", "MP-101."],
+        ["SEARCH: a", "SEARCH: b", "INSUFFICIENT EVIDENCE"],
+    ]
     for script in scripts:
         outcomes = []
         for runner in ("1.7", "ea"):
@@ -172,16 +204,30 @@ def test_equivalence_with_loop17_when_gate_and_abstain_off():
             if runner == "1.7":
                 run = rlm_loop.run_loop(retriever, provider, QUESTION, LEAN)
             else:
-                run = ea.run_loop_ea(retriever, provider, QUESTION, LEAN, gate=False, abstain_option=False,
-                                     universe=UNIVERSE)
-            outcomes.append((provider.prompts, run.answer, run.evidence_ids, run.generation_calls,
-                             run.input_tokens, run.stop_reason))
+                run = ea.run_loop_ea(
+                    retriever, provider, QUESTION, LEAN, gate=False, abstain_option=False, universe=UNIVERSE
+                )
+            outcomes.append(
+                (
+                    provider.prompts,
+                    run.answer,
+                    run.evidence_ids,
+                    run.generation_calls,
+                    run.input_tokens,
+                    run.stop_reason,
+                )
+            )
         assert outcomes[0] == outcomes[1]
 
 
 def test_gate_ignores_identifiers_named_in_question():
-    verdict = ea.sufficiency_gate("TX-440 failed at Harbour Row.", "Which component failed at Harbour Row?",
-                                  ["The TX-440 traction inverter."], UNIVERSE, [])
+    verdict = ea.sufficiency_gate(
+        "TX-440 failed at Harbour Row.",
+        "Which component failed at Harbour Row?",
+        ["The TX-440 traction inverter."],
+        UNIVERSE,
+        [],
+    )
     assert verdict["decision"] == "pass"
     verdict = ea.sufficiency_gate("Kestrel Green.", "Which station?", ["Alder Vale is a station."], UNIVERSE, [])
     assert verdict["decision"] == "abstain"

@@ -19,8 +19,13 @@ class ToyRetriever:
         return [self._chunk(node) for node in NODES[:top_k]]
 
     def _chunk(self, node):
-        return {"node_id": node, "text": f"text of {node}", "hop": 0, "retrieved_by_vector": True,
-                "relations": RELATIONS.get(node, {})}
+        return {
+            "node_id": node,
+            "text": f"text of {node}",
+            "hop": 0,
+            "retrieved_by_vector": True,
+            "relations": RELATIONS.get(node, {}),
+        }
 
     def fetch(self, node):
         return self._chunk(node) if node in NODES else None

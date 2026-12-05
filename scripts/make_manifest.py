@@ -30,10 +30,19 @@ EXPERIMENTS = [
     ("r6", r"(^experiment_r6_|PREREGISTRATION_R6|integrated_r6)"),
     ("r5", r"(^experiment_r5_|PREREGISTRATION_R5|completeness)"),
     ("r4", r"(^experiment_r4_|PREREGISTRATION_R4|robustness_r4|robustness_scoring_r4|northvale)"),
-    ("r3", r"(^experiment_r3_|PREREGISTRATION_R3|robustness_r3|robustness_scoring_r3|retrieval_degradation|build_r3|retrieval_failures)"),
+    (
+        "r3",
+        r"(^experiment_r3_|PREREGISTRATION_R3|robustness_r3|robustness_scoring_r3|retrieval_degradation|build_r3|retrieval_failures)",
+    ),
     ("r2pb", r"(^experiment_r2pb_|PREREGISTRATION_R2_PRIME_B|robustness_r2_prime_b|relation_verification_b)"),
-    ("r2p", r"(^experiment_r2p_|PREREGISTRATION_R2_PRIME|robustness_r2_prime|robustness_scoring_r2p|relation_verifier|relation_verification|relation_schema)"),
-    ("r2", r"(^experiment_robustness_r2_|PREREGISTRATION_R2|robustness_r2|robustness_scoring_r2|graph_corruption|incorrect_edges)"),
+    (
+        "r2p",
+        r"(^experiment_r2p_|PREREGISTRATION_R2_PRIME|robustness_r2_prime|robustness_scoring_r2p|relation_verifier|relation_verification|relation_schema)",
+    ),
+    (
+        "r2",
+        r"(^experiment_robustness_r2_|PREREGISTRATION_R2|robustness_r2|robustness_scoring_r2|graph_corruption|incorrect_edges)",
+    ),
     ("r1prime", r"(^experiment_r1prime_|PREREGISTRATION_R1_PRIME|robustness_r1_prime|loop_evidence)"),
     ("r1", r"(^experiment_robustness_r1_|robustness_r1|robustness_scoring\.py|missing_evidence)"),
     ("phase2", r"(^experiment_architecture_|architecture_benchmark)"),
@@ -64,16 +73,19 @@ def tracked_files() -> list[str]:
     out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     keep = []
     for path in out.splitlines():
-        root_level = "/" not in path
-        if root_level and re.match(r"^(experiment_.*|exp_.*|benchmark_.*)\.json$|^PREREGISTRATION.*\.md$", path):
-            keep.append(path)
-        elif path.startswith("benchmark_corpora/") and path.endswith((".json", ".py")):
-            keep.append(path)
-        elif re.match(r"^(experiments|rlm)/[^/]+\.py$", path) and not path.endswith("__init__.py"):
-            keep.append(path)
-        elif path in ("benchmark.py", "hybrid_retrieval.py"):
+        if is_research_artefact(path):
             keep.append(path)
     return sorted(keep)
+
+
+def is_research_artefact(path: str) -> bool:
+    if "/" not in path and re.match(r"^(experiment_.*|exp_.*|benchmark_.*)\.json$|^PREREGISTRATION.*\.md$", path):
+        return True  # root-level results and preregistrations
+    if path.startswith("benchmark_corpora/") and path.endswith((".json", ".py")):
+        return True  # corpora, datasets, schemas and their generators
+    if re.match(r"^(experiments|rlm)/[^/]+\.py$", path) and not path.endswith("__init__.py"):
+        return True  # runners, scorers and checks
+    return path in ("benchmark.py", "hybrid_retrieval.py")
 
 
 def git(*args: str) -> str:
@@ -100,8 +112,13 @@ def build() -> dict:
     return {
         "manifest_version": MANIFEST_VERSION,
         "head_at_build": git("rev-parse", "--short", "HEAD"),
-        "model": {"provider": "groq", "model": "openai/gpt-oss-120b", "temperature": 0, "max_tokens": 512,
-                  "reasoning_effort": "low"},
+        "model": {
+            "provider": "groq",
+            "model": "openai/gpt-oss-120b",
+            "temperature": 0,
+            "max_tokens": 512,
+            "reasoning_effort": "low",
+        },
         "counts": {r: sum(e["role"] == r for e in entries) for r in sorted({e["role"] for e in entries})},
         "files": entries,
     }

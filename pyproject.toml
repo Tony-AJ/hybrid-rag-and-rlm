@@ -36,11 +36,30 @@ pytest = "^9.0.1"
 useLibraryCodeForTypes = true
 exclude = [".cache"]
 
-[tool.ruff]
-# https://beta.ruff.rs/docs/configuration/
-select = ['E', 'W', 'F', 'I', 'B', 'C4', 'ARG', 'SIM']
-ignore = ['W291', 'W292', 'W293']
-
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api" 
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+# Lint the application, tests and tooling. Frozen research code (experiments/, rlm/,
+# benchmark.py, benchmark_corpora/) is hashed by the Phase 3 freeze records and is
+# not reformatted; scripts/legacy/ is reference-only.
+include = ["app/**/*.py", "tests/**/*.py", "scripts/*.py", "graph_db/**/*.py"]
+extend-exclude = ["scripts/legacy", "experiments", "rlm", "benchmark.py", "benchmark_corpora", "vector_db"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM"]
+ignore = [
+    "B008",   # FastAPI's Depends()/File()/Form() defaults are the framework idiom
+    "SIM108", # ternaries are not always clearer
+    "SIM102", # nested ifs often mirror the scoring steps they implement
+    "SIM105", # explicit try/except/pass is clearer than contextlib.suppress here
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app/main.py" = ["E402"]          # telemetry patch must run before chromadb imports
+"app/vector_db.py" = ["E402"]
+"app/routers/rlm.py" = ["E402"]
+"tests/**" = ["B011", "E501"]  # long literal fixtures

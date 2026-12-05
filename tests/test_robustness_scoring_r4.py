@@ -4,20 +4,44 @@ from rlm import relation_verifier as rv
 from rlm import robustness_scoring_r4 as r4s
 
 PATTERNS = {"device_code": r"\b[A-Z]{2}-\d{4}\b", "protocol_code": r"\bPRT-\d{3}\b", "standard_code": r"\bGOV-\d{2}\b"}
-UNIVERSES = {"ward_name": ["Larch Ward", "Rowan Ward"], "building_name": ["North Wing", "South Pavilion"],
-             "supplier_name": ["Halden Medical"], "role_name": ["renal technologist"]}
+UNIVERSES = {
+    "ward_name": ["Larch Ward", "Rowan Ward"],
+    "building_name": ["North Wing", "South Pavilion"],
+    "supplier_name": ["Halden Medical"],
+    "role_name": ["renal technologist"],
+}
 EX = r4s.Extractor(PATTERNS, UNIVERSES)
 
-TWO_HOP = {"id": 4017, "family": "two_hop", "query": "Which servicing protocols apply to the device on Larch Ward?",
-           "gold_answer": {"kind": "entity_set", "entity_type": "protocol_code", "entities": ["PRT-401", "PRT-402"]}}
-BUILDING = {"id": 4036, "family": "cross_document", "query": "Which building houses the ward where AE-2026-005 occurred?",
-            "gold_answer": {"kind": "entity_set", "entity_type": "building_name", "entities": ["South Pavilion"]}}
-FACT = {"id": 4005, "family": "factual", "query": "How long does the SP-2210 run on battery?",
-        "gold_answer": {"kind": "predicates", "predicates": {"battery_minutes": 75, "tolerance_percent": 2.0}}}
-WARD = {"id": 4001, "family": "factual", "query": "How many beds does Larch Ward have?",
-        "gold_answer": {"kind": "predicates", "predicates": {"beds": 14, "refurbished_year": 1983}}}
-NONE = {"id": 4039, "family": "insufficient", "query": "What is the serial number of the IV-4410 unit?",
-        "gold_answer": {"kind": "abstain", "absent_attribute": "serial number"}}
+TWO_HOP = {
+    "id": 4017,
+    "family": "two_hop",
+    "query": "Which servicing protocols apply to the device on Larch Ward?",
+    "gold_answer": {"kind": "entity_set", "entity_type": "protocol_code", "entities": ["PRT-401", "PRT-402"]},
+}
+BUILDING = {
+    "id": 4036,
+    "family": "cross_document",
+    "query": "Which building houses the ward where AE-2026-005 occurred?",
+    "gold_answer": {"kind": "entity_set", "entity_type": "building_name", "entities": ["South Pavilion"]},
+}
+FACT = {
+    "id": 4005,
+    "family": "factual",
+    "query": "How long does the SP-2210 run on battery?",
+    "gold_answer": {"kind": "predicates", "predicates": {"battery_minutes": 75, "tolerance_percent": 2.0}},
+}
+WARD = {
+    "id": 4001,
+    "family": "factual",
+    "query": "How many beds does Larch Ward have?",
+    "gold_answer": {"kind": "predicates", "predicates": {"beds": 14, "refurbished_year": 1983}},
+}
+NONE = {
+    "id": 4039,
+    "family": "insufficient",
+    "query": "What is the serial number of the IV-4410 unit?",
+    "gold_answer": {"kind": "abstain", "absent_attribute": "serial number"},
+}
 
 
 def score(answer, item, prompts=()):
@@ -69,12 +93,18 @@ def test_outcomes_closed():
 
 
 SCHEMA = {
-    "entity_types": {"device": {"id_prefix": "device_", "label": {"kind": "id_suffix"}},
-                     "protocol": {"id_prefix": "protocol_", "label": {"kind": "id_suffix"}}},
-    "relations": {}, "sequence_extractors": {},
+    "entity_types": {
+        "device": {"id_prefix": "device_", "label": {"kind": "id_suffix"}},
+        "protocol": {"id_prefix": "protocol_", "label": {"kind": "id_suffix"}},
+    },
+    "relations": {},
+    "sequence_extractors": {},
 }
-TEXTS = {"device_IV-4410": "The IV-4410 pump.", "protocol_PRT-401": "Servicing protocol PRT-401 for IV-4410.",
-         "protocol_PRT-402": "Servicing protocol PRT-402 for IV-4410."}
+TEXTS = {
+    "device_IV-4410": "The IV-4410 pump.",
+    "protocol_PRT-401": "Servicing protocol PRT-401 for IV-4410.",
+    "protocol_PRT-402": "Servicing protocol PRT-402 for IV-4410.",
+}
 
 
 def test_schema_gate_and_support():
@@ -83,7 +113,9 @@ def test_schema_gate_and_support():
     assert r4s.schema_gate("PRT-401", "Which protocols cover IV-4410?", received, registry)["decision"] == "pass"
     verdict = r4s.schema_gate("PRT-401 and PRT-402", "Which protocols cover IV-4410?", received, registry)
     assert verdict["decision"] == "abstain" and verdict["unsupported"] == ["protocol_PRT-402"]
-    prompt = "Evidence:\n[1] (device_IV-4410) The IV-4410 pump. Links: serviced_by -> protocol_PRT-401, protocol_PRT-402"
+    prompt = (
+        "Evidence:\n[1] (device_IV-4410) The IV-4410 pump. Links: serviced_by -> protocol_PRT-401, protocol_PRT-402"
+    )
     result = r4s.score_r4("PRT-401 and PRT-402", TWO_HOP, [prompt], EX, registry)
     assert result["correct"] and not result["identifier_supported"]
     assert result["unsupported_entities"] == ["protocol_PRT-401", "protocol_PRT-402"]

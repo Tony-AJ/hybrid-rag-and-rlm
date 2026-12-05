@@ -1,0 +1,14 @@
+# Application + test dependencies, pinned to the versions the app and CI run with.
+# Includes the research pins (the RLM loop, scorers and replay share them).
+# The full Poetry environment (pyproject.toml / poetry.lock) remains the superset.
+-r requirements-research.txt
+fastapi==0.111.1
+starlette==0.37.2
+uvicorn==0.30.6
+httpx==0.27.2
+pydantic==2.12.5
+pypdf==4.3.1
+python-multipart==0.0.9
+langchain-text-splitters==0.2.4
+posthog==7.0.1
+ruff==0.17.6

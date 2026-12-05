@@ -11,8 +11,9 @@ class FakeProvider:
 
     def generate(self, prompt):
         self.prompts.append(prompt)
-        return GenerationResult(text=self.replies.pop(0), model="fake", provider="fake",
-                                input_tokens=100, output_tokens=10, latency_ms=1.0)
+        return GenerationResult(
+            text=self.replies.pop(0), model="fake", provider="fake", input_tokens=100, output_tokens=10, latency_ms=1.0
+        )
 
 
 class FakeRetriever:

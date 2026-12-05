@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends
+
 from app.dependencies import get_service
 from app.service import HybridRetrievalService
 
 router = APIRouter(prefix="/stats", tags=["stats"])
+
 
 @router.get("")
 def get_stats(service: HybridRetrievalService = Depends(get_service)):
@@ -11,7 +13,7 @@ def get_stats(service: HybridRetrievalService = Depends(get_service)):
     """
     # Get graph stats
     graph_stats = service.graph_db.get_stats()
-    
+
     # Get vector DB stats
     vector_count = 0
     try:
@@ -21,17 +23,16 @@ def get_stats(service: HybridRetrievalService = Depends(get_service)):
         if collection:
             # Get all IDs to count documents
             result = collection.get()
-            if result and 'ids' in result:
-                vector_count = len(result['ids'])
-    except Exception as e:
+            if result and "ids" in result:
+                vector_count = len(result["ids"])
+    except Exception:
         # If we can't get the count, use graph node count as approximation
         # (assuming nodes with embeddings are in vector DB)
         vector_count = graph_stats["nodes"]
-    
+
     return {
         "nodes": graph_stats["nodes"],
         "edges": graph_stats["edges"],
         "vector_documents": vector_count,
-        "graph_stats": graph_stats
+        "graph_stats": graph_stats,
     }
-

@@ -29,3 +29,15 @@ results_query_*.json
 # Docs
 *.md
 !README.md
+
+# Secrets: passed at runtime with env_file, never copied into an image
+.env
+.env.*
+
+# Uploaded and personal documents (mounted as a volume)
+vector_db/books/*.pdf
+
+# Research artefacts (not part of the application image)
+experiment_*.json
+exp_*.json
+benchmark_corpora/

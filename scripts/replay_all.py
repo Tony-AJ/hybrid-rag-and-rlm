@@ -42,27 +42,30 @@ EXPERIMENTS = [
     ("r6", "integrated_r6", ["replay", "report"]),
 ]
 
-VOLATILE_KEY = re.compile(r"latency|^recorded_at$|^git_revision$|^generated_at$|preregistration_sha256$|dataset_sha256$")
+VOLATILE_KEY = re.compile(
+    r"latency|^recorded_at$|^git_revision$|^generated_at$|preregistration_sha256$|dataset_sha256$"
+)
 
 
 def run(args: list[str]) -> bool:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     started = time.perf_counter()
-    result = subprocess.run([sys.executable, *args], cwd=ROOT, env=env, capture_output=True, text=True,
-                            encoding="utf-8", errors="replace")
+    result = subprocess.run(
+        [sys.executable, *args], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
     ok = result.returncode == 0
     print(f"  {'ok  ' if ok else 'FAIL'} {' '.join(args)} ({time.perf_counter() - started:.0f}s)")
     if not ok:
-        lines = [line for line in (result.stdout + result.stderr).splitlines()
-                 if line.strip() and "telemetry" not in line]
-        for line in [l for l in lines if l.startswith(("FAILED", "Traceback"))] + lines[-3:]:
+        lines = [
+            line for line in (result.stdout + result.stderr).splitlines() if line.strip() and "telemetry" not in line
+        ]
+        for line in [entry for entry in lines if entry.startswith(("FAILED", "Traceback"))] + lines[-3:]:
             print(f"       {line}")
     return ok
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-                          check=True).stdout
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
 
 
 def stable(value: Any) -> Any:
@@ -79,18 +82,25 @@ def stable(value: Any) -> Any:
     if isinstance(value, dict):
         about_latency = "latency" in str(value.get("text", "")).lower()
         is_verification = "verifier_version" in value
-        return {key: stable(item) for key, item in value.items()
-                if not VOLATILE_KEY.search(key) and not (key == "observed" and about_latency)
-                and key not in ("claims_scored", "path", "path_nodes", "by_relation")
-                and not (is_verification and key == "claims")}
+        return {
+            key: stable(item)
+            for key, item in value.items()
+            if not VOLATILE_KEY.search(key)
+            and not (key == "observed" and about_latency)
+            and key not in ("claims_scored", "path", "path_nodes", "by_relation")
+            and not (is_verification and key == "claims")
+        }
     if isinstance(value, list):
         return [stable(item) for item in value]
     return value
 
 
 def compare_and_restore() -> list[str]:
-    changed = [line[3:] for line in git("status", "--porcelain").splitlines()
-               if line.startswith(" M ") and line[3:].endswith(".json")]
+    changed = [
+        line[3:]
+        for line in git("status", "--porcelain").splitlines()
+        if line.startswith(" M ") and line[3:].endswith(".json")
+    ]
     differing = []
     for path in changed:
         committed = json.loads(git("show", f"HEAD:{path}"))
@@ -111,7 +121,9 @@ def main() -> int:
     args = parser.parse_args()
     selected = [e for e in EXPERIMENTS if not args.only or e[0] in args.only]
 
-    dirty = [line for line in git("status", "--porcelain").splitlines() if line.startswith(" M ") and line.endswith(".json")]
+    dirty = [
+        line for line in git("status", "--porcelain").splitlines() if line.startswith(" M ") and line.endswith(".json")
+    ]
     if args.replay and dirty:
         print("refusing --replay: tracked result files already modified:\n  " + "\n  ".join(dirty))
         return 2
