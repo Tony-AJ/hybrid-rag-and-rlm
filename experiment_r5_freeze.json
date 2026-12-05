@@ -1,0 +1,59 @@
+{
+  "experiment": "completeness-r5",
+  "frozen_at": "2026-12-05T00:20:38+00:00",
+  "git_revision": "18fe4ba35fab9d5092f77c73e86294af1dfc624d",
+  "inputs": {
+    "cc_version": "cc-1.0",
+    "runner_version": "r5-run-1.0",
+    "templates": {
+      "complete": "401a6bb60480bdf2b99b7f3baf754a838f9fe98ba1b593875cbffaf5feb9009f",
+      "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f"
+    },
+    "preregistration_sha256": "a303bc33841c0ff080f2d9f599fe3776f1e81db3004b28b0d0b57b464d804e30",
+    "completeness_sha256": "84155da7980f3baa89ebd9ad1cf8dd4310ecb87de45923c68fca402719aba51d",
+    "runner_sha256": "a18be05930c6cdaad7bfb1d98977e83cddf4fa31cc9ec5b6ea5a1c846dd69d0c",
+    "loop_sha256": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+    "scorer_r4_sha256": "0a44fb9a688f26a15a4c8986320b7d77f03a1d5323eff73fc4437b5b513f3d3e",
+    "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+    "r3_dataset_sha256": "0b9faa1e4962f6bdd53839916d11c408919ae3fc8360cbaab9592c70462b0055",
+    "sources": {
+      "experiment_r3_meridian-transit-v1_groq_frozen.json": "fffb0dda2ec1b1939ecd31ac8811a358fd3ec2db4944be4de7b63354aa081ef1",
+      "experiment_architecture_benchmark_meridian-transit-v1_groq_phase2_frozen.json": "c70e8a416b1259387c8cf47bf47a415aefa4812ca2e4bd93ad1a0687f7a31407",
+      "experiment_r4_northvale-hospital-v1_groq_frozen.json": "2b515ffe338f2787ed389164c4104a504a679a96b6f38b73320d773edd567904"
+    }
+  },
+  "validation": [
+    {
+      "check": "V1 R3 and Phase 2 frozen answers unchanged; R4 frozen answers present",
+      "status": "passed",
+      "detail": {}
+    },
+    {
+      "check": "V1 loop 1.7 unchanged since the R4 freeze",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V2 26 items (8 R3c, 8 clean, 10 Northvale), unique keys, every evidence id fetchable",
+      "status": "passed",
+      "detail": {
+        "counts": {
+          "R3c": 8,
+          "meridian_clean": 8,
+          "northvale_two_hop": 10
+        },
+        "missing": []
+      }
+    },
+    {
+      "check": "V3 R3c evidence carries no relations; clean and Northvale evidence does",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V4 re-scoring each recorded D answer reproduces its recorded outcome",
+      "status": "passed",
+      "detail": []
+    }
+  ]
+}
