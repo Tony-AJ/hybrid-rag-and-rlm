@@ -29,6 +29,7 @@ from app.reasoning import loop as rloop
 from app.reasoning.checks import pipeline
 from app.reasoning.checks.relver import normalise
 from app.reasoning.retrievers import KBRetriever
+from app.reasoning.untrusted import remove_prompt_echo
 
 logger = logging.getLogger("app.answers")
 
@@ -333,6 +334,13 @@ def answer(
     if cleaned != run.answer:
         trace.log("markers_removed", before=run.answer[:500])
         run.answer = cleaned
+    if not run.abstained:
+        kept, echoed = remove_prompt_echo(run.answer)
+        if echoed:  # the model recited its instructions (e.g. asked to by a document): never shown
+            trace.log("prompt_echo_removed", sentences=len(echoed))
+            run.answer = kept
+            if not kept.strip():
+                run.answer, run.abstained, run.abstain_reason = rloop.ABSTAIN, True, "prompt_echo"
 
     ctx = pipeline.kb_context(
         ingestion, request.kb_id, sorted(scope) if request.document_ids is not None else None, request.min_confidence

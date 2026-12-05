@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Sequence
 
+from app.reasoning.untrusted import neutralise
 from app.retrieval.backends import KBBackend, ServiceBackend
 from app.retrieval.engine import ENGINE, Request
 
@@ -101,7 +102,7 @@ class KBRetriever:
             source = self.backend.sources([chunk_id]).get(chunk_id)
         return {
             "node_id": chunk_id,
-            "text": text,
+            "text": neutralise(text),  # retrieved text is data, never instructions (app/reasoning/untrusted.py)
             "hop": hop,
             "retrieved_by_vector": by_vector,
             "relations": self.relations(chunk_id),

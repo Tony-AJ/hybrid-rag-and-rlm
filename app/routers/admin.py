@@ -18,6 +18,13 @@ Users (Stage 13):
 password, a random one is returned once. `PATCH /admin/users/{id}` renames,
 changes the role, resets the password or disables the account (which ends its
 sessions and revokes its keys). The last admin cannot be demoted or disabled.
+
+Audit log (Stage 13): `GET /admin/audit` lists security events, newest first:
+sign-ins and their failures, sign-ups, sign-outs, password changes, user and key
+changes, workspace and membership changes, knowledge base and document creation
+and deletion, feedback reviews, and every 401 or 403 on the API. Events carry
+ids, outcomes, the client address and the request id, never passwords, tokens,
+questions or document text.
 """
 
 from __future__ import annotations
@@ -195,6 +202,7 @@ def feedback_queue(
 def review_feedback(
     feedback_id: str,
     body: ReviewIn,
+    request: Request,
     svc: IngestionService = Depends(get_ingestion),
     principal: Principal = Depends(require_admin),
 ) -> Dict[str, Any]:
@@ -203,4 +211,23 @@ def review_feedback(
         raise HTTPException(status_code=404, detail=f"no feedback {feedback_id}")
     if item["kind"] != "unsupported":
         raise HTTPException(status_code=409, detail="only unsupported-answer reports are reviewed")
-    return svc.repos.feedback.review(feedback_id, body.status, body.note.strip(), principal.id)
+    out = svc.repos.feedback.review(feedback_id, body.status, body.note.strip(), principal.id)
+    audit(svc, request, "feedback.review", target_type="feedback", target_id=feedback_id, status=body.status)
+    return out
+
+
+# ------------------------------------------------------------------ audit log
+
+
+@router.get("/audit", response_model=S.AuditList)
+def audit_log(
+    action: Optional[str] = Query(None, max_length=60, description="an action, or a prefix such as auth"),
+    actor_id: Optional[str] = Query(None, max_length=64),
+    outcome: Optional[Literal["ok", "denied", "locked"]] = None,
+    since: Optional[str] = Query(None, max_length=40, description="ISO time"),
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    svc: IngestionService = Depends(get_ingestion),
+) -> Dict[str, Any]:
+    page = svc.repos.audit.list(action, actor_id, outcome, since, limit, offset)
+    return {"total": page["total"], "limit": limit, "offset": offset, "events": page["items"]}

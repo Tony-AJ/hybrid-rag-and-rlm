@@ -19,6 +19,7 @@ from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import observability
+from app.accounts import audit
 from app.auth import authenticate, require_admin
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
@@ -140,6 +141,29 @@ async def legacy_paths(request, call_next):
     if not path.startswith(API_PREFIX + "/") and path.startswith(LEGACY_PREFIXES):
         response.headers["Deprecation"] = "true"
         response.headers["Link"] = f'<{API_PREFIX}{path}>; rel="successor-version"'
+    return response
+
+
+@app.middleware("http")
+async def audit_denials(request, call_next):
+    """Every 401 and 403 on the API goes to the audit log (sign-in refusals are recorded by the route)."""
+    response = await call_next(request)
+    path = request.url.path
+    if response.status_code in (401, 403) and not path.startswith(f"{API_PREFIX}/auth/"):
+        try:
+            svc = app.dependency_overrides.get(get_ingestion, get_ingestion)()
+            audit(
+                svc,
+                request,
+                "access.denied",
+                "denied",
+                principal=getattr(request.state, "principal", None),
+                method=request.method,
+                path=path[:200],
+                status=response.status_code,
+            )
+        except Exception:  # noqa: BLE001 - the audit log never fails a response
+            logging.getLogger("app.audit").exception("denial not audited")
     return response
 
 
