@@ -365,7 +365,8 @@ class Database:
                         if broken:
                             raise RuntimeError(f"migration {version} left broken references: {broken[:5]}")
                         cur.execute(
-                            "INSERT INTO schema_version VALUES (?, ?)", (version, datetime.now(timezone.utc).isoformat())
+                            "INSERT INTO schema_version VALUES (?, ?)",
+                            (version, datetime.now(timezone.utc).isoformat()),
                         )
             finally:
                 self._conn.execute("PRAGMA foreign_keys = ON")

@@ -82,7 +82,7 @@ def test_reports_and_review_queue(api):  # noqa: F811
         headers=bearer(reviewer["key"]),
     )
     assert res.status_code == 200 and res.json()["status"] == "reviewed"
-    assert res.json()["reviewed_by"] == reviewer["id"] and res.json()["reviewed_at"]
+    assert res.json()["reviewed_by"] == reviewer["user_id"] and res.json()["reviewed_at"]
     assert (
         http.patch(f"/v1/admin/feedback/{rating['id']}", json={"status": "reviewed"}, headers=bearer(BOOT)).status_code
         == 409

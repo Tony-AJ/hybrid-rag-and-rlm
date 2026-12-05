@@ -43,7 +43,7 @@ class ErrorOut(BaseModel):
 def error_responses(*statuses: int) -> Dict[int, Dict[str, Any]]:
     text = {
         400: "Invalid value",
-        401: "Missing, invalid or revoked API key",
+        401: "Missing, invalid or revoked API key or session",
         403: "The caller's role does not allow this",
         404: "Not found (or not the caller's)",
         409: "Conflicts with the current state",
@@ -66,6 +66,7 @@ COMMON_ERRORS = error_responses(401, 422, 429)
 
 class KnowledgeBaseOut(Open):
     id: str
+    workspace_id: str
     name: str
     description: str
     embedding_model: str
@@ -256,6 +257,7 @@ class ApiKeyOut(Open):
     id: str
     name: str
     role: Literal["admin", "user"]
+    user_id: Optional[str] = None
     prefix: str
     created_at: str
     last_used_at: Optional[str] = None
@@ -293,3 +295,78 @@ class RetrievalOut(Open):
     config: Dict[str, Any]
     filters: Dict[str, Any]
     timings_ms: Dict[str, float]
+
+
+# ------------------------------------------------------------------ accounts and workspaces (Stage 13)
+
+WorkspaceRole = Literal["viewer", "editor", "owner"]
+
+
+class UserOut(Open):
+    id: str
+    email: Optional[str] = None
+    name: str
+    role: Literal["admin", "user"]
+    created_at: str
+    last_login_at: Optional[str] = None
+    disabled_at: Optional[str] = None
+
+
+class UserCreated(UserOut):
+    password: Optional[str] = None
+
+
+class UserList(Page):
+    users: List[UserOut]
+
+
+class SessionOut(Open):
+    token: str
+    expires_at: str
+    user: UserOut
+
+
+class WorkspaceOut(Open):
+    id: str
+    name: str
+    personal_of: Optional[str] = None
+    role: Optional[WorkspaceRole] = None
+    members: Optional[int] = None
+    knowledge_bases: Optional[int] = None
+    created_at: str
+    updated_at: str
+
+
+class WorkspaceList(Open):
+    workspaces: List[WorkspaceOut]
+
+
+class MemberOut(Open):
+    user_id: str
+    name: str
+    email: Optional[str] = None
+    role: WorkspaceRole
+    created_at: str
+
+
+class WorkspaceDetail(WorkspaceOut):
+    member_list: List[MemberOut]
+
+
+class AuditEventOut(Open):
+    id: str
+    at: str
+    actor_id: Optional[str] = None
+    actor_kind: Optional[str] = None
+    action: str
+    outcome: str
+    target_type: Optional[str] = None
+    target_id: Optional[str] = None
+    workspace_id: Optional[str] = None
+    ip: Optional[str] = None
+    request_id: Optional[str] = None
+    details: Dict[str, Any]
+
+
+class AuditList(Page):
+    events: List[AuditEventOut]

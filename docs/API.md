@@ -9,7 +9,7 @@ Related documents: [INGESTION.md](INGESTION.md) (uploads and processing), [RETRI
 | Topic | Rule |
 |---|---|
 | Versioning | Every product route is under `/v1`. The old unversioned paths (`/answers`, `/documents`, …) still work but are deprecated: they return `Deprecation: true` and a `Link` header pointing to the `/v1` path, and they are not in OpenAPI. Within v1, fields may be added but declared fields are not removed or retyped. |
-| Auth | `Authorization: Bearer <key>` or `X-API-Key: <key>` (see [Access](#access)). `GET /health` and `GET /ready` are open. |
+| Auth | `Authorization: Bearer <token>` or `X-API-Key: <token>`, where the token is a session token from sign-in or an API key (see [Access](#access)). `GET /health`, `GET /ready`, `POST /v1/auth/login` and `POST /v1/auth/register` are open. |
 | Errors | Always `{"error": {"code", "message", "request_id", "details"}}`, with the HTTP status. `request_id` matches the `X-Request-ID` response header and the server logs. |
 | Pagination | List endpoints take `limit` and `offset` and return `total`, `limit`, `offset`. |
 | Ordering | Newest first for history, conversations, traces and feedback. Creation order for knowledge bases, documents and messages. Rows written in the same millisecond keep insertion order. |
@@ -21,9 +21,9 @@ Statuses used across the API:
 | Status | Meaning |
 |---|---|
 | 400 | a value is invalid in context (for example a blank name) |
-| 401 | the API key is missing, invalid or revoked |
-| 403 | the caller's role does not allow the action |
-| 404 | not found, or it belongs to another user |
+| 401 | the session or API key is missing, invalid, expired or revoked, or the account is disabled |
+| 403 | the caller's role (instance or workspace) does not allow the action |
+| 404 | not found, or in a workspace the caller is not a member of |
 | 409 | conflicts with the current state (duplicate name, document still processing, conversation from another KB, open report) |
 | 413 / 415 | upload too large / unsupported type; for answers, 413 means the prompt exceeds the model context |
 | 422 | request validation failed (`details` lists the fields) |
@@ -38,17 +38,58 @@ Statuses used across the API:
 | `ADMIN_API_KEY` | Bootstrap admin key (16+ characters, from the environment or `.env`). It is never stored, and is read once at startup. |
 | `RATE_LIMIT_PER_MIN` | Limit for all product requests, per caller per minute (default 600; 0 turns it off). |
 | `RATE_LIMIT_MODEL_PER_MIN` | Limit for requests that call the model (`/answers`, `/kb/{id}/ask`), per caller per minute (default 30). |
+| `ALLOW_SIGNUP` | `true` lets anyone create an account with `POST /v1/auth/register`. Default `false`: an admin creates accounts. |
+| `SESSION_TTL_HOURS` | How long a sign-in session lasts (default 168, at most 2160). |
+| `LOGIN_MAX_FAILURES`, `LOGIN_LOCKOUT_MIN` | Wrong passwords in a row before an account is locked (default 5), and for how long (default 15 min). |
+| `RATE_LIMIT_LOGIN_PER_MIN` | Sign-in, sign-up and password-change attempts per client address per minute (default 10). |
 
-Roles:
+### Accounts and sign-in
 
-- **user**: knowledge bases, documents, retrieval, answers, and their own conversations, history and feedback.
-- **admin**: everything a user can do, plus all conversations, API keys, the feedback review queue, traces, model usage and retrieval debug.
-
-Per-user ownership of knowledge bases arrives with workspaces in Stage 13. Until then, any authenticated caller can use any knowledge base.
+People sign in with an email address and a password and get a session token (`hrs_…`), shown once. Scripts use API keys (`hrr_…`). Every key belongs to a user and never has a higher role than that user. Only the SHA-256 of a token or key is stored. Passwords are hashed with scrypt and must be 10 to 256 characters long, with more than a few different characters, and must not contain the user's name or email address.
 
 | Method | Path | Body | Returns |
 |---|---|---|---|
-| POST | `/v1/admin/api-keys` | `{"name", "role": "user"\|"admin"}` | 201, the key record plus `key`. The key is shown only once; only its SHA-256 is stored. |
+| POST | `/v1/auth/login` | `{"email", "password"}` | `{"token", "expires_at", "user"}`. A wrong password and an unknown email give the same 401. A locked account gives 429 with `Retry-After`. A disabled account gives 403. |
+| POST | `/v1/auth/register` | `{"email", "name", "password"}` | 201, signed in, with a personal workspace. 403 unless `ALLOW_SIGNUP=true`. 409 if the email is taken. |
+| POST | `/v1/auth/logout` | – | ends the current session (400 for an API key: revoke it instead) |
+| POST | `/v1/auth/password` | `{"current_password", "new_password"}` | Ends every session of the user. For a session caller, the response carries a new `token` for this device. |
+| GET / POST | `/v1/auth/api-keys` | `{"name"}` | the caller's own keys / a new one, shown once |
+| DELETE | `/v1/auth/api-keys/{id}` | – | revokes one of the caller's keys (404 for anyone else's) |
+| GET | `/v1/me` | – | the caller (`id`, `name`, `role`, `kind`, `user`), their `workspaces` with their role in each, `default_workspace`, and what the server offers (`server`) |
+
+Roles:
+
+- **user**: the knowledge bases of their workspaces, as their workspace role allows, and their own conversations, history, feedback and keys.
+- **admin**: everything, in every workspace, plus users, all API keys, the audit log, the feedback review queue, traces, model usage and retrieval debug.
+
+### Workspaces
+
+Every knowledge base belongs to a workspace. Knowledge base names are unique within a workspace. A new account gets a personal workspace. Data from before Stage 13 is in the **Shared** workspace.
+
+| Workspace role | Can |
+|---|---|
+| viewer | read documents, passages, the map and search, and ask questions |
+| editor | viewer, plus upload, retry, read again, remove documents, create knowledge bases and edit their settings |
+| owner | editor, plus delete knowledge bases, rename the workspace and manage its members |
+
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| GET | `/v1/workspaces` | – | the caller's workspaces with `role`, `members` and `knowledge_bases` (an admin sees every workspace) |
+| POST | `/v1/workspaces` | `{"name"}` | 201; the caller is its owner |
+| GET | `/v1/workspaces/{id}` | – | the workspace with `member_list` (members only; anyone else gets 404) |
+| PATCH | `/v1/workspaces/{id}` | `{"name"}` | renamed (owner) |
+| DELETE | `/v1/workspaces/{id}` | – | deleted (owner). 409 while it has knowledge bases, and always for Shared and personal workspaces. |
+| PUT | `/v1/workspaces/{id}/members` | `{"email" or "user_id", "role"}` | adds a member or changes their role (owner). A workspace always keeps one owner (409). |
+| DELETE | `/v1/workspaces/{id}/members/{user_id}` | – | removes a member (owner), or lets a member leave |
+
+### Users and keys (admin)
+
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| GET | `/v1/admin/users` | – | every user (never a password hash) |
+| POST | `/v1/admin/users` | `{"email", "name", "role", "password"?}` | 201, with a personal workspace. Without `password`, a random one is returned once in `password`. |
+| PATCH | `/v1/admin/users/{id}` | `{"name"?, "role"?, "disabled"?, "password"?}` | Disabling ends the user's sessions and revokes their keys. A new password ends their sessions and lifts a lock. The last admin cannot be demoted or disabled (409). |
+| POST | `/v1/admin/api-keys` | `{"name", "role": "user"\|"admin", "user_id"?}` | 201, the key record plus `key`, shown only once. Without `user_id`, a service user with the key's name is created as an editor of Shared. |
 | GET | `/v1/admin/api-keys` | – | key records (never the key or its hash) |
 | DELETE | `/v1/admin/api-keys/{id}` | – | the revoked record; the key is refused from the next request on |
 
@@ -199,5 +240,5 @@ These are only available when `ENABLE_DEBUG_ROUTES` is on (off in prod by defaul
 ## Limitations
 
 - **Rate limits are per process, in memory.** With several instances, each one counts separately. A shared limiter comes with Stage 16 (deployment).
-- **API keys only.** There are no user accounts, passwords or OAuth yet, and no ownership of knowledge bases or documents. These arrive with Stage 13 (users, workspaces, isolation).
+- **No single sign-on.** Accounts use an email and a password. There is no OAuth, OIDC or SAML, no email verification and no self-service password reset by email: an admin resets passwords.
 - **Streaming covers progress and the final answer only.** The answer text is produced and then checked, so it is not streamed token by token.

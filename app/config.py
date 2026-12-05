@@ -106,6 +106,16 @@ class Settings:
     auth_enabled: bool = False  # forced on in prod
     rate_limit_per_min: int = 600  # requests per minute per caller on the product API; 0 = off
     rate_limit_model_per_min: int = 30  # model-calling requests (answers, ask) per minute per caller; 0 = off
+    # Accounts (Stage 13): email and password sign-in, sessions, lockout
+    allow_signup: bool = False  # POST /v1/auth/register open to anyone; otherwise an admin creates users
+    session_ttl_hours: int = 168  # a sign-in session lasts this long
+    login_max_failures: int = 5  # failed sign-ins in a row before the account is locked
+    login_lockout_min: int = 15  # how long the lock lasts
+    rate_limit_login_per_min: int = 10  # sign-in and sign-up attempts per minute per client address; 0 = off
+    # Privacy (Stage 13): what is kept, and for how long
+    log_content: bool = False  # questions and document text in application logs (off: ids and sizes only)
+    retention_days: int = 0  # conversations, traces and feedback older than this are purged; 0 keeps them
+    audit_retention_days: int = 365  # audit events older than this are purged; 0 keeps them
 
     trace_store: bool = True  # persist answer traces (prompts, steps, decisions) for /traces
     trace_max_rows: int = 5000  # oldest traces are pruned beyond this
@@ -227,6 +237,12 @@ def validate(s: Settings) -> None:
             problems.append(f"{ENV_NAMES[name]} must be <= 10 (each step can call the model)")
     if s.rate_limit_per_min < 0 or s.rate_limit_model_per_min < 0:
         problems.append("RATE_LIMIT_PER_MIN and RATE_LIMIT_MODEL_PER_MIN must be >= 0 (0 turns the limit off)")
+    if not 0 < s.session_ttl_hours <= 24 * 90:
+        problems.append("SESSION_TTL_HOURS must be between 1 and 2160 (90 days)")
+    if s.login_max_failures < 1 or s.login_lockout_min < 1 or s.rate_limit_login_per_min < 0:
+        problems.append("LOGIN_MAX_FAILURES and LOGIN_LOCKOUT_MIN must be >= 1; RATE_LIMIT_LOGIN_PER_MIN >= 0")
+    if s.retention_days < 0 or s.audit_retention_days < 0:
+        problems.append("RETENTION_DAYS and AUDIT_RETENTION_DAYS must be >= 0 (0 keeps everything)")
     if s.trace_max_rows < 0:
         problems.append("TRACE_MAX_ROWS must be >= 0 (0 keeps every trace)")
     if not 0 <= s.chunk_overlap < s.chunk_size:

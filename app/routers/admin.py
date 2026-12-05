@@ -7,21 +7,34 @@ reports with the question, answer, citations and trace id, plus totals;
 API keys:
 
 `POST /admin/api-keys` returns the new key once; only its SHA-256 is stored.
-`GET /admin/api-keys` lists keys without secrets. `DELETE /admin/api-keys/{id}`
-revokes a key; it is refused from the next request on.
+A key belongs to a user (`user_id`); without one, a user of the key's name is
+created and made an editor of the Shared workspace, as keys behaved before
+Stage 13. `GET /admin/api-keys` lists keys without secrets.
+`DELETE /admin/api-keys/{id}` revokes a key; it is refused from the next request on.
+
+Users (Stage 13):
+
+`POST /admin/users` creates an account with a personal workspace; without a
+password, a random one is returned once. `PATCH /admin/users/{id}` renames,
+changes the role, resets the password or disables the account (which ends its
+sessions and revokes its keys). The last admin cannot be demoted or disabled.
 """
 
 from __future__ import annotations
 
+import secrets
 from typing import Any, Dict, Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
 from app import schemas as S
+from app.accounts import MAX_PASSWORD, audit, hash_password, password_problem, stamp, utcnow
 from app.auth import Principal, new_key, require_admin
 from app.dependencies import get_ingestion
 from app.ingestion.service import IngestionService
+from app.routers.account import create_account
+from app.storage.db import SHARED_WORKSPACE
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
 
@@ -31,12 +44,26 @@ class ApiKeyIn(BaseModel):
 
     name: str = Field(min_length=1, max_length=100)
     role: Literal["admin", "user"] = "user"
+    user_id: Optional[str] = Field(default=None, max_length=64, description="the key's user; omitted: a new user")
 
 
-@router.post("/api-keys", status_code=201, response_model=S.ApiKeyCreated)
-def create_key(body: ApiKeyIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+@router.post("/api-keys", status_code=201, response_model=S.ApiKeyCreated, responses=S.error_responses(404, 409))
+def create_key(body: ApiKeyIn, request: Request, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    name = body.name.strip()
+    if body.user_id:
+        user = svc.repos.users.get(body.user_id)
+        if user is None:
+            raise HTTPException(status_code=404, detail=f"no user {body.user_id}")
+        if user["disabled_at"]:
+            raise HTTPException(status_code=409, detail="this account is disabled")
+        if body.role == "admin" and user["role"] != "admin":
+            raise HTTPException(status_code=409, detail="an admin key needs an admin user")
+    else:  # a service user, editor of Shared: how keys worked before accounts existed
+        user = svc.repos.users.create(name, body.role)
+        svc.repos.workspaces.set_member(SHARED_WORKSPACE, user["id"], "owner" if body.role == "admin" else "editor")
     key = new_key()
-    row = svc.repos.api_keys.create(body.name.strip(), body.role, key)
+    row = svc.repos.api_keys.create(name, body.role, key, user_id=user["id"])
+    audit(svc, request, "key.create", target_type="api_key", target_id=row["id"], user_id=user["id"], role=body.role)
     return {**row, "key": key, "note": "store this key now; it is not shown again"}
 
 
@@ -49,10 +76,93 @@ def list_keys(
 
 
 @router.delete("/api-keys/{key_id}", response_model=S.ApiKeyOut, responses=S.error_responses(404))
-def revoke_key(key_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+def revoke_key(key_id: str, request: Request, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     if svc.repos.api_keys.get(key_id) is None:
         raise HTTPException(status_code=404, detail=f"no API key {key_id}")
+    audit(svc, request, "key.revoke", target_type="api_key", target_id=key_id)
     return svc.repos.api_keys.revoke(key_id)
+
+
+# ------------------------------------------------------------------ users
+
+
+class UserIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(min_length=3, max_length=320)
+    name: str = Field(min_length=1, max_length=100)
+    role: Literal["admin", "user"] = "user"
+    password: Optional[str] = Field(default=None, max_length=MAX_PASSWORD, description="omitted: a random one")
+
+
+class UserPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    role: Optional[Literal["admin", "user"]] = None
+    disabled: Optional[bool] = None
+    password: Optional[str] = Field(default=None, max_length=MAX_PASSWORD, description="set a new password")
+
+
+@router.get("/users", response_model=S.UserList)
+def list_users(
+    limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), svc: IngestionService = Depends(get_ingestion)
+) -> Dict[str, Any]:
+    page = svc.repos.users.list(limit, offset)
+    return {"total": page["total"], "limit": limit, "offset": offset, "users": page["items"]}
+
+
+@router.post("/users", status_code=201, response_model=S.UserCreated, responses=S.error_responses(409))
+def create_user(body: UserIn, request: Request, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    generated = body.password is None
+    password = body.password if body.password is not None else secrets.token_urlsafe(12)
+    user = create_account(svc, body.email, body.name, password, body.role)
+    audit(svc, request, "user.create", target_type="user", target_id=user["id"], role=body.role)
+    return {**user, "password": password if generated else None}
+
+
+@router.patch("/users/{user_id}", response_model=S.UserOut, responses=S.error_responses(404, 409, 422))
+def update_user(
+    user_id: str, body: UserPatch, request: Request, svc: IngestionService = Depends(get_ingestion)
+) -> Dict[str, Any]:
+    user = svc.repos.users.get(user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=f"no user {user_id}")
+    last_admin = user["role"] == "admin" and not user["disabled_at"] and svc.repos.users.admins() == 1
+    if last_admin and (body.role == "user" or body.disabled):
+        raise HTTPException(status_code=409, detail="this is the last admin; make another admin first")
+    fields: Dict[str, Any] = {}
+    if body.name is not None:
+        fields["name"] = " ".join(body.name.split()) or user["name"]
+    if body.role is not None:
+        fields["role"] = body.role
+    if body.password is not None:
+        problem = password_problem(body.password, user["email"], user["name"])
+        if problem:
+            raise HTTPException(status_code=422, detail=problem)
+        fields.update(password_hash=hash_password(body.password), failed_logins=0, locked_until=None)
+    if body.disabled is not None:
+        fields["disabled_at"] = stamp(utcnow()) if body.disabled else None
+    updated = svc.repos.users.update(user_id, **fields) if fields else user
+    ended = revoked = 0
+    if body.disabled or body.password is not None:
+        ended = svc.repos.sessions.revoke_for_user(user_id)
+    if body.disabled:
+        revoked = svc.repos.api_keys.revoke_for_user(user_id)
+    changes = sorted(k for k in fields if k not in ("password_hash", "failed_logins", "locked_until"))
+    if body.password is not None:
+        changes.append("password")
+    audit(
+        svc,
+        request,
+        "user.update",
+        target_type="user",
+        target_id=user_id,
+        changes=changes,
+        sessions_ended=ended,
+        keys_revoked=revoked,
+    )
+    return updated
 
 
 class ReviewIn(BaseModel):

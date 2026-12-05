@@ -1,14 +1,19 @@
-"""Authentication, roles and rate limits for the product API (Stage 11 step 4).
+"""Authentication, roles and rate limits for the product API (Stages 11 and 13).
 
-Callers present an API key as `Authorization: Bearer <key>` or `X-API-Key: <key>`.
+Callers present a credential as `Authorization: Bearer <token>` or `X-API-Key: <token>`:
+
+- a sign-in session token (`hrs_...`, from `POST /v1/auth/login`; app/accounts.py), or
+- an API key (`hrr_...`), which belongs to a user.
 
 - The bootstrap admin key is `ADMIN_API_KEY` (environment or `.env`). It is never
   stored; it is used to create the other keys.
 - Keys created with `POST /v1/admin/api-keys` are shown once. Only their SHA-256
   is stored. A revoked key is refused at once.
-- Roles: `admin` (everything, including keys, feedback review, traces and model
-  usage) and `user` (knowledge bases, documents, retrieval, answers, and their
-  own conversations and feedback).
+- Roles: `admin` (everything, including users, keys, the audit log, feedback
+  review, traces and model usage) and `user` (the knowledge bases of their
+  workspaces, as their workspace role allows, and their own conversations and
+  feedback). A key's role never exceeds its user's role.
+- A disabled user is refused at once, whatever the credential.
 - `AUTH_ENABLED=false` (the dev and test default; prod refuses it) makes every
   caller the local `anonymous` admin.
 
@@ -18,7 +23,7 @@ sliding minute: `RATE_LIMIT_PER_MIN` for every product request and
 429 with `Retry-After`. The limiter is in memory, per process; Stage 16 moves it
 to a shared store for multi-instance deployments.
 
-Per-user isolation of knowledge bases (workspaces, ownership) is Stage 13.
+Workspace roles (viewer, editor, owner) and the isolation checks are in app/access.py.
 """
 
 from __future__ import annotations
@@ -29,13 +34,14 @@ import secrets
 import threading
 import time
 from collections import OrderedDict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
-from typing import Deque, Optional, Tuple
+from typing import Deque, Dict, Optional, Tuple
 
 from fastapi import Depends, HTTPException, Request, Security
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 
+from app.accounts import SESSION_PREFIX, session_is_live
 from app.config import get_settings
 from app.dependencies import get_ingestion
 
@@ -46,14 +52,22 @@ TOUCH_EVERY_S = 60.0
 
 @dataclass(frozen=True)
 class Principal:
-    id: str
+    id: str  # the user id for people; "anonymous" or "bootstrap-admin" otherwise
     name: str
     role: str
-    kind: str  # anonymous | bootstrap | api_key
+    kind: str  # anonymous | bootstrap | api_key | session
+    user_id: Optional[str] = None
+    email: Optional[str] = None
+    credential_id: Optional[str] = None  # the key or session id
+    workspaces: Tuple[Tuple[str, str], ...] = field(default=())  # (workspace id, role)
 
     @property
     def is_admin(self) -> bool:
         return self.role == "admin"
+
+    @property
+    def roles(self) -> Dict[str, str]:
+        return dict(self.workspaces)
 
 
 ANONYMOUS = Principal("anonymous", "anonymous", "admin", "anonymous")
@@ -156,20 +170,50 @@ def authenticate(
         boot = bootstrap_key()
         if boot and hmac.compare_digest(key.encode("utf-8"), boot.encode("utf-8")):
             principal = BOOTSTRAP
+        elif key.startswith(SESSION_PREFIX):
+            principal = _from_session(svc, key)
         else:
-            row = svc.repos.api_keys.by_key(key)
-            if row is None or row["revoked_at"]:
-                raise HTTPException(
-                    status_code=401, detail="invalid or revoked API key", headers={"WWW-Authenticate": "Bearer"}
-                )
-            _touch(svc, row)
-            principal = Principal(row["id"], row["name"], row["role"], "api_key")
+            principal = _from_key(svc, key)
     request.state.principal = principal
     LIMITER.hit("all", _caller(request, principal), settings.rate_limit_per_min)
     return principal
 
 
-def _touch(svc, row) -> None:
+def _refuse(detail: str) -> HTTPException:
+    return HTTPException(status_code=401, detail=detail, headers={"WWW-Authenticate": "Bearer"})
+
+
+def _person(svc, user: Dict, role: str, kind: str, credential_id: str) -> Principal:
+    if user["disabled_at"]:
+        raise _refuse("this account is disabled")
+    workspaces = tuple(sorted(svc.repos.workspaces.roles(user["id"]).items()))
+    return Principal(user["id"], user["name"], role, kind, user["id"], user["email"], credential_id, workspaces)
+
+
+def _from_key(svc, key: str) -> Principal:
+    row = svc.repos.api_keys.by_key(key)
+    if row is None or row["revoked_at"]:
+        raise _refuse("invalid or revoked API key")
+    user = svc.repos.users.get(row["user_id"]) if row.get("user_id") else None
+    if user is None:
+        raise _refuse("this API key has no user; ask an admin for a new key")
+    _touch(row, svc.repos.api_keys.touch)
+    role = "admin" if row["role"] == "admin" and user["role"] == "admin" else "user"
+    return _person(svc, user, role, "api_key", row["id"])
+
+
+def _from_session(svc, token: str) -> Principal:
+    session = svc.repos.sessions.by_token(token)
+    if not session_is_live(session):
+        raise _refuse("the session has ended; sign in again")
+    user = svc.repos.users.get(session["user_id"])
+    if user is None:
+        raise _refuse("the session has ended; sign in again")
+    _touch(session, svc.repos.sessions.touch)
+    return _person(svc, user, user["role"], "session", session["id"])
+
+
+def _touch(row, touch) -> None:
     from datetime import datetime, timezone
 
     stamp = datetime.now(timezone.utc)
@@ -180,7 +224,7 @@ def _touch(svc, row) -> None:
                 return
         except ValueError:
             pass
-    svc.repos.api_keys.touch(row["id"], stamp.isoformat(timespec="milliseconds"))
+    touch(row["id"], stamp.isoformat(timespec="milliseconds"))
 
 
 def require_admin(principal: Principal = Depends(authenticate)) -> Principal:
@@ -192,6 +236,13 @@ def require_admin(principal: Principal = Depends(authenticate)) -> Principal:
 def limit_model_calls(request: Request, principal: Principal = Depends(authenticate)) -> Principal:
     """The lower per-minute limit for requests that call the model."""
     LIMITER.hit("model", _caller(request, principal), get_settings().rate_limit_model_per_min)
+    return principal
+
+
+def require_user(principal: Principal = Depends(authenticate)) -> Principal:
+    """Routes about "my account" need a person, not the anonymous or bootstrap admin."""
+    if principal.user_id is None:
+        raise HTTPException(status_code=400, detail="sign in as a user for this; the bootstrap admin has no account")
     return principal
 
 

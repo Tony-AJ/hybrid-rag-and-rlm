@@ -123,7 +123,7 @@ def test_conversations_are_private_to_their_owner(api):
     assert http.get("/v1/conversations", headers=bearer(bob)).json()["total"] == 0
     assert http.get("/v1/conversations", headers=bearer(alice)).json()["total"] == 1
     assert http.get("/v1/conversations", headers=bearer(BOOT)).json()["total"] == 1  # admins see all
-    assert http.get(f"/v1/conversations/{cid}", headers=bearer(BOOT)).json()["owner"] == alice_row["id"]
+    assert http.get(f"/v1/conversations/{cid}", headers=bearer(BOOT)).json()["owner"] == alice_row["user_id"]
 
 
 def test_rate_limits(api):

@@ -23,6 +23,7 @@ from app.auth import authenticate
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
 from app.routers import (
+    account,
     admin,
     answers,
     conversations,
@@ -39,6 +40,7 @@ from app.routers import (
     search,
     stats,
     traces,
+    workspaces,
 )
 from app.schemas import COMMON_ERRORS, error_responses
 
@@ -120,6 +122,11 @@ for product_router in PRODUCT_ROUTERS:
     app.include_router(product_router, prefix=API_PREFIX, dependencies=GUARD, responses=COMMON_ERRORS)
 for product_router in PRODUCT_ROUTERS:
     app.include_router(product_router, include_in_schema=False, dependencies=GUARD)
+# Stage 13 routes exist under /v1 only (no unversioned aliases).
+for v1_router in (account.router, workspaces.router):
+    app.include_router(v1_router, prefix=API_PREFIX, dependencies=GUARD, responses=COMMON_ERRORS)
+# Sign-in and sign-up take no credential; they have their own per-address limit (app/routers/account.py).
+app.include_router(account.public, prefix=API_PREFIX, responses=COMMON_ERRORS)
 app.include_router(
     admin.router, prefix=API_PREFIX, dependencies=GUARD, responses={**COMMON_ERRORS, **error_responses(403)}
 )

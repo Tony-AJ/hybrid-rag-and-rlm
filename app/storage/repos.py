@@ -864,8 +864,7 @@ class UserRepo:
     def login_failed(self, user_id: str, locked_until: Optional[str]) -> int:
         """Count a failed sign-in; returns the count. A lock is set by the caller's policy."""
         self.db.execute(
-            "UPDATE users SET failed_logins = failed_logins + 1, locked_until = COALESCE(?, locked_until)"
-            " WHERE id = ?",
+            "UPDATE users SET failed_logins = failed_logins + 1, locked_until = COALESCE(?, locked_until) WHERE id = ?",
             (locked_until, user_id),
         )
         return self.db.one("SELECT failed_logins FROM users WHERE id = ?", (user_id,))["failed_logins"]
