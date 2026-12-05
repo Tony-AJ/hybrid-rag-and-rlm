@@ -3,3 +3,11 @@ benchmark_corpora/northvale/** -text
 experiment_r4_*.json -text
 experiment_r5_*.json -text
 experiment_r6_*.json -text
+
+# Research sources are hashed by the freeze records (R1-R6). Check them out with LF on
+# every platform, so a raw-byte hash equals the frozen value whatever core.autocrlf says.
+rlm/*.py eol=lf
+experiments/*.py eol=lf
+benchmark.py eol=lf
+benchmark_corpora/meridian/*.py eol=lf
+benchmark_corpora/meridian/robustness/relation_schema.json eol=lf

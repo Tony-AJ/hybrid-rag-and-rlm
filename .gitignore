@@ -22,3 +22,6 @@ db/
 .env
 .env.*
 !.env.example
+
+# Mock outputs written by offline validate phases
+*_validate_*_mock.json

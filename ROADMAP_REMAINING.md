@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · R4, R5, R6 (Stages 3–5) complete on `phase3-r4` · next: Stage 6 (close Phase 3)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6) and tagged `phase3-final` · next: Stage 7 (product foundation)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -22,6 +22,7 @@ This document lists every piece of work still needed to take the project from it
 | R3 (Stage 2) | Retrieval failures | Frozen `fffb0dda…`; P1–P6 all met. D 28/32 correct with 0 unsafe; recovers phrasing misses 8/8; lost Links leaves 4/8 silently incomplete |
 | R4 (Stage 3) | Domain generalisation (Northvale Hospital corpus) | Frozen `2b515ffe…`; P1, P2, P4–P6 met, P3/P7/P8 not. D 32/38 answerable, 6/6 abstentions, 1 unsafe; hybrid + RLM transfer unchanged; B2 and gate-1.0 extractor Meridian-bound; dense retrieval misses exact IDs |
 | R5 (Stage 4) | Completeness check `cc-1.0` | Frozen `ed48089a…`; H1 not met (R3c 4/8), H2–H4 met. Flags exactly the 6 incomplete or abstained answers (0/20 false), recovers none: text search cannot enumerate relations. **Not adopted** |
+| Stage 6 | Phase 3 close | Final research answers, architecture comparison, threats to validity and provenance in `RLM_EXPERIMENTS.md`; `REPRODUCE.md`, `results_manifest.json`, `scripts/replay_all.py`; tag `phase3-final` |
 | R6 (Stage 5) | Integrated robustness (202 rows) | I = D + gate + relver: unsafe 39 → 6, must-abstain 21 → 36/36, accuracy unchanged; H1–H4, H6 met, H5 not (ambiguity 5/5 unsafe). Production boundary declared |
 | Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
 
@@ -42,7 +43,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | Stages 0–5 (R1–R6) | Stage 6: Phase 3 close (writing only) |
+| Research (Stages 0–6) | All (R1–R6, Phase 3 closed) | none |
 | Product (Stages 7–17) | Prototype pieces only | All 11 stages |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
@@ -254,6 +255,18 @@ Rough effort: **~15–20% of the full roadmap complete.**
 ---
 
 ### Stage 6 — Close Phase 3
+
+> **Status (2026-12-05): ✅ COMPLETE.** Tagged `phase3-final`.
+>
+> | Step | State |
+> |---|---|
+> | 1 `RLM_EXPERIMENTS.md` | ✅ section "Phase 3 close": methodology, final architecture comparison (A, B2, C, D, I over Phase 2 and R1–R6), cost table, answers to all seven research questions, deviations, threats to validity, provenance of every frozen result |
+> | 2 Reproducibility package | ✅ [REPRODUCE.md](REPRODUCE.md) (setup, verify / replay / re-run levels), [requirements-research.txt](requirements-research.txt) (exact versions), [results_manifest.json](results_manifest.json) built by [scripts/make_manifest.py](scripts/make_manifest.py) (sha256, LF sha256, git blob, commit for every artefact), [scripts/replay_all.py](scripts/replay_all.py) (all validate phases, optional replays, manifest check; no model calls) |
+> | 3 Move outputs to `results/` | ⏭ not done, deliberately: freeze records and validation code hash the files by root path, so a move would edit frozen code. The manifest indexes each file's experiment and role instead |
+> | 4 Research questions | ✅ answered in `RLM_EXPERIMENTS.md` |
+> | 5 Tag | ✅ `phase3-final` |
+>
+> Re-validation at close found that `core.autocrlf` had checked research sources out with CRLF, which failed R2′'s and R2′b's raw-byte source check while the content was unchanged. `.gitattributes` now checks the research sources and the Meridian relation schema out with LF on every platform. `python scripts/replay_all.py --replay` passes all nine validate phases. Every replay or report file matches its committed copy, apart from timestamps, latencies and relver's hash-order-dependent claim trace. The manifest check reports 184 files and 0 mismatches. The test suite passes 137 tests.
 
 **Goal:** freeze the research so product work can build on fixed findings.
 

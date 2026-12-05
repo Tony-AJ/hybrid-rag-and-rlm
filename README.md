@@ -340,6 +340,8 @@ The RLM evaluation engine (`rlm/evaluate.py`) tests accuracy without relying on 
 
 Measured results, including the token-optimization experiments (merged decide/answer calls, lean grounding, reasoning effort) and their provenance, are recorded in [RLM_EXPERIMENTS.md](RLM_EXPERIMENTS.md).
 
+Phase 3 (robustness experiments R1–R6) is closed and tagged `phase3-final`. The final architecture comparison and the answers to the research questions are in the "Phase 3 close" section of [RLM_EXPERIMENTS.md](RLM_EXPERIMENTS.md). [REPRODUCE.md](REPRODUCE.md) explains how to verify every result hash and replay every experiment offline.
+
 ---
 
 ## 📊 Benchmarking & Fusion Ablation
