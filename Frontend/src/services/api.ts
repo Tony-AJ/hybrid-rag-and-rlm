@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
 
 export const endpoints = {
   nodes: `/nodes`,
@@ -17,9 +17,13 @@ export const endpoints = {
 
 const api = axios.create({
   baseURL: API_BASE,
-  // headers: {
-  //   'Content-Type': 'application/json',
-  // },
+})
+
+// the lab uses the same API key as the app (src/lib/api.ts)
+api.interceptors.request.use((config) => {
+  const key = localStorage.getItem('gloss.apiKey')
+  if (key) config.headers.set('Authorization', `Bearer ${key}`)
+  return config
 })
 
 // ==================== Node Types ====================

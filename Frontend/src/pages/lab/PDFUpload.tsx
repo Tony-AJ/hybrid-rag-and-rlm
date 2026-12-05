@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Upload, FileText, Search } from 'lucide-react'
-import { pdfApi, nodeApi, type HybridSearchResult } from '../services/api'
+import { pdfApi, nodeApi, type HybridSearchResult } from '../../services/api'
 
 export default function PDFUpload() {
   const [file, setFile] = useState<File | null>(null)

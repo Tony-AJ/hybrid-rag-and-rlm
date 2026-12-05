@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Network, DataSet } from 'vis-network/standalone'
 import { RefreshCw, Loader } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
-import { graphApi } from '../services/api'
+import { graphApi } from '../../services/api'
 
 interface GraphData {
   nodes: Array<{

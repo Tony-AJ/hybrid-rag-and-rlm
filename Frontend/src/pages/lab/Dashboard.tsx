@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Database, Network, Search, FileText, Loader } from 'lucide-react'
-import { statsApi, graphApi } from '../services/api'
+import { statsApi, graphApi } from '../../services/api'
 
 export default function Dashboard() {
   // Fetch real-time stats from backend
@@ -109,7 +109,7 @@ export default function Dashboard() {
         <h2 className="text-xl font-semibold text-gray-900 mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
-            href="/nodes"
+            href="/lab/nodes"
             className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors"
           >
             <Database className="h-6 w-6 text-primary-600 mb-2" />
@@ -117,7 +117,7 @@ export default function Dashboard() {
             <p className="text-sm text-gray-600 mt-1">Add a new node to the graph</p>
           </a>
           <a
-            href="/search"
+            href="/lab/search"
             className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors"
           >
             <Search className="h-6 w-6 text-primary-600 mb-2" />
@@ -125,7 +125,7 @@ export default function Dashboard() {
             <p className="text-sm text-gray-600 mt-1">Perform vector, graph, or hybrid search</p>
           </a>
           <a
-            href="/pdf"
+            href="/lab/pdf"
             className="p-4 border border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors"
           >
             <FileText className="h-6 w-6 text-primary-600 mb-2" />

@@ -4,7 +4,7 @@ import {
   Brain, Play, AlertTriangle, CheckCircle, XCircle, Loader, Database,
   FileBarChart, Layers, Info,
 } from 'lucide-react'
-import { rlmApi, type RlmAskResponse, type RlmDatasetQuery } from '../services/api'
+import { rlmApi, type RlmAskResponse, type RlmDatasetQuery } from '../../services/api'
 
 type Tab = 'ask' | 'experiments' | 'ablation'
 

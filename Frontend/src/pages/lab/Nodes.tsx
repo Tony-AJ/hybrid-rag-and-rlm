@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Plus, Trash2, Edit, Search, ExternalLink } from 'lucide-react'
-import { nodeApi, type Node, type NodeCreate, type NodeUpdate } from '../services/api'
+import { nodeApi, type Node, type NodeCreate, type NodeUpdate } from '../../services/api'
 
 export default function Nodes() {
   const [showCreateModal, setShowCreateModal] = useState(false)

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Plus, Trash2, Edit, Search } from 'lucide-react'
-import { edgeApi, type Edge, type EdgeCreate, type EdgeUpdate } from '../services/api'
+import { edgeApi, type Edge, type EdgeCreate, type EdgeUpdate } from '../../services/api'
 
 export default function Edges() {
   const [showCreateModal, setShowCreateModal] = useState(false)

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Search as SearchIcon } from 'lucide-react'
-import { searchApi, nodeApi } from '../services/api'
-import type { HybridSearchResultItem } from '../services/api'
+import { searchApi, nodeApi } from '../../services/api'
+import type { HybridSearchResultItem } from '../../services/api'
 
 type SearchType = 'vector' | 'graph' | 'hybrid'
 
