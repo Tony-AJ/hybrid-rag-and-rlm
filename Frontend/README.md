@@ -1,229 +1,103 @@
-# DevForge DB - Frontend UI
+# Gloss: the web app
 
-A modern, beautiful web interface for the Hybrid Vector + Graph Database System.
+Gloss is the web interface to the `/v1` product API ([docs/API.md](../docs/API.md)). People ask questions about their own documents and see where each sentence of the answer comes from.
 
-## 🎨 Features
+## How an answer reads
 
-- **Node Management**: Create, view, edit, and delete graph nodes
-- **Edge Management**: Create and manage relationships between nodes
-- **Advanced Search**: Vector search, graph traversal, and hybrid search with adjustable weights
-- **PDF Processing**: Upload PDFs, automatically chunk and index them, then search within
-- **Graph Visualization**: Interactive graph visualization using vis-network
-- **Responsive Design**: Beautiful UI built with Tailwind CSS
+An answer is set like a proofread page:
 
-## 🚀 Quick Start
+- **Solid green underline.** A cited passage states the sentence. The small number after it opens the source.
+- **Wavy ochre underline.** No passage states the sentence. The margin note says so, and why.
+- **Margin notes.** On wide screens, each note sits level with its sentence and names the document and section. Hover a sentence or a note to light up the pair.
+- **Source drawer.** Shows the cited passage between the passages before and after it. The sentences that back the claim are marked, and "Cited for" lists the answer sentences that rely on the source.
+- **Status stamp.** An answer that is not plainly answered says why: *Not answered*, *Sources disagree*, *Corrected* (with the first draft available) or *Needs a clearer question*.
 
-### Prerequisites
+While an answer is being worked out, a progress trail shows each search and check as it happens. The trail comes from the server-sent events of `POST /v1/kb/{id}/ask` and never includes prompts or evidence text. Afterwards, "How this was answered" summarises searches, model calls, sources, time and each check's decision.
 
-- Node.js 18+ and npm/yarn
-- Backend API running on `http://localhost:8000`
+## Pages
 
-### Installation
+| Page | Route | What it does |
+| --- | --- | --- |
+| Connect | `/connect` | Enter an API key. Shown only when the server has `AUTH_ENABLED=true` and no valid key is stored. Also explains the two marks. |
+| Overview | `/` | Ask the current knowledge base straight away. Shows recent questions, knowledge bases and server health (`/ready`). On a new server, it shows a three-step start instead. |
+| Knowledge bases | `/library` | List, create (`?new=1` opens the form), and open knowledge bases. |
+| Documents | `/kb/:id` | Drag-and-drop upload with per-file progress and checks for type, size and empty files. Reading status refreshes every 1.5 s until done. Open a document to see its passages, stated links and processing history. Also: try again, read again, remove, rename and delete the knowledge base (you type its name to confirm), and edit answer settings. |
+| Ask | `/kb/:id/ask[/:conversation]` | Conversations sidebar (rename, delete), streamed answers, follow-up questions, limiting the answer to chosen documents, stopping an answer, copying with sources, rating, and reporting a claim. |
+| Map | `/kb/:id/map` | Named things and their links (vis-network, loaded on demand). Find a name, show only links a passage states, and read the sentence behind each link. |
+| Search passages | `/kb/:id/search` | What retrieval returns for a query, without calling the model: rank, origin, score and its breakdown, and the links in each passage. |
+| History | `/history` | Every question you asked, filtered by knowledge base and outcome. |
+| Review queue | `/admin/review` | Admin. Open and closed reports, with the claim marked in the answer, the cited sources and a review note. Also ratings. |
+| Access keys | `/admin/keys` | Admin. Create keys (each is shown once, with a copy button) and revoke them. |
+| Traces and model | `/admin/traces` | Admin, and only when the server has debug routes on. Model usage, a live model check, and each answer's events, prompts, loop steps and response. |
+| Research lab | `/lab/*` | Admin. The Phase 1–3 research pages, unchanged, on the legacy endpoints. |
+
+The menu adapts to the caller from `GET /v1/me`. Members see no admin pages, and opening one directly says that an admin key is needed.
+
+## Design
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| paper | `#F2F3EF` | page background |
+| sheet | `#FBFBF8` | panels, drawers, tables |
+| ink | `#1C2333` | text, primary buttons |
+| graphite | `#5A6170` | secondary text |
+| rule | `#D5D8D0` | borders and dividers |
+| viridian | `#1F7A6B` | stated by a source, focus ring |
+| ochre | `#A8730F` | no source states it, work in progress |
+| madder | `#A3383C` | not answered, disagreement, errors, destructive actions |
+
+Fonts are self-hosted through `@fontsource-variable`: Literata for reading (answers, passages, headings) and Schibsted Grotesk for the interface. The three accents carry meaning only and are not used for decoration.
+
+Motion is kept to two things: the marks draw in when a new answer arrives, and the progress trail grows step by step. Both are switched off under `prefers-reduced-motion`.
+
+Accessibility:
+
+- A skip link.
+- A visible focus ring.
+- Escape closes drawers, dialogs and menus.
+- `aria-live` on the progress trail, uploads and toasts.
+- Every icon button has a label.
+
+On narrow screens, the menu becomes a slide-in panel and the margin notes move below the answer.
+
+## Errors
+
+Every error is shown in the interface's voice, saying what happened and what to do next. Where the server gave one, its request id is shown as a reference.
+
+| Situation | What the user sees |
+| --- | --- |
+| The backend is down, directly or behind the proxy | "The server is not answering", with a Try again button |
+| 401 (no key, wrong key, or key revoked while the app is open) | The Connect page, with the reason |
+| 403 | "Your key does not have access to this" |
+| 404 | "It may have been removed" |
+| 409 | The server's message, for example "you already reported this answer" |
+| 429 | The wait time from `Retry-After` |
+| 5xx, or a model error inside the stream | The message and a Try again button; the question is kept |
+| Unsupported, empty or oversized upload | Rejected before upload, with the reason |
+
+Queries are not retried on 4xx answers.
+
+## Code
+
+```
+src/lib/api.ts          /v1 client: key, error decoding, upload with progress (XHR), SSE reader (fetch stream)
+src/lib/session.tsx     GET /v1/me, connect/disconnect, the current knowledge base
+src/lib/queries.ts      react-query hooks; document list polls while reading
+src/lib/marks.ts        splits an answer into marked sentences
+src/lib/format.ts       plain-language wording for statuses, reasons and progress
+src/components/Shell.tsx        menu, knowledge base switcher, mobile panel
+src/components/ui.tsx           stamp, empty/loading/error states, drawer, dialog, confirm, toasts, fields
+src/components/answer/          Turn (one question and answer), MarkedAnswer, SourceDrawer
+src/pages/                      one file per page; admin/ and lab/ below
+```
+
+## Run
 
 ```bash
-cd Frontend
 npm install
+npm run dev      # http://localhost:3000; /api is proxied to http://localhost:8000
+npm run lint     # ESLint, no warnings allowed
+npm run build    # type check and production build into dist/
 ```
 
-### Development
-
-```bash
-npm run dev
-```
-
-The frontend will be available at `http://localhost:3000`
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-The built files will be in the `dist/` directory.
-
-## 📁 Project Structure
-
-```
-Frontend/
-├── src/
-│   ├── components/      # Reusable UI components
-│   │   └── Layout.tsx   # Main layout with sidebar
-│   ├── pages/           # Page components
-│   │   ├── Dashboard.tsx
-│   │   ├── Nodes.tsx
-│   │   ├── Edges.tsx
-│   │   ├── Search.tsx
-│   │   ├── PDFUpload.tsx
-│   │   └── GraphView.tsx
-│   ├── services/        # API service layer
-│   │   └── api.ts       # Axios client and API functions
-│   ├── App.tsx          # Main app component with routing
-│   ├── main.tsx         # Entry point
-│   └── index.css        # Tailwind CSS styles
-├── package.json
-├── vite.config.ts       # Vite configuration
-└── tailwind.config.js   # Tailwind configuration
-```
-
-## 🔧 Configuration
-
-### API URL
-
-By default, the frontend connects to `http://localhost:8000`. To change this:
-
-1. Create a `.env` file in the `Frontend/` directory
-2. Add: `VITE_API_URL=http://your-api-url:8000`
-
-### Proxy Configuration
-
-The Vite dev server is configured to proxy `/api` requests to the backend. This is handled in `vite.config.ts`.
-
-## 🎯 Usage
-
-### Creating Nodes
-
-1. Navigate to **Nodes** page
-2. Click **Create Node**
-3. Enter text content and metadata (JSON format)
-4. Choose whether to auto-generate embeddings
-5. Click **Create**
-
-### Creating Edges
-
-1. Navigate to **Edges** page
-2. Click **Create Edge**
-3. Enter source and target node IDs
-4. Set relationship type and weight
-5. Click **Create**
-
-### Searching
-
-1. Navigate to **Search** page
-2. Choose search type (Vector or Hybrid)
-3. Enter your query
-4. Adjust parameters (top K, weights for hybrid search)
-5. Click **Search**
-
-### PDF Processing
-
-1. Navigate to **PDF Upload** page
-2. Drag and drop or browse for a PDF file
-3. Enter a search query
-4. Click **Upload & Search**
-5. The PDF will be processed, chunked, indexed, and searched
-
-### Graph Visualization
-
-1. Navigate to **Graph View** page
-2. View the interactive graph visualization
-3. Drag nodes to rearrange
-4. Click nodes to view details
-5. Zoom and pan to explore
-
-### Running Test Cases
-
-1. Navigate to **Test Runner** page
-2. Click **Run All Tests** to execute all test cases
-3. Or click **Run** on individual test cases
-4. View test results with detailed responses
-5. Tests match the test cases from `scripts/legacy/devforge_test_case.py`
-
-## 🛠️ Tech Stack
-
-- **React 18** - UI framework
-- **TypeScript** - Type safety
-- **Vite** - Build tool and dev server
-- **Tailwind CSS** - Styling
-- **React Router** - Routing
-- **TanStack Query** - Data fetching and caching
-- **Axios** - HTTP client
-- **vis-network** - Graph visualization
-- **Lucide React** - Icons
-
-## 📝 API Integration
-
-The frontend uses the FastAPI backend endpoints:
-
-- `GET/POST/PUT/DELETE /nodes` - Node CRUD
-- `GET/POST/PUT/DELETE /edges` - Edge CRUD
-- `POST /search/vector` - Vector search
-- `GET /search/graph` - Graph traversal
-- `POST /search/hybrid` - Hybrid search
-- `POST /pdf/search` - PDF upload and search
-
-## 🧪 Testing
-
-The UI includes a comprehensive test runner that executes all test cases from `scripts/legacy/devforge_test_case.py`:
-
-1. Navigate to **Test Runner** page (`/tests`)
-2. Click **Run All Tests** to execute all 12 test cases sequentially
-3. Or run individual tests by clicking the **Run** button on each test
-4. View detailed results including:
-   - Test status (passed/failed)
-   - Response data
-   - Error messages (if any)
-   - Request payloads
-
-### Test Cases Included
-
-1. Create Node (doc1)
-2. Get Node (doc1)
-3. Update Node (doc1)
-4. Create Node (doc4) - for edge testing
-5. Create Edge (doc1 → doc4)
-6. Get Edge
-7. Update Edge (weight)
-8. Vector Search with metadata filter
-9. Graph Traversal from doc1
-10. Hybrid Search
-11. Delete Edge
-12. Delete Node (doc7)
-
-All test cases use the exact payloads from `scripts/legacy/devforge_test_case.py`.
-
-See `src/services/api.ts` for the complete API client implementation.
-
-## 🎨 Customization
-
-### Colors
-
-Edit `tailwind.config.js` to customize the color scheme. The primary color is currently set to blue.
-
-### Styling
-
-All styles use Tailwind CSS utility classes. Custom styles can be added to `src/index.css`.
-
-## 🐛 Troubleshooting
-
-### CORS Errors
-
-Make sure the backend has CORS enabled (already configured in `app/main.py`).
-
-### API Connection Issues
-
-1. Verify the backend is running on `http://localhost:8000`
-2. Check the browser console for errors
-3. Verify the API URL in `.env` if using a custom URL
-
-### Build Issues
-
-1. Clear `node_modules` and reinstall: `rm -rf node_modules && npm install`
-2. Clear Vite cache: `rm -rf .vite`
-
-## 📚 Additional Notes
-
-- The frontend uses React Query for efficient data fetching and caching
-- All API calls are typed with TypeScript interfaces
-- The UI is fully responsive and works on mobile devices
-- Graph visualization requires graph data from the backend (add a GET /graph endpoint)
-
-## 🚧 Future Enhancements
-
-- [ ] Add authentication/authorization
-- [ ] Real-time graph updates via WebSocket
-- [ ] Export graph as image/PDF
-- [ ] Advanced filtering and sorting
-- [ ] Bulk operations for nodes/edges
-- [ ] Search history
-- [ ] Dark mode support
-
+`VITE_API_URL` sets the API base and defaults to `/api`. The Docker image serves `dist/` with nginx and proxies `/api/` to the backend, with buffering off so streamed answers arrive event by event.

@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases) and 11 (product API) complete and on `main` · next: Stage 12 (frontend application)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API) and 12 (frontend application) complete and on `main` · next: Stage 13 (storage, multi-user support and security)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,7 +39,7 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). Still missing: a frontend for it (Stage 12), user accounts and per-user isolation of knowledge bases (Stage 13), a product evaluation set, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). The Gloss web app runs the whole workflow on that API (Stage 12). Still missing: user accounts and per-user isolation of knowledge bases (Stage 13), a product evaluation set, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
@@ -49,7 +49,7 @@ The `/v1` API covers the whole workflow, with API keys, roles and rate limits (S
 | Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval), Stage 10 (reasoning), Stage 11 (API) | Stages 12–17 |
 | Acceptance checklist (34 items) | 19 | 15 |
 
-Rough effort: **~30% of the full roadmap complete.**
+Rough effort: **~35% of the full roadmap complete.**
 
 ---
 
@@ -498,6 +498,25 @@ Rough effort: **~30% of the full roadmap complete.**
 
 ### Stage 12 — Frontend application
 
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage12-frontend` (merged to `main` module by module). Guide: [Frontend/README.md](Frontend/README.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Foundation | ✅ `/v1` client (key, error decoding, upload progress, SSE reader), `GET /v1/me` so the UI shapes itself to role and server features, Connect page, app shell with knowledge-base switcher, shared components (stamp, empty, loading and error states, drawer, dialog, confirm, toasts), routing; research pages moved to `/lab` (admin), `TestRunner` removed; ESLint config and lint in CI |
+> | 2 Dashboard | ✅ ask straight from the overview, recent questions, knowledge bases with counts, server health from `/ready`, a three-step start on an empty server |
+> | 3 Knowledge bases | ✅ create, rename, delete (type the name to confirm), drag-and-drop upload with per-file progress and client-side type, size and empty checks, duplicate notice, live reading status, document passages, stated links and history, retry, re-read, remove, answer settings |
+> | 4 Chat | ✅ streamed answers with a progress trail; sentences marked as stated (solid) or not stated (wavy) by a source; margin notes level with their sentence; a source drawer showing the passage in context with the backing sentences highlighted; status stamps with reasons; first draft of corrected answers; follow-ups; limiting the answer to chosen documents; stop; copy with sources; ratings (kept per caller); claim reports; history with filters |
+> | 5 Admin/dev | ✅ passage search with score breakdown, map of named things and links with their sentences, review queue, access keys (shown once), traces with events and prompts, model usage and live check; role-gated, traces only with debug routes |
+>
+> Verified live (Groq, Meridian corpus of 9 documents and 166 passages, auth on and off) with Playwright: every page renders without console errors at 1440 px and 390 px. Also checked: wrong key, member versus admin menus, a key revoked while in use (back to Connect with the reason), rejected uploads, backend down behind the proxy, keyboard focus and Escape, and reduced motion.
+>
+> Fixed along the way:
+> - The model sometimes copied evidence markers (`【1】`, `[1]`) into its answer. The citation step read them as numbers the answer stated, so a correct sentence was marked unsupported. Markers are now removed before the checks (`product-answers-1.1`).
+> - Conversation messages now carry the caller's own rating and reports, so a rating survives a reload.
+> - A proxy 5xx with no API error body is shown as "backend not reachable".
+>
+> 657 tests pass.
+
 **Goal:** a usable product UI without developer tools.
 
 **Main features**
@@ -647,8 +666,8 @@ Rough effort: **~30% of the full roadmap complete.**
 - [x] Validated verification behind a flag (`VERIFIER_ENABLED`)
 
 ### Application
-- [x] Knowledge-base management (API, Stage 11; UI in Stage 12)
-- [ ] Chat interface
+- [x] Knowledge-base management (API, Stage 11; UI, Stage 12)
+- [x] Chat interface (Gloss, Stage 12)
 - [x] Document and answer history (API, Stage 11)
 - [x] APIs documented ([docs/API.md](docs/API.md), typed OpenAPI)
 - [ ] Authentication and authorisation (API keys, roles and conversation ownership done in Stage 11; user accounts and KB ownership in Stage 13)
@@ -671,7 +690,7 @@ Rough effort: **~30% of the full roadmap complete.**
 - [ ] Demo recorded
 - [ ] Versioned release published
 
-**4 / 34 complete.**
+**20 / 34 complete.**
 
 ---
 

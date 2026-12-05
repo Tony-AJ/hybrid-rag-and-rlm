@@ -56,7 +56,7 @@ work. **legacy** means it is kept for reference only.
 | `vector_db/utils/embedding_cost_calculator.py` | token cost script for a file that is not in the repo | legacy | |
 | `scripts/legacy/` | old smoke tests and debug scripts | legacy | |
 | `scripts/make_manifest.py`, `scripts/replay_all.py` | research reproduction | research tooling | |
-| `Frontend/` | React UI | reusable | `TestRunner` mirrors `scripts/legacy/devforge_test_case.py` |
+| `Frontend/` | Gloss web app on the `/v1` API (Stage 12); research pages under `/lab` | reusable | see [Frontend/README.md](../Frontend/README.md); the old in-browser TestRunner was removed (the script remains in `scripts/legacy/`) |
 | `Dockerfile.*`, `docker-compose.yml`, `nginx.conf` | containers | reusable | the backend image carries no research code and no `.env` |
 
 ## 3. Target service boundaries and interfaces
@@ -109,7 +109,7 @@ implementation is in-process. Stage numbers refer to [ROADMAP_REMAINING.md](../R
   traverse paths. Size is capped by `MAX_UPLOAD_MB` (413).
 - **Quality gates.** `ruff check` and `ruff format --check` run over `app/`, `tests/`,
   `scripts/` and `graph_db/`; frozen research code is excluded. GitHub Actions runs
-  lint, `pytest`, the research manifest check and the frontend build.
+  lint, `pytest`, the research manifest check, and the frontend lint and build.
 
 ## 5. Running from configuration alone
 

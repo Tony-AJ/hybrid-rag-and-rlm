@@ -241,6 +241,7 @@ The research system above is frozen. The product path (`app/ingestion`, `app/ret
 | 9 Retrieval | vector, graph and hybrid retrieval per KB with the frozen `no_hop0_graph` fusion, exact-ID matches, filters, score breakdown, paths and sources; Meridian 60/60 and Northvale 44/44 return the frozen evidence | [docs/RETRIEVAL.md](docs/RETRIEVAL.md) |
 | 10 Reasoning | bounded SEARCH/ANSWER loop over a KB, with Groq, Ollama or mock providers and a fallback; answer checks (evidence gate, relation verification, ambiguity, conflicts); cited facts kept apart from uncertain sentences; per-answer traces | [docs/REASONING.md](docs/REASONING.md) |
 | 11 API | `/v1` API: knowledge-base management with answer settings, conversations with safe follow-up context and streaming, history, ratings and unsupported-answer reports with an admin review queue, API keys with roles, rate limits, typed OpenAPI | [docs/API.md](docs/API.md) |
+| 12 Frontend | Gloss web app on `/v1`: connect with a key, knowledge bases and uploads with live status, streamed answers with marked sentences, margin sources and a source drawer, follow-ups, map, passage search, history, ratings and reports, admin review, keys and traces | [Frontend/README.md](Frontend/README.md) |
 
 ### Ask a question over your documents
 
@@ -462,12 +463,32 @@ The variant `no_hop0_graph` beat the control by **+0.1184 NDCG@5** (well above t
 
 ---
 
-## 💻 Interactive Frontend Studio
+## 💻 Gloss: the Web App
 
-Built with Vite, React 18, and Tailwind CSS, the UI provides 8 dedicated workspaces:
+The frontend (`Frontend/`, Vite, React 18 and Tailwind) is **Gloss**, a client of the `/v1` API. Ask a question about your documents and the answer comes back marked:
 
-| Page | Route | Description |
+- **Solid green underline:** a cited passage states the sentence. The number after it opens that passage, with the sentences that back the claim highlighted.
+- **Wavy ochre underline:** no passage states the sentence.
+- **Margin notes:** each note sits beside its sentence and names its source, or says that none states it.
+- **Status stamps:** *Not answered*, *Sources disagree*, *Corrected* or *Needs a clearer question*, each with the reason.
+
+Answers stream. A progress trail shows each search and check while it runs, and "How this was answered" summarises them afterwards.
+
+| Page | Route | What it does |
 | :--- | :--- | :--- |
+| Overview | `/` | Ask right away; recent questions, knowledge bases, server health |
+| Knowledge bases | `/library` | Create, open, rename, delete |
+| Documents | `/kb/:id` | Drag-and-drop upload with progress, live reading status, passages and stated links, retry, re-read, remove, answer settings |
+| Ask | `/kb/:id/ask` | Conversations, streamed answers, follow-ups, limiting the answer to chosen documents, copy with sources, ratings, reports |
+| Map | `/kb/:id/map` | Named things and links, with the sentence behind each link |
+| Search passages | `/kb/:id/search` | Retrieval results and score breakdown, without the model |
+| History | `/history` | Every question asked, by knowledge base and outcome |
+| Review queue, Access keys, Traces and model | `/admin/*` | Admin only: reports, API keys, answer traces and model usage |
+| Research lab | `/lab/*` | Admin only: the Phase 1–3 research pages (nodes, edges, search, PDF, graph, RLM) |
+
+With `AUTH_ENABLED=true`, Gloss opens on a Connect page asking for an API key. It shapes its menu from `GET /v1/me`, so members never see admin pages. Design, error handling and code layout: [Frontend/README.md](Frontend/README.md).
+
+--- | :--- | :--- |
 | **Dashboard** | `/` | Real-time counts of graph nodes, edges, vector documents, and quick links. |
 | **Nodes** | `/nodes` | Table of all nodes with create, view, edit, and delete actions with JSON metadata validation. |
 | **Edges** | `/edges` | Relationship manager supporting custom edge types, source/target IDs, and weight sliders. |
