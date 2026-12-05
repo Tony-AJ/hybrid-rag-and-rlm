@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from app.dependencies import get_ingestion
+from app.dependencies import get_ingestion, require_debug_routes
 from app.ingestion.embedding import EmbeddingMismatch
 from app.ingestion.service import IngestionService
 from app.retrieval import engine, fusion
@@ -80,7 +80,7 @@ def search(body: RetrievalIn, svc: IngestionService = Depends(get_ingestion)) ->
     return _run(body, svc, debug=False)
 
 
-@router.post("/debug")
+@router.post("/debug", dependencies=[Depends(require_debug_routes)])
 def debug(body: RetrievalIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     return _run(body, svc, debug=True)
 

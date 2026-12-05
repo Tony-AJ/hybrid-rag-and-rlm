@@ -44,17 +44,15 @@ def _extractor_factory(settings):
         return extraction.RuleExtractor
 
     def llm():
-        # The hosted providers live in the research package for now (Stage 10 moves them).
-        from app.answer_checks import GuardedProvider
-        from rlm.providers import build_provider
+        from dataclasses import replace
 
-        provider = build_provider(
-            settings.llm_provider,
-            model=settings.llm_model or None,
-            temperature=0.0,
-            max_tokens=settings.llm_max_tokens * 2,
+        from app.llm import providers
+
+        # Extraction asks for JSON per chunk: twice the answer budget, temperature 0.
+        provider = providers.from_settings(
+            replace(settings, llm_temperature=0.0, llm_max_tokens=settings.llm_max_tokens * 2)
         )
-        return extraction.LLMExtractor(GuardedProvider(provider, settings.llm_timeout_s))
+        return extraction.LLMExtractor(provider)
 
     return llm
 
@@ -110,3 +108,32 @@ def set_ingestion(service) -> None:
     global _ingestion
     stop_worker()
     _ingestion = service
+
+
+_llm = None
+
+
+def get_llm():
+    """The configured product LLM provider (with its fallback chain), built once."""
+    global _llm
+    if _llm is None:
+        with _lock:
+            if _llm is None:
+                from app.llm import providers
+
+                _llm = providers.from_settings(get_settings())
+    return _llm
+
+
+def set_llm(provider) -> None:
+    """Tests inject a provider; None rebuilds from settings on next use."""
+    global _llm
+    _llm = provider
+
+
+def require_debug_routes() -> None:
+    """Developer-only endpoints (traces, LLM usage, retrieval debug): off in prod unless enabled."""
+    from fastapi import HTTPException
+
+    if not get_settings().enable_debug_routes:
+        raise HTTPException(status_code=404, detail="Not Found")

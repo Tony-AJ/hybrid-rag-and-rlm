@@ -11,7 +11,8 @@ Profiles (`APP_ENV`):
         or with wildcard CORS
 
 Secrets (provider API keys) are not settings. They are read where used, by
-`rlm.providers.resolve_key`, and are never logged or returned by an endpoint.
+`app.llm.providers.resolve_key` (product) or `rlm.providers.resolve_key` (research),
+and are never logged or returned by an endpoint.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from typing import Any, Dict, Mapping, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILES = ("dev", "test", "prod")
-PROVIDERS = ("mock", "groq", "anthropic", "google")
+PROVIDERS = ("mock", "groq", "ollama", "anthropic", "google")  # product path: mock, groq, ollama
 
 
 def _dotenv(path: Path) -> Dict[str, str]:
@@ -85,6 +86,13 @@ class Settings:
     llm_max_tokens: int = 512
     llm_reasoning_effort: str = "low"
     llm_timeout_s: float = 60.0
+    llm_base_url: str = ""  # empty: provider default (Groq cloud, Ollama on localhost:11434)
+    llm_max_retries: int = 2  # transient errors and timeouts
+    llm_rate_limit_max_wait_s: float = 90.0  # total wait for per-minute limits in one call
+    llm_fallback_provider: str = ""  # empty: no fallback
+    llm_fallback_model: str = ""
+    llm_fallback_base_url: str = ""
+    llm_fallback_key_env: str = ""  # name of the env var holding the fallback key (another account)
 
     # RLM loop bounds (loop 1.7)
     rlm_max_steps: int = 3
@@ -93,6 +101,7 @@ class Settings:
     # Feature flags
     verifier_enabled: bool = True  # evidence gate + relver (R6 production boundary)
     enable_research_routes: bool = True  # /rlm benchmark and experiment endpoints
+    enable_debug_routes: bool = True  # /traces, /llm, /retrieval/debug (off in prod unless set)
 
     # HTTP
     cors_origins: Tuple[str, ...] = field(
@@ -135,6 +144,7 @@ def load_settings(env: Optional[Mapping[str, str]] = None) -> Settings:
         values["enable_research_routes"] = False
     if profile == "prod":
         values["log_format"] = "json"
+        values["enable_debug_routes"] = False
     if profile == "test":
         scratch = Path(tempfile.gettempdir()) / "hybrid-rag-test"
         values.update(
@@ -180,6 +190,12 @@ def validate(s: Settings) -> None:
         problems.append("LOG_FORMAT must be text or json")
     if s.llm_provider not in PROVIDERS:
         problems.append(f"LLM_PROVIDER must be one of {PROVIDERS}")
+    if s.llm_fallback_provider and s.llm_fallback_provider not in PROVIDERS:
+        problems.append(f"LLM_FALLBACK_PROVIDER must be empty or one of {PROVIDERS}")
+    if s.llm_max_retries < 0 or s.llm_rate_limit_max_wait_s < 0:
+        problems.append("LLM_MAX_RETRIES and LLM_RATE_LIMIT_MAX_WAIT_S must be >= 0")
+    if s.llm_fallback_key_env and not s.llm_fallback_key_env.replace("_", "").isalnum():
+        problems.append("LLM_FALLBACK_KEY_ENV must be an environment variable name")
     if not s.database_url.startswith("sqlite:///"):
         problems.append("DATABASE_URL must be sqlite:///<path> (Postgres arrives with multi-user, ADR-0002)")
     if s.graph_extractor not in ("rule", "llm"):

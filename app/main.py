@@ -21,7 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import observability
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
-from app.routers import documents, edges, graph, health, nodes, pdf, retrieval, search, stats
+from app.routers import documents, edges, graph, health, llm, nodes, pdf, retrieval, search, stats
 
 settings = get_settings()
 observability.configure_logging(settings.log_level, settings.log_format)
@@ -74,6 +74,7 @@ app.include_router(graph.router)
 app.include_router(stats.router)
 app.include_router(documents.router)
 app.include_router(retrieval.router)
+app.include_router(llm.router)
 
 if settings.enable_research_routes:
     # Benchmark-corpus RLM and experiment viewer. Imports the research code
