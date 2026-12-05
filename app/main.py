@@ -23,6 +23,7 @@ from app.accounts import audit
 from app.auth import authenticate, require_admin
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
+from app.retention import purge
 from app.routers import (
     account,
     admin,
@@ -63,7 +64,12 @@ async def lifespan(app: FastAPI):
         },
     )
     get_service()
-    get_ingestion()
+    ingestion = get_ingestion()
+    try:  # retention (app/retention.py): what is past RETENTION_DAYS / AUDIT_RETENTION_DAYS goes at start
+        purged = purge(ingestion.repos, settings.retention_days, settings.audit_retention_days)
+        logger.info("retention purge", extra={f"removed_{k}": v for k, v in purged["removed"].items()})
+    except Exception:  # noqa: BLE001 - a failed purge must not stop the server
+        logger.exception("retention purge failed")
     if settings.ingestion_worker_enabled:
         start_worker()
     # The model and stores are long-lived: move them out of the collector's reach so a

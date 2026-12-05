@@ -18,6 +18,10 @@ Users (Stage 13):
 password, a random one is returned once. `PATCH /admin/users/{id}` renames,
 changes the role, resets the password or disables the account (which ends its
 sessions and revokes its keys). The last admin cannot be demoted or disabled.
+`DELETE /admin/users/{id}` erases an account and what is theirs (app/retention.py).
+
+Retention (Stage 13): `GET /admin/retention` shows the settings and what a purge
+would remove; `POST /admin/retention/purge` removes it.
 
 Audit log (Stage 13): `GET /admin/audit` lists security events, newest first:
 sign-ins and their failures, sign-ups, sign-outs, password changes, user and key
@@ -35,9 +39,11 @@ from typing import Any, Dict, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import retention
 from app import schemas as S
 from app.accounts import MAX_PASSWORD, audit, hash_password, password_problem, stamp, utcnow
 from app.auth import Principal, new_key, require_admin
+from app.config import get_settings
 from app.dependencies import get_ingestion
 from app.ingestion.service import IngestionService
 from app.routers.account import create_account
@@ -231,3 +237,64 @@ def audit_log(
 ) -> Dict[str, Any]:
     page = svc.repos.audit.list(action, actor_id, outcome, since, limit, offset)
     return {"total": page["total"], "limit": limit, "offset": offset, "events": page["items"]}
+
+
+@router.delete("/users/{user_id}", responses=S.error_responses(404, 409))
+def erase_user(
+    user_id: str,
+    request: Request,
+    delete_data: bool = Query(False, description="also delete their personal workspace's knowledge bases"),
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(require_admin),
+) -> Dict[str, Any]:
+    user = svc.repos.users.get(user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=f"no user {user_id}")
+    if user_id == principal.user_id:
+        raise HTTPException(status_code=409, detail="you cannot erase your own account; ask another admin")
+    if user["role"] == "admin" and not user["disabled_at"] and svc.repos.users.admins() == 1:
+        raise HTTPException(status_code=409, detail="this is the last admin; make another admin first")
+    try:
+        out = retention.erase_user(svc, user_id, delete_data)
+    except retention.EraseRefused as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    audit(
+        svc,
+        request,
+        "user.erase",
+        target_type="user",
+        target_id=user_id,
+        **{k: v for k, v in out.items() if k != "user_id"},
+    )
+    return out
+
+
+# ------------------------------------------------------------------ retention
+
+
+class PurgeIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dry_run: bool = False
+
+
+@router.get("/retention")
+def retention_status(svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    settings = get_settings()
+    preview = retention.purge(svc.repos, settings.retention_days, settings.audit_retention_days, dry_run=True)
+    return {
+        "retention_days": settings.retention_days,
+        "audit_retention_days": settings.audit_retention_days,
+        "log_content": settings.log_content,
+        "would_remove": preview["would_remove"],
+        "cutoffs": preview["cutoffs"],
+    }
+
+
+@router.post("/retention/purge")
+def retention_purge(body: PurgeIn, request: Request, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    settings = get_settings()
+    out = retention.purge(svc.repos, settings.retention_days, settings.audit_retention_days, dry_run=body.dry_run)
+    if not body.dry_run:
+        audit(svc, request, "retention.purge", **out["removed"])
+    return out

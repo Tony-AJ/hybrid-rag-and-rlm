@@ -25,6 +25,7 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
+from app.config import get_settings
 from app.reasoning import loop as rloop
 from app.reasoning.checks import pipeline
 from app.reasoning.checks.relver import normalise
@@ -99,13 +100,23 @@ class Trace:
         logger.info("answer %s", event, extra={"answer_id": self.answer_id, **_flat(fields)})
 
 
+# Fields that can hold questions, document text, answers or model output. They are logged only with
+# LOG_CONTENT=true (Stage 13 privacy); otherwise a log line says how long they were, never what they said.
+CONTENT_FIELDS = ("before", "answer", "draft", "claim", "comment", "reason_text", "decision", "raw", "evidence")
+
+
 def _flat(fields: Dict[str, Any]) -> Dict[str, Any]:
     """Log-record extras: scalars as is, the rest summarised, never prompt text."""
     out: Dict[str, Any] = {}
+    log_content = get_settings().log_content
     for key, value in fields.items():
         if key in ("prompt", "text", "output", "question", "query", "message", "record", "model", "limits"):
+            if log_content and key in ("question", "query") and isinstance(value, str):
+                out[f"f_{key}"] = value[:300]
             continue
-        if isinstance(value, (str, int, float, bool)) or value is None:
+        if key in CONTENT_FIELDS and isinstance(value, str):
+            out[f"f_{key}"] = value[:300] if log_content else f"<{len(value)} chars>"
+        elif isinstance(value, (str, int, float, bool)) or value is None:
             out[f"f_{key}"] = value
         elif isinstance(value, (list, tuple, set)):
             out[f"f_{key}"] = list(value)[:20]

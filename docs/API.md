@@ -93,6 +93,9 @@ Isolation. Every route that names a knowledge base, document, job, conversation 
 | PATCH | `/v1/admin/users/{id}` | `{"name"?, "role"?, "disabled"?, "password"?}` | Disabling ends the user's sessions and revokes their keys. A new password ends their sessions and lifts a lock. The last admin cannot be demoted or disabled (409). |
 | POST | `/v1/admin/api-keys` | `{"name", "role": "user"\|"admin", "user_id"?}` | 201, the key record plus `key`, shown only once. Without `user_id`, a service user with the key's name is created as an editor of Shared. |
 | GET | `/v1/admin/audit` | `action` (or a prefix such as `auth`), `actor_id`, `outcome` (`ok`, `denied`, `locked`), `since` | Security events, newest first: sign-ins and refusals, sign-ups, sign-outs, password changes, user, key, workspace and member changes, knowledge base and document creation and deletion, feedback reviews, and every 401 or 403 on the API. Each event has the actor, target, workspace, client address and request id. Passwords, tokens, questions and document text are never recorded. |
+| DELETE | `/v1/admin/users/{id}?delete_data=` | – | Erases the account, sessions, keys, memberships, conversations and feedback, and with `delete_data=true` the personal workspace's knowledge bases. 409 for the last admin, yourself, a sole owner of a shared workspace, or a personal workspace with knowledge bases when `delete_data` is not set. |
+| GET | `/v1/admin/retention` | – | `RETENTION_DAYS`, `AUDIT_RETENTION_DAYS`, `LOG_CONTENT`, and what a purge would remove |
+| POST | `/v1/admin/retention/purge` | `{"dry_run"?}` | removes conversations, traces, ended sessions and audit events past retention ([SECURITY.md](SECURITY.md#retention-and-deletion-policy)) |
 | GET | `/v1/admin/api-keys` | – | key records (never the key or its hash) |
 | DELETE | `/v1/admin/api-keys/{id}` | – | the revoked record; the key is refused from the next request on |
 
