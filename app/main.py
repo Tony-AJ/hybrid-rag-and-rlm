@@ -39,6 +39,7 @@ from app.routers import (
     stats,
     traces,
 )
+from app.schemas import COMMON_ERRORS, error_responses
 
 settings = get_settings()
 observability.configure_logging(settings.log_level, settings.log_format)
@@ -114,10 +115,12 @@ PRODUCT_ROUTERS = (
 # Every product route authenticates the caller and applies the general rate limit (app/auth.py).
 GUARD = [Depends(authenticate)]
 for product_router in PRODUCT_ROUTERS:
-    app.include_router(product_router, prefix=API_PREFIX, dependencies=GUARD)
+    app.include_router(product_router, prefix=API_PREFIX, dependencies=GUARD, responses=COMMON_ERRORS)
 for product_router in PRODUCT_ROUTERS:
     app.include_router(product_router, include_in_schema=False, dependencies=GUARD)
-app.include_router(admin.router, prefix=API_PREFIX, dependencies=GUARD)
+app.include_router(
+    admin.router, prefix=API_PREFIX, dependencies=GUARD, responses={**COMMON_ERRORS, **error_responses(403)}
+)
 LEGACY_PREFIXES = tuple(
     sorted({"/" + route.path.strip("/").split("/")[0] for r in PRODUCT_ROUTERS for route in r.routes})
 )

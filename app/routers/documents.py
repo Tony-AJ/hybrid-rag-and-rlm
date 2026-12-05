@@ -17,6 +17,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import schemas as S
 from app.dependencies import get_ingestion
 from app.ingestion.service import Conflict, IngestionService, NotFound
 from app.ingestion.validation import UploadRejected
@@ -70,12 +71,12 @@ def _settings(settings: Optional[KBSettings]) -> Optional[Dict[str, Any]]:
     return None if settings is None else settings.model_dump(exclude_none=True)
 
 
-@router.post("/knowledge-bases", status_code=201)
+@router.post("/knowledge-bases", status_code=201, response_model=S.KnowledgeBaseOut, responses=S.error_responses(409))
 def create_kb(body: KnowledgeBaseIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     return _errors(lambda: svc.create_kb(body.name, body.description, _settings(body.settings)))
 
 
-@router.get("/knowledge-bases")
+@router.get("/knowledge-bases", response_model=S.KnowledgeBaseList)
 def list_kbs(
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
@@ -85,23 +86,23 @@ def list_kbs(
     return {"count": len(kbs), "total": svc.repos.kbs.count(), "limit": limit, "offset": offset, "knowledge_bases": kbs}
 
 
-@router.get("/knowledge-bases/{kb_id}")
+@router.get("/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseOut, responses=S.error_responses(404))
 def get_kb(kb_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     kb = _errors(lambda: svc.kb(kb_id))
     return {**kb, "stats": {**svc.repos.kbs.stats(kb_id), "vectors": svc.vectors.count(kb_id)}}
 
 
-@router.patch("/knowledge-bases/{kb_id}")
+@router.patch("/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseOut, responses=S.error_responses(400, 404, 409))
 def update_kb(kb_id: str, body: KnowledgeBasePatch, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     return _errors(lambda: svc.update_kb(kb_id, body.name, body.description, _settings(body.settings)))
 
 
-@router.delete("/knowledge-bases/{kb_id}")
+@router.delete("/knowledge-bases/{kb_id}", response_model=S.KnowledgeBaseDeleted, responses=S.error_responses(404, 409))
 def delete_kb(kb_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     return _errors(lambda: svc.delete_kb(kb_id))
 
 
-@router.get("/knowledge-bases/{kb_id}/documents")
+@router.get("/knowledge-bases/{kb_id}/documents", response_model=S.DocumentList, responses=S.error_responses(404))
 def kb_documents(
     kb_id: str,
     status: Optional[Literal["pending", "processing", "completed", "failed"]] = None,
@@ -158,7 +159,7 @@ def lookup(
 # ------------------------------------------------------------------ documents
 
 
-@router.post("/documents", status_code=202)
+@router.post("/documents", status_code=202, response_model=S.UploadOut, responses=S.error_responses(404, 409, 413, 415))
 async def upload(
     file: UploadFile = File(...), kb_id: Optional[str] = Form(None), svc: IngestionService = Depends(get_ingestion)
 ):
@@ -168,7 +169,7 @@ async def upload(
     return JSONResponse(body, status_code=200 if duplicate else 202)
 
 
-@router.get("/documents")
+@router.get("/documents", response_model=S.DocumentList)
 def list_documents(
     kb_id: Optional[str] = None,
     status: Optional[Literal["pending", "processing", "completed", "failed"]] = None,
@@ -215,7 +216,7 @@ def delete_document(doc_id: str, svc: IngestionService = Depends(get_ingestion))
     return _errors(lambda: svc.delete(doc_id))
 
 
-@router.get("/jobs/{job_id}")
+@router.get("/jobs/{job_id}", response_model=S.JobOut, responses=S.error_responses(404))
 def get_job(job_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     job = svc.repos.jobs.get(job_id)
     if job is None:

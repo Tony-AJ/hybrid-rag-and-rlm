@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from app import schemas as S
 from app.auth import limit_model_calls
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_llm
@@ -149,7 +150,12 @@ def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
     return execute(svc, provider, prepare(body, svc))
 
 
-@router.post("", dependencies=[Depends(limit_model_calls)])
+@router.post(
+    "",
+    dependencies=[Depends(limit_model_calls)],
+    response_model=S.AnswerOut,
+    responses=S.error_responses(404, 409, 413, 502, 503, 504),
+)
 def create_answer(
     body: AnswerIn, svc: IngestionService = Depends(get_ingestion), provider: Any = Depends(get_llm)
 ) -> Dict[str, Any]:

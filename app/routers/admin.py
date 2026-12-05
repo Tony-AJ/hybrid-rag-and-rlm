@@ -18,6 +18,7 @@ from typing import Any, Dict, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import schemas as S
 from app.auth import Principal, new_key, require_admin
 from app.dependencies import get_ingestion
 from app.ingestion.service import IngestionService
@@ -32,14 +33,14 @@ class ApiKeyIn(BaseModel):
     role: Literal["admin", "user"] = "user"
 
 
-@router.post("/api-keys", status_code=201)
+@router.post("/api-keys", status_code=201, response_model=S.ApiKeyCreated)
 def create_key(body: ApiKeyIn, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     key = new_key()
     row = svc.repos.api_keys.create(body.name.strip(), body.role, key)
     return {**row, "key": key, "note": "store this key now; it is not shown again"}
 
 
-@router.get("/api-keys")
+@router.get("/api-keys", response_model=S.ApiKeyList)
 def list_keys(
     limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), svc: IngestionService = Depends(get_ingestion)
 ) -> Dict[str, Any]:
@@ -47,7 +48,7 @@ def list_keys(
     return {"total": page["total"], "limit": limit, "offset": offset, "api_keys": page["items"]}
 
 
-@router.delete("/api-keys/{key_id}")
+@router.delete("/api-keys/{key_id}", response_model=S.ApiKeyOut, responses=S.error_responses(404))
 def revoke_key(key_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
     if svc.repos.api_keys.get(key_id) is None:
         raise HTTPException(status_code=404, detail=f"no API key {key_id}")
@@ -61,7 +62,7 @@ class ReviewIn(BaseModel):
     note: str = Field(default="", max_length=2000)
 
 
-@router.get("/feedback")
+@router.get("/feedback", response_model=S.FeedbackQueue)
 def feedback_queue(
     kind: Optional[Literal["rating", "unsupported"]] = None,
     status: Optional[Literal["open", "reviewed", "dismissed", "recorded"]] = None,
@@ -80,7 +81,7 @@ def feedback_queue(
     }
 
 
-@router.patch("/feedback/{feedback_id}")
+@router.patch("/feedback/{feedback_id}", response_model=S.FeedbackOut, responses=S.error_responses(404, 409))
 def review_feedback(
     feedback_id: str,
     body: ReviewIn,

@@ -33,7 +33,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Deque, Optional, Tuple
 
-from fastapi import Depends, HTTPException, Request
+from fastapi import Depends, HTTPException, Request, Security
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 
 from app.config import get_settings
 from app.dependencies import get_ingestion
@@ -129,8 +130,20 @@ def _caller(request: Request, principal: Principal) -> str:
 # ================================ Dependencies ================================
 
 
-def authenticate(request: Request, svc=Depends(get_ingestion)) -> Principal:
-    """The caller, and the general rate limit. Every product route depends on it."""
+BEARER = HTTPBearer(auto_error=False, description="API key as a bearer token")
+HEADER = APIKeyHeader(name="X-API-Key", auto_error=False, description="API key header")
+
+
+def authenticate(
+    request: Request,
+    svc=Depends(get_ingestion),
+    _bearer: Optional[HTTPAuthorizationCredentials] = Security(BEARER),
+    _header: Optional[str] = Security(HEADER),
+) -> Principal:
+    """The caller, and the general rate limit. Every product route depends on it.
+
+    The two security parameters only declare the schemes in OpenAPI; the key is read from the request.
+    """
     settings = get_settings()
     if not settings.auth_enabled:
         principal = ANONYMOUS

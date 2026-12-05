@@ -26,6 +26,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import schemas as S
 from app.auth import Principal, authenticate, limit_model_calls, owner_filter
 from app.dependencies import get_ingestion, get_llm
 from app.ingestion.service import IngestionService
@@ -111,7 +112,14 @@ def _store(
     )
 
 
-@router.post("/kb/{kb_id}/ask")
+@router.post(
+    "/kb/{kb_id}/ask",
+    response_model=S.AskOut,
+    responses={
+        200: {"content": {"text/event-stream": {}}, "description": "JSON, or Server-Sent Events with stream=true"},
+        **S.error_responses(404, 409, 413, 502, 503, 504),
+    },
+)
 def ask(
     kb_id: str,
     body: AskIn,
@@ -189,7 +197,7 @@ def _stream(svc, provider, request, finish, request_id: str) -> Iterator[str]:
         yield _sse(*item)
 
 
-@router.get("/conversations")
+@router.get("/conversations", response_model=S.ConversationList)
 def list_conversations(
     kb_id: Optional[str] = None,
     limit: int = Query(50, ge=1, le=500),
@@ -201,7 +209,7 @@ def list_conversations(
     return {"total": page["total"], "limit": limit, "offset": offset, "conversations": page["items"]}
 
 
-@router.get("/conversations/{conversation_id}")
+@router.get("/conversations/{conversation_id}", response_model=S.ConversationDetail, responses=S.error_responses(404))
 def get_conversation(
     conversation_id: str,
     limit: int = Query(100, ge=1, le=500),
@@ -214,7 +222,7 @@ def get_conversation(
     return {**conv, "messages": page["items"], "messages_total": page["total"], "limit": limit, "offset": offset}
 
 
-@router.patch("/conversations/{conversation_id}")
+@router.patch("/conversations/{conversation_id}", response_model=S.ConversationOut, responses=S.error_responses(404))
 def rename_conversation(
     conversation_id: str,
     body: ConversationPatch,

@@ -16,6 +16,7 @@ from typing import Any, Dict, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
+from app import schemas as S
 from app.auth import Principal, authenticate, owner_filter
 from app.dependencies import get_ingestion
 from app.ingestion.service import IngestionService
@@ -47,7 +48,7 @@ def _message(svc: IngestionService, message_id: str, principal: Principal) -> Di
     return found
 
 
-@router.get("/history")
+@router.get("/history", response_model=S.HistoryOut)
 def history(
     kb_id: Optional[str] = None,
     status: Optional[AnswerStatus] = None,
@@ -60,7 +61,7 @@ def history(
     return {"total": page["total"], "limit": limit, "offset": offset, "messages": page["items"]}
 
 
-@router.get("/messages/{message_id}")
+@router.get("/messages/{message_id}", response_model=S.MessageDetail, responses=S.error_responses(404))
 def get_message(
     message_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
 ) -> Dict[str, Any]:
@@ -69,7 +70,9 @@ def get_message(
     return {**message, "feedback": svc.repos.feedback.for_message(message_id, owner_filter(principal))}
 
 
-@router.post("/messages/{message_id}/feedback", status_code=201)
+@router.post(
+    "/messages/{message_id}/feedback", status_code=201, response_model=S.FeedbackOut, responses=S.error_responses(404)
+)
 def rate(
     message_id: str,
     body: RatingIn,
@@ -80,7 +83,12 @@ def rate(
     return svc.repos.feedback.rate(message, principal.id, body.rating, body.comment.strip())
 
 
-@router.post("/messages/{message_id}/report", status_code=201)
+@router.post(
+    "/messages/{message_id}/report",
+    status_code=201,
+    response_model=S.FeedbackOut,
+    responses=S.error_responses(404, 409),
+)
 def report(
     message_id: str,
     body: ReportIn,
