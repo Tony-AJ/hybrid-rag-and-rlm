@@ -44,6 +44,14 @@
     text-underline-offset: 5px;
   }
 
+  .mark-uncertain-in { animation: wave-in 700ms ease-out both; }
+  @keyframes wave-in { from { text-decoration-color: transparent; } to { text-decoration-color: #A8730F; } }
+
+  /* margin notes sit level with their sentence on wide screens (top set from layout) */
+  @media (min-width: 1024px) {
+    .gloss-note { position: absolute; left: 0; right: 0; top: var(--top, 0); transition: top 160ms ease-out; }
+  }
+
   /* research lab pages (unchanged look) */
   .btn { @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200; }
   .btn-primary { @apply bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800; }

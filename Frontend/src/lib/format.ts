@@ -111,6 +111,9 @@ const REASONS: Record<string, string> = {
   nothing_supported_remains: 'No sentence of the draft was backed by a source.',
   different_documents_same_attribute: 'Two documents give different values for the same thing.',
   relation_not_stated_by_documents: 'A stated link between two things is not in the documents.',
+  model_stopped: 'The model had what it needed.',
+  completed: 'The model had what it needed.',
+  repeated_search: 'A search repeated an earlier one.',
   step_budget_exhausted: 'The search ran out of steps before finding enough.',
   retrieval_budget_exhausted: 'The search ran out of lookups before finding enough.',
 }
