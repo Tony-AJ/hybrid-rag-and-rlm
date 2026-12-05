@@ -1,0 +1,153 @@
+{
+  "experiment": "robustness-r4",
+  "frozen_at": "2026-12-05T00:01:23+00:00",
+  "git_revision": "f07db5b4d40c4b6df663e888ea349d1457bf7ea3",
+  "inputs": {
+    "corpus_id": "northvale-hospital-v1",
+    "dataset_path": "benchmark_corpora/northvale/dataset.json",
+    "dataset_version": "1.0",
+    "dataset_sha256": "36be7a118b64a3b173a25d74d5dfe416953711e8917003ee9521e121e9c13b7c",
+    "corpus_fingerprint": "ae8f92087c5868d90fd4a9ad82c1eb18499ef7d34386b1ae2fbe04fed88c4fc0",
+    "frozen_retrieval_config_sha256": "0e944282aa60426b9b7c358a2797c33573b29bb0574dc9b8a959b1d57334690d",
+    "scorer_version": "r4-score-1.0",
+    "runner_version": "r4-run-1.0",
+    "gate_version": "gate-1.0",
+    "verifier_version": "relver-1.0",
+    "loop_version": "1.7",
+    "prompt_template_sha256": {
+      "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f",
+      "decide": "29895476724ff170825b301373d012c37b9f3fbba02ec314b553c18d21ac9a19",
+      "step": "0d0a274513de3988bf6b7f4eb62715640b020ddf87aa1299be19344cc6f04468",
+      "ground": "23b0ea16b2f7e141c3c37b0bf433380ca1721389b90092f8a27556e7f709fbae"
+    },
+    "lenient_patterns_sha256": "2df9d434ba2fdad65684255a0f0c29984a26bfec43feff9a63dc5cf409c2d1bc",
+    "preregistration_sha256": "26b3acce44decc3f6217b0635104b813653b29f16f77ad0aef42e8c96df7f8ab",
+    "generator_sha256": "b9b4a898744ef279b5983d7a21e46269ac633e996b3329a5f13e8baca1df7a0c",
+    "ingest_sha256": "2b6bf744d7ba87a1766f768b7d81bfc15859144624ac541dda2e798122423769",
+    "relation_schema_sha256": "2a190ee4f9fd1496cc65bddf1adee7eeb5634a4e8d766bebdb6ea918f3e4b34c",
+    "scorer_r4_sha256": "0a44fb9a688f26a15a4c8986320b7d77f03a1d5323eff73fc4437b5b513f3d3e",
+    "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+    "runner_sha256": "9159e51fd2fdf8c42cbeabef486c9cf66228a8b66a5c70e290776cc767f5c6ea",
+    "loop_sha256": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+    "loop_evidence_gate_sha256": "9440779ec579650be5314b33bae4ca812bcef84aee2906b6e206b1dcdf548d3f",
+    "relation_verifier_sha256": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
+    "architecture_benchmark_sha256": "0ff7f3f355bf91e735098a81921e01a97ee815b6b2a63d8065463e30c3a6d862",
+    "fusion_ablation_sha256": "44401e59b92b4f6930001d75f3e28ba08761bd2e505c2bcbb6527b0ebdd4c188",
+    "providers_sha256": "19659e766a50096a34847bd3dddacd65504804f5905bd82e83fe1352a1ca95d2",
+    "stores": {
+      "db/graph_data_bench_northvale.json": "a9df0e6044aad85bd1b5c83ef0e23d84bb4b7b1bed8bcaa2bf931692b6d62087",
+      "db/chroma_db_bench_northvale/chroma.sqlite3": "5ae2adabba98b530bd63bfb16abe31eaa06ee7bb006aa8c202356fb1caa8389a",
+      "benchmark_corpora/northvale/corpus_documents.json": "c598eb44bb48e6c7c77e0f846d9cf2d6cb9fc1b82f030470e756707e59770027",
+      "benchmark_corpora/northvale/corpus_graph.json": "dc31981418ba22316a36b86ee169cf44f33a1f61deab31bbca9c5575e9cda96d"
+    }
+  },
+  "validation": [
+    {
+      "check": "V1 frozen retrieval config unchanged",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V1 Phase 2 and R1-R3 result files unchanged",
+      "status": "passed",
+      "detail": {}
+    },
+    {
+      "check": "V1 relver-1.0, Meridian schema, gate-1.0, R1 scorer and adapters identical to their frozen copies",
+      "status": "passed",
+      "detail": {}
+    },
+    {
+      "check": "V1 loop 1.7, gate-1.0, relver-1.0",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V1 Meridian dataset v1.1 unchanged",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V2 Northvale fingerprint and doc count match the registry",
+      "status": "passed",
+      "detail": {
+        "fingerprint": "ae8f92087c5868d90fd4a9ad82c1eb18499ef7d34386b1ae2fbe04fed88c4fc0",
+        "count": 112
+      }
+    },
+    {
+      "check": "V2 dataset sha256 matches the registry",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V2/V3 generator validation passes and reproduces all three files byte for byte",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V3 every labelled node is in the live graph",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V3 live graph edges equal the generated graph",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V4 Northvale schema: every clean edge supported (graph_only for performed_by/responsible_for)",
+      "status": "passed",
+      "detail": {
+        "bad": {},
+        "edge_types": 14
+      }
+    },
+    {
+      "check": "V5 no Northvale text matches a Meridian code pattern; gate-1.0 finds no identifier in any chunk",
+      "status": "passed",
+      "detail": {
+        "pattern_hits": [],
+        "gate_hits": []
+      }
+    },
+    {
+      "check": "V6 A sends no Links lines",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V7 scorer: rendered gold scores correct; INSUFFICIENT EVIDENCE scores per gold kind",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V7 dataset families as preregistered (8/8/10/3/3/6/6)",
+      "status": "passed",
+      "detail": {
+        "factual": 8,
+        "cause": 8,
+        "two_hop": 10,
+        "relationship_text": 3,
+        "relationship_graph_only": 3,
+        "cross_document": 6,
+        "insufficient": 6
+      }
+    },
+    {
+      "check": "V9 Meridian and Northvale store files and base edges unchanged",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V9 per-condition signatures distinct",
+      "status": "passed",
+      "detail": {
+        "A": "6622c9bfd74b",
+        "B2": "e83d743717f2",
+        "C": "51f1b7e52c6a",
+        "D": "0d2ef9fc40dd"
+      }
+    }
+  ]
+}
