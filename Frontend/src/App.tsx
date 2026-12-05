@@ -5,6 +5,8 @@ import Shell, { Wordmark } from './components/Shell'
 import { Loading, Problem } from './components/ui'
 import Connect from './pages/Connect'
 import Home from './pages/Home'
+import Library from './pages/Library'
+import KnowledgeBasePage from './pages/KnowledgeBase'
 
 // the research lab is admin-only and heavy (vis-network): load it on demand
 const Lab = lazy(() => import('./pages/lab/LabRoutes'))
@@ -82,6 +84,8 @@ export default function App() {
           <Shell>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/library" element={<Library />} />
+              <Route path="/kb/:kbId" element={<KnowledgeBasePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Shell>
