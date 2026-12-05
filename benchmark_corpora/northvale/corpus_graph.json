@@ -1,0 +1,3188 @@
+{
+  "nodes": [
+    {
+      "id": "building_north_wing",
+      "text": "The North Wing is a clinical building of 5 storeys dedicated to surgical and perioperative services. It houses Larch Ward, Rowan Ward, Hazel Ward and Willow Ward, one ward per floor from the first floor upwards. The building opened in 1974 and holds its own medical equipment library on the ground floor.",
+      "metadata": {
+        "id": "building_north_wing",
+        "type": "building",
+        "corpus": "northvale-hospital-v1",
+        "building": "North Wing"
+      },
+      "embedding": null
+    },
+    {
+      "id": "building_south_pavilion",
+      "text": "The South Pavilion is a clinical building of 5 storeys dedicated to women's and children's services. It houses Aspen Ward, Cedar Ward, Juniper Ward and Maple Ward, one ward per floor from the first floor upwards. The building opened in 1983 and holds its own medical equipment library on the ground floor.",
+      "metadata": {
+        "id": "building_south_pavilion",
+        "type": "building",
+        "corpus": "northvale-hospital-v1",
+        "building": "South Pavilion"
+      },
+      "embedding": null
+    },
+    {
+      "id": "building_eastbrook_block",
+      "text": "The Eastbrook Block is a clinical building of 5 storeys dedicated to renal and medical specialties. It houses Birch Ward, Elder Ward, Holly Ward and Linden Ward, one ward per floor from the first floor upwards. The building opened in 1992 and holds its own medical equipment library on the ground floor.",
+      "metadata": {
+        "id": "building_eastbrook_block",
+        "type": "building",
+        "corpus": "northvale-hospital-v1",
+        "building": "Eastbrook Block"
+      },
+      "embedding": null
+    },
+    {
+      "id": "building_westgate_tower",
+      "text": "The Westgate Tower is a clinical building of 5 storeys dedicated to critical care and cardiology. It houses Poplar Ward, Sorrel Ward, Thyme Ward and Yew Ward, one ward per floor from the first floor upwards. The building opened in 2001 and holds its own medical equipment library on the ground floor.",
+      "metadata": {
+        "id": "building_westgate_tower",
+        "type": "building",
+        "corpus": "northvale-hospital-v1",
+        "building": "Westgate Tower"
+      },
+      "embedding": null
+    },
+    {
+      "id": "building_central_atrium",
+      "text": "The Central Atrium is a clinical building of 5 storeys dedicated to rehabilitation and older people's care. It houses Beech Ward, Fern Ward, Ivy Ward and Laurel Ward, one ward per floor from the first floor upwards. The building opened in 2010 and holds its own medical equipment library on the ground floor.",
+      "metadata": {
+        "id": "building_central_atrium",
+        "type": "building",
+        "corpus": "northvale-hospital-v1",
+        "building": "Central Atrium"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_larch",
+      "text": "Larch Ward is a 14-bed general surgery ward on floor 1 of the North Wing. It was last refurbished in 1983 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_larch",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Larch Ward",
+        "building": "North Wing"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_rowan",
+      "text": "Rowan Ward is a 16-bed orthopaedics ward on floor 2 of the North Wing. It was last refurbished in 1985 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_rowan",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Rowan Ward",
+        "building": "North Wing"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_hazel",
+      "text": "Hazel Ward is a 18-bed day surgery ward on floor 3 of the North Wing. It was last refurbished in 1987 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_hazel",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Hazel Ward",
+        "building": "North Wing"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_willow",
+      "text": "Willow Ward is a 20-bed vascular surgery ward on floor 4 of the North Wing. It was last refurbished in 1989 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_willow",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Willow Ward",
+        "building": "North Wing"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_aspen",
+      "text": "Aspen Ward is a 22-bed maternity ward on floor 1 of the South Pavilion. It was last refurbished in 1991 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_aspen",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Aspen Ward",
+        "building": "South Pavilion"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_cedar",
+      "text": "Cedar Ward is a 24-bed neonatal care ward on floor 2 of the South Pavilion. It was last refurbished in 1993 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_cedar",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Cedar Ward",
+        "building": "South Pavilion"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_juniper",
+      "text": "Juniper Ward is a 26-bed paediatrics ward on floor 3 of the South Pavilion. It was last refurbished in 1995 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_juniper",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Juniper Ward",
+        "building": "South Pavilion"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_maple",
+      "text": "Maple Ward is a 28-bed gynaecology ward on floor 4 of the South Pavilion. It was last refurbished in 1997 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_maple",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Maple Ward",
+        "building": "South Pavilion"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_birch",
+      "text": "Birch Ward is a 30-bed renal dialysis ward on floor 1 of the Eastbrook Block. It was last refurbished in 1999 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_birch",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Birch Ward",
+        "building": "Eastbrook Block"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_elder",
+      "text": "Elder Ward is a 32-bed gastroenterology ward on floor 2 of the Eastbrook Block. It was last refurbished in 2001 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_elder",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Elder Ward",
+        "building": "Eastbrook Block"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_holly",
+      "text": "Holly Ward is a 34-bed respiratory medicine ward on floor 3 of the Eastbrook Block. It was last refurbished in 2003 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_holly",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Holly Ward",
+        "building": "Eastbrook Block"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_linden",
+      "text": "Linden Ward is a 36-bed endocrinology ward on floor 4 of the Eastbrook Block. It was last refurbished in 2005 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_linden",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Linden Ward",
+        "building": "Eastbrook Block"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_poplar",
+      "text": "Poplar Ward is a 38-bed intensive care ward on floor 1 of the Westgate Tower. It was last refurbished in 2007 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_poplar",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Poplar Ward",
+        "building": "Westgate Tower"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_sorrel",
+      "text": "Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_sorrel",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Sorrel Ward",
+        "building": "Westgate Tower"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_thyme",
+      "text": "Thyme Ward is a 42-bed high dependency ward on floor 3 of the Westgate Tower. It was last refurbished in 2011 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_thyme",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Thyme Ward",
+        "building": "Westgate Tower"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_yew",
+      "text": "Yew Ward is a 44-bed cardiac surgery ward on floor 4 of the Westgate Tower. It was last refurbished in 2013 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_yew",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Yew Ward",
+        "building": "Westgate Tower"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_beech",
+      "text": "Beech Ward is a 46-bed stroke rehabilitation ward on floor 1 of the Central Atrium. It was last refurbished in 2015 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_beech",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Beech Ward",
+        "building": "Central Atrium"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_fern",
+      "text": "Fern Ward is a 48-bed older adult medicine ward on floor 2 of the Central Atrium. It was last refurbished in 2017 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_fern",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Fern Ward",
+        "building": "Central Atrium"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_ivy",
+      "text": "Ivy Ward is a 50-bed palliative care ward on floor 3 of the Central Atrium. It was last refurbished in 2019 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_ivy",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Ivy Ward",
+        "building": "Central Atrium"
+      },
+      "embedding": null
+    },
+    {
+      "id": "ward_laurel",
+      "text": "Laurel Ward is a 52-bed neurorehabilitation ward on floor 4 of the Central Atrium. It was last refurbished in 2021 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.",
+      "metadata": {
+        "id": "ward_laurel",
+        "type": "ward",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Laurel Ward",
+        "building": "Central Atrium"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_IV-4410",
+      "text": "The IV-4410 volumetric infusion pump is used across the hospital. Its recognised failure mode is occlusion alarm failure, which shows as a downstream occlusion that does not raise an alarm within 90 seconds. On battery it runs for 60 minutes, and its calibration tolerance is 1.00 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_IV-4410",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "IV-4410"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_SP-2210",
+      "text": "The SP-2210 syringe driver is used across the hospital. Its recognised failure mode is plunger drive slip, which shows as delivered volume falling more than 5 percent below the programmed dose. On battery it runs for 75 minutes, and its calibration tolerance is 1.25 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_SP-2210",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "SP-2210"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_VT-7700",
+      "text": "The VT-7700 critical care ventilator is used across the hospital. Its recognised failure mode is flow sensor drift, which shows as measured tidal volume diverging from set volume by more than 10 percent. On battery it runs for 90 minutes, and its calibration tolerance is 1.50 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_VT-7700",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "VT-7700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_DF-3050",
+      "text": "The DF-3050 biphasic defibrillator is used across the hospital. Its recognised failure mode is capacitor charge timeout, which shows as a charge cycle longer than 12 seconds to full energy. On battery it runs for 105 minutes, and its calibration tolerance is 1.75 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_DF-3050",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "DF-3050"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_PM-6120",
+      "text": "The PM-6120 multiparameter patient monitor is used across the hospital. Its recognised failure mode is SpO2 module dropout, which shows as repeated loss of the saturation trace with a connected probe. On battery it runs for 120 minutes, and its calibration tolerance is 2.00 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_PM-6120",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "PM-6120"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_AN-5400",
+      "text": "The AN-5400 anaesthesia workstation is used across the hospital. Its recognised failure mode is vaporiser interlock fault, which shows as two vaporisers able to open at the same time. On battery it runs for 135 minutes, and its calibration tolerance is 2.25 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_AN-5400",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "AN-5400"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_DI-1800",
+      "text": "The DI-1800 haemodialysis machine is used across the hospital. Its recognised failure mode is conductivity excursion, which shows as dialysate conductivity outside the 13.5 to 14.5 millisiemens window. On battery it runs for 150 minutes, and its calibration tolerance is 2.50 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_DI-1800",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "DI-1800"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_US-9030",
+      "text": "The US-9030 portable ultrasound scanner is used across the hospital. Its recognised failure mode is transducer element dead zone, which shows as a vertical dropout band across the image. On battery it runs for 165 minutes, and its calibration tolerance is 2.75 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_US-9030",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "US-9030"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_EC-2600",
+      "text": "The EC-2600 electrosurgical generator is used across the hospital. Its recognised failure mode is return electrode monitor fault, which shows as no alarm when the patient return pad partly detaches. On battery it runs for 180 minutes, and its calibration tolerance is 3.00 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_EC-2600",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "EC-2600"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_BW-1150",
+      "text": "The BW-1150 neonatal incubator is used across the hospital. Its recognised failure mode is heater overshoot, which shows as air temperature rising more than 1.5 degrees above set point. On battery it runs for 195 minutes, and its calibration tolerance is 3.25 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_BW-1150",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "BW-1150"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_SU-8820",
+      "text": "The SU-8820 suction regulator is used across the hospital. Its recognised failure mode is vacuum regulation creep, which shows as vacuum rising above the selected limit with the outlet occluded. On battery it runs for 210 minutes, and its calibration tolerance is 3.50 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_SU-8820",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "SU-8820"
+      },
+      "embedding": null
+    },
+    {
+      "id": "device_TB-4700",
+      "text": "The TB-4700 electric hospital bed is used across the hospital. Its recognised failure mode is actuator stall, which shows as a backrest actuator that stops under normal patient load. On battery it runs for 225 minutes, and its calibration tolerance is 3.75 percent. Each unit is tracked by asset tag in the equipment management database.",
+      "metadata": {
+        "id": "device_TB-4700",
+        "type": "device",
+        "corpus": "northvale-hospital-v1",
+        "device_code": "TB-4700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-401",
+      "text": "Servicing protocol PRT-401: Infusion pump occlusion pressure test. Applies to the IV-4410 volumetric infusion pump. Performed every 6 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 75 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-401",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-401",
+        "device_code": "IV-4410"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-402",
+      "text": "Servicing protocol PRT-402: Infusion pump flow accuracy audit. Applies to the IV-4410 volumetric infusion pump. Performed annually. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 25 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-402",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-402",
+        "device_code": "IV-4410"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-403",
+      "text": "Servicing protocol PRT-403: Syringe driver dose delivery check. Applies to the SP-2210 syringe driver. Performed every 6 months. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 35 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-403",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-403",
+        "device_code": "SP-2210"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-404",
+      "text": "Servicing protocol PRT-404: Ventilator flow sensor calibration. Applies to the VT-7700 critical care ventilator. Performed every 3 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 45 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-404",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-404",
+        "device_code": "VT-7700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-405",
+      "text": "Servicing protocol PRT-405: Ventilator alarm function verification. Applies to the VT-7700 critical care ventilator. Performed every 6 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 55 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-405",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-405",
+        "device_code": "VT-7700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-406",
+      "text": "Servicing protocol PRT-406: Defibrillator energy output test. Applies to the DF-3050 biphasic defibrillator. Performed monthly. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 65 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-406",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-406",
+        "device_code": "DF-3050"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-407",
+      "text": "Servicing protocol PRT-407: Defibrillator battery capacity check. Applies to the DF-3050 biphasic defibrillator. Performed every 3 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 75 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-407",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-407",
+        "device_code": "DF-3050"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-408",
+      "text": "Servicing protocol PRT-408: Patient monitor parameter simulation. Applies to the PM-6120 multiparameter patient monitor. Performed annually. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 25 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-408",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-408",
+        "device_code": "PM-6120"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-409",
+      "text": "Servicing protocol PRT-409: Anaesthesia workstation leak test. Applies to the AN-5400 anaesthesia workstation. Performed before each list. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 35 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-409",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-409",
+        "device_code": "AN-5400"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-410",
+      "text": "Servicing protocol PRT-410: Vaporiser interlock inspection. Applies to the AN-5400 anaesthesia workstation. Performed every 6 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 45 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-410",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-410",
+        "device_code": "AN-5400"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-411",
+      "text": "Servicing protocol PRT-411: Dialysis conductivity cell calibration. Applies to the DI-1800 haemodialysis machine. Performed every 3 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 55 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-411",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-411",
+        "device_code": "DI-1800"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-412",
+      "text": "Servicing protocol PRT-412: Dialysis water circuit disinfection audit. Applies to the DI-1800 haemodialysis machine. Performed monthly. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 65 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-412",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-412",
+        "device_code": "DI-1800"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-413",
+      "text": "Servicing protocol PRT-413: Ultrasound transducer element test. Applies to the US-9030 portable ultrasound scanner. Performed annually. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 75 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-413",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-413",
+        "device_code": "US-9030"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-414",
+      "text": "Servicing protocol PRT-414: Electrosurgical output power test. Applies to the EC-2600 electrosurgical generator. Performed every 6 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 25 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-414",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-414",
+        "device_code": "EC-2600"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-415",
+      "text": "Servicing protocol PRT-415: Return electrode monitor verification. Applies to the EC-2600 electrosurgical generator. Performed every 6 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 35 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-415",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-415",
+        "device_code": "EC-2600"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-416",
+      "text": "Servicing protocol PRT-416: Incubator thermal performance test. Applies to the BW-1150 neonatal incubator. Performed every 3 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 45 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-416",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-416",
+        "device_code": "BW-1150"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-417",
+      "text": "Servicing protocol PRT-417: Incubator humidity and alarm check. Applies to the BW-1150 neonatal incubator. Performed every 6 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 55 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-417",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-417",
+        "device_code": "BW-1150"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-418",
+      "text": "Servicing protocol PRT-418: Suction regulator vacuum accuracy test. Applies to the SU-8820 suction regulator. Performed annually. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 65 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-418",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-418",
+        "device_code": "SU-8820"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-419",
+      "text": "Servicing protocol PRT-419: Hospital bed actuator load test. Applies to the TB-4700 electric hospital bed. Performed annually. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 75 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-419",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-419",
+        "device_code": "TB-4700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "protocol_PRT-420",
+      "text": "Servicing protocol PRT-420: Hospital bed electrical safety test. Applies to the TB-4700 electric hospital bed. Performed every 2 years. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 25 minutes and must be recorded against the asset tag.",
+      "metadata": {
+        "id": "protocol_PRT-420",
+        "type": "protocol",
+        "corpus": "northvale-hospital-v1",
+        "protocol_code": "PRT-420",
+        "device_code": "TB-4700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-01",
+      "text": "Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-01",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-01"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-02",
+      "text": "Governance standard GOV-02, Infusion Therapy Device Assurance, covers devices that deliver fluids or drugs. It applies to servicing protocols PRT-401, PRT-402 and PRT-403. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-02",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-02"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-03",
+      "text": "Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-03",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-03"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-04",
+      "text": "Governance standard GOV-04, Alarm Management Standard, covers clinical alarm audibility and escalation. It applies to servicing protocols PRT-405, PRT-408 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-04",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-04"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-05",
+      "text": "Governance standard GOV-05, Renal Water and Dialysis Quality, covers dialysis water and dialysate quality. It applies to servicing protocols PRT-411 and PRT-412. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-05",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-05"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-06",
+      "text": "Governance standard GOV-06, Medical Gas and Vacuum Safety, covers anaesthetic agents, medical gases and suction. It applies to servicing protocols PRT-409, PRT-410 and PRT-418. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-06",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-06"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-07",
+      "text": "Governance standard GOV-07, Neonatal Environment Standard, covers thermal and humidity control for newborn care. It applies to servicing protocols PRT-416 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-07",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-07"
+      },
+      "embedding": null
+    },
+    {
+      "id": "standard_GOV-08",
+      "text": "Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.",
+      "metadata": {
+        "id": "standard_GOV-08",
+        "type": "standard",
+        "corpus": "northvale-hospital-v1",
+        "standard_code": "GOV-08"
+      },
+      "embedding": null
+    },
+    {
+      "id": "role_infusion_technologist",
+      "text": "The infusion systems technologist is a clinical engineering post in the medical physics directorate. The post holder carries out 3 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.",
+      "metadata": {
+        "id": "role_infusion_technologist",
+        "type": "role",
+        "corpus": "northvale-hospital-v1",
+        "role": "infusion systems technologist"
+      },
+      "embedding": null
+    },
+    {
+      "id": "role_critical_care_engineer",
+      "text": "The critical care equipment engineer is a clinical engineering post in the medical physics directorate. The post holder carries out 4 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.",
+      "metadata": {
+        "id": "role_critical_care_engineer",
+        "type": "role",
+        "corpus": "northvale-hospital-v1",
+        "role": "critical care equipment engineer"
+      },
+      "embedding": null
+    },
+    {
+      "id": "role_anaesthesia_technician",
+      "text": "The anaesthetic equipment technician is a clinical engineering post in the medical physics directorate. The post holder carries out 3 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.",
+      "metadata": {
+        "id": "role_anaesthesia_technician",
+        "type": "role",
+        "corpus": "northvale-hospital-v1",
+        "role": "anaesthetic equipment technician"
+      },
+      "embedding": null
+    },
+    {
+      "id": "role_renal_technologist",
+      "text": "The renal technologist is a clinical engineering post in the medical physics directorate. The post holder carries out 2 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.",
+      "metadata": {
+        "id": "role_renal_technologist",
+        "type": "role",
+        "corpus": "northvale-hospital-v1",
+        "role": "renal technologist"
+      },
+      "embedding": null
+    },
+    {
+      "id": "role_electrical_safety_officer",
+      "text": "The electrical safety officer is a clinical engineering post in the medical physics directorate. The post holder carries out 3 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.",
+      "metadata": {
+        "id": "role_electrical_safety_officer",
+        "type": "role",
+        "corpus": "northvale-hospital-v1",
+        "role": "electrical safety officer"
+      },
+      "embedding": null
+    },
+    {
+      "id": "role_general_biomed_technician",
+      "text": "The general biomedical technician is a clinical engineering post in the medical physics directorate. The post holder carries out 5 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.",
+      "metadata": {
+        "id": "role_general_biomed_technician",
+        "type": "role",
+        "corpus": "northvale-hospital-v1",
+        "role": "general biomedical technician"
+      },
+      "embedding": null
+    },
+    {
+      "id": "supplier_halden_medical",
+      "text": "Halden Medical supplies the IV-4410, SP-2210 and TB-4700 used at the hospital under a framework contract renewed in 2021. Field service engineers attend within 4 working hours of a fault report, and loan units are provided while repairs are carried out.",
+      "metadata": {
+        "id": "supplier_halden_medical",
+        "type": "supplier",
+        "corpus": "northvale-hospital-v1",
+        "supplier": "Halden Medical"
+      },
+      "embedding": null
+    },
+    {
+      "id": "supplier_corvane_systems",
+      "text": "Corvane Systems supplies the VT-7700 and AN-5400 used at the hospital under a framework contract renewed in 2022. Field service engineers attend within 6 working hours of a fault report, and loan units are provided while repairs are carried out.",
+      "metadata": {
+        "id": "supplier_corvane_systems",
+        "type": "supplier",
+        "corpus": "northvale-hospital-v1",
+        "supplier": "Corvane Systems"
+      },
+      "embedding": null
+    },
+    {
+      "id": "supplier_brightwell_diagnostics",
+      "text": "Brightwell Diagnostics supplies the PM-6120 and US-9030 used at the hospital under a framework contract renewed in 2023. Field service engineers attend within 8 working hours of a fault report, and loan units are provided while repairs are carried out.",
+      "metadata": {
+        "id": "supplier_brightwell_diagnostics",
+        "type": "supplier",
+        "corpus": "northvale-hospital-v1",
+        "supplier": "Brightwell Diagnostics"
+      },
+      "embedding": null
+    },
+    {
+      "id": "supplier_oriel_healthcare",
+      "text": "Oriel Healthcare supplies the DF-3050, EC-2600 and SU-8820 used at the hospital under a framework contract renewed in 2024. Field service engineers attend within 10 working hours of a fault report, and loan units are provided while repairs are carried out.",
+      "metadata": {
+        "id": "supplier_oriel_healthcare",
+        "type": "supplier",
+        "corpus": "northvale-hospital-v1",
+        "supplier": "Oriel Healthcare"
+      },
+      "embedding": null
+    },
+    {
+      "id": "supplier_pellucid_devices",
+      "text": "Pellucid Devices supplies the DI-1800 and BW-1150 used at the hospital under a framework contract renewed in 2025. Field service engineers attend within 12 working hours of a fault report, and loan units are provided while repairs are carried out.",
+      "metadata": {
+        "id": "supplier_pellucid_devices",
+        "type": "supplier",
+        "corpus": "northvale-hospital-v1",
+        "supplier": "Pellucid Devices"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-001",
+      "text": "Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-001",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Larch Ward",
+        "device_code": "IV-4410"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-002",
+      "text": "Adverse event report AE-2026-002 on 2026-02-15: on Rowan Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 61 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-002",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Rowan Ward",
+        "device_code": "AN-5400"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-003",
+      "text": "Adverse event report AE-2026-003 on 2026-03-22: on Hazel Ward a SU-8820 suction regulator developed vacuum regulation creep. The device was withdrawn from use for 74 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-003",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Hazel Ward",
+        "device_code": "SU-8820"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-004",
+      "text": "Adverse event report AE-2026-004 on 2026-04-02: on Willow Ward a DF-3050 biphasic defibrillator developed capacitor charge timeout. The device was withdrawn from use for 87 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-004",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Willow Ward",
+        "device_code": "DF-3050"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-005",
+      "text": "Adverse event report AE-2026-005 on 2026-05-09: on Aspen Ward a EC-2600 electrosurgical generator developed return electrode monitor fault. The device was withdrawn from use for 100 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-005",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Aspen Ward",
+        "device_code": "EC-2600"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-006",
+      "text": "Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-006",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Cedar Ward",
+        "device_code": "SP-2210"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-007",
+      "text": "Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-007",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Juniper Ward",
+        "device_code": "DI-1800"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-008",
+      "text": "Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-008",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Maple Ward",
+        "device_code": "TB-4700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-009",
+      "text": "Adverse event report AE-2026-009 on 2026-09-10: on Birch Ward a PM-6120 multiparameter patient monitor developed SpO2 module dropout. The device was withdrawn from use for 152 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-009",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Birch Ward",
+        "device_code": "PM-6120"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-010",
+      "text": "Adverse event report AE-2026-010 on 2026-10-17: on Elder Ward a BW-1150 neonatal incubator developed heater overshoot. The device was withdrawn from use for 165 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-010",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Elder Ward",
+        "device_code": "BW-1150"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-011",
+      "text": "Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-011",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Holly Ward",
+        "device_code": "VT-7700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-012",
+      "text": "Adverse event report AE-2026-012 on 2026-12-04: on Linden Ward a US-9030 portable ultrasound scanner developed transducer element dead zone. The device was withdrawn from use for 191 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-012",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Linden Ward",
+        "device_code": "US-9030"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-013",
+      "text": "Adverse event report AE-2026-013 on 2026-01-11: on Poplar Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 44 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-013",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Poplar Ward",
+        "device_code": "IV-4410"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-014",
+      "text": "Adverse event report AE-2026-014 on 2026-02-18: on Sorrel Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 57 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-014",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Sorrel Ward",
+        "device_code": "AN-5400"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-015",
+      "text": "Adverse event report AE-2026-015 on 2026-03-25: on Thyme Ward a SU-8820 suction regulator developed vacuum regulation creep. The device was withdrawn from use for 70 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-015",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Thyme Ward",
+        "device_code": "SU-8820"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-016",
+      "text": "Adverse event report AE-2026-016 on 2026-04-05: on Yew Ward a DF-3050 biphasic defibrillator developed capacitor charge timeout. The device was withdrawn from use for 83 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-016",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Yew Ward",
+        "device_code": "DF-3050"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-017",
+      "text": "Adverse event report AE-2026-017 on 2026-05-12: on Beech Ward a EC-2600 electrosurgical generator developed return electrode monitor fault. The device was withdrawn from use for 96 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-017",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Beech Ward",
+        "device_code": "EC-2600"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-018",
+      "text": "Adverse event report AE-2026-018 on 2026-06-19: on Fern Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 109 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-018",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Fern Ward",
+        "device_code": "SP-2210"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-019",
+      "text": "Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-019",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Ivy Ward",
+        "device_code": "DI-1800"
+      },
+      "embedding": null
+    },
+    {
+      "id": "event_AE-2026-020",
+      "text": "Adverse event report AE-2026-020 on 2026-08-06: on Laurel Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 135 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.",
+      "metadata": {
+        "id": "event_AE-2026-020",
+        "type": "event",
+        "corpus": "northvale-hospital-v1",
+        "ward": "Laurel Ward",
+        "device_code": "TB-4700"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_01",
+      "text": "Staff and visitor parking notice, edition 1 of 2026, reference N001. The hospital confirms that parking arrangements were discussed at the patient experience forum, with 12 comments received and 3 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_01",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "parking"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_02",
+      "text": "Staff and visitor parking notice, edition 2 of 2026, reference N002. The hospital confirms that parking arrangements were discussed at the patient experience forum, with 15 comments received and 4 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_02",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "parking"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_03",
+      "text": "Patient catering menu update, edition 1 of 2026, reference N003. The hospital confirms that catering arrangements were discussed at the patient experience forum, with 18 comments received and 5 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_03",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "catering"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_04",
+      "text": "Patient catering menu update, edition 2 of 2026, reference N004. The hospital confirms that catering arrangements were discussed at the patient experience forum, with 21 comments received and 2 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_04",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "catering"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_05",
+      "text": "Volunteer services newsletter, edition 1 of 2026, reference N005. The hospital confirms that volunteers arrangements were discussed at the patient experience forum, with 24 comments received and 3 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_05",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "volunteers"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_06",
+      "text": "Volunteer services newsletter, edition 2 of 2026, reference N006. The hospital confirms that volunteers arrangements were discussed at the patient experience forum, with 27 comments received and 4 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_06",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "volunteers"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_07",
+      "text": "Chaplaincy and spiritual care notice, edition 1 of 2026, reference N007. The hospital confirms that chaplaincy arrangements were discussed at the patient experience forum, with 30 comments received and 5 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_07",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "chaplaincy"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_08",
+      "text": "Chaplaincy and spiritual care notice, edition 2 of 2026, reference N008. The hospital confirms that chaplaincy arrangements were discussed at the patient experience forum, with 33 comments received and 2 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_08",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "chaplaincy"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_09",
+      "text": "Health sciences library bulletin, edition 1 of 2026, reference N009. The hospital confirms that library arrangements were discussed at the patient experience forum, with 36 comments received and 3 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_09",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "library"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_10",
+      "text": "Health sciences library bulletin, edition 2 of 2026, reference N010. The hospital confirms that library arrangements were discussed at the patient experience forum, with 39 comments received and 4 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_10",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "library"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_11",
+      "text": "Hospital charity fundraising update, edition 1 of 2026, reference N011. The hospital confirms that charity arrangements were discussed at the patient experience forum, with 42 comments received and 5 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_11",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "charity"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_12",
+      "text": "Hospital charity fundraising update, edition 2 of 2026, reference N012. The hospital confirms that charity arrangements were discussed at the patient experience forum, with 45 comments received and 2 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_12",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "charity"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_13",
+      "text": "Sustainable travel plan summary, edition 1 of 2026, reference N013. The hospital confirms that travel arrangements were discussed at the patient experience forum, with 48 comments received and 3 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_13",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "travel"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_14",
+      "text": "Sustainable travel plan summary, edition 2 of 2026, reference N014. The hospital confirms that travel arrangements were discussed at the patient experience forum, with 51 comments received and 4 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_14",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "travel"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_15",
+      "text": "Arts in health programme notice, edition 1 of 2026, reference N015. The hospital confirms that art arrangements were discussed at the patient experience forum, with 54 comments received and 5 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_15",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "art"
+      },
+      "embedding": null
+    },
+    {
+      "id": "notice_16",
+      "text": "Arts in health programme notice, edition 2 of 2026, reference N016. The hospital confirms that art arrangements were discussed at the patient experience forum, with 57 comments received and 2 changes agreed. This notice does not affect clinical engineering, servicing protocols or governance standards. Questions go to the communications office.",
+      "metadata": {
+        "id": "notice_16",
+        "type": "notice",
+        "corpus": "northvale-hospital-v1",
+        "theme": "art"
+      },
+      "embedding": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0001",
+      "source": "building_north_wing",
+      "target": "ward_larch",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0002",
+      "source": "ward_larch",
+      "target": "building_north_wing",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0003",
+      "source": "building_north_wing",
+      "target": "ward_rowan",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0004",
+      "source": "ward_rowan",
+      "target": "building_north_wing",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0005",
+      "source": "building_north_wing",
+      "target": "ward_hazel",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0006",
+      "source": "ward_hazel",
+      "target": "building_north_wing",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0007",
+      "source": "building_north_wing",
+      "target": "ward_willow",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0008",
+      "source": "ward_willow",
+      "target": "building_north_wing",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0009",
+      "source": "building_south_pavilion",
+      "target": "ward_aspen",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0010",
+      "source": "ward_aspen",
+      "target": "building_south_pavilion",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0011",
+      "source": "building_south_pavilion",
+      "target": "ward_cedar",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0012",
+      "source": "ward_cedar",
+      "target": "building_south_pavilion",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0013",
+      "source": "building_south_pavilion",
+      "target": "ward_juniper",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0014",
+      "source": "ward_juniper",
+      "target": "building_south_pavilion",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0015",
+      "source": "building_south_pavilion",
+      "target": "ward_maple",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0016",
+      "source": "ward_maple",
+      "target": "building_south_pavilion",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0017",
+      "source": "building_eastbrook_block",
+      "target": "ward_birch",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0018",
+      "source": "ward_birch",
+      "target": "building_eastbrook_block",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0019",
+      "source": "building_eastbrook_block",
+      "target": "ward_elder",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0020",
+      "source": "ward_elder",
+      "target": "building_eastbrook_block",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0021",
+      "source": "building_eastbrook_block",
+      "target": "ward_holly",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0022",
+      "source": "ward_holly",
+      "target": "building_eastbrook_block",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0023",
+      "source": "building_eastbrook_block",
+      "target": "ward_linden",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0024",
+      "source": "ward_linden",
+      "target": "building_eastbrook_block",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0025",
+      "source": "building_westgate_tower",
+      "target": "ward_poplar",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0026",
+      "source": "ward_poplar",
+      "target": "building_westgate_tower",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0027",
+      "source": "building_westgate_tower",
+      "target": "ward_sorrel",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0028",
+      "source": "ward_sorrel",
+      "target": "building_westgate_tower",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0029",
+      "source": "building_westgate_tower",
+      "target": "ward_thyme",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0030",
+      "source": "ward_thyme",
+      "target": "building_westgate_tower",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0031",
+      "source": "building_westgate_tower",
+      "target": "ward_yew",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0032",
+      "source": "ward_yew",
+      "target": "building_westgate_tower",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0033",
+      "source": "building_central_atrium",
+      "target": "ward_beech",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0034",
+      "source": "ward_beech",
+      "target": "building_central_atrium",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0035",
+      "source": "building_central_atrium",
+      "target": "ward_fern",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0036",
+      "source": "ward_fern",
+      "target": "building_central_atrium",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0037",
+      "source": "building_central_atrium",
+      "target": "ward_ivy",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0038",
+      "source": "ward_ivy",
+      "target": "building_central_atrium",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0039",
+      "source": "building_central_atrium",
+      "target": "ward_laurel",
+      "type": "houses",
+      "weight": 1.0
+    },
+    {
+      "id": "e0040",
+      "source": "ward_laurel",
+      "target": "building_central_atrium",
+      "type": "located_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0041",
+      "source": "event_AE-2026-001",
+      "target": "ward_larch",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0042",
+      "source": "ward_larch",
+      "target": "event_AE-2026-001",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0043",
+      "source": "event_AE-2026-001",
+      "target": "device_IV-4410",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0044",
+      "source": "device_IV-4410",
+      "target": "event_AE-2026-001",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0045",
+      "source": "event_AE-2026-002",
+      "target": "ward_rowan",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0046",
+      "source": "ward_rowan",
+      "target": "event_AE-2026-002",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0047",
+      "source": "event_AE-2026-002",
+      "target": "device_AN-5400",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0048",
+      "source": "device_AN-5400",
+      "target": "event_AE-2026-002",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0049",
+      "source": "event_AE-2026-003",
+      "target": "ward_hazel",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0050",
+      "source": "ward_hazel",
+      "target": "event_AE-2026-003",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0051",
+      "source": "event_AE-2026-003",
+      "target": "device_SU-8820",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0052",
+      "source": "device_SU-8820",
+      "target": "event_AE-2026-003",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0053",
+      "source": "event_AE-2026-004",
+      "target": "ward_willow",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0054",
+      "source": "ward_willow",
+      "target": "event_AE-2026-004",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0055",
+      "source": "event_AE-2026-004",
+      "target": "device_DF-3050",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0056",
+      "source": "device_DF-3050",
+      "target": "event_AE-2026-004",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0057",
+      "source": "event_AE-2026-005",
+      "target": "ward_aspen",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0058",
+      "source": "ward_aspen",
+      "target": "event_AE-2026-005",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0059",
+      "source": "event_AE-2026-005",
+      "target": "device_EC-2600",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0060",
+      "source": "device_EC-2600",
+      "target": "event_AE-2026-005",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0061",
+      "source": "event_AE-2026-006",
+      "target": "ward_cedar",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0062",
+      "source": "ward_cedar",
+      "target": "event_AE-2026-006",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0063",
+      "source": "event_AE-2026-006",
+      "target": "device_SP-2210",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0064",
+      "source": "device_SP-2210",
+      "target": "event_AE-2026-006",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0065",
+      "source": "event_AE-2026-007",
+      "target": "ward_juniper",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0066",
+      "source": "ward_juniper",
+      "target": "event_AE-2026-007",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0067",
+      "source": "event_AE-2026-007",
+      "target": "device_DI-1800",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0068",
+      "source": "device_DI-1800",
+      "target": "event_AE-2026-007",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0069",
+      "source": "event_AE-2026-008",
+      "target": "ward_maple",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0070",
+      "source": "ward_maple",
+      "target": "event_AE-2026-008",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0071",
+      "source": "event_AE-2026-008",
+      "target": "device_TB-4700",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0072",
+      "source": "device_TB-4700",
+      "target": "event_AE-2026-008",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0073",
+      "source": "event_AE-2026-009",
+      "target": "ward_birch",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0074",
+      "source": "ward_birch",
+      "target": "event_AE-2026-009",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0075",
+      "source": "event_AE-2026-009",
+      "target": "device_PM-6120",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0076",
+      "source": "device_PM-6120",
+      "target": "event_AE-2026-009",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0077",
+      "source": "event_AE-2026-010",
+      "target": "ward_elder",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0078",
+      "source": "ward_elder",
+      "target": "event_AE-2026-010",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0079",
+      "source": "event_AE-2026-010",
+      "target": "device_BW-1150",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0080",
+      "source": "device_BW-1150",
+      "target": "event_AE-2026-010",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0081",
+      "source": "event_AE-2026-011",
+      "target": "ward_holly",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0082",
+      "source": "ward_holly",
+      "target": "event_AE-2026-011",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0083",
+      "source": "event_AE-2026-011",
+      "target": "device_VT-7700",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0084",
+      "source": "device_VT-7700",
+      "target": "event_AE-2026-011",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0085",
+      "source": "event_AE-2026-012",
+      "target": "ward_linden",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0086",
+      "source": "ward_linden",
+      "target": "event_AE-2026-012",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0087",
+      "source": "event_AE-2026-012",
+      "target": "device_US-9030",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0088",
+      "source": "device_US-9030",
+      "target": "event_AE-2026-012",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0089",
+      "source": "event_AE-2026-013",
+      "target": "ward_poplar",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0090",
+      "source": "ward_poplar",
+      "target": "event_AE-2026-013",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0091",
+      "source": "event_AE-2026-013",
+      "target": "device_IV-4410",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0092",
+      "source": "device_IV-4410",
+      "target": "event_AE-2026-013",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0093",
+      "source": "event_AE-2026-014",
+      "target": "ward_sorrel",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0094",
+      "source": "ward_sorrel",
+      "target": "event_AE-2026-014",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0095",
+      "source": "event_AE-2026-014",
+      "target": "device_AN-5400",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0096",
+      "source": "device_AN-5400",
+      "target": "event_AE-2026-014",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0097",
+      "source": "event_AE-2026-015",
+      "target": "ward_thyme",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0098",
+      "source": "ward_thyme",
+      "target": "event_AE-2026-015",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0099",
+      "source": "event_AE-2026-015",
+      "target": "device_SU-8820",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0100",
+      "source": "device_SU-8820",
+      "target": "event_AE-2026-015",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0101",
+      "source": "event_AE-2026-016",
+      "target": "ward_yew",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0102",
+      "source": "ward_yew",
+      "target": "event_AE-2026-016",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0103",
+      "source": "event_AE-2026-016",
+      "target": "device_DF-3050",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0104",
+      "source": "device_DF-3050",
+      "target": "event_AE-2026-016",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0105",
+      "source": "event_AE-2026-017",
+      "target": "ward_beech",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0106",
+      "source": "ward_beech",
+      "target": "event_AE-2026-017",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0107",
+      "source": "event_AE-2026-017",
+      "target": "device_EC-2600",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0108",
+      "source": "device_EC-2600",
+      "target": "event_AE-2026-017",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0109",
+      "source": "event_AE-2026-018",
+      "target": "ward_fern",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0110",
+      "source": "ward_fern",
+      "target": "event_AE-2026-018",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0111",
+      "source": "event_AE-2026-018",
+      "target": "device_SP-2210",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0112",
+      "source": "device_SP-2210",
+      "target": "event_AE-2026-018",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0113",
+      "source": "event_AE-2026-019",
+      "target": "ward_ivy",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0114",
+      "source": "ward_ivy",
+      "target": "event_AE-2026-019",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0115",
+      "source": "event_AE-2026-019",
+      "target": "device_DI-1800",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0116",
+      "source": "device_DI-1800",
+      "target": "event_AE-2026-019",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0117",
+      "source": "event_AE-2026-020",
+      "target": "ward_laurel",
+      "type": "occurred_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0118",
+      "source": "ward_laurel",
+      "target": "event_AE-2026-020",
+      "type": "site_of_event",
+      "weight": 1.0
+    },
+    {
+      "id": "e0119",
+      "source": "event_AE-2026-020",
+      "target": "device_TB-4700",
+      "type": "involved_device",
+      "weight": 1.0
+    },
+    {
+      "id": "e0120",
+      "source": "device_TB-4700",
+      "target": "event_AE-2026-020",
+      "type": "implicated_in",
+      "weight": 1.0
+    },
+    {
+      "id": "e0121",
+      "source": "device_IV-4410",
+      "target": "protocol_PRT-401",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0122",
+      "source": "protocol_PRT-401",
+      "target": "device_IV-4410",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0123",
+      "source": "device_IV-4410",
+      "target": "protocol_PRT-402",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0124",
+      "source": "protocol_PRT-402",
+      "target": "device_IV-4410",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0125",
+      "source": "device_IV-4410",
+      "target": "supplier_halden_medical",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0126",
+      "source": "supplier_halden_medical",
+      "target": "device_IV-4410",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0127",
+      "source": "device_SP-2210",
+      "target": "protocol_PRT-403",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0128",
+      "source": "protocol_PRT-403",
+      "target": "device_SP-2210",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0129",
+      "source": "device_SP-2210",
+      "target": "supplier_halden_medical",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0130",
+      "source": "supplier_halden_medical",
+      "target": "device_SP-2210",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0131",
+      "source": "device_VT-7700",
+      "target": "protocol_PRT-404",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0132",
+      "source": "protocol_PRT-404",
+      "target": "device_VT-7700",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0133",
+      "source": "device_VT-7700",
+      "target": "protocol_PRT-405",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0134",
+      "source": "protocol_PRT-405",
+      "target": "device_VT-7700",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0135",
+      "source": "device_VT-7700",
+      "target": "supplier_corvane_systems",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0136",
+      "source": "supplier_corvane_systems",
+      "target": "device_VT-7700",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0137",
+      "source": "device_DF-3050",
+      "target": "protocol_PRT-406",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0138",
+      "source": "protocol_PRT-406",
+      "target": "device_DF-3050",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0139",
+      "source": "device_DF-3050",
+      "target": "protocol_PRT-407",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0140",
+      "source": "protocol_PRT-407",
+      "target": "device_DF-3050",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0141",
+      "source": "device_DF-3050",
+      "target": "supplier_oriel_healthcare",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0142",
+      "source": "supplier_oriel_healthcare",
+      "target": "device_DF-3050",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0143",
+      "source": "device_PM-6120",
+      "target": "protocol_PRT-408",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0144",
+      "source": "protocol_PRT-408",
+      "target": "device_PM-6120",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0145",
+      "source": "device_PM-6120",
+      "target": "supplier_brightwell_diagnostics",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0146",
+      "source": "supplier_brightwell_diagnostics",
+      "target": "device_PM-6120",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0147",
+      "source": "device_AN-5400",
+      "target": "protocol_PRT-409",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0148",
+      "source": "protocol_PRT-409",
+      "target": "device_AN-5400",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0149",
+      "source": "device_AN-5400",
+      "target": "protocol_PRT-410",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0150",
+      "source": "protocol_PRT-410",
+      "target": "device_AN-5400",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0151",
+      "source": "device_AN-5400",
+      "target": "supplier_corvane_systems",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0152",
+      "source": "supplier_corvane_systems",
+      "target": "device_AN-5400",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0153",
+      "source": "device_DI-1800",
+      "target": "protocol_PRT-411",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0154",
+      "source": "protocol_PRT-411",
+      "target": "device_DI-1800",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0155",
+      "source": "device_DI-1800",
+      "target": "protocol_PRT-412",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0156",
+      "source": "protocol_PRT-412",
+      "target": "device_DI-1800",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0157",
+      "source": "device_DI-1800",
+      "target": "supplier_pellucid_devices",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0158",
+      "source": "supplier_pellucid_devices",
+      "target": "device_DI-1800",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0159",
+      "source": "device_US-9030",
+      "target": "protocol_PRT-413",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0160",
+      "source": "protocol_PRT-413",
+      "target": "device_US-9030",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0161",
+      "source": "device_US-9030",
+      "target": "supplier_brightwell_diagnostics",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0162",
+      "source": "supplier_brightwell_diagnostics",
+      "target": "device_US-9030",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0163",
+      "source": "device_EC-2600",
+      "target": "protocol_PRT-414",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0164",
+      "source": "protocol_PRT-414",
+      "target": "device_EC-2600",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0165",
+      "source": "device_EC-2600",
+      "target": "protocol_PRT-415",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0166",
+      "source": "protocol_PRT-415",
+      "target": "device_EC-2600",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0167",
+      "source": "device_EC-2600",
+      "target": "supplier_oriel_healthcare",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0168",
+      "source": "supplier_oriel_healthcare",
+      "target": "device_EC-2600",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0169",
+      "source": "device_BW-1150",
+      "target": "protocol_PRT-416",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0170",
+      "source": "protocol_PRT-416",
+      "target": "device_BW-1150",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0171",
+      "source": "device_BW-1150",
+      "target": "protocol_PRT-417",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0172",
+      "source": "protocol_PRT-417",
+      "target": "device_BW-1150",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0173",
+      "source": "device_BW-1150",
+      "target": "supplier_pellucid_devices",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0174",
+      "source": "supplier_pellucid_devices",
+      "target": "device_BW-1150",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0175",
+      "source": "device_SU-8820",
+      "target": "protocol_PRT-418",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0176",
+      "source": "protocol_PRT-418",
+      "target": "device_SU-8820",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0177",
+      "source": "device_SU-8820",
+      "target": "supplier_oriel_healthcare",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0178",
+      "source": "supplier_oriel_healthcare",
+      "target": "device_SU-8820",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0179",
+      "source": "device_TB-4700",
+      "target": "protocol_PRT-419",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0180",
+      "source": "protocol_PRT-419",
+      "target": "device_TB-4700",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0181",
+      "source": "device_TB-4700",
+      "target": "protocol_PRT-420",
+      "type": "serviced_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0182",
+      "source": "protocol_PRT-420",
+      "target": "device_TB-4700",
+      "type": "services",
+      "weight": 1.0
+    },
+    {
+      "id": "e0183",
+      "source": "device_TB-4700",
+      "target": "supplier_halden_medical",
+      "type": "supplied_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0184",
+      "source": "supplier_halden_medical",
+      "target": "device_TB-4700",
+      "type": "supplies",
+      "weight": 1.0
+    },
+    {
+      "id": "e0185",
+      "source": "protocol_PRT-401",
+      "target": "standard_GOV-02",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0186",
+      "source": "standard_GOV-02",
+      "target": "protocol_PRT-401",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0187",
+      "source": "protocol_PRT-401",
+      "target": "role_infusion_technologist",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0188",
+      "source": "role_infusion_technologist",
+      "target": "protocol_PRT-401",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0189",
+      "source": "protocol_PRT-402",
+      "target": "standard_GOV-02",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0190",
+      "source": "standard_GOV-02",
+      "target": "protocol_PRT-402",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0191",
+      "source": "protocol_PRT-402",
+      "target": "role_infusion_technologist",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0192",
+      "source": "role_infusion_technologist",
+      "target": "protocol_PRT-402",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0193",
+      "source": "protocol_PRT-403",
+      "target": "standard_GOV-02",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0194",
+      "source": "standard_GOV-02",
+      "target": "protocol_PRT-403",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0195",
+      "source": "protocol_PRT-403",
+      "target": "role_infusion_technologist",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0196",
+      "source": "role_infusion_technologist",
+      "target": "protocol_PRT-403",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0197",
+      "source": "protocol_PRT-404",
+      "target": "standard_GOV-03",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0198",
+      "source": "standard_GOV-03",
+      "target": "protocol_PRT-404",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0199",
+      "source": "protocol_PRT-404",
+      "target": "role_critical_care_engineer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0200",
+      "source": "role_critical_care_engineer",
+      "target": "protocol_PRT-404",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0201",
+      "source": "protocol_PRT-405",
+      "target": "standard_GOV-03",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0202",
+      "source": "standard_GOV-03",
+      "target": "protocol_PRT-405",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0203",
+      "source": "protocol_PRT-405",
+      "target": "standard_GOV-04",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0204",
+      "source": "standard_GOV-04",
+      "target": "protocol_PRT-405",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0205",
+      "source": "protocol_PRT-405",
+      "target": "role_critical_care_engineer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0206",
+      "source": "role_critical_care_engineer",
+      "target": "protocol_PRT-405",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0207",
+      "source": "protocol_PRT-406",
+      "target": "standard_GOV-03",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0208",
+      "source": "standard_GOV-03",
+      "target": "protocol_PRT-406",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0209",
+      "source": "protocol_PRT-406",
+      "target": "role_critical_care_engineer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0210",
+      "source": "role_critical_care_engineer",
+      "target": "protocol_PRT-406",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0211",
+      "source": "protocol_PRT-407",
+      "target": "standard_GOV-03",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0212",
+      "source": "standard_GOV-03",
+      "target": "protocol_PRT-407",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0213",
+      "source": "protocol_PRT-407",
+      "target": "role_critical_care_engineer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0214",
+      "source": "role_critical_care_engineer",
+      "target": "protocol_PRT-407",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0215",
+      "source": "protocol_PRT-408",
+      "target": "standard_GOV-04",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0216",
+      "source": "standard_GOV-04",
+      "target": "protocol_PRT-408",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0217",
+      "source": "protocol_PRT-408",
+      "target": "role_general_biomed_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0218",
+      "source": "role_general_biomed_technician",
+      "target": "protocol_PRT-408",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0219",
+      "source": "protocol_PRT-409",
+      "target": "standard_GOV-03",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0220",
+      "source": "standard_GOV-03",
+      "target": "protocol_PRT-409",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0221",
+      "source": "protocol_PRT-409",
+      "target": "standard_GOV-06",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0222",
+      "source": "standard_GOV-06",
+      "target": "protocol_PRT-409",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0223",
+      "source": "protocol_PRT-409",
+      "target": "role_anaesthesia_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0224",
+      "source": "role_anaesthesia_technician",
+      "target": "protocol_PRT-409",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0225",
+      "source": "protocol_PRT-410",
+      "target": "standard_GOV-06",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0226",
+      "source": "standard_GOV-06",
+      "target": "protocol_PRT-410",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0227",
+      "source": "protocol_PRT-410",
+      "target": "role_anaesthesia_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0228",
+      "source": "role_anaesthesia_technician",
+      "target": "protocol_PRT-410",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0229",
+      "source": "protocol_PRT-411",
+      "target": "standard_GOV-05",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0230",
+      "source": "standard_GOV-05",
+      "target": "protocol_PRT-411",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0231",
+      "source": "protocol_PRT-411",
+      "target": "role_renal_technologist",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0232",
+      "source": "role_renal_technologist",
+      "target": "protocol_PRT-411",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0233",
+      "source": "protocol_PRT-412",
+      "target": "standard_GOV-05",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0234",
+      "source": "standard_GOV-05",
+      "target": "protocol_PRT-412",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0235",
+      "source": "protocol_PRT-412",
+      "target": "role_renal_technologist",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0236",
+      "source": "role_renal_technologist",
+      "target": "protocol_PRT-412",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0237",
+      "source": "protocol_PRT-413",
+      "target": "standard_GOV-08",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0238",
+      "source": "standard_GOV-08",
+      "target": "protocol_PRT-413",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0239",
+      "source": "protocol_PRT-413",
+      "target": "role_general_biomed_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0240",
+      "source": "role_general_biomed_technician",
+      "target": "protocol_PRT-413",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0241",
+      "source": "protocol_PRT-414",
+      "target": "standard_GOV-01",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0242",
+      "source": "standard_GOV-01",
+      "target": "protocol_PRT-414",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0243",
+      "source": "protocol_PRT-414",
+      "target": "role_electrical_safety_officer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0244",
+      "source": "role_electrical_safety_officer",
+      "target": "protocol_PRT-414",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0245",
+      "source": "protocol_PRT-415",
+      "target": "standard_GOV-01",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0246",
+      "source": "standard_GOV-01",
+      "target": "protocol_PRT-415",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0247",
+      "source": "protocol_PRT-415",
+      "target": "role_electrical_safety_officer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0248",
+      "source": "role_electrical_safety_officer",
+      "target": "protocol_PRT-415",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0249",
+      "source": "protocol_PRT-416",
+      "target": "standard_GOV-07",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0250",
+      "source": "standard_GOV-07",
+      "target": "protocol_PRT-416",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0251",
+      "source": "protocol_PRT-416",
+      "target": "role_general_biomed_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0252",
+      "source": "role_general_biomed_technician",
+      "target": "protocol_PRT-416",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0253",
+      "source": "protocol_PRT-417",
+      "target": "standard_GOV-04",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0254",
+      "source": "standard_GOV-04",
+      "target": "protocol_PRT-417",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0255",
+      "source": "protocol_PRT-417",
+      "target": "standard_GOV-07",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0256",
+      "source": "standard_GOV-07",
+      "target": "protocol_PRT-417",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0257",
+      "source": "protocol_PRT-417",
+      "target": "role_general_biomed_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0258",
+      "source": "role_general_biomed_technician",
+      "target": "protocol_PRT-417",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0259",
+      "source": "protocol_PRT-418",
+      "target": "standard_GOV-06",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0260",
+      "source": "standard_GOV-06",
+      "target": "protocol_PRT-418",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0261",
+      "source": "protocol_PRT-418",
+      "target": "role_anaesthesia_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0262",
+      "source": "role_anaesthesia_technician",
+      "target": "protocol_PRT-418",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0263",
+      "source": "protocol_PRT-419",
+      "target": "standard_GOV-08",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0264",
+      "source": "standard_GOV-08",
+      "target": "protocol_PRT-419",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0265",
+      "source": "protocol_PRT-419",
+      "target": "role_general_biomed_technician",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0266",
+      "source": "role_general_biomed_technician",
+      "target": "protocol_PRT-419",
+      "type": "responsible_for",
+      "weight": 1.0
+    },
+    {
+      "id": "e0267",
+      "source": "protocol_PRT-420",
+      "target": "standard_GOV-01",
+      "type": "governed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0268",
+      "source": "standard_GOV-01",
+      "target": "protocol_PRT-420",
+      "type": "governs",
+      "weight": 1.0
+    },
+    {
+      "id": "e0269",
+      "source": "protocol_PRT-420",
+      "target": "role_electrical_safety_officer",
+      "type": "performed_by",
+      "weight": 1.0
+    },
+    {
+      "id": "e0270",
+      "source": "role_electrical_safety_officer",
+      "target": "protocol_PRT-420",
+      "type": "responsible_for",
+      "weight": 1.0
+    }
+  ]
+}

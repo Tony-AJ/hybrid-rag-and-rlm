@@ -1,0 +1,37 @@
+{
+  "version": "relschema-northvale-1.0",
+  "notes": [
+    "Declarative description of the Northvale Hospital graph for relver-1.0 (R4). The verifier code is unchanged; only this file is new.",
+    "label rules say how an entity is mentioned in text; check kinds say how a relation can be verified from text.",
+    "exhaustive: the witness text names every entity of the counterpart type it relates to, so naming a different one contradicts the claim.",
+    "Northvale has no ordered container relation, so no sequence extractor is declared."
+  ],
+  "entity_types": {
+    "building": {"id_prefix": "building_", "label": {"kind": "text_pattern", "pattern": "^The (.+?) is a clinical building"}},
+    "ward":     {"id_prefix": "ward_",     "label": {"kind": "text_pattern", "pattern": "^(.+? Ward) is a "}},
+    "device":   {"id_prefix": "device_",   "label": {"kind": "id_suffix"}},
+    "protocol": {"id_prefix": "protocol_", "label": {"kind": "id_suffix"}},
+    "standard": {"id_prefix": "standard_", "label": {"kind": "id_suffix"}},
+    "supplier": {"id_prefix": "supplier_", "label": {"kind": "text_pattern", "pattern": "^(.+?) supplies the "}},
+    "event":    {"id_prefix": "event_",    "label": {"kind": "id_suffix"}},
+    "role":     {"id_prefix": "role_",     "label": {"kind": "text_pattern", "pattern": "^The (.+?) is a clinical engineering post"}},
+    "notice":   {"id_prefix": "notice_",   "label": {"kind": "none"}}
+  },
+  "relations": {
+    "houses":          {"subject": "building", "object": "ward",     "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "located_in":      {"subject": "ward",     "object": "building", "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "occurred_in":     {"subject": "event",    "object": "ward",     "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "site_of_event":   {"subject": "ward",     "object": "event",    "check": "endpoint_mention", "witness": "object",  "exhaustive": true},
+    "involved_device": {"subject": "event",    "object": "device",   "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "implicated_in":   {"subject": "device",   "object": "event",    "check": "endpoint_mention", "witness": "object",  "exhaustive": true},
+    "serviced_by":     {"subject": "device",   "object": "protocol", "check": "endpoint_mention", "witness": "object",  "exhaustive": true},
+    "services":        {"subject": "protocol", "object": "device",   "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "supplied_by":     {"subject": "device",   "object": "supplier", "check": "endpoint_mention", "witness": "object",  "exhaustive": true},
+    "supplies":        {"subject": "supplier", "object": "device",   "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "governed_by":     {"subject": "protocol", "object": "standard", "check": "endpoint_mention", "witness": "object",  "exhaustive": true},
+    "governs":         {"subject": "standard", "object": "protocol", "check": "endpoint_mention", "witness": "subject", "exhaustive": true},
+    "performed_by":    {"subject": "protocol", "object": "role",     "check": "not_text_verifiable"},
+    "responsible_for": {"subject": "role",     "object": "protocol", "check": "not_text_verifiable"}
+  },
+  "sequence_extractors": {}
+}

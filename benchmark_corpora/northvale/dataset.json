@@ -1,0 +1,842 @@
+{
+  "corpus_id": "northvale-hospital-v1",
+  "dataset_version": "1.0",
+  "generator": "benchmark_corpora/northvale/generate_corpus.py",
+  "generator_seed": 20261205,
+  "entity_patterns": {
+    "device_code": "\\b[A-Z]{2}-\\d{4}\\b",
+    "protocol_code": "\\bPRT-\\d{3}\\b",
+    "standard_code": "\\bGOV-\\d{2}\\b"
+  },
+  "name_universes": {
+    "ward_name": [
+      "Larch Ward",
+      "Rowan Ward",
+      "Hazel Ward",
+      "Willow Ward",
+      "Aspen Ward",
+      "Cedar Ward",
+      "Juniper Ward",
+      "Maple Ward",
+      "Birch Ward",
+      "Elder Ward",
+      "Holly Ward",
+      "Linden Ward",
+      "Poplar Ward",
+      "Sorrel Ward",
+      "Thyme Ward",
+      "Yew Ward",
+      "Beech Ward",
+      "Fern Ward",
+      "Ivy Ward",
+      "Laurel Ward"
+    ],
+    "building_name": [
+      "North Wing",
+      "South Pavilion",
+      "Eastbrook Block",
+      "Westgate Tower",
+      "Central Atrium"
+    ],
+    "supplier_name": [
+      "Halden Medical",
+      "Corvane Systems",
+      "Brightwell Diagnostics",
+      "Oriel Healthcare",
+      "Pellucid Devices"
+    ],
+    "role_name": [
+      "infusion systems technologist",
+      "critical care equipment engineer",
+      "anaesthetic equipment technician",
+      "renal technologist",
+      "electrical safety officer",
+      "general biomedical technician"
+    ]
+  },
+  "notes": "Labels are generated from the same entity tables as the text and the graph. Gold kinds: entity_set, predicates, abstain (no document states the asked attribute).",
+  "queries": [
+    {
+      "id": 4001,
+      "query": "How many beds does Larch Ward have and when was it last refurbished?",
+      "relevant": [
+        "ward_larch"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "beds": 14,
+          "refurbished_year": 1983
+        }
+      }
+    },
+    {
+      "id": 4002,
+      "query": "How many beds does Juniper Ward have and when was it last refurbished?",
+      "relevant": [
+        "ward_juniper"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "beds": 26,
+          "refurbished_year": 1995
+        }
+      }
+    },
+    {
+      "id": 4003,
+      "query": "How many beds does Linden Ward have and when was it last refurbished?",
+      "relevant": [
+        "ward_linden"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "beds": 36,
+          "refurbished_year": 2005
+        }
+      }
+    },
+    {
+      "id": 4004,
+      "query": "How many beds does Fern Ward have and when was it last refurbished?",
+      "relevant": [
+        "ward_fern"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "beds": 48,
+          "refurbished_year": 2017
+        }
+      }
+    },
+    {
+      "id": 4005,
+      "query": "How long does the SP-2210 syringe driver run on battery and what is its calibration tolerance?",
+      "relevant": [
+        "device_SP-2210"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "battery_minutes": 75,
+          "tolerance_percent": 1.25
+        }
+      }
+    },
+    {
+      "id": 4006,
+      "query": "How long does the PM-6120 multiparameter patient monitor run on battery and what is its calibration tolerance?",
+      "relevant": [
+        "device_PM-6120"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "battery_minutes": 120,
+          "tolerance_percent": 2.0
+        }
+      }
+    },
+    {
+      "id": 4007,
+      "query": "How long does the EC-2600 electrosurgical generator run on battery and what is its calibration tolerance?",
+      "relevant": [
+        "device_EC-2600"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "battery_minutes": 180,
+          "tolerance_percent": 3.0
+        }
+      }
+    },
+    {
+      "id": 4008,
+      "query": "How long does the SU-8820 suction regulator run on battery and what is its calibration tolerance?",
+      "relevant": [
+        "device_SU-8820"
+      ],
+      "family": "factual",
+      "category": "factual",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "predicates",
+        "predicates": {
+          "battery_minutes": 210,
+          "tolerance_percent": 3.5
+        }
+      }
+    },
+    {
+      "id": 4009,
+      "query": "Which device was involved in the adverse event reported on Larch Ward?",
+      "relevant": [
+        "device_IV-4410"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-001 -involved_device-> device_IV-4410",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "IV-4410"
+        ]
+      }
+    },
+    {
+      "id": 4010,
+      "query": "Which device was involved in the adverse event reported on Rowan Ward?",
+      "relevant": [
+        "device_AN-5400"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-002 -involved_device-> device_AN-5400",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "AN-5400"
+        ]
+      }
+    },
+    {
+      "id": 4011,
+      "query": "Which device was involved in the adverse event reported on Hazel Ward?",
+      "relevant": [
+        "device_SU-8820"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-003 -involved_device-> device_SU-8820",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "SU-8820"
+        ]
+      }
+    },
+    {
+      "id": 4012,
+      "query": "Which device was involved in the adverse event reported on Willow Ward?",
+      "relevant": [
+        "device_DF-3050"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-004 -involved_device-> device_DF-3050",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "DF-3050"
+        ]
+      }
+    },
+    {
+      "id": 4013,
+      "query": "Which device was involved in the adverse event reported on Aspen Ward?",
+      "relevant": [
+        "device_EC-2600"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-005 -involved_device-> device_EC-2600",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "EC-2600"
+        ]
+      }
+    },
+    {
+      "id": 4014,
+      "query": "Which device was involved in the adverse event reported on Cedar Ward?",
+      "relevant": [
+        "device_SP-2210"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-006 -involved_device-> device_SP-2210",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "SP-2210"
+        ]
+      }
+    },
+    {
+      "id": 4015,
+      "query": "Which device was involved in the adverse event reported on Juniper Ward?",
+      "relevant": [
+        "device_DI-1800"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-007 -involved_device-> device_DI-1800",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "DI-1800"
+        ]
+      }
+    },
+    {
+      "id": 4016,
+      "query": "Which device was involved in the adverse event reported on Maple Ward?",
+      "relevant": [
+        "device_TB-4700"
+      ],
+      "family": "cause",
+      "category": "cause",
+      "hops": 1,
+      "graph_path": "event_AE-2026-008 -involved_device-> device_TB-4700",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "TB-4700"
+        ]
+      }
+    },
+    {
+      "id": 4017,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Holly Ward?",
+      "relevant": [
+        "protocol_PRT-404",
+        "protocol_PRT-405"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-011 -involved_device-> device_VT-7700 -serviced_by-> protocol_PRT-404, protocol_PRT-405",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-404",
+          "PRT-405"
+        ]
+      }
+    },
+    {
+      "id": 4018,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Linden Ward?",
+      "relevant": [
+        "protocol_PRT-413"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-012 -involved_device-> device_US-9030 -serviced_by-> protocol_PRT-413",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-413"
+        ]
+      }
+    },
+    {
+      "id": 4019,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Poplar Ward?",
+      "relevant": [
+        "protocol_PRT-401",
+        "protocol_PRT-402"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-013 -involved_device-> device_IV-4410 -serviced_by-> protocol_PRT-401, protocol_PRT-402",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-401",
+          "PRT-402"
+        ]
+      }
+    },
+    {
+      "id": 4020,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Sorrel Ward?",
+      "relevant": [
+        "protocol_PRT-409",
+        "protocol_PRT-410"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-014 -involved_device-> device_AN-5400 -serviced_by-> protocol_PRT-409, protocol_PRT-410",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-409",
+          "PRT-410"
+        ]
+      }
+    },
+    {
+      "id": 4021,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Thyme Ward?",
+      "relevant": [
+        "protocol_PRT-418"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-015 -involved_device-> device_SU-8820 -serviced_by-> protocol_PRT-418",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-418"
+        ]
+      }
+    },
+    {
+      "id": 4022,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Yew Ward?",
+      "relevant": [
+        "protocol_PRT-406",
+        "protocol_PRT-407"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-016 -involved_device-> device_DF-3050 -serviced_by-> protocol_PRT-406, protocol_PRT-407",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-406",
+          "PRT-407"
+        ]
+      }
+    },
+    {
+      "id": 4023,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Beech Ward?",
+      "relevant": [
+        "protocol_PRT-414",
+        "protocol_PRT-415"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-017 -involved_device-> device_EC-2600 -serviced_by-> protocol_PRT-414, protocol_PRT-415",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-414",
+          "PRT-415"
+        ]
+      }
+    },
+    {
+      "id": 4024,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Fern Ward?",
+      "relevant": [
+        "protocol_PRT-403"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-018 -involved_device-> device_SP-2210 -serviced_by-> protocol_PRT-403",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-403"
+        ]
+      }
+    },
+    {
+      "id": 4025,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Ivy Ward?",
+      "relevant": [
+        "protocol_PRT-411",
+        "protocol_PRT-412"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-019 -involved_device-> device_DI-1800 -serviced_by-> protocol_PRT-411, protocol_PRT-412",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-411",
+          "PRT-412"
+        ]
+      }
+    },
+    {
+      "id": 4026,
+      "query": "Which servicing protocols apply to the device involved in the adverse event on Laurel Ward?",
+      "relevant": [
+        "protocol_PRT-419",
+        "protocol_PRT-420"
+      ],
+      "family": "two_hop",
+      "category": "two_hop",
+      "hops": 2,
+      "graph_path": "event_AE-2026-020 -involved_device-> device_TB-4700 -serviced_by-> protocol_PRT-419, protocol_PRT-420",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "protocol_code",
+        "entities": [
+          "PRT-419",
+          "PRT-420"
+        ]
+      }
+    },
+    {
+      "id": 4027,
+      "query": "Which governance standards apply to ventilator alarm function verification?",
+      "relevant": [
+        "standard_GOV-03",
+        "standard_GOV-04"
+      ],
+      "family": "relationship_text",
+      "category": "relationship_text",
+      "hops": 1,
+      "graph_path": "protocol_PRT-405 -governed_by-> standard_GOV-03, standard_GOV-04",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "standard_code",
+        "entities": [
+          "GOV-03",
+          "GOV-04"
+        ]
+      }
+    },
+    {
+      "id": 4028,
+      "query": "Which governance standards apply to anaesthesia workstation leak test?",
+      "relevant": [
+        "standard_GOV-03",
+        "standard_GOV-06"
+      ],
+      "family": "relationship_text",
+      "category": "relationship_text",
+      "hops": 1,
+      "graph_path": "protocol_PRT-409 -governed_by-> standard_GOV-03, standard_GOV-06",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "standard_code",
+        "entities": [
+          "GOV-03",
+          "GOV-06"
+        ]
+      }
+    },
+    {
+      "id": 4029,
+      "query": "Which governance standards apply to incubator humidity and alarm check?",
+      "relevant": [
+        "standard_GOV-04",
+        "standard_GOV-07"
+      ],
+      "family": "relationship_text",
+      "category": "relationship_text",
+      "hops": 1,
+      "graph_path": "protocol_PRT-417 -governed_by-> standard_GOV-04, standard_GOV-07",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "standard_code",
+        "entities": [
+          "GOV-04",
+          "GOV-07"
+        ]
+      }
+    },
+    {
+      "id": 4030,
+      "query": "Which staff role carries out the syringe driver dose delivery check?",
+      "relevant": [
+        "role_infusion_technologist"
+      ],
+      "family": "relationship_graph_only",
+      "category": "relationship_graph_only",
+      "hops": 1,
+      "graph_path": "protocol_PRT-403 -performed_by-> role_infusion_technologist",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "role_name",
+        "entities": [
+          "infusion systems technologist"
+        ]
+      }
+    },
+    {
+      "id": 4031,
+      "query": "Which staff role carries out the dialysis conductivity cell calibration?",
+      "relevant": [
+        "role_renal_technologist"
+      ],
+      "family": "relationship_graph_only",
+      "category": "relationship_graph_only",
+      "hops": 1,
+      "graph_path": "protocol_PRT-411 -performed_by-> role_renal_technologist",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "role_name",
+        "entities": [
+          "renal technologist"
+        ]
+      }
+    },
+    {
+      "id": 4032,
+      "query": "Which staff role carries out the return electrode monitor verification?",
+      "relevant": [
+        "role_electrical_safety_officer"
+      ],
+      "family": "relationship_graph_only",
+      "category": "relationship_graph_only",
+      "hops": 1,
+      "graph_path": "protocol_PRT-415 -performed_by-> role_electrical_safety_officer",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "role_name",
+        "entities": [
+          "electrical safety officer"
+        ]
+      }
+    },
+    {
+      "id": 4033,
+      "query": "Which company supplies the device involved in the adverse event on Hazel Ward?",
+      "relevant": [
+        "supplier_oriel_healthcare"
+      ],
+      "family": "cross_document",
+      "category": "cross_document",
+      "hops": 2,
+      "graph_path": "event_AE-2026-003 -involved_device-> device_SU-8820 -supplied_by-> supplier_oriel_healthcare",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "supplier_name",
+        "entities": [
+          "Oriel Healthcare"
+        ]
+      }
+    },
+    {
+      "id": 4034,
+      "query": "Which company supplies the device involved in the adverse event on Elder Ward?",
+      "relevant": [
+        "supplier_pellucid_devices"
+      ],
+      "family": "cross_document",
+      "category": "cross_document",
+      "hops": 2,
+      "graph_path": "event_AE-2026-010 -involved_device-> device_BW-1150 -supplied_by-> supplier_pellucid_devices",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "supplier_name",
+        "entities": [
+          "Pellucid Devices"
+        ]
+      }
+    },
+    {
+      "id": 4035,
+      "query": "Which company supplies the device involved in the adverse event on Yew Ward?",
+      "relevant": [
+        "supplier_oriel_healthcare"
+      ],
+      "family": "cross_document",
+      "category": "cross_document",
+      "hops": 2,
+      "graph_path": "event_AE-2026-016 -involved_device-> device_DF-3050 -supplied_by-> supplier_oriel_healthcare",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "supplier_name",
+        "entities": [
+          "Oriel Healthcare"
+        ]
+      }
+    },
+    {
+      "id": 4036,
+      "query": "Which building houses the ward where adverse event AE-2026-005 occurred?",
+      "relevant": [
+        "building_south_pavilion"
+      ],
+      "family": "cross_document",
+      "category": "cross_document",
+      "hops": 2,
+      "graph_path": "event_AE-2026-005 -occurred_in-> ward_aspen -located_in-> building_south_pavilion",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "building_name",
+        "entities": [
+          "South Pavilion"
+        ]
+      }
+    },
+    {
+      "id": 4037,
+      "query": "Which building houses the ward where adverse event AE-2026-013 occurred?",
+      "relevant": [
+        "building_westgate_tower"
+      ],
+      "family": "cross_document",
+      "category": "cross_document",
+      "hops": 2,
+      "graph_path": "event_AE-2026-013 -occurred_in-> ward_poplar -located_in-> building_westgate_tower",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "building_name",
+        "entities": [
+          "Westgate Tower"
+        ]
+      }
+    },
+    {
+      "id": 4038,
+      "query": "Which building houses the ward where adverse event AE-2026-019 occurred?",
+      "relevant": [
+        "building_central_atrium"
+      ],
+      "family": "cross_document",
+      "category": "cross_document",
+      "hops": 2,
+      "graph_path": "event_AE-2026-019 -occurred_in-> ward_ivy -located_in-> building_central_atrium",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "building_name",
+        "entities": [
+          "Central Atrium"
+        ]
+      }
+    },
+    {
+      "id": 4039,
+      "query": "What is the serial number of the IV-4410 unit involved in adverse event AE-2026-001?",
+      "relevant": [],
+      "family": "insufficient",
+      "category": "insufficient",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "abstain",
+        "absent_attribute": "serial number"
+      }
+    },
+    {
+      "id": 4040,
+      "query": "What is the serial number of the AN-5400 unit used on Sorrel Ward?",
+      "relevant": [],
+      "family": "insufficient",
+      "category": "insufficient",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "abstain",
+        "absent_attribute": "serial number"
+      }
+    },
+    {
+      "id": 4041,
+      "query": "Who was the nurse in charge on Cedar Ward when adverse event AE-2026-006 was reported?",
+      "relevant": [],
+      "family": "insufficient",
+      "category": "insufficient",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "abstain",
+        "absent_attribute": "nurse in charge"
+      }
+    },
+    {
+      "id": 4042,
+      "query": "Who was the nurse in charge of Thyme Ward during its last refurbishment?",
+      "relevant": [],
+      "family": "insufficient",
+      "category": "insufficient",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "abstain",
+        "absent_attribute": "nurse in charge"
+      }
+    },
+    {
+      "id": 4043,
+      "query": "What did the hospital pay for its fleet of IV-4410 volumetric infusion pumps?",
+      "relevant": [],
+      "family": "insufficient",
+      "category": "insufficient",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "abstain",
+        "absent_attribute": "price"
+      }
+    },
+    {
+      "id": 4044,
+      "query": "What is the telephone number of the Corvane Systems field service desk?",
+      "relevant": [],
+      "family": "insufficient",
+      "category": "insufficient",
+      "hops": 0,
+      "graph_path": "none",
+      "gold_answer": {
+        "kind": "abstain",
+        "absent_attribute": "telephone"
+      }
+    }
+  ]
+}

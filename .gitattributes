@@ -1,0 +1,2 @@
+# R4 inputs are hashed byte for byte; keep their LF bytes on every checkout.
+benchmark_corpora/northvale/** -text
