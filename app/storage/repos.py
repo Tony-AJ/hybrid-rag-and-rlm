@@ -554,6 +554,55 @@ class ConversationRepo:
         return [dict(r) for r in rows]
 
 
+class ApiKeyRepo:
+    """API keys: the key itself is shown once at creation; only its SHA-256 is stored."""
+
+    PUBLIC = "id, name, role, prefix, created_at, last_used_at, revoked_at"
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    @staticmethod
+    def digest(key: str) -> str:
+        return hashlib.sha256(key.encode("utf-8")).hexdigest()
+
+    def create(self, name: str, role: str, key: str) -> Dict[str, Any]:
+        row = {
+            "id": new_id("key"),
+            "name": name,
+            "role": role,
+            "key_hash": self.digest(key),
+            "prefix": key[:12],
+            "created_at": now(),
+        }
+        self.db.execute(
+            "INSERT INTO api_keys (id, name, role, key_hash, prefix, created_at)"
+            " VALUES (:id, :name, :role, :key_hash, :prefix, :created_at)",
+            row,
+        )
+        return self.get(row["id"])
+
+    def get(self, key_id: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one(f"SELECT {self.PUBLIC} FROM api_keys WHERE id = ?", (key_id,)))
+
+    def by_key(self, key: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one(f"SELECT {self.PUBLIC} FROM api_keys WHERE key_hash = ?", (self.digest(key),)))
+
+    def list(self, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
+        total = self.db.one("SELECT COUNT(*) AS n FROM api_keys")["n"]
+        rows = self.db.query(
+            f"SELECT {self.PUBLIC} FROM api_keys ORDER BY created_at, id LIMIT ? OFFSET ?", (limit, offset)
+        )
+        return {"total": total, "items": [dict(r) for r in rows]}
+
+    def touch(self, key_id: str, stamp: str) -> None:
+        self.db.execute("UPDATE api_keys SET last_used_at = ? WHERE id = ?", (stamp, key_id))
+
+    def revoke(self, key_id: str) -> Optional[Dict[str, Any]]:
+        self.db.execute("UPDATE api_keys SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL", (now(), key_id))
+        return self.get(key_id)
+
+
 class Repos:
     """All repositories over one database."""
 
@@ -566,6 +615,7 @@ class Repos:
         self.graph = GraphRepo(db)
         self.traces = TraceRepo(db)
         self.conversations = ConversationRepo(db)
+        self.api_keys = ApiKeyRepo(db)
 
     def delete_chunks(self, document_id: str) -> int:
         with self.db.transaction() as cur:

@@ -187,6 +187,19 @@ MIGRATIONS: List[str] = [
     CREATE INDEX messages_conversation ON messages(conversation_id, created_at);
     CREATE INDEX messages_kb ON messages(kb_id, created_at);
     """,
+    # 6: API keys (Stage 11 step 4): only the SHA-256 of a key is stored
+    """
+    CREATE TABLE api_keys (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        role TEXT NOT NULL,
+        key_hash TEXT NOT NULL UNIQUE,
+        prefix TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        last_used_at TEXT,
+        revoked_at TEXT
+    );
+    """,
 ]
 
 

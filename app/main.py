@@ -15,13 +15,15 @@ import gc
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import observability
+from app.auth import authenticate
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
 from app.routers import (
+    admin,
     answers,
     conversations,
     documents,
@@ -107,10 +109,13 @@ PRODUCT_ROUTERS = (
     traces.router,
     llm.router,
 )
+# Every product route authenticates the caller and applies the general rate limit (app/auth.py).
+GUARD = [Depends(authenticate)]
 for product_router in PRODUCT_ROUTERS:
-    app.include_router(product_router, prefix=API_PREFIX)
+    app.include_router(product_router, prefix=API_PREFIX, dependencies=GUARD)
 for product_router in PRODUCT_ROUTERS:
-    app.include_router(product_router, include_in_schema=False)
+    app.include_router(product_router, include_in_schema=False, dependencies=GUARD)
+app.include_router(admin.router, prefix=API_PREFIX, dependencies=GUARD)
 LEGACY_PREFIXES = tuple(
     sorted({"/" + route.path.strip("/").split("/")[0] for r in PRODUCT_ROUTERS for route in r.routes})
 )

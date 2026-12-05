@@ -26,6 +26,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.auth import Principal, authenticate, limit_model_calls, owner_filter
 from app.dependencies import get_ingestion, get_llm
 from app.ingestion.service import IngestionService
 from app.observability import STATUS_CODES, request_id_var
@@ -53,9 +54,11 @@ class ConversationPatch(BaseModel):
     title: str = Field(min_length=1, max_length=200)
 
 
-def _conversation(svc: IngestionService, conversation_id: str) -> Dict[str, Any]:
+def _conversation(svc: IngestionService, conversation_id: str, principal: Principal) -> Dict[str, Any]:
+    """The conversation if the caller may see it; another user's conversation is reported as missing."""
     conv = svc.repos.conversations.get(conversation_id)
-    if conv is None:
+    owner = owner_filter(principal)
+    if conv is None or (owner is not None and conv["owner"] != owner):
         raise HTTPException(status_code=404, detail=f"no conversation {conversation_id}")
     return conv
 
@@ -109,10 +112,16 @@ def _store(
 
 
 @router.post("/kb/{kb_id}/ask")
-def ask(kb_id: str, body: AskIn, svc: IngestionService = Depends(get_ingestion), provider: Any = Depends(get_llm)):
+def ask(
+    kb_id: str,
+    body: AskIn,
+    svc: IngestionService = Depends(get_ingestion),
+    provider: Any = Depends(get_llm),
+    principal: Principal = Depends(limit_model_calls),
+):
     kb = resolve_kb(svc, kb_id)
     if body.conversation_id is not None:
-        conv = _conversation(svc, body.conversation_id)
+        conv = _conversation(svc, body.conversation_id, principal)
         if conv["kb_id"] != kb["id"]:
             raise HTTPException(status_code=409, detail="the conversation belongs to another knowledge base")
         earlier = svc.repos.conversations.recent_questions(conv["id"])
@@ -126,7 +135,7 @@ def ask(kb_id: str, body: AskIn, svc: IngestionService = Depends(get_ingestion),
 
     def finish(result: Dict[str, Any]) -> Dict[str, Any]:
         # A new conversation is created with its first stored message, so a failed answer leaves none behind.
-        target = conv or svc.repos.conversations.create(kb["id"], _title(question))
+        target = conv or svc.repos.conversations.create(kb["id"], _title(question), principal.id)
         message = _store(svc, target, body, effective, context_from, result)
         return {
             **result,
@@ -186,8 +195,9 @@ def list_conversations(
     limit: int = Query(50, ge=1, le=500),
     offset: int = Query(0, ge=0),
     svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    page = svc.repos.conversations.list(kb_id, None, limit, offset)
+    page = svc.repos.conversations.list(kb_id, owner_filter(principal), limit, offset)
     return {"total": page["total"], "limit": limit, "offset": offset, "conversations": page["items"]}
 
 
@@ -197,21 +207,27 @@ def get_conversation(
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
     svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    conv = _conversation(svc, conversation_id)
+    conv = _conversation(svc, conversation_id, principal)
     page = svc.repos.conversations.messages(conversation_id, limit, offset)
     return {**conv, "messages": page["items"], "messages_total": page["total"], "limit": limit, "offset": offset}
 
 
 @router.patch("/conversations/{conversation_id}")
 def rename_conversation(
-    conversation_id: str, body: ConversationPatch, svc: IngestionService = Depends(get_ingestion)
+    conversation_id: str,
+    body: ConversationPatch,
+    svc: IngestionService = Depends(get_ingestion),
+    principal: Principal = Depends(authenticate),
 ) -> Dict[str, Any]:
-    _conversation(svc, conversation_id)
+    _conversation(svc, conversation_id, principal)
     return svc.repos.conversations.rename(conversation_id, body.title.strip() or "untitled")
 
 
 @router.delete("/conversations/{conversation_id}")
-def delete_conversation(conversation_id: str, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
-    _conversation(svc, conversation_id)
+def delete_conversation(
+    conversation_id: str, svc: IngestionService = Depends(get_ingestion), principal: Principal = Depends(authenticate)
+) -> Dict[str, Any]:
+    _conversation(svc, conversation_id, principal)
     return {"conversation_id": conversation_id, "messages_removed": svc.repos.conversations.delete(conversation_id)}

@@ -102,6 +102,11 @@ class Settings:
     verifier_enabled: bool = True  # answer checks on (gate, relver, ambiguity, conflicts)
     relation_verify: bool = True  # relver-1.1 step of the checks (R2'b: blocks wrong relations)
     enable_research_routes: bool = True  # /rlm benchmark and experiment endpoints
+    # Access (Stage 11): API keys, rate limits. The bootstrap admin key is ADMIN_API_KEY (env or .env, never a setting).
+    auth_enabled: bool = False  # forced on in prod
+    rate_limit_per_min: int = 600  # requests per minute per caller on the product API; 0 = off
+    rate_limit_model_per_min: int = 30  # model-calling requests (answers, ask) per minute per caller; 0 = off
+
     trace_store: bool = True  # persist answer traces (prompts, steps, decisions) for /traces
     trace_max_rows: int = 5000  # oldest traces are pruned beyond this
     enable_debug_routes: bool = True  # /traces, /llm, /retrieval/debug (off in prod unless set)
@@ -148,6 +153,7 @@ def load_settings(env: Optional[Mapping[str, str]] = None) -> Settings:
     if profile == "prod":
         values["log_format"] = "json"
         values["enable_debug_routes"] = False
+        values["auth_enabled"] = True
     if profile == "test":
         scratch = Path(tempfile.gettempdir()) / "hybrid-rag-test"
         values.update(
@@ -219,6 +225,8 @@ def validate(s: Settings) -> None:
     for name in ("rlm_max_steps", "rlm_max_retrievals"):
         if getattr(s, name) > 10:
             problems.append(f"{ENV_NAMES[name]} must be <= 10 (each step can call the model)")
+    if s.rate_limit_per_min < 0 or s.rate_limit_model_per_min < 0:
+        problems.append("RATE_LIMIT_PER_MIN and RATE_LIMIT_MODEL_PER_MIN must be >= 0 (0 turns the limit off)")
     if s.trace_max_rows < 0:
         problems.append("TRACE_MAX_ROWS must be >= 0 (0 keeps every trace)")
     if not 0 <= s.chunk_overlap < s.chunk_size:
@@ -233,6 +241,8 @@ def validate(s: Settings) -> None:
     if s.app_env == "prod":
         if s.llm_provider == "mock":
             problems.append("APP_ENV=prod requires a real LLM_PROVIDER (not mock)")
+        if not s.auth_enabled:
+            problems.append("APP_ENV=prod requires AUTH_ENABLED=true")
         if "*" in s.cors_origins:
             problems.append("APP_ENV=prod does not allow wildcard CORS_ORIGINS")
     if problems:

@@ -6,10 +6,11 @@ from typing import Any, Dict
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.auth import require_admin
 from app.dependencies import get_llm, require_debug_routes
 from app.llm import providers
 
-router = APIRouter(prefix="/llm", tags=["llm"], dependencies=[Depends(require_debug_routes)])
+router = APIRouter(prefix="/llm", tags=["llm"], dependencies=[Depends(require_debug_routes), Depends(require_admin)])
 
 
 @router.get("/health")

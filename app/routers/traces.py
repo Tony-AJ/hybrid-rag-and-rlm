@@ -11,10 +11,13 @@ from typing import Any, Dict, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
+from app.auth import require_admin
 from app.dependencies import get_ingestion, require_debug_routes
 from app.ingestion.service import IngestionService
 
-router = APIRouter(prefix="/traces", tags=["traces"], dependencies=[Depends(require_debug_routes)])
+router = APIRouter(
+    prefix="/traces", tags=["traces"], dependencies=[Depends(require_debug_routes), Depends(require_admin)]
+)
 
 Status = Literal["answered", "abstained", "corrected", "ambiguous", "conflict", "error"]
 
