@@ -73,8 +73,8 @@ implementation is in-process. Stage numbers refer to [ROADMAP_REMAINING.md](../R
 | Chunking | `chunk_document(doc, doc_id, size, overlap) -> list[Chunk(id, text, page, section, offsets)]` | `app/ingestion/chunking.py` | 8 ✅ |
 | Embedding | `Embedder.embed(texts)`, `model`, `dim`; per-KB `KBVectorStore` | `app/ingestion/embedding.py` | 8 ✅ |
 | Vector store | `upsert(chunks)`, `search(query, k, filter)`, `delete(ids)`, `count()` | `app/vector_db.py` | 7 ✅ (`count`) |
-| Graph store | entities, typed relations (chunk provenance, confidence, verification), mentions | `GraphRepo` + `app/ingestion/extraction.py` | 8 ✅ (traversal for retrieval: 9) |
-| Retrieval | `retrieve(query, k) -> list[Evidence]`, using the frozen `no_hop0_graph` formula | `benchmark.build_service`, `rlm.loop` adapter | 9 |
+| Graph store | entities, typed relations (chunk provenance, confidence, verification), mentions | `GraphRepo` + `app/ingestion/extraction.py`; chunk-graph traversal in `app/retrieval/backends.py` | 8 ✅, 9 ✅ |
+| Retrieval | `RetrievalEngine.run(backend, Request(query, mode, top_k, ...)) -> evidence`, frozen `no_hop0_graph` by default | `app/retrieval/` (`KBBackend`, `ServiceBackend`); `/retrieval/search`, `/retrieval/debug` ([RETRIEVAL.md](RETRIEVAL.md)) | 9 ✅ |
 | RLM | `answer(question, retriever, provider, bounds) -> Trace` | `rlm/loop.py` (frozen) | 9 |
 | Verification | gate → relver-1.1 → amb-1.0 → cf-1.1; flag `VERIFIER_ENABLED` | `app/answer_checks.py` over `rlm/` (research route) | 7 ✅ wired, 10 (product path) |
 | Answer | `Answer(text, citations, abstained, verification)` | `AskResponse` (research) | 9 |

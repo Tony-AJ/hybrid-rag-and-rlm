@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stage 8 (ingestion) complete on `stage8-ingestion` · next: Stage 9 (retrieval engine)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stage 8 (ingestion) and Stage 9 (retrieval engine) complete on `stage8-ingestion` · next: Stage 10 (RLM over knowledge bases)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,15 +39,15 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-No retrieval or answering over the ingested knowledge bases yet (Stages 9–10), no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+No answering over the ingested knowledge bases yet (Stage 10), no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
-| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion) | Stages 9–17 |
-| Acceptance checklist (34 items) | 14 | 20 |
+| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval) | Stages 10–17 |
+| Acceptance checklist (34 items) | 15 | 19 |
 
 Rough effort: **~15–20% of the full roadmap complete.**
 
@@ -396,6 +396,16 @@ Rough effort: **~15–20% of the full roadmap complete.**
 
 ### Stage 9 — Retrieval engine
 
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage8-ingestion`. Design, API and measurements: [docs/RETRIEVAL.md](docs/RETRIEVAL.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Vector | ✅ Query embedded with the KB's model (mismatch refused, 409), top-k from the KB's Chroma collection with similarity, metadata and source; filter by KB and document; only completed documents; empty KB or filter returns no evidence and a warning; every step timed |
+> | 2 Graph | ✅ Chunk graph projected from typed relations (A states `s -[r]-> o`, B mentions `o`), relation direction kept, every edge carries relation, evidence, confidence and verification; `verified_only` and `min_confidence` filters. Graph mode seeds from query entities (exact identifiers, whole-word names); no seed means no evidence and a warning. Depth ≤ 3, node budget, per-node edge budget, `truncated` reported |
+> | 3 Hybrid | ✅ Frozen `no_hop0_graph` re-implemented in `app/retrieval/fusion.py` (no research import); deduplicated, stable ranking; per-candidate vector part, graph part, penalty and final score; path of edges from the seed; source (document, file, page, section, offsets) and the chunk's relations. Exact-ID chunks added after the ranking (R7/R8 idx), never reordering it |
+> | 4 Diagnostics | ✅ `POST /retrieval/debug` (seeds, traversed edges, every scored candidate, final ranking), `GET /retrieval/config`, `timings_ms` per step. Latency on a 40-page KB with the real model: hybrid p50 23 ms, p95 26 ms (`scripts/retrieval_latency.py`); KB chunk graph cached per document versions; `gc.freeze()` after startup removed ~120 ms GC pauses |
+> | 5 Tests | ✅ No relevant result, multi-hop (hop-1 chunk reached through `serves` with its path), conflicting documents (both returned with sources; document filter), exact IDs, unfinished documents, edge filters, cache equivalence and invalidation, API. 300 random-graph cases equal the research scorer. **Regression: Meridian 60/60 and Northvale 44/44 queries return exactly the frozen evidence** (ids, order, hops, texts) |
+
 **Goal:** turn the frozen research retrieval into a configurable production service.
 
 **Main features**
@@ -604,7 +614,7 @@ Rough effort: **~15–20% of the full roadmap complete.**
 - [x] Chunking and embedding
 - [x] Persistent vector storage per knowledge base
 - [x] Graph construction from uploaded documents
-- [ ] Hybrid retrieval as a service
+- [x] Hybrid retrieval as a service
 - [ ] RLM reasoning with limits
 - [x] Evidence citations (research answer path)
 - [x] Abstention (research answer path)

@@ -117,6 +117,13 @@ MIGRATIONS: List[str] = [
     );
     CREATE INDEX mentions_document ON mentions(document_id);
     """,
+    # 2: indexes for retrieval (Stage 9): chunk -> relations -> object mentions, entity seeds
+    """
+    CREATE INDEX relations_chunk ON relations(chunk_id);
+    CREATE INDEX mentions_entity ON mentions(entity_id);
+    CREATE INDEX mentions_chunk ON mentions(chunk_id);
+    CREATE INDEX documents_kb ON documents(kb_id, status);
+    """,
 ]
 
 

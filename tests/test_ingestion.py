@@ -8,7 +8,7 @@ import pytest
 from app.ingestion import chunking, extraction, parsers
 from app.ingestion.embedding import EmbeddingMismatch, KBVectorStore
 from app.ingestion.validation import UploadRejected, detect_media_type, safe_name
-from app.storage.db import Database
+from app.storage.db import MIGRATIONS, Database
 from app.storage.repos import Repos
 from tests.doc_fixtures import make_docx, make_pdf
 
@@ -284,10 +284,10 @@ def repos():
 def test_migrations_idempotent(tmp_path):
     url = f"sqlite:///{(tmp_path / 'm.sqlite3').as_posix()}"
     db = Database(url)
-    assert db.schema_version() == 1
+    assert db.schema_version() == len(MIGRATIONS) == 2
     db.close()
     db = Database(url)
-    assert db.schema_version() == 1
+    assert db.schema_version() == len(MIGRATIONS) == 2
 
 
 def test_jobs_claim_finish_recover(repos):

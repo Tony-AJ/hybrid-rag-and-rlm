@@ -93,7 +93,7 @@ metadata schema version, waiting jobs and whether the worker is alive.
 - The rule extractor finds identifiers and multi-word capitalised names; single-word names and
   relations not expressed as "A <verb> B" in one sentence become `co_mentioned` or are missed.
   The LLM extractor covers more at the cost of one model call per chunk.
-- Retrieval over the KB stores (vector + graph + exact-ID) is Stage 9; answering with the RLM
-  loop and the checks over them is Stage 10.
+- Retrieval over the KB stores (vector + graph + exact-ID): [RETRIEVAL.md](RETRIEVAL.md) (Stage 9).
+  Answering with the RLM loop and the checks over them is Stage 10.
 - One worker and SQLite: one instance. Postgres and an external queue come with multi-user
   (ADR-0002, ADR-0004).

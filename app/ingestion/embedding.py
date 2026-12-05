@@ -133,11 +133,32 @@ class KBVectorStore:
 
     def query(self, kb_id: str, embedder: Embedder, text: str, k: int) -> List[Dict[str, Any]]:
         col = self.collection(kb_id, embedder)
-        if col.count() == 0:
+        if col is None or col.count() == 0:
             return []
+        return self.search(kb_id, embedder, embedder.embed([text])[0], k)
+
+    def search(
+        self, kb_id: str, embedder: Embedder, vector: List[float], k: int, where: Optional[Dict[str, Any]] = None
+    ) -> List[Dict[str, Any]]:
+        """Nearest chunks to an already embedded query; `where` filters on chunk metadata.
+
+        `distance` is Chroma's squared L2. A KB that has no collection yet returns [].
+        """
+        col = self.collection(kb_id)
+        if col is None or col.count() == 0 or k <= 0:
+            return []
+        meta = col.metadata or {}
+        if meta.get("embedding_model") != embedder.model or int(meta.get("embedding_dim", -1)) != embedder.dim:
+            raise EmbeddingMismatch(
+                f"knowledge base {kb_id} was embedded with {meta.get('embedding_model')}; "
+                f"the query embedder is {embedder.model}"
+            )
+        if len(vector) != embedder.dim:
+            raise EmbeddingMismatch(f"query vector has {len(vector)} dimensions, expected {embedder.dim}")
         res = col.query(
-            query_embeddings=embedder.embed([text]),
+            query_embeddings=[vector],
             n_results=min(k, col.count()),
+            where=where,
             include=["metadatas", "documents", "distances"],
         )
         return [
