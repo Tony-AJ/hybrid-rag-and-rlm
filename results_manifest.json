@@ -1,6 +1,6 @@
 {
   "manifest_version": "manifest-1.0",
-  "head_at_build": "0d328138",
+  "head_at_build": "b52e55c5",
   "model": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
@@ -9,13 +9,13 @@
     "reasoning_effort": "low"
   },
   "counts": {
-    "cache": 47,
-    "dataset": 13,
-    "freeze_record": 10,
-    "frozen_result": 11,
-    "preregistration": 9,
-    "result": 61,
-    "source": 33
+    "cache": 49,
+    "dataset": 20,
+    "freeze_record": 12,
+    "frozen_result": 13,
+    "preregistration": 11,
+    "result": 68,
+    "source": 44
   },
   "files": [
     {
@@ -109,6 +109,26 @@
       "commit": "2303ad78"
     },
     {
+      "path": "PREREGISTRATION_R7.md",
+      "experiment": "r7",
+      "role": "preregistration",
+      "bytes": 7851,
+      "sha256": "72f068874e50ea252d80c3e7b67a37f6082984a59e769b3dcde424a4584d9fdb",
+      "lf_sha256": "72f068874e50ea252d80c3e7b67a37f6082984a59e769b3dcde424a4584d9fdb",
+      "git_blob": "6c88ab8a0b6c61c7e155e7a8585935a46ef451f7",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "PREREGISTRATION_R8.md",
+      "experiment": "r8",
+      "role": "preregistration",
+      "bytes": 2459,
+      "sha256": "0ac68f5807cc68a459e3ad9a573c3ac4c24b5d9495c30309ec459751a9ca1521",
+      "lf_sha256": "0ac68f5807cc68a459e3ad9a573c3ac4c24b5d9495c30309ec459751a9ca1521",
+      "git_blob": "599dc2389e32417ffa331a9b1de1c2275c8b5e5d",
+      "commit": "eafbb595"
+    },
+    {
       "path": "benchmark.py",
       "experiment": "phase1",
       "role": "source",
@@ -137,6 +157,66 @@
       "lf_sha256": "09c1efa58dfbdc1979a779dd2283d65279b346f7f3bb012e4e49c2609e8f3f37",
       "git_blob": "12d30f30cccfc0938aca414dce4b6781adddeee2",
       "commit": "98755219"
+    },
+    {
+      "path": "benchmark_corpora/meridian/conflict/build_conflict.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 6612,
+      "sha256": "7bd8bc1a722920271064c073e8e29277e4eedd19839e98d27a5a5ac91f060eec",
+      "lf_sha256": "7bd8bc1a722920271064c073e8e29277e4eedd19839e98d27a5a5ac91f060eec",
+      "git_blob": "6aab91f373b7afc8f561ef86fce79a563ffa8ea3",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "benchmark_corpora/meridian/conflict/build_conflict_v2.py",
+      "experiment": "r8",
+      "role": "source",
+      "bytes": 4533,
+      "sha256": "224393ae4e32ba686800881265b0d68ca254cc41bc537d109ede818f7a0de0c8",
+      "lf_sha256": "224393ae4e32ba686800881265b0d68ca254cc41bc537d109ede818f7a0de0c8",
+      "git_blob": "27c48c5413d70785e2b071180be74cdea62d0e6d",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "benchmark_corpora/meridian/conflict/conflict_documents.json",
+      "experiment": "r7",
+      "role": "dataset",
+      "bytes": 2063,
+      "sha256": "ff0c8604c9abe03b706a9eca94f1b276cd51f71423ef398c7297161a0b06b5be",
+      "lf_sha256": "ff0c8604c9abe03b706a9eca94f1b276cd51f71423ef398c7297161a0b06b5be",
+      "git_blob": "a9bdec81bb1e38884f9c26456ffb85585b88a275",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "benchmark_corpora/meridian/conflict/conflict_items.json",
+      "experiment": "r7",
+      "role": "dataset",
+      "bytes": 4893,
+      "sha256": "91a032098a8c4c89140f0322e3a61015b3bd0e0e83442c3c965e423f97f5a32d",
+      "lf_sha256": "91a032098a8c4c89140f0322e3a61015b3bd0e0e83442c3c965e423f97f5a32d",
+      "git_blob": "f136cd23805ef311ae386eab9d28eab7d3355fb9",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "benchmark_corpora/meridian/conflict/conflict_v2_documents.json",
+      "experiment": "r8",
+      "role": "dataset",
+      "bytes": 2059,
+      "sha256": "18b1e4d9ee12e8d367610d232589c1694667167dccb0ecdf202a71c0255c8510",
+      "lf_sha256": "18b1e4d9ee12e8d367610d232589c1694667167dccb0ecdf202a71c0255c8510",
+      "git_blob": "0ca3fedb89c2e44a8a939d369d8e98b3c4fdc4b0",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "benchmark_corpora/meridian/conflict/conflict_v2_items.json",
+      "experiment": "r8",
+      "role": "dataset",
+      "bytes": 4882,
+      "sha256": "be439c2fab7152d6f6de0c21af6304923a18e493317a4382e9e97ff52001e7b5",
+      "lf_sha256": "be439c2fab7152d6f6de0c21af6304923a18e493317a4382e9e97ff52001e7b5",
+      "git_blob": "83e5dc1a7e4b7b22b82ff681fa159f92319d2d99",
+      "commit": "eafbb595"
     },
     {
       "path": "benchmark_corpora/meridian/corpus_documents.json",
@@ -217,6 +297,16 @@
       "lf_sha256": "97176c8a7d268bac9a96f520721ac42462a773a893b107d6647a474303bea435",
       "git_blob": "b40e17282fea4d5a85eeb1398d637112d6761933",
       "commit": "dd9caf5d"
+    },
+    {
+      "path": "benchmark_corpora/meridian/robustness/relation_schema_v11.json",
+      "experiment": "r7",
+      "role": "dataset",
+      "bytes": 5057,
+      "sha256": "a6a68c5886a4288903bed756adef0df656fc3c43946779cb14fd1145e37faf06",
+      "lf_sha256": "a6a68c5886a4288903bed756adef0df656fc3c43946779cb14fd1145e37faf06",
+      "git_blob": "d2fbef6ec83c2448e792e58c0a92a7325c611db4",
+      "commit": "eafbb595"
     },
     {
       "path": "benchmark_corpora/meridian/robustness/relation_verification.json",
@@ -307,6 +397,26 @@
       "lf_sha256": "2a190ee4f9fd1496cc65bddf1adee7eeb5634a4e8d766bebdb6ea918f3e4b34c",
       "git_blob": "dd41e6371a7d7404ba91997c5631169fec401dc2",
       "commit": "c90afd31"
+    },
+    {
+      "path": "benchmark_corpora/northvale/robustness/relation_schema_v11.json",
+      "experiment": "r7",
+      "role": "dataset",
+      "bytes": 4564,
+      "sha256": "a43dc7efc9e62f7cf6d9e66190ac1b22b318eef5a5e570a6ea7c72f0298438be",
+      "lf_sha256": "a43dc7efc9e62f7cf6d9e66190ac1b22b318eef5a5e570a6ea7c72f0298438be",
+      "git_blob": "d848092073f3db89a8847a533d2059ea21be3d8e",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "benchmark_corpora/r7c_ambiguity.json",
+      "experiment": "r7",
+      "role": "dataset",
+      "bytes": 12111,
+      "sha256": "da9e3f8c7bf946cbedd6de8963f5fc037d5a5ca17586b26792228875c1180799",
+      "lf_sha256": "da9e3f8c7bf946cbedd6de8963f5fc037d5a5ca17586b26792228875c1180799",
+      "git_blob": "e0990a3924a328f120e0da14c2ec5180aadfcfa6",
+      "commit": "eafbb595"
     },
     {
       "path": "benchmark_dataset.json",
@@ -1219,6 +1329,136 @@
       "commit": "0d328138"
     },
     {
+      "path": "experiment_r7_cache_groq_b424dc1046a5.json",
+      "experiment": "r7",
+      "role": "cache",
+      "bytes": 258776,
+      "sha256": "9e8f850cf7d423b93939d43df8466319119902caaec53d9a67de55c133d6218b",
+      "lf_sha256": "664509a460cc065345157d39480a7b9c1417af365f8844cf9695499fb6b6c4c9",
+      "git_blob": "5e4c289e705d073e1c9b9110f9db6f152b7ba5fc",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_freeze.json",
+      "experiment": "r7",
+      "role": "freeze_record",
+      "bytes": 4224,
+      "sha256": "204dcb1b3f80b46fa0e5f25bc66c309e76ca10e94e392fb8f2c7c0f2f514ed8e",
+      "lf_sha256": "204dcb1b3f80b46fa0e5f25bc66c309e76ca10e94e392fb8f2c7c0f2f514ed8e",
+      "git_blob": "f9bc639101f35c5cff630c59a31ff3267a7717e4",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_live_groq.json",
+      "experiment": "r7",
+      "role": "result",
+      "bytes": 384674,
+      "sha256": "b0e6d037049fee96ce606ed9c1ab28c20aa04210197290916bd3d5c36e31d35d",
+      "lf_sha256": "b0e6d037049fee96ce606ed9c1ab28c20aa04210197290916bd3d5c36e31d35d",
+      "git_blob": "478463dac954bb6e1f9a05dd6fe94c4a48eca661",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_live_groq_frozen.json",
+      "experiment": "r7",
+      "role": "frozen_result",
+      "bytes": 384674,
+      "sha256": "b0e6d037049fee96ce606ed9c1ab28c20aa04210197290916bd3d5c36e31d35d",
+      "lf_sha256": "b0e6d037049fee96ce606ed9c1ab28c20aa04210197290916bd3d5c36e31d35d",
+      "git_blob": "478463dac954bb6e1f9a05dd6fe94c4a48eca661",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_offline.json",
+      "experiment": "r7",
+      "role": "result",
+      "bytes": 462585,
+      "sha256": "23da61fe8d228c176bbfeca3beda8045702d615beb7695831a1cc9a58d36e541",
+      "lf_sha256": "23da61fe8d228c176bbfeca3beda8045702d615beb7695831a1cc9a58d36e541",
+      "git_blob": "6ec3be822f98ca6598666878e842846a2a8af657",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_offline_cf10.json",
+      "experiment": "r7",
+      "role": "result",
+      "bytes": 424116,
+      "sha256": "c41c680973092b9af336557775268964e311d5c3922b798bb64fa02a3974313d",
+      "lf_sha256": "c41c680973092b9af336557775268964e311d5c3922b798bb64fa02a3974313d",
+      "git_blob": "4c22e0bf7a7a4fb931d6fd8f0706ccaef19f7739",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_report.json",
+      "experiment": "r7",
+      "role": "result",
+      "bytes": 5440,
+      "sha256": "8558da1dcef8db771172d7fe5bff5a2acb83035c19cda5b310597f32c88e07e1",
+      "lf_sha256": "8558da1dcef8db771172d7fe5bff5a2acb83035c19cda5b310597f32c88e07e1",
+      "git_blob": "23cc2d7d0dc132a28cd955b9c3880ae641a060f2",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r7_report_d3.json",
+      "experiment": "r7",
+      "role": "result",
+      "bytes": 5440,
+      "sha256": "be6a21bf61a553df6ef8a0245e9eb096bbc7059650ce005db08da8e13bf80e30",
+      "lf_sha256": "be6a21bf61a553df6ef8a0245e9eb096bbc7059650ce005db08da8e13bf80e30",
+      "git_blob": "4aa2185c115966a317e22ad9809af2c36f095901",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r8_cache_groq_893cccc2259e.json",
+      "experiment": "r8",
+      "role": "cache",
+      "bytes": 105398,
+      "sha256": "3b343dd013b97be35aa3ddeb5f8b1f34922512fd6242b85d0f2afaba39528409",
+      "lf_sha256": "1bf5f979c9e6e6db14992670ff2751187eb14790fea9d32bf49be15e42d2906d",
+      "git_blob": "bd0e0b9572f7d81aaa789a6b3112a4f259194d5b",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r8_freeze.json",
+      "experiment": "r8",
+      "role": "freeze_record",
+      "bytes": 4301,
+      "sha256": "c5752c4be8b2af060dba3ea01d1af18d5155e7236ac064b8b4a3d1bf23656275",
+      "lf_sha256": "c5752c4be8b2af060dba3ea01d1af18d5155e7236ac064b8b4a3d1bf23656275",
+      "git_blob": "a379decf21e10f4fbcddb85163b470ebc3923447",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r8_live_groq.json",
+      "experiment": "r8",
+      "role": "result",
+      "bytes": 164496,
+      "sha256": "4d5c335d0afce66840cf9040d546eeb0a2a04df7282495cfba1bd4234357f11b",
+      "lf_sha256": "4d5c335d0afce66840cf9040d546eeb0a2a04df7282495cfba1bd4234357f11b",
+      "git_blob": "c6adef0f2a85bf8f580f1578e7db97f9d26d11f0",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r8_live_groq_frozen.json",
+      "experiment": "r8",
+      "role": "frozen_result",
+      "bytes": 164496,
+      "sha256": "4d5c335d0afce66840cf9040d546eeb0a2a04df7282495cfba1bd4234357f11b",
+      "lf_sha256": "4d5c335d0afce66840cf9040d546eeb0a2a04df7282495cfba1bd4234357f11b",
+      "git_blob": "c6adef0f2a85bf8f580f1578e7db97f9d26d11f0",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiment_r8_report.json",
+      "experiment": "r8",
+      "role": "result",
+      "bytes": 2727,
+      "sha256": "92959a289276ba3c187ca6e6735eb32b99e9830020926ef944013ce5ebf230dd",
+      "lf_sha256": "92959a289276ba3c187ca6e6735eb32b99e9830020926ef944013ce5ebf230dd",
+      "git_blob": "4398e4c978e209e15840eb2c5be05bd3a3ad7424",
+      "commit": "eafbb595"
+    },
+    {
       "path": "experiment_rlm_cache_meridian-transit-v1_google.json",
       "experiment": "phase0",
       "role": "cache",
@@ -1599,6 +1839,36 @@
       "commit": "67879563"
     },
     {
+      "path": "experiments/build_r7_ambiguity.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 5579,
+      "sha256": "88c50aa67a42ac02fc21673b5dfeba91bb4bb395a2c86a880c6a6d865a87e6c9",
+      "lf_sha256": "88c50aa67a42ac02fc21673b5dfeba91bb4bb395a2c86a880c6a6d865a87e6c9",
+      "git_blob": "b6765ec7e6a1e68ab44c453940f1e50a6d91b55e",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiments/closure_r7.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 35263,
+      "sha256": "10e31ed488652e629e97478afde10f14675283b35f0dda409eb1698335d5bc04",
+      "lf_sha256": "10e31ed488652e629e97478afde10f14675283b35f0dda409eb1698335d5bc04",
+      "git_blob": "c3aacb08e27b51711f7d3b2cabeef5c3a9981818",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "experiments/closure_r8.py",
+      "experiment": "r8",
+      "role": "source",
+      "bytes": 20635,
+      "sha256": "5a48908b1b17e4c9ac7c970edf161788a90cd3a9283a53c9050a7566cd7278da",
+      "lf_sha256": "5a48908b1b17e4c9ac7c970edf161788a90cd3a9283a53c9050a7566cd7278da",
+      "git_blob": "e24f060b6e6bedfbba8b0a8fc692f654fa4a6504",
+      "commit": "eafbb595"
+    },
+    {
       "path": "experiments/completeness_r5.py",
       "experiment": "r5",
       "role": "source",
@@ -1730,13 +2000,23 @@
     },
     {
       "path": "hybrid_retrieval.py",
-      "experiment": "phase1",
+      "experiment": "r7",
       "role": "source",
       "bytes": 15590,
       "sha256": "e3aeb6a355b0ffd47014b455e86987dd395b487c449c19295c7f6e7f55fde74a",
       "lf_sha256": "e3aeb6a355b0ffd47014b455e86987dd395b487c449c19295c7f6e7f55fde74a",
       "git_blob": "3d7780d0639cf2d72c2ca4de95d80ee6cfe53106",
       "commit": "870dd875"
+    },
+    {
+      "path": "rlm/ambiguity.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 6862,
+      "sha256": "97f3675ab8dd584c2b50b8e27d71c1d9439d6f6e2c576159666c6b8f57fedb77",
+      "lf_sha256": "97f3675ab8dd584c2b50b8e27d71c1d9439d6f6e2c576159666c6b8f57fedb77",
+      "git_blob": "5f91a10748aea444045666f4b6546157137b621b",
+      "commit": "eafbb595"
     },
     {
       "path": "rlm/completeness.py",
@@ -1749,6 +2029,26 @@
       "commit": "2b7bf2e4"
     },
     {
+      "path": "rlm/conflict.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 3730,
+      "sha256": "f87e5f5b47de6f5aec7cf6036a56a1efef70f46ce7eb7171d10f9023f4b4b8af",
+      "lf_sha256": "f87e5f5b47de6f5aec7cf6036a56a1efef70f46ce7eb7171d10f9023f4b4b8af",
+      "git_blob": "457554771d62c095c87617809adce4dcd6438c29",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "rlm/conflict_v11.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 5488,
+      "sha256": "581e35db9e602b02e1601b36cbdc06880d0cd137cb23a3264e5f53f442f160a0",
+      "lf_sha256": "581e35db9e602b02e1601b36cbdc06880d0cd137cb23a3264e5f53f442f160a0",
+      "git_blob": "b1b1c4678b723eebdbd72351856b0e31b6270ac9",
+      "commit": "eafbb595"
+    },
+    {
       "path": "rlm/evaluate.py",
       "experiment": "phase0",
       "role": "source",
@@ -1757,6 +2057,26 @@
       "lf_sha256": "4472abb11dbcf1aeabcdce691225efc6e1bc24e8aa81a76a941e5c673b3e1b8d",
       "git_blob": "42d31a0d97eac3de436e126852f6f07545897812",
       "commit": "1f991f2a"
+    },
+    {
+      "path": "rlm/id_retrieval.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 3903,
+      "sha256": "00c6c5905ec8aee443a7d3b77802209a2825f0fa8d3a4c9ba134820dfc42d9c3",
+      "lf_sha256": "00c6c5905ec8aee443a7d3b77802209a2825f0fa8d3a4c9ba134820dfc42d9c3",
+      "git_blob": "ddd92c2f290a1f7b0f78f59234e6a298825b6b00",
+      "commit": "eafbb595"
+    },
+    {
+      "path": "rlm/id_retrieval_v11.py",
+      "experiment": "r8",
+      "role": "source",
+      "bytes": 2504,
+      "sha256": "c6a01f27a22c117c039da92fa21dbb406184b4efdda61b7b655e940cc1d2f76a",
+      "lf_sha256": "c6a01f27a22c117c039da92fa21dbb406184b4efdda61b7b655e940cc1d2f76a",
+      "git_blob": "bb23a395295f8ae8662c846e4a42670276976a3a",
+      "commit": "eafbb595"
     },
     {
       "path": "rlm/loop.py",
@@ -1797,6 +2117,16 @@
       "lf_sha256": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
       "git_blob": "edc38eac2fe913bdabec751110bc4d4274be6595",
       "commit": "dd9caf5d"
+    },
+    {
+      "path": "rlm/relation_verifier_v11.py",
+      "experiment": "r7",
+      "role": "source",
+      "bytes": 3455,
+      "sha256": "4dc7a43b34ca864d90dedee10983afab900ebc96313ae00078638012ae258e4a",
+      "lf_sha256": "4dc7a43b34ca864d90dedee10983afab900ebc96313ae00078638012ae258e4a",
+      "git_blob": "d2c17a510f7d845bf7a13f47617b9829e27d4b88",
+      "commit": "eafbb595"
     },
     {
       "path": "rlm/robustness_scoring.py",
