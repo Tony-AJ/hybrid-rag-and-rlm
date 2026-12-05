@@ -66,8 +66,10 @@ implementation is in-process. Stage numbers refer to [ROADMAP_REMAINING.md](../R
 
 | Boundary | Interface (sketch) | Today | Stage |
 |---|---|---|---|
-| API | FastAPI routers; error schema `{"error": {code, message, request_id, details}}` | `app/routers/` | 7 ✅ |
-| Storage (metadata) | `KnowledgeBaseRepo`, `DocumentRepo`, `JobRepo`, `ChunkRepo`, `GraphRepo` | `app/storage/` (SQLite, migrations) | 8 ✅, [ADR-0002](adr/0002-metadata-store.md) |
+| API | FastAPI routers under `/v1` with typed response schemas (`app/schemas.py`); error schema `{"error": {code, message, request_id, details}}`; unversioned aliases deprecated | `app/routers/`, [API.md](API.md) | 7 ✅, 11 ✅ |
+| Access | `authenticate` → `Principal(id, role)`; `require_admin`; `RateLimiter` (all requests, model calls) | `app/auth.py`; `/v1/admin/api-keys`; `ApiKeyRepo` (SHA-256 only) | 11 ✅ (accounts and KB ownership: 13) |
+| Conversations and feedback | `ConversationRepo` (conversations, messages, history), `FeedbackRepo` (ratings, reports, review); follow-up context from earlier questions only (`app/reasoning/conversation.py`) | `/v1/kb/{id}/ask` (JSON or SSE), `/v1/conversations`, `/v1/history`, `/v1/messages`, `/v1/admin/feedback` | 11 ✅ |
+| Storage (metadata) | `KnowledgeBaseRepo`, `DocumentRepo`, `JobRepo`, `ChunkRepo`, `GraphRepo`, `TraceRepo`, `ConversationRepo`, `FeedbackRepo`, `ApiKeyRepo` | `app/storage/` (SQLite, 7 migrations) | 8 ✅, 10 ✅, 11 ✅, [ADR-0002](adr/0002-metadata-store.md) |
 | Ingestion | `IngestionService.upload/process/retry/reingest/delete`, `Worker` | `app/ingestion/service.py`, `worker.py`; `/documents`, `/jobs` | 8 ✅, [ADR-0004](adr/0004-ingestion-execution.md) |
 | Parser | `parse(bytes, media_type) -> ParsedDocument(blocks: heading/paragraph/table, page, section)` | `app/ingestion/parsers.py` (PDF, DOCX, MD, TXT) | 8 ✅ |
 | Chunking | `chunk_document(doc, doc_id, size, overlap) -> list[Chunk(id, text, page, section, offsets)]` | `app/ingestion/chunking.py` | 8 ✅ |

@@ -240,23 +240,29 @@ The research system above is frozen. The product path (`app/ingestion`, `app/ret
 | 8 Ingestion | knowledge bases; PDF, DOCX, Markdown and text upload; validation, background jobs with retry; chunking with page and section; embeddings per KB (Chroma); entities and typed relations with evidence sentences and verification (SQLite) | [docs/INGESTION.md](docs/INGESTION.md) |
 | 9 Retrieval | vector, graph and hybrid retrieval per KB with the frozen `no_hop0_graph` fusion, exact-ID matches, filters, score breakdown, paths and sources; Meridian 60/60 and Northvale 44/44 return the frozen evidence | [docs/RETRIEVAL.md](docs/RETRIEVAL.md) |
 | 10 Reasoning | bounded SEARCH/ANSWER loop over a KB, with Groq, Ollama or mock providers and a fallback; answer checks (evidence gate, relation verification, ambiguity, conflicts); cited facts kept apart from uncertain sentences; per-answer traces | [docs/REASONING.md](docs/REASONING.md) |
+| 11 API | `/v1` API: knowledge-base management with answer settings, conversations with safe follow-up context and streaming, history, ratings and unsupported-answer reports with an admin review queue, API keys with roles, rate limits, typed OpenAPI | [docs/API.md](docs/API.md) |
 
 ### Ask a question over your documents
 
 ```bash
 # 1. Create a knowledge base and upload a document (processed in the background)
-curl -X POST localhost:8000/knowledge-bases -H 'Content-Type: application/json' -d '{"name": "ops"}'
-curl -X POST localhost:8000/documents -F kb_id=kb_… -F file=@manual.pdf
-curl localhost:8000/documents/doc_…            # status: pending -> processing -> completed
+curl -X POST localhost:8000/v1/knowledge-bases -H 'Content-Type: application/json' -d '{"name": "ops"}'
+curl -X POST localhost:8000/v1/documents -F kb_id=kb_… -F file=@manual.pdf
+curl localhost:8000/v1/documents/doc_…            # status: pending -> processing -> completed
 
 # 2. Retrieve evidence (no model)
-curl -X POST localhost:8000/retrieval/search -H 'Content-Type: application/json' \
+curl -X POST localhost:8000/v1/retrieval/search -H 'Content-Type: application/json' \
      -d '{"kb_id": "kb_…", "query": "Which procedure applies to the TX-440?"}'
 
-# 3. Answer with citations (needs LLM_PROVIDER=groq and GROQ_API_KEY, or ollama)
-curl -X POST localhost:8000/answers -H 'Content-Type: application/json' \
-     -d '{"kb_id": "kb_…", "question": "Which procedure applies to the TX-440?"}'
+# 3. Ask in a conversation (needs LLM_PROVIDER=groq and GROQ_API_KEY, or ollama)
+curl -X POST localhost:8000/v1/kb/kb_…/ask -H 'Content-Type: application/json' \
+     -d '{"question": "Which procedure applies to the TX-440?"}'
+# follow-up in the same conversation
+curl -X POST localhost:8000/v1/kb/kb_…/ask -H 'Content-Type: application/json' \
+     -d '{"question": "And its rating?", "conversation_id": "conv_…"}'
 ```
+
+With `AUTH_ENABLED` on, add `-H "Authorization: Bearer $KEY"` to each call.
 
 An answer returns:
 
@@ -269,19 +275,26 @@ An answer returns:
 
 With developer routes on, the full trace is at `GET /traces/{answer_id}`.
 
-### Product endpoints
+### Product endpoints (`/v1`, full reference in [docs/API.md](docs/API.md), live in `/docs`)
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST / GET | `/knowledge-bases`, `/knowledge-bases/{id}` | create, list, inspect knowledge bases |
-| GET | `/knowledge-bases/{id}/graph`, `/knowledge-bases/{id}/lookup?identifier=` | the KB's entities and relations; chunks stating an exact identifier |
-| POST / GET / DELETE | `/documents`, `/documents/{id}` | upload (202), status, delete |
-| GET / POST | `/documents/{id}/chunks`, `/history`, `/retry`, `/reingest`; `/jobs/{id}` | chunks, job history, recovery |
-| POST | `/retrieval/search` | ranked, traceable evidence |
-| GET | `/retrieval/config` | the frozen fusion and limits |
-| POST | `/answers` | answer with checks and citations |
-| GET | `/health`, `/ready` | liveness, readiness |
-| POST / GET | `/retrieval/debug`, `/traces`, `/traces/{id}`, `/llm/health`, `/llm/usage` | developer-only (`ENABLE_DEBUG_ROUTES`, off in prod) |
+| POST / GET / PATCH / DELETE | `/v1/knowledge-bases`, `/v1/knowledge-bases/{id}` | knowledge bases with answer settings; delete removes everything in them |
+| GET | `/v1/knowledge-bases/{id}/documents`, `/graph`, `/lookup?identifier=` | documents (paged), entities and relations, exact-identifier index |
+| POST / GET / DELETE | `/v1/documents`, `/v1/documents/{id}` | upload (202), status, delete |
+| GET / POST | `/v1/documents/{id}/chunks`, `/history`, `/retry`, `/reingest`; `/v1/jobs/{id}` | chunks, job history, recovery |
+| POST | `/v1/retrieval/search` | ranked, traceable evidence (no model) |
+| POST | `/v1/kb/{id}/ask` | question in a conversation: answer, citations, status, reason; follow-ups; `stream: true` for Server-Sent Events |
+| POST | `/v1/answers` | one-off answer, not stored |
+| GET / PATCH / DELETE | `/v1/conversations`, `/v1/conversations/{id}` | the caller's conversations and messages |
+| GET | `/v1/history`, `/v1/messages/{id}` | the caller's questions and answers |
+| POST | `/v1/messages/{id}/feedback`, `/v1/messages/{id}/report` | thumbs up/down; report an unsupported answer |
+| GET / PATCH | `/v1/admin/feedback` | review queue (admin) |
+| POST / GET / DELETE | `/v1/admin/api-keys` | API keys (admin) |
+| GET | `/health`, `/ready` | liveness, readiness (open) |
+| GET / POST | `/v1/traces`, `/v1/llm/health`, `/v1/llm/usage`, `/v1/retrieval/debug` | diagnostics: admin and `ENABLE_DEBUG_ROUTES` (off in prod) |
+
+With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: Bearer <key>`. The bootstrap admin key is `ADMIN_API_KEY`. Admins create user keys with `POST /v1/admin/api-keys`. Unversioned paths (`/answers`, `/documents`, …) still work as deprecated aliases.
 
 ### Key settings (`.env`, see `.env.example`)
 
@@ -293,6 +306,8 @@ With developer routes on, the full trace is at `GET /traces/{answer_id}`.
 | `RLM_MAX_STEPS`, `RLM_MAX_RETRIEVALS` | 3, 3 | loop bounds (at most 10) |
 | `VERIFIER_ENABLED`, `RELATION_VERIFY` | true, true | answer checks; relation verification inside them |
 | `TRACE_STORE`, `TRACE_MAX_ROWS` | true, 5000 | answer traces |
+| `AUTH_ENABLED`, `ADMIN_API_KEY` | off in dev/test, on in prod; empty | API keys on `/v1`; the bootstrap admin key |
+| `RATE_LIMIT_PER_MIN`, `RATE_LIMIT_MODEL_PER_MIN` | 600, 30 | per-caller limits (0 = off) |
 | `ENABLE_DEBUG_ROUTES` | on in dev/test, off in prod | developer endpoints |
 
 ### Validation of the product path

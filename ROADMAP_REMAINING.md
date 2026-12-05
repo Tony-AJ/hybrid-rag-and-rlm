@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stage 8 (ingestion), Stage 9 (retrieval engine) and Stage 10 (reasoning over knowledge bases) complete and on `main` · next: Stage 11 (APIs and backend product features)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases) and 11 (product API) complete and on `main` · next: Stage 12 (frontend application)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,17 +39,17 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-Answering over knowledge bases exists (`POST /answers`, Stage 10), but no conversations, history or versioned API yet (Stage 11), no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). Still missing: a frontend for it (Stage 12), user accounts and per-user isolation of knowledge bases (Stage 13), a product evaluation set, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
-| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval), Stage 10 (reasoning) | Stages 11–17 |
-| Acceptance checklist (34 items) | 16 | 18 |
+| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion), Stage 9 (retrieval), Stage 10 (reasoning), Stage 11 (API) | Stages 12–17 |
+| Acceptance checklist (34 items) | 19 | 15 |
 
-Rough effort: **~25% of the full roadmap complete.**
+Rough effort: **~30% of the full roadmap complete.**
 
 ---
 
@@ -465,6 +465,19 @@ Rough effort: **~25% of the full roadmap complete.**
 
 ### Stage 11 — APIs and backend product features
 
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage11-api` (merged to `main` module by module). Reference: [docs/API.md](docs/API.md); OpenAPI at `/openapi.json`, `/docs`.
+>
+> | Step | State |
+> |---|---|
+> | 1 Knowledge bases | ✅ create, list (paged), get, update (name, description, answer settings used as defaults: request → KB → server), delete (documents, files, vectors, graph, traces, conversations, feedback; 409 while processing); documents listed per KB with status filter and paging; job status |
+> | 2 Q&A | ✅ `POST /v1/kb/{id}/ask`: answer, citations, status (`answered`/`abstained`/`corrected`/`ambiguous`/`conflict`) and reason; conversation ids; safe context (a follow-up naming no KB entity gets the latest earlier question that does; earlier answers are never reused); SSE streaming of progress and the answer (no prompts or evidence text in progress) |
+> | 3 History and feedback | ✅ messages store question, effective question, answer, citations, model, usage and trace id; `GET /v1/history`; thumbs up/down (one per caller); "report unsupported answer" with the claim; admin review queue with question, answer, citations and trace id |
+> | 4 API quality | ✅ request and response schemas (typed OpenAPI; diagnostics stay open), API-key auth with admin/user roles (keys shown once, SHA-256 stored, revocable; bootstrap `ADMIN_API_KEY`; prod requires auth), users see only their own conversations, per-caller rate limits (all requests; model calls lower) with `Retry-After`, paging with totals, `/v1` prefix with deprecated aliases (`Deprecation`, `Link`), one error schema, an end-to-end workflow test over HTTP |
+>
+> Fixed along the way: lists ordered by millisecond timestamps broke ties on random ids, so same-millisecond rows (and the "latest" earlier question for follow-ups) came back in random order; ties now break on insertion order. A pushed commit (`06f66a10`) had one intermittent test failure from this; `a3859909` fixed it. 654 tests pass.
+>
+> Deferred by design: user accounts, passwords or OAuth, and per-user ownership of knowledge bases (Stage 13); a shared rate limiter for several instances (Stage 16).
+
 **Goal:** expose the whole knowledge-base and question-answering workflow through stable, documented APIs.
 
 **Main features**
@@ -634,11 +647,11 @@ Rough effort: **~25% of the full roadmap complete.**
 - [x] Validated verification behind a flag (`VERIFIER_ENABLED`)
 
 ### Application
-- [ ] Knowledge-base management
+- [x] Knowledge-base management (API, Stage 11; UI in Stage 12)
 - [ ] Chat interface
-- [ ] Document and answer history
-- [ ] APIs documented
-- [ ] Authentication and authorisation
+- [x] Document and answer history (API, Stage 11)
+- [x] APIs documented ([docs/API.md](docs/API.md), typed OpenAPI)
+- [ ] Authentication and authorisation (API keys, roles and conversation ownership done in Stage 11; user accounts and KB ownership in Stage 13)
 - [ ] Multi-user isolation tested
 
 ### Production readiness
