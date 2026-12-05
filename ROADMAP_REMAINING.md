@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · next: Stage 8 (ingestion)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stage 8 (ingestion) complete on `stage8-ingestion` · next: Stage 9 (retrieval engine)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,15 +39,15 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-No persistent document ingestion pipeline (PDF route only does upload-and-search in one call), no knowledge-base concept, no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+No retrieval or answering over the ingested knowledge bases yet (Stages 9–10), no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
-| Product (Stages 7–17) | Stage 7 (foundation) | Stages 8–17 |
-| Acceptance checklist (34 items) | 10 | 24 |
+| Product (Stages 7–17) | Stage 7 (foundation), Stage 8 (ingestion) | Stages 9–17 |
+| Acceptance checklist (34 items) | 14 | 20 |
 
 Rough effort: **~15–20% of the full roadmap complete.**
 
@@ -357,6 +357,20 @@ Rough effort: **~15–20% of the full roadmap complete.**
 
 ### Stage 8 — Document ingestion pipeline (first major product milestone)
 
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage8-ingestion`. Design and API: [docs/INGESTION.md](docs/INGESTION.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Upload | ✅ `POST /documents` (202 + job). Extension whitelist and content sniffing (415), size cap (413), bare file names, original stored per KB, SHA-256 duplicate detection (200, `duplicate: true`; also a DB constraint). Knowledge bases with `/knowledge-bases`. SQLite metadata store with migrations behind repositories (ADR-0002) |
+> | 2 Parsing | ✅ PDF (pypdf: pages, outline / numbered / upper-case headings, column-aligned tables, metadata title), DOCX (stdlib: heading styles, tables, page breaks, core title), Markdown, TXT. No text: the job fails with an explicit error. OCR deferred |
+> | 3 Chunking | ✅ Section-bounded, size and overlap from settings, sentence then word splitting, tables by rows with header, stable ids, empty and duplicate chunks dropped; offsets point into the document text. Tested on short, long and single-token documents |
+> | 4 Embedding | ✅ Research model, batched; one Chroma collection per KB recording model and dimension; mixing models refused; dimension checked; throughput recorded per job (≈112 chunks/s on CPU; 40-page PDF in 4.2 s) |
+> | 5 Graph | ✅ Rule extractor (identifiers, typed names, verb-phrase relations, `co_mentioned`) and optional LLM extractor. Normalised names, deterministic entity and relation ids, every relation tied to its chunk and evidence sentence, deduplicated. relver-style endpoint check stored as `verification`, separate from `confidence`. Chunks carry their typed relations (R3); identifier mentions form the exact-ID index, `GET /knowledge-bases/{id}/lookup` (R4) |
+> | 6 Lifecycle | ✅ Job states, `GET /jobs/{id}`, history, retry (failed only), re-ingest when parser / chunker / embedding / extractor versions change (or forced), delete that removes only the edges whose evidence is gone. In-process worker (ADR-0004) with crash recovery; idempotent runs. `/ready` reports schema version, waiting jobs and worker |
+> | 7 Tests | ✅ 27 unit tests and 13 end-to-end tests, including upload PDF → chunks → Chroma → graph with the real embedding model, the API, and the worker thread. 229 tests pass in total; `ruff` clean |
+>
+> The application image still imports no research code (`rlm/`, `benchmark.py`); the identifier patterns are copied from idx-1.1 and a test keeps them identical.
+
 **Goal:** users upload their own documents and get a persistent, searchable vector + graph knowledge base.
 
 **Main features**
@@ -586,10 +600,10 @@ Rough effort: **~15–20% of the full roadmap complete.**
 - [x] Phase 3 formally closed (tag `phase3-final`)
 
 ### Core product
-- [ ] Document upload and parsing
-- [ ] Chunking and embedding
-- [ ] Persistent vector storage per knowledge base
-- [ ] Graph construction from uploaded documents
+- [x] Document upload and parsing
+- [x] Chunking and embedding
+- [x] Persistent vector storage per knowledge base
+- [x] Graph construction from uploaded documents
 - [ ] Hybrid retrieval as a service
 - [ ] RLM reasoning with limits
 - [x] Evidence citations (research answer path)

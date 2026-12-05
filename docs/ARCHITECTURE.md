@@ -67,16 +67,16 @@ implementation is in-process. Stage numbers refer to [ROADMAP_REMAINING.md](../R
 | Boundary | Interface (sketch) | Today | Stage |
 |---|---|---|---|
 | API | FastAPI routers; error schema `{"error": {code, message, request_id, details}}` | `app/routers/` | 7 ✅ |
-| Storage (metadata) | `KnowledgeBaseRepo`, `DocumentRepo`: create/get/list/delete, plus status | none | 8, [ADR-0002](adr/0002-metadata-store.md) |
-| Ingestion | `ingest(kb_id, file) -> IngestionJob` and `job_status(id)` | inline in `process_pdf_and_search` | 8, [ADR-0004](adr/0004-ingestion-execution.md) |
-| Parser | `parse(path, mime) -> list[Page(text, page_no)]` | `pypdf` inline | 8 |
-| Chunking | `chunk(pages, size, overlap) -> list[Chunk(id, text, source, page, offset)]` | `RecursiveCharacterTextSplitter` inline | 8 |
-| Embedding | `embed(texts) -> list[vector]`, `dim` | `HuggingFaceEmbeddings` in `VectorDatabase` | 8 |
+| Storage (metadata) | `KnowledgeBaseRepo`, `DocumentRepo`, `JobRepo`, `ChunkRepo`, `GraphRepo` | `app/storage/` (SQLite, migrations) | 8 ✅, [ADR-0002](adr/0002-metadata-store.md) |
+| Ingestion | `IngestionService.upload/process/retry/reingest/delete`, `Worker` | `app/ingestion/service.py`, `worker.py`; `/documents`, `/jobs` | 8 ✅, [ADR-0004](adr/0004-ingestion-execution.md) |
+| Parser | `parse(bytes, media_type) -> ParsedDocument(blocks: heading/paragraph/table, page, section)` | `app/ingestion/parsers.py` (PDF, DOCX, MD, TXT) | 8 ✅ |
+| Chunking | `chunk_document(doc, doc_id, size, overlap) -> list[Chunk(id, text, page, section, offsets)]` | `app/ingestion/chunking.py` | 8 ✅ |
+| Embedding | `Embedder.embed(texts)`, `model`, `dim`; per-KB `KBVectorStore` | `app/ingestion/embedding.py` | 8 ✅ |
 | Vector store | `upsert(chunks)`, `search(query, k, filter)`, `delete(ids)`, `count()` | `app/vector_db.py` | 7 ✅ (`count`) |
-| Graph store | `add_node`, `add_edge(type, provenance)`, `neighbors`, `traverse(depth)` | `graph_db/` | 8 (typed relations with provenance) |
+| Graph store | entities, typed relations (chunk provenance, confidence, verification), mentions | `GraphRepo` + `app/ingestion/extraction.py` | 8 ✅ (traversal for retrieval: 9) |
 | Retrieval | `retrieve(query, k) -> list[Evidence]`, using the frozen `no_hop0_graph` formula | `benchmark.build_service`, `rlm.loop` adapter | 9 |
 | RLM | `answer(question, retriever, provider, bounds) -> Trace` | `rlm/loop.py` (frozen) | 9 |
-| Verification | `gate(answer, evidence)`, `verify(answer, evidence, schema)`; flag `VERIFIER_ENABLED` | `rlm/loop_evidence.py`, `rlm/relation_verifier.py` | 10 |
+| Verification | gate → relver-1.1 → amb-1.0 → cf-1.1; flag `VERIFIER_ENABLED` | `app/answer_checks.py` over `rlm/` (research route) | 7 ✅ wired, 10 (product path) |
 | Answer | `Answer(text, citations, abstained, verification)` | `AskResponse` (research) | 9 |
 | Evaluation | product eval set and scorer | research scorers | 14 |
 

@@ -61,6 +61,12 @@ class Settings:
     graph_db_path: str = str(ROOT / "db" / "graph_data_service.json")
     upload_dir: str = str(ROOT / "vector_db" / "books")
     max_upload_mb: int = 25
+    database_url: str = "sqlite:///db/app.sqlite3"  # metadata store (ADR-0002)
+    kb_store_dir: str = str(ROOT / "db" / "kb_chroma")  # per-knowledge-base vector collections
+
+    # Ingestion (Stage 8)
+    ingestion_worker_enabled: bool = True  # in-process job worker (ADR-0004)
+    graph_extractor: str = "rule"  # rule | llm
 
     # Embedding and chunking
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
@@ -135,6 +141,9 @@ def load_settings(env: Optional[Mapping[str, str]] = None) -> Settings:
             vector_db_path=str(scratch / "chroma"),
             graph_db_path=str(scratch / "graph.json"),
             upload_dir=str(scratch / "uploads"),
+            database_url=f"sqlite:///{(scratch / 'app.sqlite3').as_posix()}",
+            kb_store_dir=str(scratch / "kb_chroma"),
+            ingestion_worker_enabled=False,
         )
 
     for f in fields(Settings):
@@ -171,6 +180,10 @@ def validate(s: Settings) -> None:
         problems.append("LOG_FORMAT must be text or json")
     if s.llm_provider not in PROVIDERS:
         problems.append(f"LLM_PROVIDER must be one of {PROVIDERS}")
+    if not s.database_url.startswith("sqlite:///"):
+        problems.append("DATABASE_URL must be sqlite:///<path> (Postgres arrives with multi-user, ADR-0002)")
+    if s.graph_extractor not in ("rule", "llm"):
+        problems.append("GRAPH_EXTRACTOR must be rule or llm")
     if s.llm_reasoning_effort not in ("low", "medium", "high"):
         problems.append("LLM_REASONING_EFFORT must be low, medium or high")
     for name in (

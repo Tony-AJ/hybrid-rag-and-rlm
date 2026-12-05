@@ -1,0 +1,298 @@
+"""Ingestion service (Stage 8): upload -> parse -> chunk -> embed -> graph, with a lifecycle.
+
+Document states: pending -> processing -> completed | failed. Each run is a job
+(`ingest`, `retry`, `reingest`) with its own record, metrics and event history.
+
+Processing is idempotent: a run first removes whatever an earlier run of the same
+document stored (vectors, chunks, graph edges), so a crash, retry or re-ingest
+never leaves duplicates. A failed run cleans up its partial output and records the
+error; the original file is kept so the job can be retried.
+
+Deleting a document removes its vectors, chunks, mentions and the relations its
+chunks were the evidence for; an entity is removed only when nothing else
+mentions or relates it. The processing history is kept.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import logging
+import time
+from pathlib import Path, PurePosixPath
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+from app.ingestion import chunking, extraction, parsers
+from app.ingestion.embedding import Embedder, KBVectorStore
+from app.ingestion.validation import UploadRejected, detect_media_type, safe_name
+from app.storage.repos import Repos
+
+log = logging.getLogger("app.ingestion")
+DEFAULT_KB = "default"
+
+
+class Conflict(RuntimeError):
+    """The request is valid but the document's state does not allow it (HTTP 409)."""
+
+
+class NotFound(LookupError):
+    pass
+
+
+class IngestionService:
+    def __init__(
+        self,
+        repos: Repos,
+        vectors: KBVectorStore,
+        embedder: Embedder,
+        extractor_factory: Callable[[], Any],
+        upload_dir: str,
+        max_upload_bytes: int,
+        chunk_size: int,
+        chunk_overlap: int,
+    ):
+        self.repos = repos
+        self.vectors = vectors
+        self.embedder = embedder
+        self.extractor_factory = extractor_factory
+        self.upload_dir = Path(upload_dir)
+        self.max_upload_bytes = max_upload_bytes
+        self.chunk_size = chunk_size
+        self.chunk_overlap = chunk_overlap
+        self.on_job: Optional[Callable[[], None]] = None  # worker wake-up
+
+    # ------------------------------------------------------------ versions
+    def versions(self) -> Dict[str, str]:
+        return {
+            "parser_version": parsers.PARSER_VERSION,
+            "chunker_version": f"{chunking.CHUNKER_VERSION}/{self.chunk_size}/{self.chunk_overlap}",
+            "embedding_model": self.embedder.model,
+            "extractor_version": self.extractor_factory().version,
+        }
+
+    # ------------------------------------------------------------ knowledge bases
+    def create_kb(self, name: str, description: str = "") -> Dict[str, Any]:
+        name = name.strip()
+        if not name:
+            raise UploadRejected("a knowledge base needs a name")
+        if self.repos.kbs.by_name(name):
+            raise Conflict(f"a knowledge base named {name!r} already exists")
+        return self.repos.kbs.create(name, self.embedder.model, self.embedder.dim, description)
+
+    def kb(self, kb_id: Optional[str]) -> Dict[str, Any]:
+        if kb_id is None:
+            return self.repos.kbs.by_name(DEFAULT_KB) or self.repos.kbs.create(
+                DEFAULT_KB, self.embedder.model, self.embedder.dim, "created on first upload"
+            )
+        kb = self.repos.kbs.get(kb_id)
+        if kb is None:
+            raise NotFound(f"no knowledge base {kb_id}")
+        return kb
+
+    # ------------------------------------------------------------ upload
+    def upload(self, filename: str, data: bytes, kb_id: Optional[str] = None) -> Tuple[Dict, Dict, bool]:
+        name = safe_name(filename)
+        media_type = detect_media_type(name, data, self.max_upload_bytes)
+        kb = self.kb(kb_id)
+        if kb["embedding_model"] != self.embedder.model:
+            raise Conflict(
+                f"knowledge base {kb['name']} uses {kb['embedding_model']}; this server embeds with "
+                f"{self.embedder.model}"
+            )
+        digest = hashlib.sha256(data).hexdigest()
+        existing = self.repos.documents.by_hash(kb["id"], digest)
+        if existing:
+            jobs = self.repos.jobs.for_document(existing["id"])
+            return existing, jobs[-1] if jobs else None, True
+
+        doc = self.repos.documents.create(
+            kb_id=kb["id"], filename=name, media_type=media_type, size_bytes=len(data), sha256=digest, stored_path=""
+        )
+        folder = self.upload_dir / kb["id"]
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / f"{doc['id']}{PurePosixPath(name).suffix.lower()}"
+        tmp = path.with_suffix(path.suffix + ".part")
+        tmp.write_bytes(data)
+        tmp.replace(path)
+        self.repos.documents.update(doc["id"], stored_path=str(path))
+        job = self.repos.jobs.create(doc["id"], "ingest")
+        self._wake()
+        return self.repos.documents.get(doc["id"]), job, False
+
+    # ------------------------------------------------------------ lifecycle
+    def document(self, doc_id: str) -> Dict[str, Any]:
+        doc = self.repos.documents.get(doc_id)
+        if doc is None:
+            raise NotFound(f"no document {doc_id}")
+        return doc
+
+    def retry(self, doc_id: str) -> Dict[str, Any]:
+        doc = self.document(doc_id)
+        if doc["status"] != "failed":
+            raise Conflict(f"only a failed document can be retried; this one is {doc['status']}")
+        job = self.repos.jobs.create(doc_id, "retry")
+        self.repos.documents.update(doc_id, status="pending", error=None)
+        self._wake()
+        return job
+
+    def stale(self, doc: Dict[str, Any]) -> List[str]:
+        return [k for k, v in self.versions().items() if doc.get(k) != v]
+
+    def reingest(self, doc_id: str, force: bool = False) -> Dict[str, Any]:
+        doc = self.document(doc_id)
+        if doc["status"] in ("pending", "processing"):
+            raise Conflict(f"the document is {doc['status']}")
+        if not force and doc["status"] == "completed" and not self.stale(doc):
+            raise Conflict(
+                "the document is up to date with the current parser, chunker, embedding model and "
+                "extractor; pass force=true to re-ingest anyway"
+            )
+        job = self.repos.jobs.create(doc_id, "reingest")
+        self.repos.documents.update(doc_id, status="pending", error=None)
+        self._wake()
+        return job
+
+    def delete(self, doc_id: str) -> Dict[str, Any]:
+        doc = self.document(doc_id)
+        if doc["status"] == "processing":
+            raise Conflict("the document is being processed; delete it when the job has finished")
+        removed = self._remove_outputs(doc)
+        for job in self.repos.jobs.for_document(doc_id):
+            self.repos.jobs.event(job, "document_deleted", doc["filename"])
+        self.repos.db.execute("DELETE FROM jobs WHERE document_id = ?", (doc_id,))
+        self.repos.documents.delete(doc_id)
+        if doc["stored_path"]:
+            Path(doc["stored_path"]).unlink(missing_ok=True)
+        return {"document_id": doc_id, **removed}
+
+    def _remove_outputs(self, doc: Dict[str, Any]) -> Dict[str, int]:
+        chunk_ids = self.repos.chunks.ids_for_document(doc["id"])
+        vectors = self.vectors.delete(doc["kb_id"], chunk_ids)
+        graph = self.repos.graph.remove_document(doc["id"])
+        chunks = self.repos.delete_chunks(doc["id"])
+        return {"chunks_removed": chunks, "vectors_removed": vectors, **graph}
+
+    def _wake(self) -> None:
+        if self.on_job:
+            self.on_job()
+
+    # ------------------------------------------------------------ processing
+    def run_next(self) -> Optional[Dict[str, Any]]:
+        """Claim and process one pending job (the worker's step; tests call it directly)."""
+        job = self.repos.jobs.claim_next()
+        if job is None:
+            return None
+        self.process(job)
+        return self.repos.jobs.get(job["id"])
+
+    def run_pending(self) -> int:
+        n = 0
+        while self.run_next():
+            n += 1
+        return n
+
+    def process(self, job: Dict[str, Any]) -> None:
+        doc = self.repos.documents.get(job["document_id"])
+        if doc is None:
+            self.repos.jobs.finish(job, "failed", "the document no longer exists")
+            return
+        self.repos.documents.update(doc["id"], status="processing", error=None)
+        timings: Dict[str, float] = {}
+        started = time.perf_counter()
+
+        def step(name: str, fn: Callable[[], Any]) -> Any:
+            t = time.perf_counter()
+            out = fn()
+            timings[name] = round((time.perf_counter() - t) * 1000, 1)
+            self.repos.jobs.event(job, f"step:{name}", f"{timings[name]} ms")
+            return out
+
+        try:
+            previous = step("cleanup", lambda: self._remove_outputs(doc))
+            data = Path(doc["stored_path"]).read_bytes()
+            parsed = step("parse", lambda: parsers.parse(data, doc["media_type"]))
+            chunks = step(
+                "chunk", lambda: chunking.chunk_document(parsed, doc["id"], self.chunk_size, self.chunk_overlap)
+            )
+            if not chunks:
+                raise parsers.ParseError("the document produced no chunks")
+            records = [c.record(doc["id"], doc["kb_id"]) for c in chunks]
+            step("store_chunks", lambda: self.repos.chunks.insert_many(records))
+            meta = [
+                {
+                    "document_id": doc["id"],
+                    "kb_id": doc["kb_id"],
+                    "ordinal": c.ordinal,
+                    "kind": c.kind,
+                    "page": c.page if c.page is not None else -1,
+                    "section": c.section,
+                    "filename": doc["filename"],
+                    "title": parsed.title or "",
+                }
+                for c in chunks
+            ]
+            embedded = step(
+                "embed",
+                lambda: self.vectors.add(
+                    doc["kb_id"], self.embedder, [c.id for c in chunks], [c.text for c in chunks], meta
+                ),
+            )
+            extractor = self.extractor_factory()
+            graph = step("extract", lambda: extractor.extract(records))
+            verified = step("verify", lambda: extraction.verify(graph, records))
+            stored = step("store_graph", lambda: self.repos.graph.store(doc["kb_id"], doc["id"], graph))
+            self.repos.documents.update(
+                doc["id"],
+                status="completed",
+                title=parsed.title,
+                page_count=parsed.page_count,
+                chunk_count=len(chunks),
+                entity_count=stored["entities"],
+                relation_count=stored["relations"],
+                **self.versions(),
+            )
+            metrics = {
+                "timings_ms": timings,
+                "total_ms": round((time.perf_counter() - started) * 1000, 1),
+                "blocks": parsed.counts(),
+                "warnings": parsed.warnings,
+                "chunks": len(chunks),
+                "embedding": embedded,
+                "relations": verified,
+                "entities": stored["entities"],
+                "replaced": previous,
+            }
+            self.repos.jobs.finish(job, "completed", metrics=metrics)
+            log.info(
+                "ingested %s: %d chunks, %d entities, %d relations",
+                doc["id"],
+                len(chunks),
+                stored["entities"],
+                stored["relations"],
+            )
+        except Exception as exc:  # the job records every failure; nothing half-stored remains
+            message = f"{type(exc).__name__}: {exc}"[:1000]
+            log.warning("ingestion of %s failed: %s", doc["id"], message)
+            try:
+                self._remove_outputs(doc)
+            finally:
+                self.repos.documents.update(doc["id"], status="failed", error=message)
+                self.repos.jobs.finish(job, "failed", error=message, metrics={"timings_ms": timings})
+
+    # ------------------------------------------------------------ reads
+    def chunks(self, doc_id: str, with_relations: bool = True) -> List[Dict[str, Any]]:
+        self.document(doc_id)
+        out = self.repos.chunks.for_document(doc_id)
+        if with_relations:
+            for chunk in out:
+                chunk["relations"] = self.repos.graph.relations_for_chunk(chunk["id"])
+        return out
+
+    def lookup(self, kb_id: str, identifier: str) -> List[Dict[str, Any]]:
+        """Exact-identifier index: the chunks that state an identifier (R4)."""
+        rows = self.repos.db.query(
+            "SELECT c.id, c.document_id, c.ordinal, c.page, c.section, c.text FROM entities e"
+            " JOIN mentions m ON m.entity_id = e.id JOIN chunks c ON c.id = m.chunk_id"
+            " WHERE e.kb_id = ? AND e.normalized = ? ORDER BY c.document_id, c.ordinal",
+            (kb_id, extraction.normalise(identifier)),
+        )
+        return [dict(r) for r in rows]

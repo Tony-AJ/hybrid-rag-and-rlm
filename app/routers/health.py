@@ -3,8 +3,9 @@
 /health  the process is up and serving. No dependency is touched, so it is cheap
          and safe for a container liveness probe.
 /ready   the app can serve real traffic: settings loaded, the retrieval service
-         (embedding model, vector store, graph) built, and the storage paths
-         writable. 503 with the failing checks otherwise.
+         (embedding model, vector store, graph) built, the metadata database
+         migrated, the ingestion worker alive (when enabled), and the storage
+         paths writable. 503 with the failing checks otherwise.
 """
 
 from __future__ import annotations
@@ -51,7 +52,23 @@ def ready():
         except Exception as exc:  # a broken store must fail readiness, not crash it
             checks["service"] = {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
 
+    ingestion = dependencies._ingestion
+    if ingestion is None:
+        checks["metadata_db"] = {"ok": False, "detail": "ingestion service not built yet"}
+    else:
+        try:
+            checks["metadata_db"] = {
+                "ok": True,
+                "schema_version": ingestion.repos.db.schema_version(),
+                "jobs_waiting": ingestion.repos.jobs.pending_count(),
+            }
+        except Exception as exc:
+            checks["metadata_db"] = {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:200]}
+    if settings.ingestion_worker_enabled:
+        checks["ingestion_worker"] = {"ok": dependencies.worker_running()}
+
     for name, path in (
+        ("kb_store", settings.kb_store_dir),
         ("vector_store", settings.vector_db_path),
         ("graph_store", settings.graph_db_path),
         ("upload_dir", settings.upload_dir),

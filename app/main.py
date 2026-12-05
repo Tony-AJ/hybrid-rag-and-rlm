@@ -19,8 +19,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import observability
 from app.config import get_settings
-from app.dependencies import get_service
-from app.routers import edges, graph, health, nodes, pdf, search, stats
+from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
+from app.routers import documents, edges, graph, health, nodes, pdf, search, stats
 
 settings = get_settings()
 observability.configure_logging(settings.log_level, settings.log_format)
@@ -40,8 +40,12 @@ async def lifespan(app: FastAPI):
         },
     )
     get_service()
+    get_ingestion()
+    if settings.ingestion_worker_enabled:
+        start_worker()
     logger.info("ready")
     yield
+    stop_worker()
 
 
 app = FastAPI(title="Hybrid Retrieval System", lifespan=lifespan)
@@ -63,6 +67,7 @@ app.include_router(search.router)
 app.include_router(pdf.router)
 app.include_router(graph.router)
 app.include_router(stats.router)
+app.include_router(documents.router)
 
 if settings.enable_research_routes:
     # Benchmark-corpus RLM and experiment viewer. Imports the research code

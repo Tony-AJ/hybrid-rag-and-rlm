@@ -1,0 +1,148 @@
+"""Embeddings and the per-knowledge-base vector store (Stage 8 step 4).
+
+- The embedding model is the one the research used (`EMBEDDING_MODEL`), loaded
+  once per process and called in batches.
+- Each knowledge base has its own Chroma collection, `kb_<id>`, whose metadata
+  records the embedding model and dimension. A collection is never written with a
+  different model (`EmbeddingMismatch`), and every vector's dimension is checked.
+"""
+
+from __future__ import annotations
+
+import os
+import threading
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Protocol
+
+os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
+
+
+class EmbeddingMismatch(RuntimeError):
+    """A collection built with one model would receive vectors from another."""
+
+
+class Embedder(Protocol):
+    model: str
+    dim: int
+
+    def embed(self, texts: List[str]) -> List[List[float]]: ...
+
+
+class HuggingFaceEmbedder:
+    """The research embedding model through langchain-huggingface (same vectors as `app.vector_db`)."""
+
+    _cache: Dict[str, Any] = {}
+    _lock = threading.Lock()
+
+    def __init__(self, model: str, dim: int, batch_size: int = 32):
+        self.model, self.dim, self.batch_size = model, dim, batch_size
+
+    def _impl(self):
+        with self._lock:
+            if self.model not in self._cache:
+                from langchain_huggingface import HuggingFaceEmbeddings
+
+                self._cache[self.model] = HuggingFaceEmbeddings(model_name=self.model)
+            return self._cache[self.model]
+
+    def embed(self, texts: List[str]) -> List[List[float]]:
+        impl = self._impl()
+        out: List[List[float]] = []
+        for start in range(0, len(texts), self.batch_size):
+            out.extend(impl.embed_documents(texts[start : start + self.batch_size]))
+        return out
+
+
+class KBVectorStore:
+    """Chroma collections, one per knowledge base, under one persistent directory."""
+
+    def __init__(self, root: str):
+        import chromadb
+
+        Path(root).mkdir(parents=True, exist_ok=True)
+        self.root = root
+        self.client = chromadb.PersistentClient(path=root)
+        self._lock = threading.Lock()
+
+    @staticmethod
+    def name(kb_id: str) -> str:
+        return f"kb_{kb_id}"
+
+    def collection(self, kb_id: str, embedder: Optional[Embedder] = None):
+        """The KB's collection; with an embedder, created if missing and checked for the same model."""
+        with self._lock:
+            names = {c.name if hasattr(c, "name") else c for c in self.client.list_collections()}
+            if self.name(kb_id) not in names:
+                if embedder is None:
+                    return None
+                return self.client.create_collection(
+                    self.name(kb_id),
+                    metadata={"embedding_model": embedder.model, "embedding_dim": embedder.dim, "hnsw:space": "l2"},
+                )
+            col = self.client.get_collection(self.name(kb_id))
+        if embedder is not None:
+            meta = col.metadata or {}
+            if meta.get("embedding_model") != embedder.model or int(meta.get("embedding_dim", -1)) != embedder.dim:
+                raise EmbeddingMismatch(
+                    f"knowledge base {kb_id} was embedded with {meta.get('embedding_model')} "
+                    f"({meta.get('embedding_dim')} dims); refusing to add {embedder.model} ({embedder.dim} dims)"
+                )
+        return col
+
+    def add(
+        self, kb_id: str, embedder: Embedder, ids: List[str], texts: List[str], metadatas: List[Dict[str, Any]]
+    ) -> Dict[str, float]:
+        col = self.collection(kb_id, embedder)
+        started = time.perf_counter()
+        vectors = embedder.embed(texts)
+        seconds = time.perf_counter() - started
+        bad = [i for i, v in zip(ids, vectors, strict=False) if len(v) != embedder.dim]
+        if len(vectors) != len(ids) or bad:
+            raise EmbeddingMismatch(f"{len(bad)} vectors do not have {embedder.dim} dimensions (e.g. {bad[:3]})")
+        for start in range(0, len(ids), 256):
+            end = start + 256
+            col.upsert(
+                ids=ids[start:end],
+                embeddings=vectors[start:end],
+                documents=texts[start:end],
+                metadatas=metadatas[start:end],
+            )
+        return {
+            "chunks": len(ids),
+            "embed_seconds": round(seconds, 3),
+            "chunks_per_second": round(len(ids) / seconds, 2) if seconds > 0 else None,
+        }
+
+    def delete(self, kb_id: str, ids: List[str]) -> int:
+        col = self.collection(kb_id)
+        if col is None or not ids:
+            return 0
+        before = col.count()
+        for start in range(0, len(ids), 256):
+            col.delete(ids=ids[start : start + 256])
+        return before - col.count()
+
+    def count(self, kb_id: str) -> int:
+        col = self.collection(kb_id)
+        return col.count() if col is not None else 0
+
+    def get(self, kb_id: str, ids: List[str]) -> Dict[str, Any]:
+        col = self.collection(kb_id)
+        return col.get(ids=ids, include=["metadatas", "documents"]) if col is not None else {"ids": []}
+
+    def query(self, kb_id: str, embedder: Embedder, text: str, k: int) -> List[Dict[str, Any]]:
+        col = self.collection(kb_id, embedder)
+        if col.count() == 0:
+            return []
+        res = col.query(
+            query_embeddings=embedder.embed([text]),
+            n_results=min(k, col.count()),
+            include=["metadatas", "documents", "distances"],
+        )
+        return [
+            {"id": i, "text": d, "metadata": m, "distance": dist}
+            for i, d, m, dist in zip(
+                res["ids"][0], res["documents"][0], res["metadatas"][0], res["distances"][0], strict=True
+            )
+        ]
