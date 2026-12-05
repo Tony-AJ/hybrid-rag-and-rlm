@@ -1,0 +1,70 @@
+{
+  "corpus_id": "meridian-conflict-v1",
+  "base_corpus": "meridian-transit-v1",
+  "documents": [
+    {
+      "id": "register_R001",
+      "text": "Station facilities register, 2026 edition, entry R001. Alder Vale has 3 platforms.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R002",
+      "text": "Station facilities register, 2026 edition, entry R002. Beacon Rise has 3 platforms.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R003",
+      "text": "Station facilities register, 2026 edition, entry R003. Carrow End has 3 platforms.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R004",
+      "text": "Maintenance planning register, entry R004. Procedure MP-101 is scheduled every 120 days.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R005",
+      "text": "Maintenance planning register, entry R005. Procedure MP-104 is scheduled every 210 days.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R006",
+      "text": "Maintenance planning register, entry R006. Procedure MP-107 is scheduled every 60 days.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R007",
+      "text": "Service performance log, entry R007. In service incident 2026/01 trains were held for 18 minutes.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    },
+    {
+      "id": "register_R008",
+      "text": "Service performance log, entry R008. In service incident 2026/03 trains were held for 26 minutes.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v1"
+      }
+    }
+  ]
+}

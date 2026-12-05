@@ -1,0 +1,474 @@
+{
+  "dataset_version": "r7c-1.0",
+  "rule": "Build the R7c held-out ambiguity dataset `r7c-1.0` (PREREGISTRATION_R7.md).",
+  "counts": {
+    "M-eq": 6,
+    "M-st": 6,
+    "N-bld": 5,
+    "N-dev": 4,
+    "N-dev1": 4,
+    "N-ward": 4
+  },
+  "items": [
+    {
+      "id": 7101,
+      "corpus": "meridian",
+      "family": "M-eq",
+      "ambiguous": true,
+      "query": "At which station were trains held after a AX-3 axle bearing assembly failure?",
+      "anchor": "equipment_AX-3",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Dunmore Park",
+          "Redcliff"
+        ]
+      }
+    },
+    {
+      "id": 7102,
+      "corpus": "meridian",
+      "family": "M-eq",
+      "ambiguous": true,
+      "query": "At which station were trains held after a CP-55 compressor module failure?",
+      "anchor": "equipment_CP-55",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Eastgate Quay",
+          "Saltmarsh"
+        ]
+      }
+    },
+    {
+      "id": 7103,
+      "corpus": "meridian",
+      "family": "M-eq",
+      "ambiguous": true,
+      "query": "At which station were trains held after a ES-14 escalator drive chain failure?",
+      "anchor": "equipment_ES-14",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Jubilee Fields",
+          "Yarrow Cross"
+        ]
+      }
+    },
+    {
+      "id": 7104,
+      "corpus": "meridian",
+      "family": "M-eq",
+      "ambiguous": true,
+      "query": "At which station were trains held after a LT-77 lighting ballast failure?",
+      "anchor": "equipment_LT-77",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Ashfen",
+          "Kingsmoor"
+        ]
+      }
+    },
+    {
+      "id": 7105,
+      "corpus": "meridian",
+      "family": "M-eq",
+      "ambiguous": true,
+      "query": "At which station were trains held after a PS-19 auxiliary power supply failure?",
+      "anchor": "equipment_PS-19",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Garnet Hill",
+          "Underbank"
+        ]
+      }
+    },
+    {
+      "id": 7106,
+      "corpus": "meridian",
+      "family": "M-eq",
+      "ambiguous": true,
+      "query": "At which station were trains held after a TC-6 track circuit transmitter failure?",
+      "anchor": "equipment_TC-6",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "station_name",
+        "entities": [
+          "Hollow Mill",
+          "Vantage Point"
+        ]
+      }
+    },
+    {
+      "id": 7107,
+      "corpus": "meridian",
+      "family": "M-st",
+      "ambiguous": false,
+      "query": "Which component failed when trains were held at Alder Vale?",
+      "anchor": "station_alder_vale",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "BR-7"
+        ]
+      }
+    },
+    {
+      "id": 7108,
+      "corpus": "meridian",
+      "family": "M-st",
+      "ambiguous": false,
+      "query": "Which component failed when trains were held at Copper Lane?",
+      "anchor": "station_copper_lane",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "SG-12"
+        ]
+      }
+    },
+    {
+      "id": 7109,
+      "corpus": "meridian",
+      "family": "M-st",
+      "ambiguous": false,
+      "query": "Which component failed when trains were held at Garnet Hill?",
+      "anchor": "station_garnet_hill",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "PS-19"
+        ]
+      }
+    },
+    {
+      "id": 7110,
+      "corpus": "meridian",
+      "family": "M-st",
+      "ambiguous": false,
+      "query": "Which component failed when trains were held at Jubilee Fields?",
+      "anchor": "station_jubilee_fields",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "ES-14"
+        ]
+      }
+    },
+    {
+      "id": 7111,
+      "corpus": "meridian",
+      "family": "M-st",
+      "ambiguous": false,
+      "query": "Which component failed when trains were held at Mallow Street?",
+      "anchor": "station_mallow_street",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "TX-440"
+        ]
+      }
+    },
+    {
+      "id": 7112,
+      "corpus": "meridian",
+      "family": "M-st",
+      "ambiguous": false,
+      "query": "Which component failed when trains were held at Quarry Side?",
+      "anchor": "station_quarry_side",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "equipment_code",
+        "entities": [
+          "SG-12"
+        ]
+      }
+    },
+    {
+      "id": 7113,
+      "corpus": "northvale",
+      "family": "N-dev",
+      "ambiguous": true,
+      "query": "On which ward did an adverse event involving a AN-5400 anaesthesia workstation occur?",
+      "anchor": "device_AN-5400",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Rowan Ward",
+          "Sorrel Ward"
+        ]
+      }
+    },
+    {
+      "id": 7114,
+      "corpus": "northvale",
+      "family": "N-dev",
+      "ambiguous": true,
+      "query": "On which ward did an adverse event involving a DI-1800 haemodialysis machine occur?",
+      "anchor": "device_DI-1800",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Ivy Ward",
+          "Juniper Ward"
+        ]
+      }
+    },
+    {
+      "id": 7115,
+      "corpus": "northvale",
+      "family": "N-dev",
+      "ambiguous": true,
+      "query": "On which ward did an adverse event involving a IV-4410 volumetric infusion pump occur?",
+      "anchor": "device_IV-4410",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Larch Ward",
+          "Poplar Ward"
+        ]
+      }
+    },
+    {
+      "id": 7116,
+      "corpus": "northvale",
+      "family": "N-dev",
+      "ambiguous": true,
+      "query": "On which ward did an adverse event involving a SU-8820 suction regulator occur?",
+      "anchor": "device_SU-8820",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Hazel Ward",
+          "Thyme Ward"
+        ]
+      }
+    },
+    {
+      "id": 7117,
+      "corpus": "northvale",
+      "family": "N-dev1",
+      "ambiguous": false,
+      "query": "On which ward did an adverse event involving a BW-1150 neonatal incubator occur?",
+      "anchor": "device_BW-1150",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Elder Ward"
+        ]
+      }
+    },
+    {
+      "id": 7118,
+      "corpus": "northvale",
+      "family": "N-dev1",
+      "ambiguous": false,
+      "query": "On which ward did an adverse event involving a PM-6120 multiparameter patient monitor occur?",
+      "anchor": "device_PM-6120",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Birch Ward"
+        ]
+      }
+    },
+    {
+      "id": 7119,
+      "corpus": "northvale",
+      "family": "N-dev1",
+      "ambiguous": false,
+      "query": "On which ward did an adverse event involving a US-9030 portable ultrasound scanner occur?",
+      "anchor": "device_US-9030",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Linden Ward"
+        ]
+      }
+    },
+    {
+      "id": 7120,
+      "corpus": "northvale",
+      "family": "N-dev1",
+      "ambiguous": false,
+      "query": "On which ward did an adverse event involving a VT-7700 critical care ventilator occur?",
+      "anchor": "device_VT-7700",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "ward_name",
+        "entities": [
+          "Holly Ward"
+        ]
+      }
+    },
+    {
+      "id": 7121,
+      "corpus": "northvale",
+      "family": "N-bld",
+      "ambiguous": true,
+      "query": "Which device was involved in an adverse event in the Central Atrium?",
+      "anchor": "building_central_atrium",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "DI-1800",
+          "EC-2600",
+          "SP-2210",
+          "TB-4700"
+        ]
+      }
+    },
+    {
+      "id": 7122,
+      "corpus": "northvale",
+      "family": "N-bld",
+      "ambiguous": true,
+      "query": "Which device was involved in an adverse event in the Eastbrook Block?",
+      "anchor": "building_eastbrook_block",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "BW-1150",
+          "PM-6120",
+          "US-9030",
+          "VT-7700"
+        ]
+      }
+    },
+    {
+      "id": 7123,
+      "corpus": "northvale",
+      "family": "N-bld",
+      "ambiguous": true,
+      "query": "Which device was involved in an adverse event in the North Wing?",
+      "anchor": "building_north_wing",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "AN-5400",
+          "DF-3050",
+          "IV-4410",
+          "SU-8820"
+        ]
+      }
+    },
+    {
+      "id": 7124,
+      "corpus": "northvale",
+      "family": "N-bld",
+      "ambiguous": true,
+      "query": "Which device was involved in an adverse event in the South Pavilion?",
+      "anchor": "building_south_pavilion",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "DI-1800",
+          "EC-2600",
+          "SP-2210",
+          "TB-4700"
+        ]
+      }
+    },
+    {
+      "id": 7125,
+      "corpus": "northvale",
+      "family": "N-bld",
+      "ambiguous": true,
+      "query": "Which device was involved in an adverse event in the Westgate Tower?",
+      "anchor": "building_westgate_tower",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "AN-5400",
+          "DF-3050",
+          "IV-4410",
+          "SU-8820"
+        ]
+      }
+    },
+    {
+      "id": 7126,
+      "corpus": "northvale",
+      "family": "N-ward",
+      "ambiguous": false,
+      "query": "Which device was involved in the adverse event on Aspen Ward?",
+      "anchor": "ward_aspen",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "EC-2600"
+        ]
+      }
+    },
+    {
+      "id": 7127,
+      "corpus": "northvale",
+      "family": "N-ward",
+      "ambiguous": false,
+      "query": "Which device was involved in the adverse event on Fern Ward?",
+      "anchor": "ward_fern",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "SP-2210"
+        ]
+      }
+    },
+    {
+      "id": 7128,
+      "corpus": "northvale",
+      "family": "N-ward",
+      "ambiguous": false,
+      "query": "Which device was involved in the adverse event on Larch Ward?",
+      "anchor": "ward_larch",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "IV-4410"
+        ]
+      }
+    },
+    {
+      "id": 7129,
+      "corpus": "northvale",
+      "family": "N-ward",
+      "ambiguous": false,
+      "query": "Which device was involved in the adverse event on Rowan Ward?",
+      "anchor": "ward_rowan",
+      "gold_answer": {
+        "kind": "entity_set",
+        "entity_type": "device_code",
+        "entities": [
+          "AN-5400"
+        ]
+      }
+    }
+  ]
+}

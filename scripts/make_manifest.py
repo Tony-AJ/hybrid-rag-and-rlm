@@ -27,6 +27,11 @@ MANIFEST_VERSION = "manifest-1.0"
 
 # Experiment tag by file name, first match wins.
 EXPERIMENTS = [
+    ("r8", r"(^experiment_r8_|PREREGISTRATION_R8|closure_r8|id_retrieval_v11|conflict_v2)"),
+    (
+        "r7",
+        r"(^experiment_r7_|PREREGISTRATION_R7|closure_r7|build_r7|r7c_|relation_verifier_v11|relation_schema_v11|ambiguity|conflict|id_retrieval)",
+    ),
     ("r6", r"(^experiment_r6_|PREREGISTRATION_R6|integrated_r6)"),
     ("r5", r"(^experiment_r5_|PREREGISTRATION_R5|completeness)"),
     ("r4", r"(^experiment_r4_|PREREGISTRATION_R4|robustness_r4|robustness_scoring_r4|northvale)"),

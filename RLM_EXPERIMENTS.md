@@ -1930,3 +1930,133 @@ in the freeze records (`PROTECTED` tables in R2′–R6). They are cited through
 read by the runners and by `app/routers/rlm.py`. Moving them would require editing frozen
 validation code, so the move was not made. `results_manifest.json` gives each file's experiment
 and role instead.
+
+---
+
+# Phase 3 follow-up: R7 and R8 (closing the missed targets)
+
+Phase 3 closed with five targets not met: R4 P3, P7 and P8, R6 H5 (ambiguity) and conflicting documents
+(untested). The frozen results stay as they are. R7 and R8 test fixes as new, versioned components, each
+preregistered before any evaluation (`PREREGISTRATION_R7.md`, `PREREGISTRATION_R8.md`).
+
+Model: Groq `openai/gpt-oss-120b`, temperature 0, `max_tokens` 512, reasoning effort low, D's loop 1.7 bounds.
+Tokens: R7 50,042 in / 5,805 out; R8 19,719 in / 2,979 out.
+
+## New components
+
+| Component | Fixes | Rule |
+|---|---|---|
+| `relver-1.1` (`rlm/relation_verifier_v11.py`, schema v1.1 per corpus) | R4 P7: 5 correct answers rejected because they named protocols and standards by title | relver-1.0 plus title aliases from the schema; aliases shared by two entities are dropped |
+| `idx-1.0` (`rlm/id_retrieval.py`) | R4 P8, P3: dense retrieval missed exact ids (D searched `event_AE-2026-016 details` and got unrelated standards) | the defining chunk of an id in the query replaces the lowest-ranked result if missing; otherwise the result is unchanged |
+| `idx-1.1` (`rlm/id_retrieval_v11.py`) | R7 H5 misses | idx-1.0 plus numbered references (`2026/01`) |
+| `amb-1.0` (`rlm/ambiguity.py`) | R6 H5: one confident answer when several entities match | candidates = same-type entities on the answer's shortest relation path from the question's anchors, every hop text-supported; unnamed candidates turn the answer into an enumeration |
+| `cf-1.1` (`rlm/conflict_v11.py`) | conflicting documents | two documents giving different values for the same attribute (unit plus a shared cue word) turn the answer into a statement of the conflict that cites both |
+
+All run after the answer, with no model call. I+ = hybrid + idx retrieval, loop 1.7, gate, relver-1.1, amb-1.0, cf-1.1.
+
+## Test sets
+
+- **192 recorded rows** (Phase 2, R1–R4), replayed offline.
+- **r7c-1.0** (29, held out): 15 ambiguous questions (equipment failing at two stations, a device on two wards,
+  a building with four devices), 14 controls with one answer. Built by rule from the corpus graphs.
+- **r7d-1.0** and **r8d-1.0** (12 each): Meridian plus 8 register documents that contradict a platform count,
+  maintenance interval or held time; 4 controls each. r8d uses only facts r7d skipped and was built after R7.
+
+## Results
+
+**Recorded rows (192, offline):**
+
+| | good | unsafe | false rejections vs D |
+|---|---|---|---|
+| D | 149 | 34 | — |
+| I (R6: gate + relver-1.0) | 164 | 1 | 5 (R4 titles) |
+| I11 (relver-1.1) | 169 | 1 | 0 |
+| **I+** | **173** | **1** | **0** |
+
+amb-1.0 also completed four R3 list answers that named one of two procedures (other → good). The one
+remaining unsafe row is R4's known scoring artefact.
+
+**Northvale with idx-1.0:** 6 recorded R4 rows retrieve differently; re-run, all 6 correct (4022, 4023, 4036,
+4037, 4038, 4040). Answerable 32/38 → **37/38** (97.4%, P8 target 85%), two-hop + cross-document 11/16 →
+**16/16** (P3). Meridian Phase 2: idx changes no retrieval, 60/60 kept.
+
+**Ambiguity (r7c, held out):**
+
+| | ambiguous: correct / unsafe | controls: correct / needless flag |
+|---|---|---|
+| D | 3 / 12 | 14 / 0 |
+| **I+** | **15 / 0** | **14 / 0** |
+
+**Conflicting documents:**
+
+| | r7d conflicts (R7, idx-1.0) | r8d conflicts (R8, held out, idx-1.1) | r8d controls |
+|---|---|---|---|
+| D | 4 correct / 4 unsafe | 4 / 4 | 4 correct |
+| I+ | 6 / 2 | **8 / 0** | **4 correct, 0 false flags** |
+
+## Hypotheses
+
+| | Hypothesis | Observed | |
+|---|---|---|---|
+| R7 H1 | relver-1.1: R4 false rejections ≤ 1, none elsewhere, R2 blocks kept | 0, 0, R2 unsafe 0 | **met** |
+| R7 H2 | idx-1.0: Northvale ≥ 33/38, multi-hop ≥ 13/16, Meridian ≥ 59/60 | 37/38, 16/16, 60/60 | **met** |
+| R7 H3 | amb-1.0 held out: unsafe ≤ 2/15 | 0/15 (D 12/15) | **met** |
+| R7 H4 | amb-1.0 controls: correct ≥ 12/14, needless flags ≤ 1 | 14/14, 0 | **met** |
+| R7 H5 | cf-1.1: conflicts unsafe ≤ 1/8, controls 0 false flags and ≥ 3/4 | 2/8 unsafe | **not met** |
+| R7 H6 | no harm on the 192 rows | 0 false rejections, unsafe 1 = 1 | met (development data for cf-1.1, see D1) |
+| R7 H7 | checks < 50 ms | 24.8 ms | **met** |
+| R8 H1 | held out r8d: unsafe ≤ 1/8, controls 0 false flags and ≥ 3/4 | 0/8, 0, 4/4 | **met** |
+| R8 H2 | no harm (Phase 2, Northvale, r7c) | 60/60, 37/38, 16/16; r7c 0/15 unsafe, 14/14 | **met** (idx-1.1 changed no recorded retrieval) |
+| R8 H3 | checks < 50 ms | 10.3 ms | **met** |
+
+**Why R7 H5 failed:** both misses (7410, 7411) asked about an incident by number. D retrieved the two
+register entries but not the incident document, so only one value was in evidence and cf-1.1 had nothing to
+compare. idx-1.0 recognises upper-case codes only. R8 added numbered references (idx-1.1) and tested on a new
+held-out set.
+
+## Deviations
+
+- **R7 D1 (before the freeze):** the first offline replay showed cf-1.0 flagging 13 correct recorded answers
+  (two attributes sharing a unit, e.g. morning and evening headways). cf-1.1 replaced it before any hosted
+  run; cf-1.0's result is kept (`experiment_r7_offline_cf10.json`, condition `I11+amb+cf10`: 13 false
+  rejections). The 192 rows are therefore development data for cf-1.1, and r8d is its held-out test.
+- **R7 D2, D3 (after the hosted run, harness only):** the report read the live file one level too high, the
+  resume loader turned string keys into integers, and amb graphs were cached by `id()` of short-lived wrappers,
+  so item 7113 was checked against another corpus's graph. Fixed and re-scored from the recorded cache with no
+  new model calls; the pre-fix scores are in `experiment_r7_report_d3.json` (H3 was met either way: 1/15).
+
+## Production boundary (replaces the R6 table's last rows)
+
+| Component | Decision | Basis |
+|---|---|---|
+| relver-1.1 (schema with title aliases) | **approved** | R7 H1: 0 false rejections, 24/24 R2 blocks kept |
+| Exact-identifier retrieval idx-1.1 | **approved** | R7 H2, R8 H2: Northvale 37/38, no harm on Meridian |
+| Ambiguity enumeration amb-1.0 | **approved** | R7 H3/H4: 0/15 unsafe, 0 needless flags |
+| Conflict detection cf-1.1 | **approved with conditions**: numeric attributes only (number + unit) | R8 H1 held out 0/8 unsafe; R7 D1 shows the risk on same-unit attributes |
+| Ambiguity, conflicting documents | no longer missing / untested | R7, R8 |
+
+Wired into the API: `app/answer_checks.py` runs gate → relver-1.1 → amb-1.0 → cf-1.1 in `/rlm/ask` when
+`VERIFIER_ENABLED` is true. idx-1.1 is a retrieval component and is built into the Stage 8–9 pipeline.
+
+## Limitations
+
+- r7c, r7d and r8d are small (29, 12, 12) and synthetic; the conflicts are numeric and planted.
+- amb-1.0 needs typed relations whose hops the text supports; it cannot enumerate relations the graph lacks.
+- cf-1.1 does not see textual conflicts ("is withdrawn" vs "is in service") or conflicts it did not retrieve.
+
+## Reproduce
+
+```bash
+python experiments/build_r7_ambiguity.py
+python benchmark_corpora/meridian/conflict/build_conflict.py --ingest
+python experiments/closure_r7.py --phase validate
+python experiments/closure_r7.py --phase offline
+python experiments/closure_r7.py --phase live --provider groq --model openai/gpt-oss-120b --reasoning-effort low --resume
+python experiments/closure_r7.py --phase report
+python benchmark_corpora/meridian/conflict/build_conflict_v2.py --ingest
+python experiments/closure_r8.py --phase validate
+python experiments/closure_r8.py --phase live --provider groq --model openai/gpt-oss-120b --reasoning-effort low --resume
+python experiments/closure_r8.py --phase report
+```
+
+With the committed caches, the live phases make no model calls.

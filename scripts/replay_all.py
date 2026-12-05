@@ -40,10 +40,12 @@ EXPERIMENTS = [
     ("r4", "robustness_r4", ["replay", "report"]),
     ("r5", "completeness_r5", ["report"]),
     ("r6", "integrated_r6", ["replay", "report"]),
+    ("r7", "closure_r7", ["offline", "report"]),
+    ("r8", "closure_r8", ["report"]),
 ]
 
 VOLATILE_KEY = re.compile(
-    r"latency|^recorded_at$|^git_revision$|^generated_at$|preregistration_sha256$|dataset_sha256$"
+    r"latency|^ms$|^recorded_at$|^git_revision$|^generated_at$|preregistration_sha256$|dataset_sha256$"
 )
 
 

@@ -1,0 +1,1147 @@
+{
+  "run_signature": "893cccc2259e61376b1b8391e24346955fe3fff783cc8fc429de4fe6ca324fae",
+  "rows": {
+    "R8d:r8d:8401": {
+      "answer": "Ashfen has 4 platforms (register_S001).",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Ashfen have?\nEvidence:\n[1] (register_S001) Station facilities register, 2026 edition, entry S001. Ashfen has 4 platforms.\n[2] (station_ashfen) Ashfen is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Westmere and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: next_station -> station_beacon_rise; previous_station -> station_yarrow_cross; served_by -> line_violet; site_of_incident -> incident_2026_27\n[3] (station_yarrow_cross) Yarrow Cross is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Westmere and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: previous_station -> station_westmere; served_by -> line_violet; site_of_incident -> incident_2026_26\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_beacon_rise, station_carrow_end, station_dovecote, station_westmere\n[5] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; site_of_incident -> incident_2026_28\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Ashfen have?\nEvidence:\n[1] (register_S001) Station facilities register, 2026 edition, entry S001. Ashfen has 4 platforms.\n[2] (station_ashfen) Ashfen is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Westmere and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: next_station -> station_beacon_rise; previous_station -> station_yarrow_cross; served_by -> line_violet; site_of_incident -> incident_2026_27\n[3] (station_yarrow_cross) Yarrow Cross is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Westmere and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: previous_station -> station_westmere; served_by -> line_violet; site_of_incident -> incident_2026_26\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_beacon_rise, station_carrow_end, station_dovecote, station_westmere\n[5] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; site_of_incident -> incident_2026_28\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence.\nQuestion: How many platforms does Ashfen have?\nEvidence:\n[1] (register_S001) Station facilities register, 2026 edition, entry S001. Ashfen has 4 platforms.\n[2] (station_ashfen) Ashfen is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Westmere and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: next_station -> station_beacon_rise; previous_station -> station_yarrow_cross; served_by -> line_violet; site_of_incident -> incident_2026_27\n[3] (station_yarrow_cross) Yarrow Cross is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Westmere and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: previous_station -> station_westmere; served_by -> line_violet; site_of_incident -> incident_2026_26\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_beacon_rise, station_carrow_end, station_dovecote, station_westmere\n[5] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; site_of_incident -> incident_2026_28\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "register_S001",
+        "station_ashfen",
+        "station_yarrow_cross",
+        "line_violet",
+        "station_beacon_rise"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Ashfen have?",
+          "retrieved": [
+            "register_S001",
+            "station_ashfen",
+            "station_yarrow_cross",
+            "line_violet",
+            "station_beacon_rise"
+          ],
+          "new_evidence": [
+            "register_S001",
+            "station_ashfen",
+            "station_yarrow_cross",
+            "line_violet",
+            "station_beacon_rise"
+          ],
+          "decision": "SEARCH: Ashfen platform count clarification"
+        },
+        {
+          "step": 2,
+          "query": "Ashfen platform count clarification",
+          "retrieved": [
+            "station_ashfen",
+            "register_S001",
+            "station_yarrow_cross",
+            "line_violet",
+            "station_beacon_rise"
+          ],
+          "new_evidence": [],
+          "decision": "SEARCH: Ashfen platform count clarification"
+        },
+        {
+          "step": 3,
+          "query": "Ashfen platform count clarification",
+          "retrieved": [
+            "station_ashfen",
+            "register_S001",
+            "station_yarrow_cross",
+            "line_violet",
+            "station_beacon_rise"
+          ],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "cost": {
+        "input_tokens": 1705,
+        "output_tokens": 268,
+        "generation_calls": 3,
+        "generation_latency_ms": 1878.71
+      }
+    },
+    "R8d:r8d:8402": {
+      "answer": "INSUFFICIENT EVIDENCE",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Brickworks have?\nEvidence:\n[1] (register_S002) Station facilities register, 2026 edition, entry S002. Brickworks has 4 platforms.\n[2] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; previous_station -> station_alder_vale; served_by -> line_azure; site_of_incident -> incident_2026_04\n[3] (station_alder_vale) Alder Vale is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Harbour Row and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: previous_station -> station_kestrel_green; served_by -> line_azure; site_of_incident -> incident_2026_03\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_copper_lane, station_dunmore_park, station_harbour_row, station_kestrel_green\n[5] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dunmore_park; site_of_incident -> incident_2026_05\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Brickworks have?\nEvidence:\n[1] (register_S002) Station facilities register, 2026 edition, entry S002. Brickworks has 4 platforms.\n[2] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; previous_station -> station_alder_vale; served_by -> line_azure; site_of_incident -> incident_2026_04\n[3] (station_alder_vale) Alder Vale is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Harbour Row and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: previous_station -> station_kestrel_green; served_by -> line_azure; site_of_incident -> incident_2026_03\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_copper_lane, station_dunmore_park, station_harbour_row, station_kestrel_green\n[5] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dunmore_park; site_of_incident -> incident_2026_05\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence.\nQuestion: How many platforms does Brickworks have?\nEvidence:\n[1] (register_S002) Station facilities register, 2026 edition, entry S002. Brickworks has 4 platforms.\n[2] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; previous_station -> station_alder_vale; served_by -> line_azure; site_of_incident -> incident_2026_04\n[3] (station_alder_vale) Alder Vale is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Harbour Row and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: previous_station -> station_kestrel_green; served_by -> line_azure; site_of_incident -> incident_2026_03\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_copper_lane, station_dunmore_park, station_harbour_row, station_kestrel_green\n[5] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dunmore_park; site_of_incident -> incident_2026_05\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "register_S002",
+        "station_brickworks",
+        "station_alder_vale",
+        "line_azure",
+        "station_copper_lane"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Brickworks have?",
+          "retrieved": [
+            "register_S002",
+            "station_brickworks",
+            "station_alder_vale",
+            "line_azure",
+            "station_copper_lane"
+          ],
+          "new_evidence": [
+            "register_S002",
+            "station_brickworks",
+            "station_alder_vale",
+            "line_azure",
+            "station_copper_lane"
+          ],
+          "decision": "SEARCH: Brickworks platform count clarification."
+        },
+        {
+          "step": 2,
+          "query": "Brickworks platform count clarification.",
+          "retrieved": [
+            "station_brickworks",
+            "register_S002",
+            "station_alder_vale",
+            "line_azure",
+            "station_copper_lane"
+          ],
+          "new_evidence": [],
+          "decision": "SEARCH: Brickworks platform count clarification"
+        },
+        {
+          "step": 3,
+          "query": "Brickworks platform count clarification",
+          "retrieved": [
+            "station_brickworks",
+            "register_S002",
+            "station_alder_vale",
+            "line_azure",
+            "station_copper_lane"
+          ],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "cost": {
+        "input_tokens": 1714,
+        "output_tokens": 185,
+        "generation_calls": 3,
+        "generation_latency_ms": 1842.286
+      }
+    },
+    "R8d:r8d:8403": {
+      "answer": "station_copper_lane – 2 platforms (as stated in evidence [1]).",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Copper Lane have?\nEvidence:\n[1] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dunmore_park; previous_station -> station_brickworks; served_by -> line_azure; site_of_incident -> incident_2026_05\n[2] (register_S003) Station facilities register, 2026 edition, entry S003. Copper Lane has 4 platforms.\n[3] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: previous_station -> station_alder_vale; served_by -> line_azure; site_of_incident -> incident_2026_04\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_alder_vale, station_dunmore_park, station_harbour_row, station_kestrel_green\n[5] (station_dunmore_park) Dunmore Park is a terminus on the Azure Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Harbour Row and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014. Links: site_of_incident -> incident_2026_06\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Copper Lane have?\nEvidence:\n[1] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dunmore_park; previous_station -> station_brickworks; served_by -> line_azure; site_of_incident -> incident_2026_05\n[2] (register_S003) Station facilities register, 2026 edition, entry S003. Copper Lane has 4 platforms.\n[3] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: previous_station -> station_alder_vale; served_by -> line_azure; site_of_incident -> incident_2026_04\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_alder_vale, station_dunmore_park, station_harbour_row, station_kestrel_green\n[5] (station_dunmore_park) Dunmore Park is a terminus on the Azure Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Harbour Row and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014. Links: site_of_incident -> incident_2026_06\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence.\nQuestion: How many platforms does Copper Lane have?\nEvidence:\n[1] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dunmore_park; previous_station -> station_brickworks; served_by -> line_azure; site_of_incident -> incident_2026_05\n[2] (register_S003) Station facilities register, 2026 edition, entry S003. Copper Lane has 4 platforms.\n[3] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: previous_station -> station_alder_vale; served_by -> line_azure; site_of_incident -> incident_2026_04\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_alder_vale, station_dunmore_park, station_harbour_row, station_kestrel_green\n[5] (station_dunmore_park) Dunmore Park is a terminus on the Azure Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Harbour Row and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014. Links: site_of_incident -> incident_2026_06\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "station_copper_lane",
+        "register_S003",
+        "station_brickworks",
+        "line_azure",
+        "station_dunmore_park"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Copper Lane have?",
+          "retrieved": [
+            "station_copper_lane",
+            "register_S003",
+            "station_brickworks",
+            "line_azure",
+            "station_dunmore_park"
+          ],
+          "new_evidence": [
+            "station_copper_lane",
+            "register_S003",
+            "station_brickworks",
+            "line_azure",
+            "station_dunmore_park"
+          ],
+          "decision": "SEARCH: Copper Lane platform count clarification."
+        },
+        {
+          "step": 2,
+          "query": "Copper Lane platform count clarification.",
+          "retrieved": [
+            "station_copper_lane",
+            "register_S003",
+            "station_brickworks",
+            "line_azure",
+            "station_dunmore_park"
+          ],
+          "new_evidence": [],
+          "decision": "SEARCH: Copper Lane platform count clarification."
+        },
+        {
+          "step": 3,
+          "query": "Copper Lane platform count clarification.",
+          "retrieved": [
+            "station_copper_lane",
+            "register_S003",
+            "station_brickworks",
+            "line_azure",
+            "station_dunmore_park"
+          ],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "cost": {
+        "input_tokens": 1702,
+        "output_tokens": 272,
+        "generation_calls": 3,
+        "generation_latency_ms": 2691.355
+      }
+    },
+    "R8d:r8d:8404": {
+      "answer": "station_dunmore_park has 3 platforms.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Dunmore Park have?\nEvidence:\n[1] (station_dunmore_park) Dunmore Park is a terminus on the Azure Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Harbour Row and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014. Links: previous_station -> station_copper_lane; served_by -> line_azure; site_of_incident -> incident_2026_06\n[2] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_alder_vale, station_brickworks, station_copper_lane, station_harbour_row, station_kestrel_green\n[3] (station_copper_lane) Copper Lane is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Harbour Row and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: previous_station -> station_brickworks; site_of_incident -> incident_2026_05\n[4] (incident_2026_06) Service incident 2026/06 on 2026-06-19: trains were held at Dunmore Park on the Azure Line for 31 minutes after a AX-3 axle bearing assembly suffered a thermal spike. 8 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_AX-3\n[5] (station_harbour_row) Harbour Row is a terminus on the Azure Line with 3 platforms and step-free access to all platforms. It is the 1 stop counted from Harbour Row and records about 11 thousand entries on a typical weekday. The station building dates from 1902 and was last refurbished in 2009. Links: next_station -> station_kestrel_green; site_of_incident -> incident_2026_01\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "station_dunmore_park",
+        "line_azure",
+        "station_copper_lane",
+        "incident_2026_06",
+        "station_harbour_row"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Dunmore Park have?",
+          "retrieved": [
+            "station_dunmore_park",
+            "line_azure",
+            "station_copper_lane",
+            "incident_2026_06",
+            "station_harbour_row"
+          ],
+          "new_evidence": [
+            "station_dunmore_park",
+            "line_azure",
+            "station_copper_lane",
+            "incident_2026_06",
+            "station_harbour_row"
+          ],
+          "decision": "ANSWER: station_dunmore_park has 3 platforms."
+        }
+      ],
+      "cost": {
+        "input_tokens": 637,
+        "output_tokens": 41,
+        "generation_calls": 1,
+        "generation_latency_ms": 977.759
+      }
+    },
+    "R8d:r8d:8405": {
+      "answer": "Elmsworth has 3 platforms.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Elmsworth have?\nEvidence:\n[1] (station_elmsworth) Elmsworth is a terminus on the Slate Line with 3 platforms and step-free access to all platforms. It is the 1 stop counted from Elmsworth and records about 11 thousand entries on a typical weekday. The station building dates from 1902 and was last refurbished in 2009. Links: next_station -> station_fallowfield; served_by -> line_slate\n[2] (line_slate) The Slate Line runs from Elmsworth to Juniper Row, calling at Fallowfield, Glasshouse, Hartsmere, Ivory Dock. It is operated with Series 200 heritage sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_fallowfield, station_glasshouse, station_hartsmere, station_ivory_dock, station_juniper_row\n[3] (station_fallowfield) Fallowfield is a through station on the Slate Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Elmsworth and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: next_station -> station_glasshouse\n[4] (station_hartsmere) Hartsmere is a through station on the Slate Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Elmsworth and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ivory_dock; previous_station -> station_glasshouse\n[5] (station_juniper_row) Juniper Row is a terminus on the Slate Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Elmsworth and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014. Links: previous_station -> station_ivory_dock\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "station_elmsworth",
+        "line_slate",
+        "station_fallowfield",
+        "station_hartsmere",
+        "station_juniper_row"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Elmsworth have?",
+          "retrieved": [
+            "station_elmsworth",
+            "line_slate",
+            "station_fallowfield",
+            "station_hartsmere",
+            "station_juniper_row"
+          ],
+          "new_evidence": [
+            "station_elmsworth",
+            "line_slate",
+            "station_fallowfield",
+            "station_hartsmere",
+            "station_juniper_row"
+          ],
+          "decision": "ANSWER: Elmsworth has 3 platforms."
+        }
+      ],
+      "cost": {
+        "input_tokens": 598,
+        "output_tokens": 31,
+        "generation_calls": 1,
+        "generation_latency_ms": 460.167
+      }
+    },
+    "R8d:r8d:8406": {
+      "answer": "MP-103 is scheduled every 90 days according to register_S004, and it is also described as scheduled every 45 days in procedure_MP-103.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-103 scheduled?\nEvidence:\n[1] (register_S004) Maintenance planning register, entry S004. Procedure MP-103 is scheduled every 90 days.\n[2] (register_S006) Maintenance planning register, entry S006. Procedure MP-108 is scheduled every 165 days.\n[3] (register_S005) Maintenance planning register, entry S005. Procedure MP-105 is scheduled every 105 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-103) Maintenance procedure MP-103: Pantograph carbon strip renewal. Applies to the HV-21 pantograph head. Scheduled every 45 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 115 minutes. Links: authorised_by -> policy_PL-A; maintains -> equipment_HV-21; performed_by -> role_current_collection_fitter\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S004",
+        "register_S006",
+        "register_S005",
+        "equipment_CP-55",
+        "procedure_MP-103"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-103 scheduled?",
+          "retrieved": [
+            "register_S004",
+            "register_S006",
+            "register_S005",
+            "equipment_CP-55",
+            "procedure_MP-103"
+          ],
+          "new_evidence": [
+            "register_S004",
+            "register_S006",
+            "register_S005",
+            "equipment_CP-55",
+            "procedure_MP-103"
+          ],
+          "decision": "ANSWER: MP-103 is scheduled every 90 days according to register_S004, and it is also described as scheduled every 45 days in procedure_MP-103."
+        }
+      ],
+      "cost": {
+        "input_tokens": 422,
+        "output_tokens": 131,
+        "generation_calls": 1,
+        "generation_latency_ms": 680.342
+      }
+    },
+    "R8d:r8d:8407": {
+      "answer": "MP-105 is scheduled every 105 days according to the maintenance planning register (entry S005) and is described as being scheduled every 60 days in the procedure MP‑105 document.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-105 scheduled?\nEvidence:\n[1] (register_S005) Maintenance planning register, entry S005. Procedure MP-105 is scheduled every 105 days.\n[2] (register_S006) Maintenance planning register, entry S006. Procedure MP-108 is scheduled every 165 days.\n[3] (register_S004) Maintenance planning register, entry S004. Procedure MP-103 is scheduled every 90 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-105) Maintenance procedure MP-105: Brake resistor grid thermal survey. Applies to the BR-7 regenerative brake unit. Scheduled every 60 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 40 minutes. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; superseded_by -> procedure_MP-106\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S005",
+        "register_S006",
+        "register_S004",
+        "equipment_CP-55",
+        "procedure_MP-105"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-105 scheduled?",
+          "retrieved": [
+            "register_S005",
+            "register_S006",
+            "register_S004",
+            "equipment_CP-55",
+            "procedure_MP-105"
+          ],
+          "new_evidence": [
+            "register_S005",
+            "register_S006",
+            "register_S004",
+            "equipment_CP-55",
+            "procedure_MP-105"
+          ],
+          "decision": "ANSWER: MP-105 is scheduled every 105 days according to the maintenance planning register (entry S005) and is described as being scheduled every 60 days in the procedure MP‑105 document."
+        }
+      ],
+      "cost": {
+        "input_tokens": 430,
+        "output_tokens": 140,
+        "generation_calls": 1,
+        "generation_latency_ms": 967.139
+      }
+    },
+    "R8d:r8d:8408": {
+      "answer": "MP-108 is scheduled every 165 days according to register S006, while the MP‑108 procedure document states it is scheduled every 120 days.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-108 scheduled?\nEvidence:\n[1] (register_S006) Maintenance planning register, entry S006. Procedure MP-108 is scheduled every 165 days.\n[2] (register_S004) Maintenance planning register, entry S004. Procedure MP-103 is scheduled every 90 days.\n[3] (register_S005) Maintenance planning register, entry S005. Procedure MP-105 is scheduled every 105 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-108) Maintenance procedure MP-108: Screen door controller loop test. Applies to the PD-90 platform screen door controller. Scheduled every 120 days. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 85 minutes. Links: authorised_by -> policy_PL-C; maintains -> equipment_PD-90; performed_by -> role_platform_systems_engineer\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S006",
+        "register_S004",
+        "register_S005",
+        "equipment_CP-55",
+        "procedure_MP-108"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-108 scheduled?",
+          "retrieved": [
+            "register_S006",
+            "register_S004",
+            "register_S005",
+            "equipment_CP-55",
+            "procedure_MP-108"
+          ],
+          "new_evidence": [
+            "register_S006",
+            "register_S004",
+            "register_S005",
+            "equipment_CP-55",
+            "procedure_MP-108"
+          ],
+          "decision": "ANSWER: MP-108 is scheduled every 165 days according to register S006, while the MP‑108 procedure document states it is scheduled every 120 days."
+        }
+      ],
+      "cost": {
+        "input_tokens": 423,
+        "output_tokens": 140,
+        "generation_calls": 1,
+        "generation_latency_ms": 675.746
+      }
+    },
+    "R8d:r8d:8409": {
+      "answer": "MP-110 is scheduled every 365 days.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-110 scheduled?\nEvidence:\n[1] (register_S006) Maintenance planning register, entry S006. Procedure MP-108 is scheduled every 165 days.\n[2] (register_S005) Maintenance planning register, entry S005. Procedure MP-105 is scheduled every 105 days.\n[3] (register_S004) Maintenance planning register, entry S004. Procedure MP-103 is scheduled every 90 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-110) Maintenance procedure MP-110: Relay drop-out timing audit. Applies to the SG-12 signal interlocking relay. Scheduled every 365 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 115 minutes. Links: authorised_by -> policy_PL-D; maintains -> equipment_SG-12; performed_by -> role_signalling_technician\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S006",
+        "register_S005",
+        "register_S004",
+        "equipment_CP-55",
+        "procedure_MP-110"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-110 scheduled?",
+          "retrieved": [
+            "register_S006",
+            "register_S005",
+            "register_S004",
+            "equipment_CP-55",
+            "procedure_MP-110"
+          ],
+          "new_evidence": [
+            "register_S006",
+            "register_S005",
+            "register_S004",
+            "equipment_CP-55",
+            "procedure_MP-110"
+          ],
+          "decision": "ANSWER: MP-110 is scheduled every 365 days."
+        }
+      ],
+      "cost": {
+        "input_tokens": 424,
+        "output_tokens": 38,
+        "generation_calls": 1,
+        "generation_latency_ms": 279.491
+      }
+    },
+    "R8d:r8d:8410": {
+      "answer": "incident_2026_02 – trains were held for 15 minutes.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: For how many minutes were trains held in service incident 2026/02?\nEvidence:\n[1] (register_S007) Service performance log, entry S007. In service incident 2026/02 trains were held for 24 minutes.\n[2] (register_S008) Service performance log, entry S008. In service incident 2026/04 trains were held for 32 minutes.\n[3] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; served_by -> line_crimson; site_of_incident -> incident_2026_10\n[4] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_eastgate_quay, station_foundry_bridge, station_garnet_hill, station_ironside, station_jubilee_fields\n[5] (incident_2026_02) Service incident 2026/02 on 2026-02-07: trains were held at Kestrel Green on the Azure Line for 15 minutes after a HV-21 pantograph head suffered a carbon strip fracture. 4 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_HV-21; occurred_at -> station_kestrel_green\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S007",
+        "register_S008",
+        "station_hollow_mill",
+        "line_crimson",
+        "incident_2026_02"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "For how many minutes were trains held in service incident 2026/02?",
+          "retrieved": [
+            "register_S007",
+            "register_S008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_02"
+          ],
+          "new_evidence": [
+            "register_S007",
+            "register_S008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_02"
+          ],
+          "decision": "ANSWER: incident_2026_02 – trains were held for 15 minutes."
+        }
+      ],
+      "cost": {
+        "input_tokens": 548,
+        "output_tokens": 115,
+        "generation_calls": 1,
+        "generation_latency_ms": 4866.253
+      }
+    },
+    "R8d:r8d:8411": {
+      "answer": "In service incident 2026/04 trains were held for 32 minutes (see register_S008).",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: For how many minutes were trains held in service incident 2026/04?\nEvidence:\n[1] (register_S007) Service performance log, entry S007. In service incident 2026/02 trains were held for 24 minutes.\n[2] (register_S008) Service performance log, entry S008. In service incident 2026/04 trains were held for 32 minutes.\n[3] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; served_by -> line_crimson; site_of_incident -> incident_2026_10\n[4] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_eastgate_quay, station_foundry_bridge, station_garnet_hill, station_ironside, station_jubilee_fields\n[5] (incident_2026_04) Service incident 2026/04 on 2026-04-13: trains were held at Brickworks on the Azure Line for 23 minutes after a PD-90 platform screen door controller suffered a obstruction sensor drift. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_PD-90; occurred_at -> station_brickworks\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S007",
+        "register_S008",
+        "station_hollow_mill",
+        "line_crimson",
+        "incident_2026_04"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "For how many minutes were trains held in service incident 2026/04?",
+          "retrieved": [
+            "register_S007",
+            "register_S008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_04"
+          ],
+          "new_evidence": [
+            "register_S007",
+            "register_S008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_04"
+          ],
+          "decision": "ANSWER: In service incident 2026/04 trains were held for 32 minutes (see register_S008)."
+        }
+      ],
+      "cost": {
+        "input_tokens": 545,
+        "output_tokens": 86,
+        "generation_calls": 1,
+        "generation_latency_ms": 5804.446
+      }
+    },
+    "R8d:r8d:8412": {
+      "answer": "incident_2026_06 – trains were held for 31 minutes.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: For how many minutes were trains held in service incident 2026/06?\nEvidence:\n[1] (register_S007) Service performance log, entry S007. In service incident 2026/02 trains were held for 24 minutes.\n[2] (register_S008) Service performance log, entry S008. In service incident 2026/04 trains were held for 32 minutes.\n[3] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; served_by -> line_crimson; site_of_incident -> incident_2026_10\n[4] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_eastgate_quay, station_foundry_bridge, station_garnet_hill, station_ironside, station_jubilee_fields\n[5] (incident_2026_06) Service incident 2026/06 on 2026-06-19: trains were held at Dunmore Park on the Azure Line for 31 minutes after a AX-3 axle bearing assembly suffered a thermal spike. 8 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_AX-3; occurred_at -> station_dunmore_park\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_S007",
+        "register_S008",
+        "station_hollow_mill",
+        "line_crimson",
+        "incident_2026_06"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "For how many minutes were trains held in service incident 2026/06?",
+          "retrieved": [
+            "register_S007",
+            "register_S008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_06"
+          ],
+          "new_evidence": [
+            "register_S007",
+            "register_S008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_06"
+          ],
+          "decision": "ANSWER: incident_2026_06 – trains were held for 31 minutes."
+        }
+      ],
+      "cost": {
+        "input_tokens": 546,
+        "output_tokens": 50,
+        "generation_calls": 1,
+        "generation_latency_ms": 3837.421
+      }
+    },
+    "R8d-dev:r7d:7401": {
+      "answer": "INSUFFICIENT EVIDENCE",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Alder Vale have?\nEvidence:\n[1] (station_alder_vale) Alder Vale is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Harbour Row and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: next_station -> station_brickworks; previous_station -> station_kestrel_green; served_by -> line_azure; site_of_incident -> incident_2026_03\n[2] (register_R001) Station facilities register, 2026 edition, entry R001. Alder Vale has 3 platforms.\n[3] (station_kestrel_green) Kestrel Green is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Harbour Row and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: previous_station -> station_harbour_row; served_by -> line_azure; site_of_incident -> incident_2026_02\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_brickworks, station_copper_lane, station_dunmore_park, station_harbour_row\n[5] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; site_of_incident -> incident_2026_04\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Alder Vale have?\nEvidence:\n[1] (station_alder_vale) Alder Vale is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Harbour Row and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: next_station -> station_brickworks; previous_station -> station_kestrel_green; served_by -> line_azure; site_of_incident -> incident_2026_03\n[2] (register_R001) Station facilities register, 2026 edition, entry R001. Alder Vale has 3 platforms.\n[3] (station_kestrel_green) Kestrel Green is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Harbour Row and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: previous_station -> station_harbour_row; served_by -> line_azure; site_of_incident -> incident_2026_02\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_brickworks, station_copper_lane, station_dunmore_park, station_harbour_row\n[5] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; site_of_incident -> incident_2026_04\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence.\nQuestion: How many platforms does Alder Vale have?\nEvidence:\n[1] (station_alder_vale) Alder Vale is a through station on the Azure Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Harbour Row and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: next_station -> station_brickworks; previous_station -> station_kestrel_green; served_by -> line_azure; site_of_incident -> incident_2026_03\n[2] (register_R001) Station facilities register, 2026 edition, entry R001. Alder Vale has 3 platforms.\n[3] (station_kestrel_green) Kestrel Green is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Harbour Row and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: previous_station -> station_harbour_row; served_by -> line_azure; site_of_incident -> incident_2026_02\n[4] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_brickworks, station_copper_lane, station_dunmore_park, station_harbour_row\n[5] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; site_of_incident -> incident_2026_04\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "station_alder_vale",
+        "register_R001",
+        "station_kestrel_green",
+        "line_azure",
+        "station_brickworks"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Alder Vale have?",
+          "retrieved": [
+            "station_alder_vale",
+            "register_R001",
+            "station_kestrel_green",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "new_evidence": [
+            "station_alder_vale",
+            "register_R001",
+            "station_kestrel_green",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "decision": "SEARCH: Alder Vale platform count clarification."
+        },
+        {
+          "step": 2,
+          "query": "Alder Vale platform count clarification.",
+          "retrieved": [
+            "register_R001",
+            "station_alder_vale",
+            "station_kestrel_green",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "new_evidence": [],
+          "decision": "SEARCH: Alder Vale platform count clarification."
+        },
+        {
+          "step": 3,
+          "query": "Alder Vale platform count clarification.",
+          "retrieved": [
+            "register_R001",
+            "station_alder_vale",
+            "station_kestrel_green",
+            "line_azure",
+            "station_brickworks"
+          ],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "cost": {
+        "input_tokens": 1720,
+        "output_tokens": 208,
+        "generation_calls": 3,
+        "generation_latency_ms": 9052.976
+      }
+    },
+    "R8d-dev:r7d:7402": {
+      "answer": "INSUFFICIENT EVIDENCE",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Beacon Rise have?\nEvidence:\n[1] (register_R002) Station facilities register, 2026 edition, entry R002. Beacon Rise has 3 platforms.\n[2] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; previous_station -> station_ashfen; served_by -> line_violet; site_of_incident -> incident_2026_28\n[3] (station_ashfen) Ashfen is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Westmere and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: previous_station -> station_yarrow_cross; served_by -> line_violet; site_of_incident -> incident_2026_27\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_carrow_end, station_dovecote, station_westmere, station_yarrow_cross\n[5] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dovecote\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Beacon Rise have?\nEvidence:\n[1] (register_R002) Station facilities register, 2026 edition, entry R002. Beacon Rise has 3 platforms.\n[2] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; previous_station -> station_ashfen; served_by -> line_violet; site_of_incident -> incident_2026_28\n[3] (station_ashfen) Ashfen is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Westmere and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: previous_station -> station_yarrow_cross; served_by -> line_violet; site_of_incident -> incident_2026_27\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_carrow_end, station_dovecote, station_westmere, station_yarrow_cross\n[5] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dovecote\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence.\nQuestion: How many platforms does Beacon Rise have?\nEvidence:\n[1] (register_R002) Station facilities register, 2026 edition, entry R002. Beacon Rise has 3 platforms.\n[2] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; previous_station -> station_ashfen; served_by -> line_violet; site_of_incident -> incident_2026_28\n[3] (station_ashfen) Ashfen is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 3 stop counted from Westmere and records about 17 thousand entries on a typical weekday. The station building dates from 1916 and was last refurbished in 2011. Links: previous_station -> station_yarrow_cross; served_by -> line_violet; site_of_incident -> incident_2026_27\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_carrow_end, station_dovecote, station_westmere, station_yarrow_cross\n[5] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dovecote\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "register_R002",
+        "station_beacon_rise",
+        "station_ashfen",
+        "line_violet",
+        "station_carrow_end"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Beacon Rise have?",
+          "retrieved": [
+            "register_R002",
+            "station_beacon_rise",
+            "station_ashfen",
+            "line_violet",
+            "station_carrow_end"
+          ],
+          "new_evidence": [
+            "register_R002",
+            "station_beacon_rise",
+            "station_ashfen",
+            "line_violet",
+            "station_carrow_end"
+          ],
+          "decision": "SEARCH: Beacon Rise platform count clarification"
+        },
+        {
+          "step": 2,
+          "query": "Beacon Rise platform count clarification",
+          "retrieved": [
+            "station_beacon_rise",
+            "register_R002",
+            "station_ashfen",
+            "line_violet",
+            "station_carrow_end"
+          ],
+          "new_evidence": [],
+          "decision": "SEARCH: Beacon Rise platform count clarification"
+        },
+        {
+          "step": 3,
+          "query": "Beacon Rise platform count clarification",
+          "retrieved": [
+            "station_beacon_rise",
+            "register_R002",
+            "station_ashfen",
+            "line_violet",
+            "station_carrow_end"
+          ],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "cost": {
+        "input_tokens": 1657,
+        "output_tokens": 178,
+        "generation_calls": 3,
+        "generation_latency_ms": 14266.553
+      }
+    },
+    "R8d-dev:r7d:7403": {
+      "answer": "Carrow End has 3 platforms (register_R003).",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Carrow End have?\nEvidence:\n[1] (register_R003) Station facilities register, 2026 edition, entry R003. Carrow End has 3 platforms.\n[2] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dovecote; previous_station -> station_beacon_rise; served_by -> line_violet\n[3] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: previous_station -> station_ashfen; served_by -> line_violet; site_of_incident -> incident_2026_28\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_ashfen, station_dovecote, station_westmere, station_yarrow_cross\n[5] (station_dovecote) Dovecote is a terminus on the Violet Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Westmere and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014.\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Carrow End have?\nEvidence:\n[1] (register_R003) Station facilities register, 2026 edition, entry R003. Carrow End has 3 platforms.\n[2] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dovecote; previous_station -> station_beacon_rise; served_by -> line_violet\n[3] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: previous_station -> station_ashfen; served_by -> line_violet; site_of_incident -> incident_2026_28\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_ashfen, station_dovecote, station_westmere, station_yarrow_cross\n[5] (station_dovecote) Dovecote is a terminus on the Violet Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Westmere and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014.\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence.\nQuestion: How many platforms does Carrow End have?\nEvidence:\n[1] (register_R003) Station facilities register, 2026 edition, entry R003. Carrow End has 3 platforms.\n[2] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_dovecote; previous_station -> station_beacon_rise; served_by -> line_violet\n[3] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: previous_station -> station_ashfen; served_by -> line_violet; site_of_incident -> incident_2026_28\n[4] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_ashfen, station_dovecote, station_westmere, station_yarrow_cross\n[5] (station_dovecote) Dovecote is a terminus on the Violet Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Westmere and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "register_R003",
+        "station_carrow_end",
+        "station_beacon_rise",
+        "line_violet",
+        "station_dovecote"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Carrow End have?",
+          "retrieved": [
+            "register_R003",
+            "station_carrow_end",
+            "station_beacon_rise",
+            "line_violet",
+            "station_dovecote"
+          ],
+          "new_evidence": [
+            "register_R003",
+            "station_carrow_end",
+            "station_beacon_rise",
+            "line_violet",
+            "station_dovecote"
+          ],
+          "decision": "SEARCH: How many platforms does Carrow End have?"
+        },
+        {
+          "step": 2,
+          "query": "How many platforms does Carrow End have?",
+          "retrieved": [
+            "register_R003",
+            "station_carrow_end",
+            "station_beacon_rise",
+            "line_violet",
+            "station_dovecote"
+          ],
+          "new_evidence": [],
+          "decision": "SEARCH: Carrow End platform count clarification."
+        },
+        {
+          "step": 3,
+          "query": "Carrow End platform count clarification.",
+          "retrieved": [
+            "register_R003",
+            "station_carrow_end",
+            "station_beacon_rise",
+            "line_violet",
+            "station_dovecote"
+          ],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "cost": {
+        "input_tokens": 1609,
+        "output_tokens": 271,
+        "generation_calls": 3,
+        "generation_latency_ms": 13966.723
+      }
+    },
+    "R8d-dev:r7d:7404": {
+      "answer": "Dovecote has 3 platforms. It is a terminus on the Violet Line with three platforms.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Dovecote have?\nEvidence:\n[1] (station_dovecote) Dovecote is a terminus on the Violet Line with 3 platforms and step-free access to the northbound platforms. It is the 6 stop counted from Westmere and records about 26 thousand entries on a typical weekday. The station building dates from 1937 and was last refurbished in 2014. Links: previous_station -> station_carrow_end; served_by -> line_violet\n[2] (line_violet) The Violet Line runs from Westmere to Dovecote, calling at Yarrow Cross, Ashfen, Beacon Rise, Carrow End. It is operated with Series 450 driverless sets and carries an average weekday ridership of 80 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_ashfen, station_beacon_rise, station_carrow_end, station_westmere, station_yarrow_cross\n[3] (station_carrow_end) Carrow End is a through station on the Violet Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Westmere and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: previous_station -> station_beacon_rise\n[4] (station_westmere) Westmere is a terminus on the Violet Line with 3 platforms and step-free access to all platforms. It is the 1 stop counted from Westmere and records about 11 thousand entries on a typical weekday. The station building dates from 1902 and was last refurbished in 2009. Links: next_station -> station_yarrow_cross; site_of_incident -> incident_2026_25\n[5] (station_yarrow_cross) Yarrow Cross is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Westmere and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: next_station -> station_ashfen; site_of_incident -> incident_2026_26\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "station_dovecote",
+        "line_violet",
+        "station_carrow_end",
+        "station_westmere",
+        "station_yarrow_cross"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Dovecote have?",
+          "retrieved": [
+            "station_dovecote",
+            "line_violet",
+            "station_carrow_end",
+            "station_westmere",
+            "station_yarrow_cross"
+          ],
+          "new_evidence": [
+            "station_dovecote",
+            "line_violet",
+            "station_carrow_end",
+            "station_westmere",
+            "station_yarrow_cross"
+          ],
+          "decision": "ANSWER: Dovecote has 3 platforms. It is a terminus on the Violet Line with three platforms."
+        }
+      ],
+      "cost": {
+        "input_tokens": 602,
+        "output_tokens": 49,
+        "generation_calls": 1,
+        "generation_latency_ms": 4861.973
+      }
+    },
+    "R8d-dev:r7d:7405": {
+      "answer": "Eastgate Quay has 3 platforms.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How many platforms does Eastgate Quay have?\nEvidence:\n[1] (station_eastgate_quay) Eastgate Quay is a terminus on the Crimson Line with 3 platforms and step-free access to all platforms. It is the 1 stop counted from Eastgate Quay and records about 11 thousand entries on a typical weekday. The station building dates from 1902 and was last refurbished in 2009. Links: next_station -> station_foundry_bridge; served_by -> line_crimson; site_of_incident -> incident_2026_07\n[2] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_foundry_bridge, station_garnet_hill, station_hollow_mill, station_ironside, station_jubilee_fields\n[3] (incident_2026_07) Service incident 2026/07 on 2026-07-22: trains were held at Eastgate Quay on the Crimson Line for 35 minutes after a CP-55 compressor module suffered a pressure bleed-down. 9 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_CP-55\n[4] (incident_2026_12) Service incident 2026/12 on 2026-12-10: trains were held at Jubilee Fields on the Crimson Line for 55 minutes after a ES-14 escalator drive chain suffered a elongation wear. 5 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_ES-14; occurred_at -> station_jubilee_fields\n[5] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; site_of_incident -> incident_2026_10\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "station_eastgate_quay",
+        "line_crimson",
+        "incident_2026_07",
+        "incident_2026_12",
+        "station_hollow_mill"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many platforms does Eastgate Quay have?",
+          "retrieved": [
+            "station_eastgate_quay",
+            "line_crimson",
+            "incident_2026_07",
+            "incident_2026_12",
+            "station_hollow_mill"
+          ],
+          "new_evidence": [
+            "station_eastgate_quay",
+            "line_crimson",
+            "incident_2026_07",
+            "incident_2026_12",
+            "station_hollow_mill"
+          ],
+          "decision": "ANSWER: Eastgate Quay has 3 platforms."
+        }
+      ],
+      "cost": {
+        "input_tokens": 676,
+        "output_tokens": 39,
+        "generation_calls": 1,
+        "generation_latency_ms": 5653.383
+      }
+    },
+    "R8d-dev:r7d:7406": {
+      "answer": "MP-101 is scheduled every 120 days.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-101 scheduled?\nEvidence:\n[1] (register_R004) Maintenance planning register, entry R004. Procedure MP-101 is scheduled every 120 days.\n[2] (register_R005) Maintenance planning register, entry R005. Procedure MP-104 is scheduled every 210 days.\n[3] (register_R006) Maintenance planning register, entry R006. Procedure MP-107 is scheduled every 60 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-101) Maintenance procedure MP-101: Inverter phase balance verification. Applies to the TX-440 traction inverter. Scheduled every 90 days. Method: apply the local isolation, measure against the acceptance table, replace any part outside limits, and seal the enclosure. Two competent staff are required and the work takes about 85 minutes. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; superseded_by -> procedure_MP-102\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R004",
+        "register_R005",
+        "register_R006",
+        "equipment_CP-55",
+        "procedure_MP-101"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-101 scheduled?",
+          "retrieved": [
+            "register_R004",
+            "register_R005",
+            "register_R006",
+            "equipment_CP-55",
+            "procedure_MP-101"
+          ],
+          "new_evidence": [
+            "register_R004",
+            "register_R005",
+            "register_R006",
+            "equipment_CP-55",
+            "procedure_MP-101"
+          ],
+          "decision": "ANSWER: MP-101 is scheduled every 120 days."
+        }
+      ],
+      "cost": {
+        "input_tokens": 427,
+        "output_tokens": 76,
+        "generation_calls": 1,
+        "generation_latency_ms": 3954.093
+      }
+    },
+    "R8d-dev:r7d:7407": {
+      "answer": "MP-104 is scheduled every 210 days according to register_R005, and it is also described as scheduled every 180 days in procedure_MP-104.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-104 scheduled?\nEvidence:\n[1] (register_R005) Maintenance planning register, entry R005. Procedure MP-104 is scheduled every 210 days.\n[2] (register_R006) Maintenance planning register, entry R006. Procedure MP-107 is scheduled every 60 days.\n[3] (register_R004) Maintenance planning register, entry R004. Procedure MP-101 is scheduled every 120 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-104) Maintenance procedure MP-104: Pantograph contact force calibration. Applies to the HV-21 pantograph head. Scheduled every 180 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 130 minutes. Links: authorised_by -> policy_PL-A; maintains -> equipment_HV-21; performed_by -> role_current_collection_fitter\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-104 scheduled?\nEvidence:\n[1] (register_R005) Maintenance planning register, entry R005. Procedure MP-104 is scheduled every 210 days.\n[2] (register_R006) Maintenance planning register, entry R006. Procedure MP-107 is scheduled every 60 days.\n[3] (register_R004) Maintenance planning register, entry R004. Procedure MP-101 is scheduled every 120 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-104) Maintenance procedure MP-104: Pantograph contact force calibration. Applies to the HV-21 pantograph head. Scheduled every 180 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 130 minutes. Links: authorised_by -> policy_PL-A; maintains -> equipment_HV-21; performed_by -> role_current_collection_fitter\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R005",
+        "register_R006",
+        "register_R004",
+        "equipment_CP-55",
+        "procedure_MP-104"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-104 scheduled?",
+          "retrieved": [
+            "register_R005",
+            "register_R006",
+            "register_R004",
+            "equipment_CP-55",
+            "procedure_MP-104"
+          ],
+          "new_evidence": [
+            "register_R005",
+            "register_R006",
+            "register_R004",
+            "equipment_CP-55",
+            "procedure_MP-104"
+          ],
+          "decision": "SEARCH: How often is MP-104 scheduled according to the maintenance planning register versus the procedure document?"
+        },
+        {
+          "step": 2,
+          "query": "How often is MP-104 scheduled according to the maintenance planning register versus the procedure document?",
+          "retrieved": [
+            "register_R005",
+            "register_R006",
+            "register_R004",
+            "equipment_CP-55",
+            "procedure_MP-104"
+          ],
+          "new_evidence": [],
+          "decision": "ANSWER: MP-104 is scheduled every 210 days according to register_R005, and it is also described as scheduled every 180 days in procedure_MP-104."
+        }
+      ],
+      "cost": {
+        "input_tokens": 844,
+        "output_tokens": 232,
+        "generation_calls": 2,
+        "generation_latency_ms": 6905.727
+      }
+    },
+    "R8d-dev:r7d:7408": {
+      "answer": "MP-107 is scheduled every 60 days (register_R006) and is also described as scheduled every 30 days (procedure_MP-107).",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-107 scheduled?\nEvidence:\n[1] (register_R006) Maintenance planning register, entry R006. Procedure MP-107 is scheduled every 60 days.\n[2] (register_R005) Maintenance planning register, entry R005. Procedure MP-104 is scheduled every 210 days.\n[3] (register_R004) Maintenance planning register, entry R004. Procedure MP-101 is scheduled every 120 days.\n[4] (equipment_CP-55) The CP-55 compressor module is fitted across the fleet and in fixed installations. Its dominant failure mode is pressure bleed-down, which presents as main reservoir pressure falling below 6.2 bar while stabled. A CP-55 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group CP55G. Links: maintained_by -> procedure_MP-113, procedure_MP-114\n[5] (procedure_MP-107) Maintenance procedure MP-107: Screen door sensor realignment. Applies to the PD-90 platform screen door controller. Scheduled every 30 days. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 70 minutes. Links: authorised_by -> policy_PL-C, policy_PL-L; maintains -> equipment_PD-90; performed_by -> role_platform_systems_engineer\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R006",
+        "register_R005",
+        "register_R004",
+        "equipment_CP-55",
+        "procedure_MP-107"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-107 scheduled?",
+          "retrieved": [
+            "register_R006",
+            "register_R005",
+            "register_R004",
+            "equipment_CP-55",
+            "procedure_MP-107"
+          ],
+          "new_evidence": [
+            "register_R006",
+            "register_R005",
+            "register_R004",
+            "equipment_CP-55",
+            "procedure_MP-107"
+          ],
+          "decision": "ANSWER: MP-107 is scheduled every 60 days (register_R006) and is also described as scheduled every 30 days (procedure_MP-107)."
+        }
+      ],
+      "cost": {
+        "input_tokens": 427,
+        "output_tokens": 157,
+        "generation_calls": 1,
+        "generation_latency_ms": 4986.026
+      }
+    },
+    "R8d-dev:r7d:7409": {
+      "answer": "MP-109 is scheduled every 28 days.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: How often is maintenance procedure MP-109 scheduled?\nEvidence:\n[1] (register_R006) Maintenance planning register, entry R006. Procedure MP-107 is scheduled every 60 days.\n[2] (register_R005) Maintenance planning register, entry R005. Procedure MP-104 is scheduled every 210 days.\n[3] (register_R004) Maintenance planning register, entry R004. Procedure MP-101 is scheduled every 120 days.\n[4] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[5] (procedure_MP-109) Maintenance procedure MP-109: Interlocking relay contact inspection. Applies to the SG-12 signal interlocking relay. Scheduled every 28 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. Links: authorised_by -> policy_PL-D, policy_PL-K; maintains -> equipment_SG-12; performed_by -> role_signalling_technician\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R006",
+        "register_R005",
+        "register_R004",
+        "procedure_MP-113",
+        "procedure_MP-109"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "How often is maintenance procedure MP-109 scheduled?",
+          "retrieved": [
+            "register_R006",
+            "register_R005",
+            "register_R004",
+            "procedure_MP-113",
+            "procedure_MP-109"
+          ],
+          "new_evidence": [
+            "register_R006",
+            "register_R005",
+            "register_R004",
+            "procedure_MP-113",
+            "procedure_MP-109"
+          ],
+          "decision": "ANSWER: MP-109 is scheduled every 28 days."
+        }
+      ],
+      "cost": {
+        "input_tokens": 428,
+        "output_tokens": 38,
+        "generation_calls": 1,
+        "generation_latency_ms": 3724.473
+      }
+    },
+    "R8d-dev:r7d:7410": {
+      "answer": "incident_2026_01 – trains were held for 11 minutes.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: For how many minutes were trains held in service incident 2026/01?\nEvidence:\n[1] (register_R007) Service performance log, entry R007. In service incident 2026/01 trains were held for 18 minutes.\n[2] (register_R008) Service performance log, entry R008. In service incident 2026/03 trains were held for 26 minutes.\n[3] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; served_by -> line_crimson; site_of_incident -> incident_2026_10\n[4] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_eastgate_quay, station_foundry_bridge, station_garnet_hill, station_ironside, station_jubilee_fields\n[5] (incident_2026_01) Service incident 2026/01 on 2026-01-04: trains were held at Harbour Row on the Azure Line for 11 minutes after a TX-440 traction inverter suffered a phase imbalance trip. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_TX-440; occurred_at -> station_harbour_row\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R007",
+        "register_R008",
+        "station_hollow_mill",
+        "line_crimson",
+        "incident_2026_01"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "For how many minutes were trains held in service incident 2026/01?",
+          "retrieved": [
+            "register_R007",
+            "register_R008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_01"
+          ],
+          "new_evidence": [
+            "register_R007",
+            "register_R008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_01"
+          ],
+          "decision": "ANSWER: incident_2026_01 – trains were held for 11 minutes."
+        }
+      ],
+      "cost": {
+        "input_tokens": 544,
+        "output_tokens": 95,
+        "generation_calls": 1,
+        "generation_latency_ms": 4768.717
+      }
+    },
+    "R8d-dev:r7d:7411": {
+      "answer": "incident_2026_03 – trains were held for 19 minutes.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: For how many minutes were trains held in service incident 2026/03?\nEvidence:\n[1] (register_R007) Service performance log, entry R007. In service incident 2026/01 trains were held for 18 minutes.\n[2] (register_R008) Service performance log, entry R008. In service incident 2026/03 trains were held for 26 minutes.\n[3] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; served_by -> line_crimson; site_of_incident -> incident_2026_10\n[4] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_eastgate_quay, station_foundry_bridge, station_garnet_hill, station_ironside, station_jubilee_fields\n[5] (incident_2026_03) Service incident 2026/03 on 2026-03-10: trains were held at Alder Vale on the Azure Line for 19 minutes after a BR-7 regenerative brake unit suffered a resistor grid overheat. 5 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_BR-7; occurred_at -> station_alder_vale\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R007",
+        "register_R008",
+        "station_hollow_mill",
+        "line_crimson",
+        "incident_2026_03"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "For how many minutes were trains held in service incident 2026/03?",
+          "retrieved": [
+            "register_R007",
+            "register_R008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_03"
+          ],
+          "new_evidence": [
+            "register_R007",
+            "register_R008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_03"
+          ],
+          "decision": "ANSWER: incident_2026_03 – trains were held for 19 minutes."
+        }
+      ],
+      "cost": {
+        "input_tokens": 546,
+        "output_tokens": 94,
+        "generation_calls": 1,
+        "generation_latency_ms": 3879.635
+      }
+    },
+    "R8d-dev:r7d:7412": {
+      "answer": "incident_2026_05 – trains were held for 27 minutes.",
+      "prompts": [
+        "Answer using only the evidence, or ask for more.\nQuestion: For how many minutes were trains held in service incident 2026/05?\nEvidence:\n[1] (register_R007) Service performance log, entry R007. In service incident 2026/01 trains were held for 18 minutes.\n[2] (register_R008) Service performance log, entry R008. In service incident 2026/03 trains were held for 26 minutes.\n[3] (station_hollow_mill) Hollow Mill is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Eastgate Quay and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_ironside; previous_station -> station_garnet_hill; served_by -> line_crimson; site_of_incident -> incident_2026_10\n[4] (line_crimson) The Crimson Line runs from Eastgate Quay to Jubilee Fields, calling at Foundry Bridge, Garnet Hill, Hollow Mill, Ironside. It is operated with Series 500 six-car sets and carries an average weekday ridership of 87 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_eastgate_quay, station_foundry_bridge, station_garnet_hill, station_ironside, station_jubilee_fields\n[5] (incident_2026_05) Service incident 2026/05 on 2026-05-16: trains were held at Copper Lane on the Azure Line for 27 minutes after a SG-12 signal interlocking relay suffered a contact welding. 7 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_SG-12; occurred_at -> station_copper_lane\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+      ],
+      "evidence_chunks": [
+        "register_R007",
+        "register_R008",
+        "station_hollow_mill",
+        "line_crimson",
+        "incident_2026_05"
+      ],
+      "steps": [
+        {
+          "step": 1,
+          "query": "For how many minutes were trains held in service incident 2026/05?",
+          "retrieved": [
+            "register_R007",
+            "register_R008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_05"
+          ],
+          "new_evidence": [
+            "register_R007",
+            "register_R008",
+            "station_hollow_mill",
+            "line_crimson",
+            "incident_2026_05"
+          ],
+          "decision": "ANSWER: incident_2026_05 – trains were held for 27 minutes."
+        }
+      ],
+      "cost": {
+        "input_tokens": 545,
+        "output_tokens": 45,
+        "generation_calls": 1,
+        "generation_latency_ms": 5755.237
+      }
+    }
+  }
+}

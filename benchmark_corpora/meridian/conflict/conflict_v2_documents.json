@@ -1,0 +1,70 @@
+{
+  "corpus_id": "meridian-conflict-v2",
+  "base_corpus": "meridian-transit-v1",
+  "documents": [
+    {
+      "id": "register_S001",
+      "text": "Station facilities register, 2026 edition, entry S001. Ashfen has 4 platforms.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S002",
+      "text": "Station facilities register, 2026 edition, entry S002. Brickworks has 4 platforms.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S003",
+      "text": "Station facilities register, 2026 edition, entry S003. Copper Lane has 4 platforms.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S004",
+      "text": "Maintenance planning register, entry S004. Procedure MP-103 is scheduled every 90 days.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S005",
+      "text": "Maintenance planning register, entry S005. Procedure MP-105 is scheduled every 105 days.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S006",
+      "text": "Maintenance planning register, entry S006. Procedure MP-108 is scheduled every 165 days.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S007",
+      "text": "Service performance log, entry S007. In service incident 2026/02 trains were held for 24 minutes.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    },
+    {
+      "id": "register_S008",
+      "text": "Service performance log, entry S008. In service incident 2026/04 trains were held for 32 minutes.",
+      "metadata": {
+        "type": "register",
+        "corpus": "meridian-conflict-v2"
+      }
+    }
+  ]
+}

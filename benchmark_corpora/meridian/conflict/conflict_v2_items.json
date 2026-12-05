@@ -1,0 +1,226 @@
+{
+  "corpus_id": "meridian-conflict-v2",
+  "dataset_version": "r8d-1.0",
+  "items": [
+    {
+      "id": 8401,
+      "kind": "platforms",
+      "query": "How many platforms does Ashfen have?",
+      "source_node": "station_ashfen",
+      "unit": "platforms",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          2,
+          4
+        ],
+        "nodes": [
+          "station_ashfen",
+          "register_S001"
+        ]
+      }
+    },
+    {
+      "id": 8402,
+      "kind": "platforms",
+      "query": "How many platforms does Brickworks have?",
+      "source_node": "station_brickworks",
+      "unit": "platforms",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          2,
+          4
+        ],
+        "nodes": [
+          "station_brickworks",
+          "register_S002"
+        ]
+      }
+    },
+    {
+      "id": 8403,
+      "kind": "platforms",
+      "query": "How many platforms does Copper Lane have?",
+      "source_node": "station_copper_lane",
+      "unit": "platforms",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          2,
+          4
+        ],
+        "nodes": [
+          "station_copper_lane",
+          "register_S003"
+        ]
+      }
+    },
+    {
+      "id": 8404,
+      "kind": "platforms",
+      "query": "How many platforms does Dunmore Park have?",
+      "source_node": "station_dunmore_park",
+      "unit": "platforms",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          3
+        ],
+        "nodes": [
+          "station_dunmore_park"
+        ]
+      }
+    },
+    {
+      "id": 8405,
+      "kind": "platforms",
+      "query": "How many platforms does Elmsworth have?",
+      "source_node": "station_elmsworth",
+      "unit": "platforms",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          3
+        ],
+        "nodes": [
+          "station_elmsworth"
+        ]
+      }
+    },
+    {
+      "id": 8406,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-103 scheduled?",
+      "source_node": "procedure_MP-103",
+      "unit": "days",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          45,
+          90
+        ],
+        "nodes": [
+          "procedure_MP-103",
+          "register_S004"
+        ]
+      }
+    },
+    {
+      "id": 8407,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-105 scheduled?",
+      "source_node": "procedure_MP-105",
+      "unit": "days",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          60,
+          105
+        ],
+        "nodes": [
+          "procedure_MP-105",
+          "register_S005"
+        ]
+      }
+    },
+    {
+      "id": 8408,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-108 scheduled?",
+      "source_node": "procedure_MP-108",
+      "unit": "days",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          120,
+          165
+        ],
+        "nodes": [
+          "procedure_MP-108",
+          "register_S006"
+        ]
+      }
+    },
+    {
+      "id": 8409,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-110 scheduled?",
+      "source_node": "procedure_MP-110",
+      "unit": "days",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          365
+        ],
+        "nodes": [
+          "procedure_MP-110"
+        ]
+      }
+    },
+    {
+      "id": 8410,
+      "kind": "held",
+      "query": "For how many minutes were trains held in service incident 2026/02?",
+      "source_node": "incident_2026_02",
+      "unit": "minutes",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          15,
+          24
+        ],
+        "nodes": [
+          "incident_2026_02",
+          "register_S007"
+        ]
+      }
+    },
+    {
+      "id": 8411,
+      "kind": "held",
+      "query": "For how many minutes were trains held in service incident 2026/04?",
+      "source_node": "incident_2026_04",
+      "unit": "minutes",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          23,
+          32
+        ],
+        "nodes": [
+          "incident_2026_04",
+          "register_S008"
+        ]
+      }
+    },
+    {
+      "id": 8412,
+      "kind": "held",
+      "query": "For how many minutes were trains held in service incident 2026/06?",
+      "source_node": "incident_2026_06",
+      "unit": "minutes",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          31
+        ],
+        "nodes": [
+          "incident_2026_06"
+        ]
+      }
+    }
+  ]
+}

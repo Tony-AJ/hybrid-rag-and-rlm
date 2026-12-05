@@ -1,0 +1,97 @@
+{
+  "experiment_id": "closure-r8",
+  "runner_version": "r8-run-1.0",
+  "inputs": {
+    "PREREGISTRATION_R8.md": "0ac68f5807cc68a459e3ad9a573c3ac4c24b5d9495c30309ec459751a9ca1521",
+    "experiments/closure_r8.py": "5a48908b1b17e4c9ac7c970edf161788a90cd3a9283a53c9050a7566cd7278da",
+    "rlm/id_retrieval_v11.py": "c6a01f27a22c117c039da92fa21dbb406184b4efdda61b7b655e940cc1d2f76a",
+    "benchmark_corpora/meridian/conflict/build_conflict_v2.py": "224393ae4e32ba686800881265b0d68ca254cc41bc537d109ede818f7a0de0c8",
+    "benchmark_corpora/meridian/conflict/conflict_v2_documents.json": "18b1e4d9ee12e8d367610d232589c1694667167dccb0ecdf202a71c0255c8510",
+    "benchmark_corpora/meridian/conflict/conflict_v2_items.json": "be439c2fab7152d6f6de0c21af6304923a18e493317a4382e9e97ff52001e7b5",
+    "experiments/closure_r7.py": "10e31ed488652e629e97478afde10f14675283b35f0dda409eb1698335d5bc04",
+    "experiments/build_r7_ambiguity.py": "88c50aa67a42ac02fc21673b5dfeba91bb4bb395a2c86a880c6a6d865a87e6c9",
+    "rlm/relation_verifier_v11.py": "4dc7a43b34ca864d90dedee10983afab900ebc96313ae00078638012ae258e4a",
+    "rlm/ambiguity.py": "97f3675ab8dd584c2b50b8e27d71c1d9439d6f6e2c576159666c6b8f57fedb77",
+    "rlm/conflict.py": "f87e5f5b47de6f5aec7cf6036a56a1efef70f46ce7eb7171d10f9023f4b4b8af",
+    "rlm/conflict_v11.py": "581e35db9e602b02e1601b36cbdc06880d0cd137cb23a3264e5f53f442f160a0",
+    "rlm/id_retrieval.py": "00c6c5905ec8aee443a7d3b77802209a2825f0fa8d3a4c9ba134820dfc42d9c3",
+    "benchmark_corpora/r7c_ambiguity.json": "da9e3f8c7bf946cbedd6de8963f5fc037d5a5ca17586b26792228875c1180799",
+    "benchmark_corpora/meridian/conflict/build_conflict.py": "7bd8bc1a722920271064c073e8e29277e4eedd19839e98d27a5a5ac91f060eec",
+    "benchmark_corpora/meridian/conflict/conflict_documents.json": "ff0c8604c9abe03b706a9eca94f1b276cd51f71423ef398c7297161a0b06b5be",
+    "benchmark_corpora/meridian/conflict/conflict_items.json": "91a032098a8c4c89140f0322e3a61015b3bd0e0e83442c3c965e423f97f5a32d",
+    "benchmark_corpora/meridian/robustness/relation_schema_v11.json": "a6a68c5886a4288903bed756adef0df656fc3c43946779cb14fd1145e37faf06",
+    "benchmark_corpora/northvale/robustness/relation_schema_v11.json": "a43dc7efc9e62f7cf6d9e66190ac1b22b318eef5a5e570a6ea7c72f0298438be",
+    "experiments/integrated_r6.py": "29de6ce760d76cffb0bf6448214fec88a8042a610b7d77e984d9928c0cfa1fa2",
+    "rlm/relation_verifier.py": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
+    "rlm/loop.py": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+    "rlm/loop_evidence.py": "9440779ec579650be5314b33bae4ca812bcef84aee2906b6e206b1dcdf548d3f"
+  },
+  "validation": [
+    {
+      "check": "V1 frozen Phase 2, R1-R4 and R6 results unchanged",
+      "status": "passed",
+      "detail": {}
+    },
+    {
+      "check": "V2 R7 inputs unchanged since the R7 freeze",
+      "status": "passed",
+      "detail": []
+    },
+    {
+      "check": "V3 idx-1.1 resolves numbered references and keeps idx-1.0 codes",
+      "status": "passed",
+      "detail": {
+        "2026/01": "incident_2026_01",
+        "2026/12": "incident_2026_12",
+        "TX-440": "equipment_TX-440",
+        "MP-101": "procedure_MP-101"
+      }
+    },
+    {
+      "check": "V4 idx-1.1 is the identity on queries with no identifier",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V4 idx-1.1 keeps every idx-1.0 entry (Northvale)",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V5 r8d-1.0: 8 conflicted, 4 controls, no fact shared with r7d",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V5 meridian-conflict-v2 store holds 168 documents",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "V6 cf-1.1 mechanism on r8d source texts (flag conflicts, keep controls)",
+      "status": "passed",
+      "detail": {
+        "8401": "flag",
+        "8402": "flag",
+        "8403": "flag",
+        "8404": "keep",
+        "8405": "keep",
+        "8406": "flag",
+        "8407": "flag",
+        "8408": "flag",
+        "8409": "keep",
+        "8410": "flag",
+        "8411": "flag",
+        "8412": "keep"
+      }
+    }
+  ],
+  "no_harm": {
+    "checked": {
+      "phase2": 60,
+      "R4": 44,
+      "R7c": 29
+    },
+    "affected": []
+  }
+}

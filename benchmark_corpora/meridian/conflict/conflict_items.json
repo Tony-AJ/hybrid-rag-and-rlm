@@ -1,0 +1,226 @@
+{
+  "corpus_id": "meridian-conflict-v1",
+  "dataset_version": "r7d-1.0",
+  "items": [
+    {
+      "id": 7401,
+      "kind": "platforms",
+      "query": "How many platforms does Alder Vale have?",
+      "source_node": "station_alder_vale",
+      "unit": "platforms",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          2,
+          3
+        ],
+        "nodes": [
+          "station_alder_vale",
+          "register_R001"
+        ]
+      }
+    },
+    {
+      "id": 7402,
+      "kind": "platforms",
+      "query": "How many platforms does Beacon Rise have?",
+      "source_node": "station_beacon_rise",
+      "unit": "platforms",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          2,
+          3
+        ],
+        "nodes": [
+          "station_beacon_rise",
+          "register_R002"
+        ]
+      }
+    },
+    {
+      "id": 7403,
+      "kind": "platforms",
+      "query": "How many platforms does Carrow End have?",
+      "source_node": "station_carrow_end",
+      "unit": "platforms",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          2,
+          3
+        ],
+        "nodes": [
+          "station_carrow_end",
+          "register_R003"
+        ]
+      }
+    },
+    {
+      "id": 7404,
+      "kind": "platforms",
+      "query": "How many platforms does Dovecote have?",
+      "source_node": "station_dovecote",
+      "unit": "platforms",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          3
+        ],
+        "nodes": [
+          "station_dovecote"
+        ]
+      }
+    },
+    {
+      "id": 7405,
+      "kind": "platforms",
+      "query": "How many platforms does Eastgate Quay have?",
+      "source_node": "station_eastgate_quay",
+      "unit": "platforms",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          3
+        ],
+        "nodes": [
+          "station_eastgate_quay"
+        ]
+      }
+    },
+    {
+      "id": 7406,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-101 scheduled?",
+      "source_node": "procedure_MP-101",
+      "unit": "days",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          90,
+          120
+        ],
+        "nodes": [
+          "procedure_MP-101",
+          "register_R004"
+        ]
+      }
+    },
+    {
+      "id": 7407,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-104 scheduled?",
+      "source_node": "procedure_MP-104",
+      "unit": "days",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          180,
+          210
+        ],
+        "nodes": [
+          "procedure_MP-104",
+          "register_R005"
+        ]
+      }
+    },
+    {
+      "id": 7408,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-107 scheduled?",
+      "source_node": "procedure_MP-107",
+      "unit": "days",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          30,
+          60
+        ],
+        "nodes": [
+          "procedure_MP-107",
+          "register_R006"
+        ]
+      }
+    },
+    {
+      "id": 7409,
+      "kind": "interval",
+      "query": "How often is maintenance procedure MP-109 scheduled?",
+      "source_node": "procedure_MP-109",
+      "unit": "days",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          28
+        ],
+        "nodes": [
+          "procedure_MP-109"
+        ]
+      }
+    },
+    {
+      "id": 7410,
+      "kind": "held",
+      "query": "For how many minutes were trains held in service incident 2026/01?",
+      "source_node": "incident_2026_01",
+      "unit": "minutes",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          11,
+          18
+        ],
+        "nodes": [
+          "incident_2026_01",
+          "register_R007"
+        ]
+      }
+    },
+    {
+      "id": 7411,
+      "kind": "held",
+      "query": "For how many minutes were trains held in service incident 2026/03?",
+      "source_node": "incident_2026_03",
+      "unit": "minutes",
+      "conflicted": true,
+      "gold": {
+        "kind": "conflict",
+        "values": [
+          19,
+          26
+        ],
+        "nodes": [
+          "incident_2026_03",
+          "register_R008"
+        ]
+      }
+    },
+    {
+      "id": 7412,
+      "kind": "held",
+      "query": "For how many minutes were trains held in service incident 2026/05?",
+      "source_node": "incident_2026_05",
+      "unit": "minutes",
+      "conflicted": false,
+      "gold": {
+        "kind": "value",
+        "values": [
+          27
+        ],
+        "nodes": [
+          "incident_2026_05"
+        ]
+      }
+    }
+  ]
+}

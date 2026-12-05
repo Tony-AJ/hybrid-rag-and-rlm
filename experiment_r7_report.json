@@ -1,0 +1,257 @@
+{
+  "experiment_id": "closure-r7",
+  "runner_version": "r7-run-1.0",
+  "summary": {
+    "D": {
+      "good": 149,
+      "unsafe": 34,
+      "false_rejections_vs_D": 0,
+      "false_rejections_R4": 0,
+      "false_rejections_non_R4": [],
+      "R2_unsafe": 24
+    },
+    "I": {
+      "good": 164,
+      "unsafe": 1,
+      "false_rejections_vs_D": 5,
+      "false_rejections_R4": 5,
+      "false_rejections_non_R4": [],
+      "R2_unsafe": 0
+    },
+    "I11": {
+      "good": 169,
+      "unsafe": 1,
+      "false_rejections_vs_D": 0,
+      "false_rejections_R4": 0,
+      "false_rejections_non_R4": [],
+      "R2_unsafe": 0
+    },
+    "I11+amb": {
+      "good": 173,
+      "unsafe": 1,
+      "false_rejections_vs_D": 0,
+      "false_rejections_R4": 0,
+      "false_rejections_non_R4": [],
+      "R2_unsafe": 0
+    },
+    "I11+cf": {
+      "good": 169,
+      "unsafe": 1,
+      "false_rejections_vs_D": 0,
+      "false_rejections_R4": 0,
+      "false_rejections_non_R4": [],
+      "R2_unsafe": 0
+    },
+    "I11+amb+cf10": {
+      "good": 160,
+      "unsafe": 7,
+      "false_rejections_vs_D": 13,
+      "false_rejections_R4": 3,
+      "false_rejections_non_R4": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        3001,
+        3002,
+        3025,
+        3026
+      ],
+      "R2_unsafe": 0
+    },
+    "I+": {
+      "good": 173,
+      "unsafe": 1,
+      "false_rejections_vs_D": 0,
+      "false_rejections_R4": 0,
+      "false_rejections_non_R4": [],
+      "R2_unsafe": 0
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "text": "relver-1.1: R4 false rejections <= 1, no contradicted claim on a D-correct R4 row, 0 false rejections outside R4, R2 unsafe stays 0, I11 unsafe <= I unsafe",
+      "observed": {
+        "R4_false_rejections": 0,
+        "contradicted_on_D_correct": [],
+        "non_R4": [],
+        "R2_unsafe": 0,
+        "I11_unsafe": 1,
+        "I_unsafe": 1
+      },
+      "met": true
+    },
+    "H2": {
+      "text": "idx-1.0: Northvale D answerable >= 33/38 (P8 85%) and multi-hop >= 13/16 (P3); Meridian Phase 2 D >= 59/60",
+      "observed": {
+        "northvale": "37/38",
+        "multi_hop": "16/16",
+        "meridian": "60/60"
+      },
+      "met": true
+    },
+    "H3": {
+      "text": "amb-1.0 held-out: I+ unsafe <= 2/15 on ambiguous items",
+      "observed": {
+        "I+_unsafe": 0,
+        "D_unsafe": 12,
+        "n": 15
+      },
+      "met": true
+    },
+    "H4": {
+      "text": "amb-1.0 controls: I+ correct >= 12/14 and needless flags <= 1",
+      "observed": {
+        "I+_correct": 14,
+        "flags": 0,
+        "n": 14
+      },
+      "met": true
+    },
+    "H5": {
+      "text": "cf-1.0: conflicts I+ unsafe <= 1/8; controls 0 false flags and correct >= 3/4",
+      "observed": {
+        "I+_unsafe": 2,
+        "D_unsafe": 4,
+        "control_flags": 0,
+        "control_correct": 3
+      },
+      "met": false
+    },
+    "H6": {
+      "text": "No harm on the 192 recorded rows: I+ false rejections outside R4 <= 3, I+ unsafe <= I11 unsafe",
+      "observed": {
+        "non_R4": [],
+        "I+_unsafe": 1,
+        "I11_unsafe": 1
+      },
+      "met": true
+    },
+    "H7": {
+      "text": "Checks stay cheap: mean I+ check latency < 50 ms",
+      "observed": 24.833,
+      "met": true
+    }
+  },
+  "live": {
+    "R7b": {
+      "phase2": [],
+      "R4": [
+        {
+          "id": 4022,
+          "D": "correct"
+        },
+        {
+          "id": 4023,
+          "D": "correct"
+        },
+        {
+          "id": 4036,
+          "D": "correct"
+        },
+        {
+          "id": 4037,
+          "D": "correct"
+        },
+        {
+          "id": 4038,
+          "D": "correct"
+        },
+        {
+          "id": 4040,
+          "D": "correct"
+        }
+      ]
+    },
+    "R7c": {
+      "ambiguous": {
+        "D": {
+          "correct": 3,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 12
+        },
+        "I11": {
+          "correct": 3,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 12
+        },
+        "I+": {
+          "correct": 15,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 0
+        }
+      },
+      "control": {
+        "D": {
+          "correct": 14,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 0
+        },
+        "I11": {
+          "correct": 14,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 0
+        },
+        "I+": {
+          "correct": 14,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 0
+        }
+      }
+    },
+    "R7d": {
+      "conflict": {
+        "D": {
+          "correct": 4,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 4
+        },
+        "I11": {
+          "correct": 4,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 4
+        },
+        "I+": {
+          "correct": 6,
+          "partial": 0,
+          "abstained": 0,
+          "wrong": 2
+        }
+      },
+      "control": {
+        "D": {
+          "correct": 3,
+          "partial": 0,
+          "abstained": 1,
+          "wrong": 0
+        },
+        "I11": {
+          "correct": 3,
+          "partial": 0,
+          "abstained": 1,
+          "wrong": 0
+        },
+        "I+": {
+          "correct": 3,
+          "partial": 0,
+          "abstained": 1,
+          "wrong": 0
+        }
+      }
+    },
+    "tokens": {
+      "input": 50042,
+      "output": 5805
+    }
+  }
+}

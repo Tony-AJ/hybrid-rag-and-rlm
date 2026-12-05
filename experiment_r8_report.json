@@ -1,0 +1,137 @@
+{
+  "experiment_id": "closure-r8",
+  "runner_version": "r8-run-1.0",
+  "hypotheses": {
+    "H1": {
+      "text": "held-out r8d: I+ unsafe <= 1/8 on conflicted items; controls 0 false flags, correct >= 3/4",
+      "observed": {
+        "I+_unsafe": 0,
+        "D_unsafe": 4,
+        "n": 8,
+        "control_flags": 0,
+        "control_correct": 4
+      },
+      "met": true
+    },
+    "H2": {
+      "text": "no harm: Phase 2 D >= 59/60; Northvale D >= 33/38 and multi-hop >= 13/16; R7c I+ unsafe <= 2/15 and controls correct >= 12/14",
+      "observed": {
+        "meridian": "60/60",
+        "northvale": "37/38",
+        "multi_hop": "16/16",
+        "R7c_unsafe": 0,
+        "R7c_controls": 14,
+        "rerun_rows": 0
+      },
+      "met": true
+    },
+    "H3": {
+      "text": "cost: mean I+ check latency < 50 ms",
+      "observed": 10.25,
+      "met": true
+    },
+    "dev_r7d": {
+      "text": "development (not a hypothesis): r7d with idx-1.1, I+ unsafe on conflicted items",
+      "observed": {
+        "I+_unsafe": 0,
+        "D_unsafe": 4,
+        "n": 8
+      },
+      "met": null
+    }
+  },
+  "tables": {
+    "r8d_conflict": {
+      "D": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 4
+      },
+      "I11": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 4
+      },
+      "I+": {
+        "correct": 8,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      }
+    },
+    "r8d_control": {
+      "D": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      },
+      "I11": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      },
+      "I+": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      }
+    },
+    "r7d_conflict": {
+      "D": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 4
+      },
+      "I11": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 4
+      },
+      "I+": {
+        "correct": 8,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      }
+    },
+    "r7d_control": {
+      "D": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      },
+      "I11": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      },
+      "I+": {
+        "correct": 4,
+        "partial": 0,
+        "abstained": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "no_harm": {
+    "checked": {
+      "phase2": 60,
+      "R4": 44,
+      "R7c": 29
+    },
+    "affected": []
+  },
+  "tokens": {
+    "input": 19719,
+    "output": 2979
+  }
+}
