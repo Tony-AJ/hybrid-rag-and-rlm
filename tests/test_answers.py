@@ -29,6 +29,21 @@ def test_split_sentences():
     assert answers.split_sentences("Version 2.5 of MP-101 applies.") == ["Version 2.5 of MP-101 applies."]
 
 
+def test_strip_markers():
+    assert answers.strip_markers("A is 9 minutes 【1】. B is 2 [2, 3].") == "A is 9 minutes. B is 2."
+    assert answers.strip_markers("See 【4†source】 and [1].") == "See and."
+    assert answers.strip_markers("Platform 2 [a] stays; MP-101 (1) too.") == "Platform 2 [a] stays; MP-101 (1) too."
+    assert answers.strip_markers("") == ""
+
+
+def test_evidence_markers_do_not_make_a_fact_uncertain(kb):  # noqa: F811
+    svc, kb_id, _ = kb
+    out, _, trace = ask(svc, kb_id, ["ANSWER: MP-101 applies to the TX-440 traction inverter 【1】."])
+    assert out["answer"] == "MP-101 applies to the TX-440 traction inverter."
+    assert [f["text"] for f in out["facts"]] == [out["answer"]] and out["uncertain"] == []
+    assert "markers_removed" in [e["event"] for e in trace.events]
+
+
 def test_supported_answer_has_cited_facts(kb):  # noqa: F811
     svc, kb_id, docs = kb
     out, provider, trace = ask(svc, kb_id, ["ANSWER: MP-101 applies to the TX-440 traction inverter."])

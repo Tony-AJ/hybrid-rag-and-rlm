@@ -32,7 +32,7 @@ from app.reasoning.retrievers import KBRetriever
 
 logger = logging.getLogger("app.answers")
 
-ANSWERS_VERSION = "product-answers-1.0"
+ANSWERS_VERSION = "product-answers-1.1"  # 1.1: evidence markers removed before the checks
 CITATION_VERSION = "citations-1.0 (entities and numbers per sentence, greedy cover)"
 MAX_QUESTION_CHARS = 2000
 QUOTE_CHARS = 300
@@ -41,6 +41,9 @@ SENTENCE_SPLIT = re.compile(r"(?<=[.!?;])\s+(?=[\"'(\[A-Z0-9])|\n+")
 BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
 NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*(?![\w])")
 WORD = re.compile(r"[a-z][a-z-]{3,}")
+# Evidence markers a model sometimes copies into its answer ("[1]", "[2, 3]", "【1】", "【4†source】"). They
+# number the prompt's evidence lines, mean nothing to a reader, and would be read as numbers the answer states.
+MARKER = re.compile(r"\s*(?:\[\d+(?:\s*[,–-]\s*\d+)*\]|【\d+(?:\s*[,，–-]\s*\d+)*(?:†[^】]*)?】)")
 STOP = {
     "this", "that", "with", "from", "which", "what", "have", "been", "were", "they", "their", "there",
     "into", "only", "also", "than", "then", "when", "where", "does", "will", "would", "should", "could",
@@ -113,6 +116,11 @@ def new_id() -> str:
 
 
 # ================================ Citations ===================================
+
+
+def strip_markers(text: str) -> str:
+    """The answer without evidence markers; the text is otherwise unchanged."""
+    return MARKER.sub("", text) if text else text
 
 
 def split_sentences(text: str) -> List[str]:
@@ -321,6 +329,10 @@ def answer(
     run = loop_runner(retriever, provider, request.question, limits, log=trace.log)
     trace.run = run
     trace.log("evidence", ids=run.evidence_ids)
+    cleaned = strip_markers(run.answer)
+    if cleaned != run.answer:
+        trace.log("markers_removed", before=run.answer[:500])
+        run.answer = cleaned
 
     ctx = pipeline.kb_context(
         ingestion, request.kb_id, sorted(scope) if request.document_ids is not None else None, request.min_confidence
