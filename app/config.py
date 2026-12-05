@@ -99,7 +99,8 @@ class Settings:
     rlm_max_retrievals: int = 3
 
     # Feature flags
-    verifier_enabled: bool = True  # evidence gate + relver (R6 production boundary)
+    verifier_enabled: bool = True  # answer checks on (gate, relver, ambiguity, conflicts)
+    relation_verify: bool = True  # relver-1.1 step of the checks (R2'b: blocks wrong relations)
     enable_research_routes: bool = True  # /rlm benchmark and experiment endpoints
     enable_debug_routes: bool = True  # /traces, /llm, /retrieval/debug (off in prod unless set)
 
