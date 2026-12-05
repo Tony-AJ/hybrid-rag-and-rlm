@@ -75,7 +75,7 @@ class KnowledgeBaseRepo:
         return self._row(self.db.one("SELECT * FROM knowledge_bases WHERE name = ?", (name,)))
 
     def list(self, limit: Optional[int] = None, offset: int = 0) -> List[Dict[str, Any]]:
-        sql = "SELECT * FROM knowledge_bases ORDER BY created_at, id"
+        sql = "SELECT * FROM knowledge_bases ORDER BY created_at, rowid"
         params: tuple = ()
         if limit is not None:
             sql += " LIMIT ? OFFSET ?"
@@ -155,9 +155,9 @@ class DocumentRepo:
 
     def list(self, kb_id: Optional[str] = None) -> List[Dict[str, Any]]:
         if kb_id:
-            rows = self.db.query("SELECT * FROM documents WHERE kb_id = ? ORDER BY created_at", (kb_id,))
+            rows = self.db.query("SELECT * FROM documents WHERE kb_id = ? ORDER BY created_at, rowid", (kb_id,))
         else:
-            rows = self.db.query("SELECT * FROM documents ORDER BY created_at")
+            rows = self.db.query("SELECT * FROM documents ORDER BY created_at, rowid")
         return [dict(r) for r in rows]
 
     def page(
@@ -173,7 +173,7 @@ class DocumentRepo:
         clause = (" WHERE " + " AND ".join(where)) if where else ""
         total = self.db.one(f"SELECT COUNT(*) AS n FROM documents{clause}", tuple(params))["n"]
         rows = self.db.query(
-            f"SELECT * FROM documents{clause} ORDER BY created_at, id LIMIT ? OFFSET ?", (*params, limit, offset)
+            f"SELECT * FROM documents{clause} ORDER BY created_at, rowid LIMIT ? OFFSET ?", (*params, limit, offset)
         )
         return {"total": total, "items": [dict(r) for r in rows]}
 
@@ -218,7 +218,7 @@ class JobRepo:
         return job
 
     def for_document(self, document_id: str) -> List[Dict[str, Any]]:
-        rows = self.db.query("SELECT * FROM jobs WHERE document_id = ? ORDER BY created_at", (document_id,))
+        rows = self.db.query("SELECT * FROM jobs WHERE document_id = ? ORDER BY created_at, rowid", (document_id,))
         out = [dict(r) for r in rows]
         for job in out:
             job["metrics"] = json.loads(job["metrics"]) if job["metrics"] else None
@@ -227,7 +227,9 @@ class JobRepo:
     def claim_next(self) -> Optional[Dict[str, Any]]:
         """Atomically move the oldest pending job to processing."""
         with self.db.transaction() as cur:
-            row = cur.execute("SELECT * FROM jobs WHERE status = 'pending' ORDER BY created_at LIMIT 1").fetchone()
+            row = cur.execute(
+                "SELECT * FROM jobs WHERE status = 'pending' ORDER BY created_at, rowid LIMIT 1"
+            ).fetchone()
             if row is None:
                 return None
             cur.execute(
@@ -414,7 +416,8 @@ class TraceRepo:
             )
             if max_rows > 0:
                 cur.execute(
-                    "DELETE FROM traces WHERE id NOT IN (SELECT id FROM traces ORDER BY created_at DESC, id LIMIT ?)",
+                    "DELETE FROM traces WHERE id NOT IN"
+                    " (SELECT id FROM traces ORDER BY created_at DESC, rowid DESC LIMIT ?)",
                     (max_rows,),
                 )
 
@@ -437,7 +440,7 @@ class TraceRepo:
         clause = (" WHERE " + " AND ".join(where)) if where else ""
         total = self.db.one(f"SELECT COUNT(*) AS n FROM traces{clause}", tuple(params))["n"]
         rows = self.db.query(
-            f"SELECT {self.SUMMARY} FROM traces{clause} ORDER BY created_at DESC, id LIMIT ? OFFSET ?",
+            f"SELECT {self.SUMMARY} FROM traces{clause} ORDER BY created_at DESC, rowid DESC LIMIT ? OFFSET ?",
             (*params, limit, offset),
         )
         return {"total": total, "items": [dict(r) for r in rows]}
@@ -482,7 +485,7 @@ class ConversationRepo:
         clause = (" WHERE " + " AND ".join(where)) if where else ""
         total = self.db.one(f"SELECT COUNT(*) AS n FROM conversations{clause}", tuple(params))["n"]
         rows = self.db.query(
-            f"SELECT * FROM conversations{clause} ORDER BY updated_at DESC, id LIMIT ? OFFSET ?",
+            f"SELECT * FROM conversations{clause} ORDER BY updated_at DESC, rowid DESC LIMIT ? OFFSET ?",
             (*params, limit, offset),
         )
         return {"total": total, "items": [dict(r) for r in rows]}
@@ -543,7 +546,7 @@ class ConversationRepo:
     def messages(self, conversation_id: str, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
         total = self.db.one("SELECT COUNT(*) AS n FROM messages WHERE conversation_id = ?", (conversation_id,))["n"]
         rows = self.db.query(
-            "SELECT * FROM messages WHERE conversation_id = ? ORDER BY created_at, id LIMIT ? OFFSET ?",
+            "SELECT * FROM messages WHERE conversation_id = ? ORDER BY created_at, rowid LIMIT ? OFFSET ?",
             (conversation_id, limit, offset),
         )
         return {"total": total, "items": [self._message(r) for r in rows]}
@@ -572,7 +575,7 @@ class ConversationRepo:
         total = self.db.one(f"SELECT COUNT(*) AS n {base}", tuple(params))["n"]
         rows = self.db.query(
             f"SELECT m.*, c.title AS conversation_title, c.owner AS owner {base}"
-            " ORDER BY m.created_at DESC, m.id LIMIT ? OFFSET ?",
+            " ORDER BY m.created_at DESC, m.rowid DESC LIMIT ? OFFSET ?",
             (*params, limit, offset),
         )
         return {"total": total, "items": [self._message(r) for r in rows]}
@@ -588,7 +591,7 @@ class ConversationRepo:
     def recent_questions(self, conversation_id: str, limit: int = 5) -> List[Dict[str, Any]]:
         """The latest user questions, newest first (follow-up context reads questions, never answers)."""
         rows = self.db.query(
-            "SELECT id, question FROM messages WHERE conversation_id = ? ORDER BY created_at DESC, id DESC LIMIT ?",
+            "SELECT id, question FROM messages WHERE conversation_id = ? ORDER BY created_at DESC, rowid DESC LIMIT ?",
             (conversation_id, limit),
         )
         return [dict(r) for r in rows]
@@ -631,7 +634,7 @@ class ApiKeyRepo:
     def list(self, limit: int = 100, offset: int = 0) -> Dict[str, Any]:
         total = self.db.one("SELECT COUNT(*) AS n FROM api_keys")["n"]
         rows = self.db.query(
-            f"SELECT {self.PUBLIC} FROM api_keys ORDER BY created_at, id LIMIT ? OFFSET ?", (limit, offset)
+            f"SELECT {self.PUBLIC} FROM api_keys ORDER BY created_at, rowid LIMIT ? OFFSET ?", (limit, offset)
         )
         return {"total": total, "items": [dict(r) for r in rows]}
 
@@ -657,7 +660,7 @@ class FeedbackRepo:
         if owner is not None:
             sql += " AND owner IS ?"
             params.append(owner)
-        return [dict(r) for r in self.db.query(sql + " ORDER BY created_at, id", tuple(params))]
+        return [dict(r) for r in self.db.query(sql + " ORDER BY created_at, rowid", tuple(params))]
 
     def rate(self, message: Dict[str, Any], owner: Optional[str], rating: str, comment: str) -> Dict[str, Any]:
         """One rating per caller and message: a second rating replaces the first."""
@@ -732,7 +735,7 @@ class FeedbackRepo:
         total = self.db.one(f"SELECT COUNT(*) AS n {base}", tuple(params))["n"]
         rows = self.db.query(
             "SELECT f.*, m.question, m.answer, m.status AS answer_status, m.reason AS answer_reason, m.trace_id,"
-            f" m.response {base} ORDER BY f.created_at DESC, f.id LIMIT ? OFFSET ?",
+            f" m.response {base} ORDER BY f.created_at DESC, f.rowid DESC LIMIT ? OFFSET ?",
             (*params, limit, offset),
         )
         items = []

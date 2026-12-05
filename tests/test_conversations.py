@@ -150,3 +150,27 @@ def test_streamed_answer(api):
     assert got[-1][0] == "error" and got[-1][1]["status"] == 429 and got[-1][1]["code"]
     # validation still fails before the stream starts
     assert http.post("/v1/kb/kb_missing/ask", json={"question": "q", "stream": True}).status_code == 404
+
+
+def test_ordering_is_stable_within_one_millisecond(api, monkeypatch):
+    """Rows written in the same millisecond keep insertion order (newest first where lists are newest first)."""
+    from app.storage import repos
+
+    http, svc, kb_id, _ = api
+    monkeypatch.setattr(repos, "now", lambda: "2026-12-05T00:00:00.000+00:00")
+    names = [f"same-ms-{i}" for i in range(6)]
+    for name in names:
+        svc.create_kb(name, "")
+    listed = [k["name"] for k in svc.repos.kbs.list() if k["name"].startswith("same-ms")]
+    assert listed == names
+    convs = [svc.repos.conversations.create(kb_id, f"c{i}")["id"] for i in range(6)]
+    assert [c["id"] for c in svc.repos.conversations.list(kb_id)["items"]] == convs[::-1]
+    for i in range(6):
+        svc.repos.conversations.add_message(
+            {"conversation_id": convs[0], "kb_id": kb_id, "question": f"q{i}", "effective_question": f"q{i}",
+             "answer": "a", "status": "answered", "response": {}}
+        )  # fmt: skip
+    assert [m["question"] for m in svc.repos.conversations.recent_questions(convs[0])] == [
+        f"q{i}" for i in (5, 4, 3, 2, 1)
+    ]
+    assert [m["question"] for m in svc.repos.conversations.messages(convs[0])["items"]] == [f"q{i}" for i in range(6)]
