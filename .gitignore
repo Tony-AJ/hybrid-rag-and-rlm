@@ -25,3 +25,9 @@ db/
 
 # Mock outputs written by offline validate phases
 *_validate_*_mock.json
+
+# Scratch output from local runs
+*_output*.txt
+
+# Uploaded and personal documents: never commit. Only the sample doc*.txt files are tracked.
+vector_db/books/*.pdf

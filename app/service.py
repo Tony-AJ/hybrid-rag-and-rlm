@@ -570,7 +570,7 @@ class HybridRetrievalService:
         node = self.get_node(top_result.node_id)
         text_content = node.text if node else top_result.text
         
-        # Return in the format expected by test_pdf_flow.py (HybridSearchResult)
+        # Return in the format expected by scripts/legacy/test_pdf_flow.py (HybridSearchResult)
         from app.models import HybridSearchResult
         return HybridSearchResult(
             node_id=top_result.node_id,

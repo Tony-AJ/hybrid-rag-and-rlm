@@ -126,7 +126,7 @@ The Vite dev server is configured to proxy `/api` requests to the backend. This 
 2. Click **Run All Tests** to execute all test cases
 3. Or click **Run** on individual test cases
 4. View test results with detailed responses
-5. Tests match the test cases from `devforge_test_case.py`
+5. Tests match the test cases from `scripts/legacy/devforge_test_case.py`
 
 ## 🛠️ Tech Stack
 
@@ -153,7 +153,7 @@ The frontend uses the FastAPI backend endpoints:
 
 ## 🧪 Testing
 
-The UI includes a comprehensive test runner that executes all test cases from `devforge_test_case.py`:
+The UI includes a comprehensive test runner that executes all test cases from `scripts/legacy/devforge_test_case.py`:
 
 1. Navigate to **Test Runner** page (`/tests`)
 2. Click **Run All Tests** to execute all 12 test cases sequentially
@@ -179,7 +179,7 @@ The UI includes a comprehensive test runner that executes all test cases from `d
 11. Delete Edge
 12. Delete Node (doc7)
 
-All test cases use the exact payloads from `devforge_test_case.py`.
+All test cases use the exact payloads from `scripts/legacy/devforge_test_case.py`.
 
 See `src/services/api.ts` for the complete API client implementation.
 

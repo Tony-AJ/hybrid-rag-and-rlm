@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Test Runner page (`/tests`) provides a comprehensive UI for executing all API test cases from `devforge_test_case.py`. It allows you to run tests individually or all at once, with detailed results and error reporting.
+The Test Runner page (`/tests`) provides a comprehensive UI for executing all API test cases from `scripts/legacy/devforge_test_case.py`. It allows you to run tests individually or all at once, with detailed results and error reporting.
 
 ## Features
 
@@ -15,7 +15,7 @@ The Test Runner page (`/tests`) provides a comprehensive UI for executing all AP
 
 ## Test Cases
 
-The test runner includes all 12 test cases from `devforge_test_case.py`:
+The test runner includes all 12 test cases from `scripts/legacy/devforge_test_case.py`:
 
 ### 1. Create Node (doc1)
 - Creates a node with ID "doc1"
@@ -153,7 +153,7 @@ Click the **Reset** button to:
 
 ## Integration with Backend
 
-The test runner uses the exact same API endpoints and payloads as `devforge_test_case.py`:
+The test runner uses the exact same API endpoints and payloads as `scripts/legacy/devforge_test_case.py`:
 - Same request formats
 - Same expected responses
 - Same test logic

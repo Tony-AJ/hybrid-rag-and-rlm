@@ -54,7 +54,7 @@ The platform is designed around a **Dual-Store Hybrid Vector + Knowledge Graph N
 graph TB
     subgraph Client_Layer ["1. Client & Presentation Layer"]
         UI["React 18 + Vite Web Studio<br/>(Tailwind CSS, TanStack Query, vis-network)"]
-        CLI["CLI & Automated Test Harnesses<br/>(devforge_test_case.py, pytest)"]
+        CLI["CLI & Automated Test Harnesses<br/>(scripts/legacy/devforge_test_case.py, pytest)"]
         External["External Applications / HTTP REST"]
     end
 
@@ -740,7 +740,7 @@ poetry run pytest tests/test_api_compliance.py -v
 ### 2. Standalone DevForge Test Runner
 Executes the original 12 compliance cases sequentially:
 ```bash
-poetry run python devforge_test_case.py
+poetry run python -m scripts.legacy.devforge_test_case
 ```
 
 ### 3. Production Retrieval Benchmark
@@ -827,7 +827,7 @@ hybrid-rag-and-rlm/
 │   └── test_api_compliance.py          # Pytest API compliance test suite
 ├── benchmark.py                         # Production retrieval benchmark harness
 ├── benchmark_dataset.json               # Ground truth labeled relevance dataset
-├── devforge_test_case.py                # Standalone test runner
+├── scripts/legacy/devforge_test_case.py # Standalone API test runner
 ├── ingest_data.py                       # Unified Vector + Graph ingestion script
 ├── experiment_frozen_retrieval_config.json # Auditable champion configuration
 ├── Dockerfile.backend                   # Backend container definition
