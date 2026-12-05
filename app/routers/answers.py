@@ -1,0 +1,109 @@
+"""Answers over a knowledge base (Stage 10).
+
+`POST /answers` runs the bounded loop, the answer checks and the citations for one
+question. Model failures become HTTP statuses the client can act on:
+
+    429  rate limited or daily quota exhausted   (Retry-After when the provider gave one)
+    504  the model timed out
+    503  the model is unreachable or failing     (fallback included)
+    502  the model answered in an unusable form
+    413  question plus evidence exceed the model context (lower top_k)
+    409  the knowledge base was embedded with another model
+"""
+
+from __future__ import annotations
+
+import logging
+import math
+from typing import Any, Dict, List, Optional
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+
+from app.config import get_settings
+from app.dependencies import get_ingestion, get_llm
+from app.ingestion.embedding import EmbeddingMismatch
+from app.ingestion.service import IngestionService
+from app.llm import providers
+from app.reasoning import answers
+
+logger = logging.getLogger("app.answers")
+router = APIRouter(prefix="/answers", tags=["answers"])
+
+
+class AnswerIn(BaseModel):
+    question: str = Field(min_length=1, max_length=answers.MAX_QUESTION_CHARS)
+    kb_id: Optional[str] = Field(default=None, description="knowledge base id; omitted means the default KB")
+    document_ids: Optional[List[str]] = Field(default=None, max_length=500, description="answer from these only")
+    verified_only: bool = False
+    min_confidence: float = Field(default=0.5, ge=0.0, le=1.0)
+    top_k: int = Field(default=5, ge=1, le=20)
+    max_steps: Optional[int] = Field(default=None, ge=1, le=10, description="default RLM_MAX_STEPS")
+    max_retrievals: Optional[int] = Field(default=None, ge=1, le=10, description="default RLM_MAX_RETRIEVALS")
+    verify: Optional[bool] = Field(default=None, description="default VERIFIER_ENABLED")
+    relation_verify: Optional[bool] = Field(default=None, description="default RELATION_VERIFY")
+
+
+def provider_error(exc: providers.LLMError) -> HTTPException:
+    """The HTTP status and message for a model failure."""
+    name = exc.provider or "the model provider"
+    if isinstance(exc, providers.RateLimited):
+        headers = None
+        if exc.retry_after_s:
+            headers = {"Retry-After": str(max(1, math.ceil(exc.retry_after_s)))}
+        return HTTPException(429, f"{name} rate limit reached; retry later", headers=headers)
+    if isinstance(exc, providers.QuotaExhausted):
+        return HTTPException(429, f"{name} quota is exhausted; switch the API key or wait for the reset")
+    if isinstance(exc, providers.ProviderTimeout):
+        return HTTPException(504, f"{name} did not answer in time")
+    if isinstance(exc, providers.ContextTooLong):
+        return HTTPException(413, "the question and its evidence exceed the model context; lower top_k")
+    if isinstance(exc, providers.MalformedResponse):
+        return HTTPException(502, f"{name} returned an unusable response")
+    return HTTPException(503, f"{name} is unavailable")
+
+
+def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
+    """Shared by the API and the trace store (which records the trace too)."""
+    if body.kb_id is None:
+        kb = svc.repos.kbs.by_name("default")
+        if kb is None:
+            raise HTTPException(status_code=404, detail="no default knowledge base yet; upload a document first")
+        kb_id = kb["id"]
+    else:
+        kb_id = body.kb_id
+    try:
+        request = answers.request_from_settings(
+            get_settings(),
+            question=body.question,
+            kb_id=kb_id,
+            document_ids=body.document_ids,
+            verified_only=body.verified_only,
+            min_confidence=body.min_confidence,
+            top_k=body.top_k,
+            max_steps=body.max_steps,
+            max_retrievals=body.max_retrievals,
+            verify=body.verify,
+            relation_verify=body.relation_verify,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    trace = answers.Trace(answers.new_id())
+    try:
+        result = answers.answer(svc, provider, request, trace)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except EmbeddingMismatch as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except providers.LLMError as exc:
+        logger.warning("answer failed: %s", exc.kind, extra={"answer_id": trace.answer_id, "provider": exc.provider})
+        trace.log("failed", error=exc.kind, provider=exc.provider, message=str(exc)[:300])
+        raise provider_error(exc) from exc
+    return result
+
+
+@router.post("")
+def create_answer(
+    body: AnswerIn, svc: IngestionService = Depends(get_ingestion), provider: Any = Depends(get_llm)
+) -> Dict[str, Any]:
+    return run(body, svc, provider)
