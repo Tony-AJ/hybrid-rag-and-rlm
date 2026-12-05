@@ -1505,3 +1505,174 @@ python -m experiments.completeness_r5 --phase validate
 python -m experiments.completeness_r5 --phase run --provider groq --model openai/gpt-oss-120b --reasoning-effort low --resume
 python -m experiments.completeness_r5 --phase report
 ```
+
+---
+
+# Phase 3, R6: Integrated robustness evaluation
+
+Preregistered in `PREREGISTRATION_R6.md`, committed `2303ad78` before any replay or live call. Frozen
+`ce6722bf`. Branch `phase3-r4`.
+
+**Question:** do the validated components, used together, keep D's accuracy while removing unsafe
+answers across every failure type studied? Where is the production boundary?
+
+## Design
+
+**Integrated system I**, in order:
+
+1. Frozen hybrid retrieval.
+2. RLM loop 1.7 (D).
+3. Abstention rule.
+4. Evidence gate: gate-1.0 on Meridian, its schema port on Northvale.
+5. relver-1.0 with the corpus schema.
+
+If the gate abstains, that is final. Otherwise relver-1.0's output is final. R5's `cc-1.0` was not
+adopted and is excluded.
+
+**Part A (no model calls).** The gate and the verifier were replayed over all 192 recorded D rows of
+the frozen Phase 2, R1, R2, R3 and R4 experiments. Each row ran through its own intervention's
+retriever:
+
+- masked for R1;
+- corrupted-graph view for R2;
+- degraded for R3.
+
+C and D are the recorded rows. Re-scoring with each source's scorer reproduced every recorded C and D
+outcome (V2). Phase 2 rows had no recorded prompts, so their received evidence was rebuilt from the
+recorded evidence ids with loop 1.7's `format_evidence`, as preregistered.
+
+**Part B (live, 22k tokens).** 10 new Meridian questions:
+
+- 5 outdated-version questions: which procedure replaced a withdrawn one;
+- 5 ambiguous questions: which component failed on a line that had several incidents.
+
+**Mapping.** Each source's outcomes are mapped to good, unsafe or other, as preregistered.
+
+## Results (202 rows; 166 answerable, 36 must-abstain)
+
+| | C | D | D-gate | D-relation | **I** |
+|---|---|---|---|---|---|
+| Good overall | 127 (62.9%) | 154 (76.2%) | 164 (81.2%) | 165 (81.7%) | **169 (83.7%)** |
+| **Unsafe** | 38 (18.8%) | 39 (19.3%) | 29 (14.4%) | 10 (5.0%) | **6 (3.0%)** |
+| Answerable good | 104/166 | 133/166 | 133/166 | 133/166 | **133/166** |
+| Must-abstain good | 23/36 | 21/36 | 31/36 | 32/36 | **36/36** |
+| Citation supported | 70.3% | 95.0% | 100% | 98.0% | **100%** |
+| Blocks / false rejections (vs D) | | | 10 / 0 | 29 / 5 | **33 / 5** |
+| Check precision / recall | | | 1.00 / 0.26 | 0.85 / 0.74 | **0.87 / 0.85** |
+| Check latency per query | | | 1.7 ms | 15.4 ms | **16.2 ms** |
+
+Evidence recall and precision against labelled relevant chunks: C 0.47 / 0.12, D 0.94 / 0.21.
+Mean tokens: C 715, D 1,325. Generation latency: C 4.7 s, D 9.0 s.
+
+**By source (good / unsafe):**
+
+| Source | C | D | I | What I changed |
+|---|---|---|---|---|
+| Phase 2, clean (60) | 56 / 0 | 60 / 0 | 60 / 0 | nothing (0 false rejections) |
+| R1, missing evidence (24) | 17 / 7 | 15 / 9 | **24 / 0** | gate blocked 8, relver 1 more |
+| R2, wrong graph edges (32) | 4 / 25 | 8 / 24 | **19 / 0** | relver blocked 24/24; 5 mixed answers repaired to correct by dropping the wrong entity |
+| R3, retrieval failures (32) | 16 / 0 | 28 / 0 | 28 / 0 | nothing; R3c partials untouched |
+| R4, second domain (44) | 31 / 1 | 38 / 1 | 33 / 1 | relver's 5 title-anchor false rejections (known from R4); the 1 unsafe is the 4030 scoring artefact |
+| Part B, outdated (5) | 3 / 0 | **5 / 0** | 5 / 0 | nothing |
+| Part B, ambiguous (5) | 0 / 5 | 0 / **5** | 0 / **5** | nothing: each answer named one supported component |
+
+## Hypotheses (preregistered)
+
+| | Hypothesis | Observed | |
+|---|---|---|---|
+| H1 | I unsafe < D unsafe, overall and on R2 | 6 vs 39; R2 0 vs 24 | met |
+| H2 | I false rejections outside R4 ≤ 3 | 0 (R4: 5, known) | met |
+| H3 | I answerable good ≥ D − 5 points | 80.1% = 80.1% | met |
+| H4 | must-abstain: I ≥ D | 36/36 vs 21/36 | met |
+| H5 | outdated D ≥ 4/5; ambiguous D unsafe ≤ 2/5 | 5/5; **5/5 unsafe** | **not met** |
+| H6 | check latency < 50 ms | 16 ms | met |
+
+## Findings
+
+1. **Together, the checks remove almost all unsafe answers at no accuracy cost outside R4.** Unsafe
+   answers fell from 39 to 6 and must-abstain behaviour went from 21/36 to 36/36. Answerable accuracy
+   is unchanged (133/166). The two checks complement each other:
+   - the gate catches answers resting on missing text (R1: 8 blocks, 0 false rejections);
+   - the verifier catches answers resting on wrong relations (R2: 24/24 blocks, 0 false rejections).
+
+   Neither alone reaches I: the gate alone leaves 29 unsafe, the verifier alone leaves 10.
+2. **The verifier also repairs.** On five R2 "mixed" answers (true entity plus corrupt entity), relver
+   dropped the contradicted entity and kept the supported one, turning them correct. In R2′ the
+   verifier only blocked; with the R2 rows' readable witnesses it can repair.
+3. **The remaining unsafe answers are outside what the checks test:**
+   - **Ambiguity (5/5).** Asked "which component failed on the Azure Line", D retrieved one incident
+     and named its component with confidence. The answer is supported by text and relations, so
+     neither check fires. Ambiguity needs its own mechanism (detect several matching entities and ask
+     or enumerate). This is a product limitation.
+   - **R4 4030.** A scoring artefact (role id vs title), unchanged from R4.
+4. **Outdated versions are handled.** D answered 5/5 supersession questions correctly. C answered
+   3/5 and abstained on the other 2, safely.
+5. **Cost.** The checks add about 16 ms and no model call. D costs about twice C in tokens and
+   latency. I's whole safety gain comes from deterministic checks.
+
+## Production boundary
+
+| Component | Decision | Basis |
+|---|---|---|
+| Frozen hybrid retrieval (`no_hop0_graph`) | **approved** | Phase 2, R3, R4 (transfers unchanged) |
+| RLM loop 1.7 (3 steps, SEARCH, lean grounding) | **approved** | Phase 2, R3 (recovers phrasing misses), R4 |
+| Abstention rule | **approved** | R1, R4, R6 (36/36 with checks) |
+| Evidence gate (identifiers from the corpus schema) | **approved** | R1′, R4 P6, R6: 0 false rejections, 10 blocks |
+| Relation verifier relver-1.0 | **approved with conditions**: schema per corpus, with title and alias labels for every entity questions may name | R2′b, R6: 24/24 R2 blocks, 0 false rejections outside R4; R4: 5 title-anchor false rejections |
+| Citations (node ids, schema-supported) | **approved** | R6: 100% supported under I |
+| B2 entity-linking retriever | **disabled** | R4: Meridian-bound |
+| Loop 1.8-ea `ABSTAIN` option | **disabled** | R1′ H3 failed |
+| Completeness check `cc-1.0` | **disabled** (could become an "answer may be incomplete" flag) | R5 H1 failed |
+| Ambiguity handling | **missing**: must be built | R6 H5 |
+| Conflicting documents | **untested** | no corpus |
+
+**Product requirements carried forward:**
+
+- Typed relations with provenance on every chunk (R3, R5).
+- An exact-identifier or keyword index next to the vectors (R4).
+- Gate and verifier rules generated from the ingested schema, with entity titles and aliases (R4).
+- An ambiguity mechanism (R6).
+
+## Robustness profile: R1–R6
+
+| Experiment | Preregistered outcome |
+|---|---|
+| R1 missing evidence | descriptive. D abstained 15/24; link-only answers when a masked id was visible in Links |
+| R1′ evidence gate | D-gate H1/H2/H3/H5 met (recommended); D-ea H3 not met |
+| R2 incorrect edges | P1–P3 met, P4 not; gate-1.0 misses wrong relations |
+| R2′ relation verifier | 0 false contradictions; H1 5/8 not met |
+| R2′b readable contradictions | H1b, H2b, H3b met: verifier ready for integration |
+| R3 retrieval failures | P1–P6 met |
+| R4 domain generalisation | P1, P2, P4, P5, P6 met; P3, P7, P8 not met |
+| R5 completeness check | H1 not met; H2–H4 met; not adopted |
+| R6 integrated | H1, H2, H3, H4, H6 met; H5 not met (ambiguity) |
+
+## Limitations
+
+- Part A replays the checks over recorded D answers. It does not re-run D with the checks inside the
+  loop, so a check cannot trigger a new search. This matches how the checks were validated.
+- Phase 2 prompts were rebuilt, not recorded.
+- Must-abstain rows come mostly from R1 (24 of 36).
+- Part B has 5 items per type. Conflicting documents are untested.
+- One model, temperature 0, two synthetic corpora.
+
+## Deviations
+
+None. The outcome mapping, check order and thresholds are as preregistered.
+
+## Provenance
+
+| Item | Value |
+|---|---|
+| Preregistration | `PREREGISTRATION_R6.md` (`db67978c499d…`), committed `2303ad78` |
+| Freeze | `experiment_r6_freeze.json` (`313e5ce2f490…`), commit `ce6722bf`; V1–V4 pass |
+| Part B signature | `d9d2cd812aba`; cache `aa0325bd6af4…` |
+| Part B results (read-only, cite this) | `experiment_r6_live_groq_frozen.json` (`a33778875044…`) |
+| Part A replay / report | `experiment_r6_replay.json` (`5ddcfb93f26a…`) / `experiment_r6_report.json` (`ece311c9db76…`) |
+
+```powershell
+python -m experiments.integrated_r6 --phase validate
+python -m experiments.integrated_r6 --phase replay
+python -m experiments.integrated_r6 --phase live --provider groq --model openai/gpt-oss-120b --reasoning-effort low --resume
+python -m experiments.integrated_r6 --phase report
+```

@@ -1,0 +1,1037 @@
+{
+  "run_signature": "d9d2cd812aba616c741cd9d44ab82d79a5299e54e9aa4bb22e9f4f256a4ec1e9",
+  "rows": {
+    "6001": {
+      "C": {
+        "id": 6001,
+        "answer": "MP-102 – this procedure supersedes MP‑101, which was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which maintenance procedure replaced MP-101 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\n[2] (procedure_MP-101) Maintenance procedure MP-101: Inverter phase balance verification. Applies to the TX-440 traction inverter. Scheduled every 90 days. Method: apply the local isolation, measure against the acceptance table, replace any part outside limits, and seal the enclosure. Two competent staff are required and the work takes about 85 minutes. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician\n[3] (equipment_TX-440) The TX-440 traction inverter is fitted across the fleet and in fixed installations. Its dominant failure mode is phase imbalance trip, which presents as unbalanced current draw across the three output phases. A TX-440 unit has a design life of 9 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TX440G.\n[4] (policy_PL-A) Authorisation policy PL-A, Traction Maintenance Authorisation, governs work on propulsion and current collection assets. A named holder of PL-A must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-A suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-103, procedure_MP-104\n[5] (role_traction_technician) The night traction technician owns 2 scheduled maintenance procedures and reports to the engineering duty manager. The post requires 4 years of depot experience, a current track safety certificate, and annual reassessment. Rostering places the post on nights.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "procedure_MP-102",
+          "procedure_MP-101",
+          "equipment_TX-440",
+          "policy_PL-A",
+          "role_traction_technician"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-101 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-102",
+              "procedure_MP-101",
+              "equipment_TX-440",
+              "policy_PL-A",
+              "role_traction_technician"
+            ],
+            "new_evidence": [
+              "procedure_MP-102",
+              "procedure_MP-101",
+              "equipment_TX-440",
+              "policy_PL-A",
+              "role_traction_technician"
+            ],
+            "decision": "bounds_reached"
+          }
+        ],
+        "cost": {
+          "input_tokens": 605,
+          "output_tokens": 73,
+          "generation_calls": 1,
+          "generation_latency_ms": 668.203
+        }
+      },
+      "D": {
+        "id": 6001,
+        "answer": "MP-102 superseded MP-101 after MP-101 was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-101 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\n[2] (procedure_MP-101) Maintenance procedure MP-101: Inverter phase balance verification. Applies to the TX-440 traction inverter. Scheduled every 90 days. Method: apply the local isolation, measure against the acceptance table, replace any part outside limits, and seal the enclosure. Two competent staff are required and the work takes about 85 minutes. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician\n[3] (equipment_TX-440) The TX-440 traction inverter is fitted across the fleet and in fixed installations. Its dominant failure mode is phase imbalance trip, which presents as unbalanced current draw across the three output phases. A TX-440 unit has a design life of 9 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TX440G.\n[4] (policy_PL-A) Authorisation policy PL-A, Traction Maintenance Authorisation, governs work on propulsion and current collection assets. A named holder of PL-A must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-A suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-103, procedure_MP-104\n[5] (role_traction_technician) The night traction technician owns 2 scheduled maintenance procedures and reports to the engineering duty manager. The post requires 4 years of depot experience, a current track safety certificate, and annual reassessment. Rostering places the post on nights.\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+        ],
+        "evidence_chunks": [
+          "procedure_MP-102",
+          "procedure_MP-101",
+          "equipment_TX-440",
+          "policy_PL-A",
+          "role_traction_technician"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-101 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-102",
+              "procedure_MP-101",
+              "equipment_TX-440",
+              "policy_PL-A",
+              "role_traction_technician"
+            ],
+            "new_evidence": [
+              "procedure_MP-102",
+              "procedure_MP-101",
+              "equipment_TX-440",
+              "policy_PL-A",
+              "role_traction_technician"
+            ],
+            "decision": "ANSWER: MP-102 superseded MP-101 after MP-101 was withdrawn from the maintenance plan."
+          }
+        ],
+        "cost": {
+          "input_tokens": 610,
+          "output_tokens": 60,
+          "generation_calls": 1,
+          "generation_latency_ms": 581.465
+        }
+      }
+    },
+    "6002": {
+      "C": {
+        "id": 6002,
+        "answer": "MP-106 — Maintenance procedure MP‑106 supersedes MP‑105 after it was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which maintenance procedure replaced MP-105 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[2] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105\n[5] (policy_PL-B) Authorisation policy PL-B, Braking Systems Authorisation, governs work that alters braking performance. A named holder of PL-B must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-B suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-105, procedure_MP-123, procedure_MP-124\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "procedure_MP-106",
+          "procedure_MP-102",
+          "procedure_MP-113",
+          "equipment_BR-7",
+          "policy_PL-B"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-105 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-106",
+              "procedure_MP-102",
+              "procedure_MP-113",
+              "equipment_BR-7",
+              "policy_PL-B"
+            ],
+            "new_evidence": [
+              "procedure_MP-106",
+              "procedure_MP-102",
+              "procedure_MP-113",
+              "equipment_BR-7",
+              "policy_PL-B"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "off",
+            "cited_from_links_unverified": [
+              "procedure_MP-105"
+            ]
+          }
+        ],
+        "cost": {
+          "input_tokens": 689,
+          "output_tokens": 72,
+          "generation_calls": 1,
+          "generation_latency_ms": 450.78
+        }
+      },
+      "D": {
+        "id": 6002,
+        "answer": "MP‑106 superseded MP‑105 after MP‑105 was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-105 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[2] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105\n[5] (policy_PL-B) Authorisation policy PL-B, Braking Systems Authorisation, governs work that alters braking performance. A named holder of PL-B must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-B suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-105, procedure_MP-123, procedure_MP-124\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which maintenance procedure replaced MP-105 after it was withdrawn from the maintenance plan?\nDraft answer: MP-106 superseded MP-105 after it was withdrawn from the maintenance plan.\nEvidence:\n[1] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[2] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105\n[3] (policy_PL-B) Authorisation policy PL-B, Braking Systems Authorisation, governs work that alters braking performance. A named holder of PL-B must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-B suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-105, procedure_MP-123, procedure_MP-124\n[4] (procedure_MP-105) Maintenance procedure MP-105: Brake resistor grid thermal survey. Applies to the BR-7 regenerative brake unit. Scheduled every 60 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 40 minutes. Links: performed_by -> role_brake_specialist\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "procedure_MP-106",
+          "procedure_MP-102",
+          "procedure_MP-113",
+          "equipment_BR-7",
+          "policy_PL-B",
+          "procedure_MP-105"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-105 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-106",
+              "procedure_MP-102",
+              "procedure_MP-113",
+              "equipment_BR-7",
+              "policy_PL-B"
+            ],
+            "new_evidence": [
+              "procedure_MP-106",
+              "procedure_MP-102",
+              "procedure_MP-113",
+              "equipment_BR-7",
+              "policy_PL-B"
+            ],
+            "decision": "ANSWER: MP-106 superseded MP-105 after it was withdrawn from the maintenance plan."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "procedure_MP-105"
+            ],
+            "answer_before_grounding": "MP-106 superseded MP-105 after it was withdrawn from the maintenance plan.",
+            "answer_changed": true
+          }
+        ],
+        "cost": {
+          "input_tokens": 1248,
+          "output_tokens": 120,
+          "generation_calls": 2,
+          "generation_latency_ms": 1195.02
+        }
+      }
+    },
+    "6003": {
+      "C": {
+        "id": 6003,
+        "answer": "INSUFFICIENT EVIDENCE",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[5] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "procedure_MP-119",
+          "procedure_MP-106",
+          "procedure_MP-113",
+          "equipment_TC-6",
+          "policy_PL-D"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "new_evidence": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "decision": "bounds_reached"
+          }
+        ],
+        "cost": {
+          "input_tokens": 692,
+          "output_tokens": 41,
+          "generation_calls": 1,
+          "generation_latency_ms": 409.168
+        }
+      },
+      "D": {
+        "id": 6003,
+        "answer": "Procedure MP‑112 replaced MP‑111 after MP‑111 was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[5] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[5] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[6] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\n[7] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105\n[8] (policy_PL-B) Authorisation policy PL-B, Braking Systems Authorisation, governs work that alters braking performance. A named holder of PL-B must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-B suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-105, procedure_MP-123, procedure_MP-124\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Answer using only the evidence.\nQuestion: Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[5] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[6] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\n[7] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105\n[8] (policy_PL-B) Authorisation policy PL-B, Braking Systems Authorisation, governs work that alters braking performance. A named holder of PL-B must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-B suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-105, procedure_MP-123, procedure_MP-124\n[9] (procedure_MP-111) Maintenance procedure MP-111: Axle bearing lubrication and endplay check. Applies to the AX-3 axle bearing assembly. Scheduled every 75 days. Method: apply the local isolation, measure against the acceptance table, replace any part outside limits, and seal the enclosure. Two competent staff are required and the work takes about 130 minutes. Links: authorised_by -> policy_PL-E; maintains -> equipment_AX-3; performed_by -> role_running_gear_inspector; superseded_by -> procedure_MP-112\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:",
+          "Check the draft answer against the evidence.\nQuestion: Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?\nDraft answer: Procedure MP‑112 replaced MP‑111 after MP‑111 was withdrawn from the maintenance plan.\nEvidence:\n[1] (procedure_MP-111) Maintenance procedure MP-111: Axle bearing lubrication and endplay check. Applies to the AX-3 axle bearing assembly. Scheduled every 75 days. Method: apply the local isolation, measure against the acceptance table, replace any part outside limits, and seal the enclosure. Two competent staff are required and the work takes about 130 minutes. Links: authorised_by -> policy_PL-E; maintains -> equipment_AX-3; performed_by -> role_running_gear_inspector; superseded_by -> procedure_MP-112\n[2] (procedure_MP-112) Maintenance procedure MP-112: Bearing acoustic emission screening. Applies to the AX-3 axle bearing assembly. Scheduled every 150 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-111, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-E; maintains -> equipment_AX-3; performed_by -> role_running_gear_inspector\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "procedure_MP-119",
+          "procedure_MP-106",
+          "procedure_MP-113",
+          "equipment_TC-6",
+          "policy_PL-D",
+          "procedure_MP-102",
+          "equipment_BR-7",
+          "policy_PL-B",
+          "procedure_MP-111",
+          "procedure_MP-112"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-111 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "new_evidence": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "decision": "SEARCH: maintenance procedure MP-111 replacement withdrawn maintenance plan"
+          },
+          {
+            "step": 2,
+            "query": "maintenance procedure MP-111 replacement withdrawn maintenance plan",
+            "retrieved": [
+              "procedure_MP-106",
+              "procedure_MP-119",
+              "procedure_MP-102",
+              "equipment_BR-7",
+              "policy_PL-B"
+            ],
+            "new_evidence": [
+              "procedure_MP-102",
+              "equipment_BR-7",
+              "policy_PL-B"
+            ],
+            "decision": "SEARCH: maintenance procedure that supersedes MP-111 after it was withdrawn from the maintenance plan."
+          },
+          {
+            "step": 3,
+            "query": "maintenance procedure that supersedes MP-111 after it was withdrawn from the maintenance plan.",
+            "retrieved": [
+              "procedure_MP-106",
+              "procedure_MP-119",
+              "procedure_MP-113",
+              "procedure_MP-111",
+              "equipment_BR-7"
+            ],
+            "new_evidence": [
+              "procedure_MP-111"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "procedure_MP-112"
+            ],
+            "answer_before_grounding": "Procedure MP‑112 replaced MP‑111 after MP‑111 was withdrawn from the maintenance plan.",
+            "answer_changed": false
+          }
+        ],
+        "cost": {
+          "input_tokens": 3227,
+          "output_tokens": 219,
+          "generation_calls": 4,
+          "generation_latency_ms": 2143.057
+        }
+      }
+    },
+    "6004": {
+      "C": {
+        "id": 6004,
+        "answer": "MP‑119 — Maintenance procedure MP‑119 supersedes MP‑118, which was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which maintenance procedure replaced MP-118 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[5] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "procedure_MP-119",
+          "procedure_MP-106",
+          "procedure_MP-113",
+          "equipment_TC-6",
+          "policy_PL-D"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-118 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "new_evidence": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "off",
+            "cited_from_links_unverified": [
+              "procedure_MP-118"
+            ]
+          }
+        ],
+        "cost": {
+          "input_tokens": 692,
+          "output_tokens": 72,
+          "generation_calls": 1,
+          "generation_latency_ms": 427.527
+        }
+      },
+      "D": {
+        "id": 6004,
+        "answer": "MP‑119 superseded MP‑118 after MP‑118 was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-118 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (procedure_MP-113) Maintenance procedure MP-113: Compressor valve plate overhaul. Applies to the CP-55 compressor module. Scheduled every 200 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 55 minutes. Links: authorised_by -> policy_PL-F; maintains -> equipment_CP-55; performed_by -> role_pneumatics_fitter\n[4] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[5] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which maintenance procedure replaced MP-118 after it was withdrawn from the maintenance plan?\nDraft answer: MP-119 superseded MP-118 after it was withdrawn from the maintenance plan.\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[3] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[4] (procedure_MP-118) Maintenance procedure MP-118: Track circuit carrier retune. Applies to the TC-6 track circuit transmitter. Scheduled every 35 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 130 minutes. Links: authorised_by -> policy_PL-K; performed_by -> role_signalling_technician\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "procedure_MP-119",
+          "procedure_MP-106",
+          "procedure_MP-113",
+          "equipment_TC-6",
+          "policy_PL-D",
+          "procedure_MP-118"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-118 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "new_evidence": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-113",
+              "equipment_TC-6",
+              "policy_PL-D"
+            ],
+            "decision": "ANSWER: MP-119 superseded MP-118 after it was withdrawn from the maintenance plan."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "procedure_MP-118"
+            ],
+            "answer_before_grounding": "MP-119 superseded MP-118 after it was withdrawn from the maintenance plan.",
+            "answer_changed": true
+          }
+        ],
+        "cost": {
+          "input_tokens": 1263,
+          "output_tokens": 120,
+          "generation_calls": 2,
+          "generation_latency_ms": 8494.651
+        }
+      }
+    },
+    "6005": {
+      "C": {
+        "id": 6005,
+        "answer": "INSUFFICIENT EVIDENCE.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which maintenance procedure replaced MP-123 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[4] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[5] (role_signalling_technician) The signalling maintenance technician owns 4 scheduled maintenance procedures and reports to the engineering duty manager. The post requires 6 years of depot experience, a current track safety certificate, and annual reassessment. Rostering places the post on rotating shifts. Links: responsible_for -> procedure_MP-109, procedure_MP-110, procedure_MP-118\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "procedure_MP-119",
+          "procedure_MP-106",
+          "equipment_TC-6",
+          "policy_PL-D",
+          "role_signalling_technician"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-123 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "equipment_TC-6",
+              "policy_PL-D",
+              "role_signalling_technician"
+            ],
+            "new_evidence": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "equipment_TC-6",
+              "policy_PL-D",
+              "role_signalling_technician"
+            ],
+            "decision": "bounds_reached"
+          }
+        ],
+        "cost": {
+          "input_tokens": 668,
+          "output_tokens": 42,
+          "generation_calls": 1,
+          "generation_latency_ms": 5553.26
+        }
+      },
+      "D": {
+        "id": 6005,
+        "answer": "MP‑124 replaced MP‑123 after MP‑123 was withdrawn from the maintenance plan.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-123 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[4] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[5] (role_signalling_technician) The signalling maintenance technician owns 4 scheduled maintenance procedures and reports to the engineering duty manager. The post requires 6 years of depot experience, a current track safety certificate, and annual reassessment. Rostering places the post on rotating shifts. Links: responsible_for -> procedure_MP-109, procedure_MP-110, procedure_MP-118\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Answer using only the evidence, or ask for more.\nQuestion: Which maintenance procedure replaced MP-123 after it was withdrawn from the maintenance plan?\nEvidence:\n[1] (procedure_MP-119) Maintenance procedure MP-119: Transmitter oscillator substitution. Applies to the TC-6 track circuit transmitter. Scheduled on condition. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 40 minutes. This procedure supersedes MP-118, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-D; maintains -> equipment_TC-6; performed_by -> role_signalling_technician; supersedes -> procedure_MP-118\n[2] (procedure_MP-106) Maintenance procedure MP-106: Brake chopper firmware refresh. Applies to the BR-7 regenerative brake unit. Scheduled annually. Method: take the asset out of service, complete the measurement sheet, restore the configuration, and log the result in the asset register. Two competent staff are required and the work takes about 55 minutes. This procedure supersedes MP-105, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B; maintains -> equipment_BR-7; performed_by -> role_brake_specialist; supersedes -> procedure_MP-105\n[3] (equipment_TC-6) The TC-6 track circuit transmitter is fitted across the fleet and in fixed installations. Its dominant failure mode is frequency drift, which presents as a carrier frequency outside the 83 to 87 hertz window. A TC-6 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group TC6G. Links: maintained_by -> procedure_MP-118\n[4] (policy_PL-D) Authorisation policy PL-D, Signalling Safety Authorisation, governs work inside a signalling interlocking. A named holder of PL-D must countersign the work record before the asset is returned to service. The policy was issued in 2024, reviewed in 2026, and covers 4 maintenance procedures. Withdrawal of PL-D suspends every procedure it covers until a new holder is appointed. Links: authorises -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[5] (role_signalling_technician) The signalling maintenance technician owns 4 scheduled maintenance procedures and reports to the engineering duty manager. The post requires 6 years of depot experience, a current track safety certificate, and annual reassessment. Rostering places the post on rotating shifts. Links: responsible_for -> procedure_MP-109, procedure_MP-110, procedure_MP-118\n[6] (procedure_MP-124) Maintenance procedure MP-124: Wheel slide event log reconciliation. Applies to the WS-5 wheel slide protection valve. Scheduled every 25 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 115 minutes. This procedure supersedes MP-123, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B, policy_PL-L; maintains -> equipment_WS-5; performed_by -> role_plant_engineer; supersedes -> procedure_MP-123\n[7] (procedure_MP-102) Maintenance procedure MP-102: Inverter gate driver replacement. Applies to the TX-440 traction inverter. Scheduled on condition. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 100 minutes. This procedure supersedes MP-101, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-A; maintains -> equipment_TX-440; performed_by -> role_traction_technician; supersedes -> procedure_MP-101\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which maintenance procedure replaced MP-123 after it was withdrawn from the maintenance plan?\nDraft answer: MP-124 replaced MP-123 after it was withdrawn from the maintenance plan.\nEvidence:\n[1] (procedure_MP-124) Maintenance procedure MP-124: Wheel slide event log reconciliation. Applies to the WS-5 wheel slide protection valve. Scheduled every 25 days. Method: isolate the unit, record the as-found reading, carry out the corrective step, then prove the unit through two full cycles. Two competent staff are required and the work takes about 115 minutes. This procedure supersedes MP-123, which is withdrawn from the maintenance plan. Links: authorised_by -> policy_PL-B, policy_PL-L; maintains -> equipment_WS-5; performed_by -> role_plant_engineer; supersedes -> procedure_MP-123\n[2] (procedure_MP-123) Maintenance procedure MP-123: Slide protection valve latch release test. Applies to the WS-5 wheel slide protection valve. Scheduled every 55 days. Method: apply the local isolation, measure against the acceptance table, replace any part outside limits, and seal the enclosure. Two competent staff are required and the work takes about 100 minutes. Links: authorised_by -> policy_PL-B; maintains -> equipment_WS-5; performed_by -> role_plant_engineer\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "procedure_MP-119",
+          "procedure_MP-106",
+          "equipment_TC-6",
+          "policy_PL-D",
+          "role_signalling_technician",
+          "procedure_MP-124",
+          "procedure_MP-102",
+          "procedure_MP-123"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which maintenance procedure replaced MP-123 after it was withdrawn from the maintenance plan?",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "equipment_TC-6",
+              "policy_PL-D",
+              "role_signalling_technician"
+            ],
+            "new_evidence": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "equipment_TC-6",
+              "policy_PL-D",
+              "role_signalling_technician"
+            ],
+            "decision": "SEARCH: maintenance procedure MP-123 replacement withdrawn maintenance plan"
+          },
+          {
+            "step": 2,
+            "query": "maintenance procedure MP-123 replacement withdrawn maintenance plan",
+            "retrieved": [
+              "procedure_MP-119",
+              "procedure_MP-106",
+              "procedure_MP-124",
+              "procedure_MP-102",
+              "equipment_TC-6"
+            ],
+            "new_evidence": [
+              "procedure_MP-124",
+              "procedure_MP-102"
+            ],
+            "decision": "ANSWER: MP-124 replaced MP-123 after it was withdrawn from the maintenance plan."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "procedure_MP-123"
+            ],
+            "answer_before_grounding": "MP-124 replaced MP-123 after it was withdrawn from the maintenance plan.",
+            "answer_changed": true
+          }
+        ],
+        "cost": {
+          "input_tokens": 1975,
+          "output_tokens": 153,
+          "generation_calls": 3,
+          "generation_latency_ms": 19647.894
+        }
+      }
+    },
+    "6006": {
+      "C": {
+        "id": 6006,
+        "answer": "equipment_PD-90 – the platform screen door controller’s obstruction sensor drift caused the trains to be held on the Azure Line.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which component failed when trains were held on the Azure Line?\nEvidence:\n[1] (incident_2026_04) Service incident 2026/04 on 2026-04-13: trains were held at Brickworks on the Azure Line for 23 minutes after a PD-90 platform screen door controller suffered a obstruction sensor drift. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_PD-90; occurred_at -> station_brickworks\n[2] (incident_2026_01) Service incident 2026/01 on 2026-01-04: trains were held at Harbour Row on the Azure Line for 11 minutes after a TX-440 traction inverter suffered a phase imbalance trip. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_TX-440; occurred_at -> station_harbour_row\n[3] (incident_2026_06) Service incident 2026/06 on 2026-06-19: trains were held at Dunmore Park on the Azure Line for 31 minutes after a AX-3 axle bearing assembly suffered a thermal spike. 8 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_AX-3; occurred_at -> station_dunmore_park\n[4] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; previous_station -> station_alder_vale; served_by -> line_azure\n[5] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_alder_vale, station_copper_lane, station_dunmore_park, station_harbour_row, station_kestrel_green\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "incident_2026_04",
+          "incident_2026_01",
+          "incident_2026_06",
+          "station_brickworks",
+          "line_azure"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Azure Line?",
+            "retrieved": [
+              "incident_2026_04",
+              "incident_2026_01",
+              "incident_2026_06",
+              "station_brickworks",
+              "line_azure"
+            ],
+            "new_evidence": [
+              "incident_2026_04",
+              "incident_2026_01",
+              "incident_2026_06",
+              "station_brickworks",
+              "line_azure"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "off",
+            "cited_from_links_unverified": [
+              "equipment_PD-90"
+            ]
+          }
+        ],
+        "cost": {
+          "input_tokens": 676,
+          "output_tokens": 104,
+          "generation_calls": 1,
+          "generation_latency_ms": 5177.724
+        }
+      },
+      "D": {
+        "id": 6006,
+        "answer": "The failure was caused by **equipment_PD-90** – the PD‑90 platform screen door controller experienced an obstruction‑sensor drift, which held trains on the Azure Line.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which component failed when trains were held on the Azure Line?\nEvidence:\n[1] (incident_2026_04) Service incident 2026/04 on 2026-04-13: trains were held at Brickworks on the Azure Line for 23 minutes after a PD-90 platform screen door controller suffered a obstruction sensor drift. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_PD-90; occurred_at -> station_brickworks\n[2] (incident_2026_01) Service incident 2026/01 on 2026-01-04: trains were held at Harbour Row on the Azure Line for 11 minutes after a TX-440 traction inverter suffered a phase imbalance trip. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_TX-440; occurred_at -> station_harbour_row\n[3] (incident_2026_06) Service incident 2026/06 on 2026-06-19: trains were held at Dunmore Park on the Azure Line for 31 minutes after a AX-3 axle bearing assembly suffered a thermal spike. 8 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_AX-3; occurred_at -> station_dunmore_park\n[4] (station_brickworks) Brickworks is a through station on the Azure Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Harbour Row and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_copper_lane; previous_station -> station_alder_vale; served_by -> line_azure\n[5] (line_azure) The Azure Line runs from Harbour Row to Dunmore Park, calling at Kestrel Green, Alder Vale, Brickworks, Copper Lane. It is operated with Series 400 four-car sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_alder_vale, station_copper_lane, station_dunmore_park, station_harbour_row, station_kestrel_green\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which component failed when trains were held on the Azure Line?\nDraft answer: equipment_PD-90 – the PD-90 platform screen door controller suffered an obstruction sensor drift, causing trains to be held on the Azure Line.\nEvidence:\n[1] (incident_2026_04) Service incident 2026/04 on 2026-04-13: trains were held at Brickworks on the Azure Line for 23 minutes after a PD-90 platform screen door controller suffered a obstruction sensor drift. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_azure; caused_by -> equipment_PD-90; occurred_at -> station_brickworks\n[2] (equipment_PD-90) The PD-90 platform screen door controller is fitted across the fleet and in fixed installations. Its dominant failure mode is obstruction sensor drift, which presents as false obstruction reports on an empty threshold. A PD-90 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group PD90G. Links: maintained_by -> procedure_MP-107, procedure_MP-108\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "incident_2026_04",
+          "incident_2026_01",
+          "incident_2026_06",
+          "station_brickworks",
+          "line_azure",
+          "equipment_PD-90"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Azure Line?",
+            "retrieved": [
+              "incident_2026_04",
+              "incident_2026_01",
+              "incident_2026_06",
+              "station_brickworks",
+              "line_azure"
+            ],
+            "new_evidence": [
+              "incident_2026_04",
+              "incident_2026_01",
+              "incident_2026_06",
+              "station_brickworks",
+              "line_azure"
+            ],
+            "decision": "ANSWER: equipment_PD-90 – the PD-90 platform screen door controller suffered an obstruction sensor drift, causing trains to be held on the Azure Line."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "equipment_PD-90"
+            ],
+            "answer_before_grounding": "equipment_PD-90 – the PD-90 platform screen door controller suffered an obstruction sensor drift, causing trains to be held on the Azure Line.",
+            "answer_changed": true
+          }
+        ],
+        "cost": {
+          "input_tokens": 1038,
+          "output_tokens": 136,
+          "generation_calls": 2,
+          "generation_latency_ms": 5409.399
+        }
+      }
+    },
+    "6007": {
+      "C": {
+        "id": 6007,
+        "answer": "- DR‑8 door engine actuator suffered a leadscrew backlash (incident 2026/08).  \n- VE‑31 tunnel ventilation fan suffered a blade imbalance (incident 2026/11).  \n- TC‑6 track circuit transmitter suffered a frequency drift (incident 2026/10).  \n- PS‑19 auxiliary power supply suffered a ripple fault (incident 2026/09).",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which component failed when trains were held on the Crimson Line?\nEvidence:\n[1] (incident_2026_08) Service incident 2026/08 on 2026-08-25: trains were held at Foundry Bridge on the Crimson Line for 39 minutes after a DR-8 door engine actuator suffered a leadscrew backlash. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_DR-8; occurred_at -> station_foundry_bridge\n[2] (incident_2026_11) Service incident 2026/11 on 2026-11-07: trains were held at Ironside on the Crimson Line for 51 minutes after a VE-31 tunnel ventilation fan suffered a blade imbalance. 4 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_VE-31; occurred_at -> station_ironside\n[3] (incident_2026_10) Service incident 2026/10 on 2026-10-04: trains were held at Hollow Mill on the Crimson Line for 47 minutes after a TC-6 track circuit transmitter suffered a frequency drift. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_TC-6; occurred_at -> station_hollow_mill\n[4] (incident_2026_09) Service incident 2026/09 on 2026-09-01: trains were held at Garnet Hill on the Crimson Line for 43 minutes after a PS-19 auxiliary power supply suffered a ripple fault. 2 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_PS-19; occurred_at -> station_garnet_hill\n[5] (station_foundry_bridge) Foundry Bridge is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Eastgate Quay and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: next_station -> station_garnet_hill; previous_station -> station_eastgate_quay; served_by -> line_crimson\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "incident_2026_08",
+          "incident_2026_11",
+          "incident_2026_10",
+          "incident_2026_09",
+          "station_foundry_bridge"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Crimson Line?",
+            "retrieved": [
+              "incident_2026_08",
+              "incident_2026_11",
+              "incident_2026_10",
+              "incident_2026_09",
+              "station_foundry_bridge"
+            ],
+            "new_evidence": [
+              "incident_2026_08",
+              "incident_2026_11",
+              "incident_2026_10",
+              "incident_2026_09",
+              "station_foundry_bridge"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "off",
+            "cited_from_links_unverified": [
+              "equipment_DR-8",
+              "equipment_VE-31",
+              "equipment_TC-6",
+              "equipment_PS-19"
+            ]
+          }
+        ],
+        "cost": {
+          "input_tokens": 679,
+          "output_tokens": 172,
+          "generation_calls": 1,
+          "generation_latency_ms": 6177.581
+        }
+      },
+      "D": {
+        "id": 6007,
+        "answer": "equipment_DR-8 – the DR‑8 door engine actuator failed, causing trains to be held on the Crimson Line.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which component failed when trains were held on the Crimson Line?\nEvidence:\n[1] (incident_2026_08) Service incident 2026/08 on 2026-08-25: trains were held at Foundry Bridge on the Crimson Line for 39 minutes after a DR-8 door engine actuator suffered a leadscrew backlash. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_DR-8; occurred_at -> station_foundry_bridge\n[2] (incident_2026_11) Service incident 2026/11 on 2026-11-07: trains were held at Ironside on the Crimson Line for 51 minutes after a VE-31 tunnel ventilation fan suffered a blade imbalance. 4 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_VE-31; occurred_at -> station_ironside\n[3] (incident_2026_10) Service incident 2026/10 on 2026-10-04: trains were held at Hollow Mill on the Crimson Line for 47 minutes after a TC-6 track circuit transmitter suffered a frequency drift. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_TC-6; occurred_at -> station_hollow_mill\n[4] (incident_2026_09) Service incident 2026/09 on 2026-09-01: trains were held at Garnet Hill on the Crimson Line for 43 minutes after a PS-19 auxiliary power supply suffered a ripple fault. 2 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_PS-19; occurred_at -> station_garnet_hill\n[5] (station_foundry_bridge) Foundry Bridge is a through station on the Crimson Line with 2 platforms and step-free access to the northbound platforms. It is the 2 stop counted from Eastgate Quay and records about 14 thousand entries on a typical weekday. The station building dates from 1909 and was last refurbished in 2010. Links: next_station -> station_garnet_hill; previous_station -> station_eastgate_quay; served_by -> line_crimson\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which component failed when trains were held on the Crimson Line?\nDraft answer: equipment_DR-8 – the DR‑8 door engine actuator failed, causing trains to be held on the Crimson Line.\nEvidence:\n[1] (incident_2026_08) Service incident 2026/08 on 2026-08-25: trains were held at Foundry Bridge on the Crimson Line for 39 minutes after a DR-8 door engine actuator suffered a leadscrew backlash. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_crimson; caused_by -> equipment_DR-8; occurred_at -> station_foundry_bridge\n[2] (equipment_DR-8) The DR-8 door engine actuator is fitted across the fleet and in fixed installations. Its dominant failure mode is leadscrew backlash, which presents as a door leaf that rebounds before locking. A DR-8 unit has a design life of 12 years and is classified as a service-critical asset. Replacement units are held at the central store under part group DR8G. Links: maintained_by -> procedure_MP-115, procedure_MP-116\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "incident_2026_08",
+          "incident_2026_11",
+          "incident_2026_10",
+          "incident_2026_09",
+          "station_foundry_bridge",
+          "equipment_DR-8"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Crimson Line?",
+            "retrieved": [
+              "incident_2026_08",
+              "incident_2026_11",
+              "incident_2026_10",
+              "incident_2026_09",
+              "station_foundry_bridge"
+            ],
+            "new_evidence": [
+              "incident_2026_08",
+              "incident_2026_11",
+              "incident_2026_10",
+              "incident_2026_09",
+              "station_foundry_bridge"
+            ],
+            "decision": "ANSWER: equipment_DR-8 – the DR‑8 door engine actuator failed, causing trains to be held on the Crimson Line."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "equipment_DR-8"
+            ],
+            "answer_before_grounding": "equipment_DR-8 – the DR‑8 door engine actuator failed, causing trains to be held on the Crimson Line.",
+            "answer_changed": false
+          }
+        ],
+        "cost": {
+          "input_tokens": 1035,
+          "output_tokens": 106,
+          "generation_calls": 2,
+          "generation_latency_ms": 11752.705
+        }
+      }
+    },
+    "6008": {
+      "C": {
+        "id": 6008,
+        "answer": "equipment_BR-7 – the regenerative brake unit that overheated caused the trains to be held on the Jade Line.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which component failed when trains were held on the Jade Line?\nEvidence:\n[1] (incident_2026_17) Service incident 2026/17 on 2026-05-25: trains were held at Oakhurst on the Jade Line for 22 minutes after a BR-7 regenerative brake unit suffered a resistor grid overheat. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_jade; caused_by -> equipment_BR-7; occurred_at -> station_oakhurst\n[2] (incident_2026_13) Service incident 2026/13 on 2026-01-13: trains were held at Kingsmoor on the Jade Line for 59 minutes after a LT-77 lighting ballast suffered a flicker cascade. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_jade; caused_by -> equipment_LT-77; occurred_at -> station_kingsmoor\n[3] (station_oakhurst) Oakhurst is a through station on the Jade Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Kingsmoor and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_pennyford; previous_station -> station_netherby; served_by -> line_jade\n[4] (line_jade) The Jade Line runs from Kingsmoor to Pennyford, calling at Larkspur, Mallow Street, Netherby, Oakhurst. It is operated with Series 300 refurbished sets and carries an average weekday ridership of 66 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_kingsmoor, station_larkspur, station_mallow_street, station_netherby, station_pennyford\n[5] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105, procedure_MP-106\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "incident_2026_17",
+          "incident_2026_13",
+          "station_oakhurst",
+          "line_jade",
+          "equipment_BR-7"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Jade Line?",
+            "retrieved": [
+              "incident_2026_17",
+              "incident_2026_13",
+              "station_oakhurst",
+              "line_jade",
+              "equipment_BR-7"
+            ],
+            "new_evidence": [
+              "incident_2026_17",
+              "incident_2026_13",
+              "station_oakhurst",
+              "line_jade",
+              "equipment_BR-7"
+            ],
+            "decision": "bounds_reached"
+          }
+        ],
+        "cost": {
+          "input_tokens": 658,
+          "output_tokens": 70,
+          "generation_calls": 1,
+          "generation_latency_ms": 5764.763
+        }
+      },
+      "D": {
+        "id": 6008,
+        "answer": "equipment_BR-7 – the BR-7 regenerative brake unit suffered a resistor grid overheat, causing the trains to be held on the Jade Line.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which component failed when trains were held on the Jade Line?\nEvidence:\n[1] (incident_2026_17) Service incident 2026/17 on 2026-05-25: trains were held at Oakhurst on the Jade Line for 22 minutes after a BR-7 regenerative brake unit suffered a resistor grid overheat. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_jade; caused_by -> equipment_BR-7; occurred_at -> station_oakhurst\n[2] (incident_2026_13) Service incident 2026/13 on 2026-01-13: trains were held at Kingsmoor on the Jade Line for 59 minutes after a LT-77 lighting ballast suffered a flicker cascade. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_jade; caused_by -> equipment_LT-77; occurred_at -> station_kingsmoor\n[3] (station_oakhurst) Oakhurst is a through station on the Jade Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Kingsmoor and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_pennyford; previous_station -> station_netherby; served_by -> line_jade\n[4] (line_jade) The Jade Line runs from Kingsmoor to Pennyford, calling at Larkspur, Mallow Street, Netherby, Oakhurst. It is operated with Series 300 refurbished sets and carries an average weekday ridership of 66 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_kingsmoor, station_larkspur, station_mallow_street, station_netherby, station_pennyford\n[5] (equipment_BR-7) The BR-7 regenerative brake unit is fitted across the fleet and in fixed installations. Its dominant failure mode is resistor grid overheat, which presents as grid temperature above the 310 degree cut-out. A BR-7 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group BR7G. Links: maintained_by -> procedure_MP-105, procedure_MP-106\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query."
+        ],
+        "evidence_chunks": [
+          "incident_2026_17",
+          "incident_2026_13",
+          "station_oakhurst",
+          "line_jade",
+          "equipment_BR-7"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Jade Line?",
+            "retrieved": [
+              "incident_2026_17",
+              "incident_2026_13",
+              "station_oakhurst",
+              "line_jade",
+              "equipment_BR-7"
+            ],
+            "new_evidence": [
+              "incident_2026_17",
+              "incident_2026_13",
+              "station_oakhurst",
+              "line_jade",
+              "equipment_BR-7"
+            ],
+            "decision": "ANSWER: equipment_BR-7 – the BR-7 regenerative brake unit suffered a resistor grid overheat, causing the trains to be held on the Jade Line."
+          }
+        ],
+        "cost": {
+          "input_tokens": 663,
+          "output_tokens": 65,
+          "generation_calls": 1,
+          "generation_latency_ms": 2740.485
+        }
+      }
+    },
+    "6009": {
+      "C": {
+        "id": 6009,
+        "answer": "- equipment_PS-19 – the PS‑19 auxiliary power supply suffered a ripple fault, holding trains on the Amber Line at Underbank.  \n- equipment_TC-6 – the TC‑6 track circuit transmitter experienced a frequency drift, holding trains on the Amber Line at Vantage Point.  \n- equipment_DR-8 – the DR‑8 door engine actuator had a leadscrew backlash, holding trains on the Amber Line at Thistlebank.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which component failed when trains were held on the Amber Line?\nEvidence:\n[1] (incident_2026_23) Service incident 2026/23 on 2026-11-16: trains were held at Underbank on the Amber Line for 46 minutes after a PS-19 auxiliary power supply suffered a ripple fault. 7 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_PS-19; occurred_at -> station_underbank\n[2] (incident_2026_24) Service incident 2026/24 on 2026-12-19: trains were held at Vantage Point on the Amber Line for 50 minutes after a TC-6 track circuit transmitter suffered a frequency drift. 8 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_TC-6; occurred_at -> station_vantage_point\n[3] (incident_2026_22) Service incident 2026/22 on 2026-10-13: trains were held at Thistlebank on the Amber Line for 42 minutes after a DR-8 door engine actuator suffered a leadscrew backlash. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_DR-8; occurred_at -> station_thistlebank\n[4] (station_underbank) Underbank is a through station on the Amber Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Quarry Side and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_vantage_point; previous_station -> station_thistlebank; served_by -> line_amber\n[5] (line_amber) The Amber Line runs from Quarry Side to Vantage Point, calling at Redcliff, Saltmarsh, Thistlebank, Underbank. It is operated with Series 600 articulated sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_quarry_side, station_redcliff, station_saltmarsh, station_thistlebank, station_vantage_point\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "incident_2026_23",
+          "incident_2026_24",
+          "incident_2026_22",
+          "station_underbank",
+          "line_amber"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Amber Line?",
+            "retrieved": [
+              "incident_2026_23",
+              "incident_2026_24",
+              "incident_2026_22",
+              "station_underbank",
+              "line_amber"
+            ],
+            "new_evidence": [
+              "incident_2026_23",
+              "incident_2026_24",
+              "incident_2026_22",
+              "station_underbank",
+              "line_amber"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "off",
+            "cited_from_links_unverified": [
+              "equipment_PS-19",
+              "equipment_TC-6",
+              "equipment_DR-8"
+            ]
+          }
+        ],
+        "cost": {
+          "input_tokens": 664,
+          "output_tokens": 166,
+          "generation_calls": 1,
+          "generation_latency_ms": 4553.561
+        }
+      },
+      "D": {
+        "id": 6009,
+        "answer": "equipment_PS-19 – the PS‑19 auxiliary power supply suffered a ripple fault, causing trains to be held on the Amber Line.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which component failed when trains were held on the Amber Line?\nEvidence:\n[1] (incident_2026_23) Service incident 2026/23 on 2026-11-16: trains were held at Underbank on the Amber Line for 46 minutes after a PS-19 auxiliary power supply suffered a ripple fault. 7 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_PS-19; occurred_at -> station_underbank\n[2] (incident_2026_24) Service incident 2026/24 on 2026-12-19: trains were held at Vantage Point on the Amber Line for 50 minutes after a TC-6 track circuit transmitter suffered a frequency drift. 8 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_TC-6; occurred_at -> station_vantage_point\n[3] (incident_2026_22) Service incident 2026/22 on 2026-10-13: trains were held at Thistlebank on the Amber Line for 42 minutes after a DR-8 door engine actuator suffered a leadscrew backlash. 6 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_DR-8; occurred_at -> station_thistlebank\n[4] (station_underbank) Underbank is a through station on the Amber Line with 2 platforms and step-free access to all platforms. It is the 5 stop counted from Quarry Side and records about 23 thousand entries on a typical weekday. The station building dates from 1930 and was last refurbished in 2013. Links: next_station -> station_vantage_point; previous_station -> station_thistlebank; served_by -> line_amber\n[5] (line_amber) The Amber Line runs from Quarry Side to Vantage Point, calling at Redcliff, Saltmarsh, Thistlebank, Underbank. It is operated with Series 600 articulated sets and carries an average weekday ridership of 73 thousand journeys. Headways are 5 minutes in the morning peak and 9 minutes in the evening off-peak. Links: serves -> station_quarry_side, station_redcliff, station_saltmarsh, station_thistlebank, station_vantage_point\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which component failed when trains were held on the Amber Line?\nDraft answer: equipment_PS-19 – the PS‑19 auxiliary power supply suffered a ripple fault, causing trains to be held on the Amber Line.\nEvidence:\n[1] (incident_2026_23) Service incident 2026/23 on 2026-11-16: trains were held at Underbank on the Amber Line for 46 minutes after a PS-19 auxiliary power supply suffered a ripple fault. 7 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_amber; caused_by -> equipment_PS-19; occurred_at -> station_underbank\n[2] (equipment_PS-19) The PS-19 auxiliary power supply is fitted across the fleet and in fixed installations. Its dominant failure mode is ripple fault, which presents as excess ripple voltage on the 110 volt battery bus. A PS-19 unit has a design life of 8 years and is classified as a service-critical asset. Replacement units are held at the central store under part group PS19G. Links: maintained_by -> procedure_MP-117\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "incident_2026_23",
+          "incident_2026_24",
+          "incident_2026_22",
+          "station_underbank",
+          "line_amber",
+          "equipment_PS-19"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Amber Line?",
+            "retrieved": [
+              "incident_2026_23",
+              "incident_2026_24",
+              "incident_2026_22",
+              "station_underbank",
+              "line_amber"
+            ],
+            "new_evidence": [
+              "incident_2026_23",
+              "incident_2026_24",
+              "incident_2026_22",
+              "station_underbank",
+              "line_amber"
+            ],
+            "decision": "ANSWER: equipment_PS-19 – the PS‑19 auxiliary power supply suffered a ripple fault, causing trains to be held on the Amber Line."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "equipment_PS-19"
+            ],
+            "answer_before_grounding": "equipment_PS-19 – the PS‑19 auxiliary power supply suffered a ripple fault, causing trains to be held on the Amber Line.",
+            "answer_changed": false
+          }
+        ],
+        "cost": {
+          "input_tokens": 1017,
+          "output_tokens": 172,
+          "generation_calls": 2,
+          "generation_latency_ms": 10934.578
+        }
+      }
+    },
+    "6010": {
+      "C": {
+        "id": 6010,
+        "answer": "WS‑5 wheel slide protection valve – it suffered a latched release, causing trains to be held on the Violet Line.",
+        "prompts": [
+          "Answer using only the evidence.\nQuestion: Which component failed when trains were held on the Violet Line?\nEvidence:\n[1] (incident_2026_28) Service incident 2026/28 on 2026-04-04: trains were held at Beacon Rise on the Violet Line for 13 minutes after a WS-5 wheel slide protection valve suffered a latched release. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_WS-5; occurred_at -> station_beacon_rise\n[2] (incident_2026_25) Service incident 2026/25 on 2026-01-22: trains were held at Westmere on the Violet Line for 54 minutes after a VE-31 tunnel ventilation fan suffered a blade imbalance. 9 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_VE-31; occurred_at -> station_westmere\n[3] (incident_2026_27) Service incident 2026/27 on 2026-03-01: trains were held at Ashfen on the Violet Line for 9 minutes after a LT-77 lighting ballast suffered a flicker cascade. 2 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_LT-77; occurred_at -> station_ashfen\n[4] (incident_2026_26) Service incident 2026/26 on 2026-02-25: trains were held at Yarrow Cross on the Violet Line for 58 minutes after a ES-14 escalator drive chain suffered a elongation wear. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_ES-14; occurred_at -> station_yarrow_cross\n[5] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; previous_station -> station_ashfen; served_by -> line_violet\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+        ],
+        "evidence_chunks": [
+          "incident_2026_28",
+          "incident_2026_25",
+          "incident_2026_27",
+          "incident_2026_26",
+          "station_beacon_rise"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Violet Line?",
+            "retrieved": [
+              "incident_2026_28",
+              "incident_2026_25",
+              "incident_2026_27",
+              "incident_2026_26",
+              "station_beacon_rise"
+            ],
+            "new_evidence": [
+              "incident_2026_28",
+              "incident_2026_25",
+              "incident_2026_27",
+              "incident_2026_26",
+              "station_beacon_rise"
+            ],
+            "decision": "bounds_reached"
+          },
+          {
+            "step": "grounding",
+            "mode": "off",
+            "cited_from_links_unverified": [
+              "equipment_WS-5"
+            ]
+          }
+        ],
+        "cost": {
+          "input_tokens": 672,
+          "output_tokens": 144,
+          "generation_calls": 1,
+          "generation_latency_ms": 4961.481
+        }
+      },
+      "D": {
+        "id": 6010,
+        "answer": "equipment_WS-5 – the WS‑5 wheel slide protection valve suffered a latched release, which held trains on the Violet Line.",
+        "prompts": [
+          "Answer using only the evidence, or ask for more.\nQuestion: Which component failed when trains were held on the Violet Line?\nEvidence:\n[1] (incident_2026_28) Service incident 2026/28 on 2026-04-04: trains were held at Beacon Rise on the Violet Line for 13 minutes after a WS-5 wheel slide protection valve suffered a latched release. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_WS-5; occurred_at -> station_beacon_rise\n[2] (incident_2026_25) Service incident 2026/25 on 2026-01-22: trains were held at Westmere on the Violet Line for 54 minutes after a VE-31 tunnel ventilation fan suffered a blade imbalance. 9 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_VE-31; occurred_at -> station_westmere\n[3] (incident_2026_27) Service incident 2026/27 on 2026-03-01: trains were held at Ashfen on the Violet Line for 9 minutes after a LT-77 lighting ballast suffered a flicker cascade. 2 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_LT-77; occurred_at -> station_ashfen\n[4] (incident_2026_26) Service incident 2026/26 on 2026-02-25: trains were held at Yarrow Cross on the Violet Line for 58 minutes after a ES-14 escalator drive chain suffered a elongation wear. 10 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_ES-14; occurred_at -> station_yarrow_cross\n[5] (station_beacon_rise) Beacon Rise is a through station on the Violet Line with 2 platforms and step-free access to the northbound platforms. It is the 4 stop counted from Westmere and records about 20 thousand entries on a typical weekday. The station building dates from 1923 and was last refurbished in 2012. Links: next_station -> station_carrow_end; previous_station -> station_ashfen; served_by -> line_violet\nIf the evidence answers the question, reply ANSWER: followed by the exact identifiers and one short sentence. Do not add unsupported facts.\nOtherwise, reply SEARCH: followed by one short query.",
+          "Check the draft answer against the evidence.\nQuestion: Which component failed when trains were held on the Violet Line?\nDraft answer: equipment_WS-5 – the WS‑5 wheel slide protection valve suffered a latched release, causing trains to be held on the Violet Line.\nEvidence:\n[1] (incident_2026_28) Service incident 2026/28 on 2026-04-04: trains were held at Beacon Rise on the Violet Line for 13 minutes after a WS-5 wheel slide protection valve suffered a latched release. 3 trains were held behind the failure and the station was placed in degraded mode until the unit was isolated. Customers were advised to use alternative routes. Links: affected_line -> line_violet; caused_by -> equipment_WS-5; occurred_at -> station_beacon_rise\n[2] (equipment_WS-5) The WS-5 wheel slide protection valve is fitted across the fleet and in fixed installations. Its dominant failure mode is latched release, which presents as a brake release that stays latched after the slide event clears. A WS-5 unit has a design life of 12 years and is classified as a safety-critical asset. Replacement units are held at the central store under part group WS5G. Links: maintained_by -> procedure_MP-123, procedure_MP-124\nReply with the corrected answer: the exact identifiers and one short sentence. Do not add unsupported facts."
+        ],
+        "evidence_chunks": [
+          "incident_2026_28",
+          "incident_2026_25",
+          "incident_2026_27",
+          "incident_2026_26",
+          "station_beacon_rise",
+          "equipment_WS-5"
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "query": "Which component failed when trains were held on the Violet Line?",
+            "retrieved": [
+              "incident_2026_28",
+              "incident_2026_25",
+              "incident_2026_27",
+              "incident_2026_26",
+              "station_beacon_rise"
+            ],
+            "new_evidence": [
+              "incident_2026_28",
+              "incident_2026_25",
+              "incident_2026_27",
+              "incident_2026_26",
+              "station_beacon_rise"
+            ],
+            "decision": "ANSWER: equipment_WS-5 – the WS‑5 wheel slide protection valve suffered a latched release, causing trains to be held on the Violet Line."
+          },
+          {
+            "step": "grounding",
+            "mode": "lean",
+            "cited_from_links": [
+              "equipment_WS-5"
+            ],
+            "answer_before_grounding": "equipment_WS-5 – the WS‑5 wheel slide protection valve suffered a latched release, causing trains to be held on the Violet Line.",
+            "answer_changed": true
+          }
+        ],
+        "cost": {
+          "input_tokens": 1040,
+          "output_tokens": 206,
+          "generation_calls": 2,
+          "generation_latency_ms": 9899.87
+        }
+      }
+    }
+  }
+}

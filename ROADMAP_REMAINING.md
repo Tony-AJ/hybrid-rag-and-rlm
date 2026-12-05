@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · R4 (Stage 3), R5 (Stage 4) complete on `phase3-r4` · next: Stage 5 (R6)
+Status date: 2026-12-05 · R4, R5, R6 (Stages 3–5) complete on `phase3-r4` · next: Stage 6 (close Phase 3)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -22,6 +22,7 @@ This document lists every piece of work still needed to take the project from it
 | R3 (Stage 2) | Retrieval failures | Frozen `fffb0dda…`; P1–P6 all met. D 28/32 correct with 0 unsafe; recovers phrasing misses 8/8; lost Links leaves 4/8 silently incomplete |
 | R4 (Stage 3) | Domain generalisation (Northvale Hospital corpus) | Frozen `2b515ffe…`; P1, P2, P4–P6 met, P3/P7/P8 not. D 32/38 answerable, 6/6 abstentions, 1 unsafe; hybrid + RLM transfer unchanged; B2 and gate-1.0 extractor Meridian-bound; dense retrieval misses exact IDs |
 | R5 (Stage 4) | Completeness check `cc-1.0` | Frozen `ed48089a…`; H1 not met (R3c 4/8), H2–H4 met. Flags exactly the 6 incomplete or abstained answers (0/20 false), recovers none: text search cannot enumerate relations. **Not adopted** |
+| R6 (Stage 5) | Integrated robustness (202 rows) | I = D + gate + relver: unsafe 39 → 6, must-abstain 21 → 36/36, accuracy unchanged; H1–H4, H6 met, H5 not (ambiguity 5/5 unsafe). Production boundary declared |
 | Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
 
 ### Already in the codebase (product side, partial)
@@ -41,7 +42,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | Stages 0, 1, 2 (R3), 3 (R4), 4 (R5) | R6, Phase 3 close |
+| Research (Stages 0–6) | Stages 0–5 (R1–R6) | Stage 6: Phase 3 close (writing only) |
 | Product (Stages 7–17) | Prototype pieces only | All 11 stages |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
@@ -215,6 +216,38 @@ Rough effort: **~15–20% of the full roadmap complete.**
 6. Declare the **production boundary**: approved components vs those kept disabled.
 
 **Done when:** the integrated architecture has a documented robustness profile and a production boundary.
+
+> **Status: COMPLETE (2026-12-05, branch `phase3-r4`).** Preregistered (`PREREGISTRATION_R6.md`), frozen, results in `RLM_EXPERIMENTS.md` → "Phase 3, R6".
+>
+> **What ran:**
+> - **Integrated system I:** frozen hybrid + loop 1.7 + abstention + evidence gate (schema-driven) + relver-1.0.
+> - **Part A (no model calls):** replayed over all 192 recorded D rows of Phase 2 and R1–R4.
+> - **Part B (live):** 10 new questions, 5 outdated-version and 5 ambiguous.
+>
+> **Results:**
+> - **Unsafe answers:** 39 → 6. Of the remaining 6, 5 are ambiguous questions and 1 is a scoring artefact.
+> - **Must-abstain:** 21/36 → 36/36.
+> - **Answerable accuracy:** unchanged, 133/166.
+> - **Checks:** about 16 ms per query, no model call.
+> - **Wrong graph edges (R2):** relver blocked 24/24 and repaired 5.
+> - **Missing evidence (R1):** the gate blocked 8 with 0 false rejections.
+> - **Ambiguous questions:** H5 not met. D named one incident's component with confidence on 5/5.
+>
+> **Production boundary:**
+>
+> | Decision | Components |
+> |---|---|
+> | Approved | hybrid retrieval, loop 1.7, abstention, schema-driven gate, citations |
+> | Approved with conditions | relver-1.0 (needs a schema per corpus, with title and alias labels) |
+> | Disabled | B2, the loop 1.8-ea ABSTAIN option, cc-1.0 |
+> | Missing | ambiguity handling |
+> | Untested | conflicting documents |
+>
+> **Product requirements carried forward:**
+> - typed relations on every chunk;
+> - an exact-ID or keyword index;
+> - schema-generated identifier rules with titles and aliases;
+> - an ambiguity mechanism.
 
 **Usage cost:** medium–high.
 
