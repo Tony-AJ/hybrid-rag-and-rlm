@@ -200,6 +200,29 @@ MIGRATIONS: List[str] = [
         revoked_at TEXT
     );
     """,
+    # 7: feedback on answers and the admin review queue (Stage 11 step 3)
+    """
+    CREATE TABLE feedback (
+        id TEXT PRIMARY KEY,
+        message_id TEXT NOT NULL REFERENCES messages(id),
+        conversation_id TEXT NOT NULL,
+        kb_id TEXT NOT NULL,
+        owner TEXT,
+        kind TEXT NOT NULL,
+        rating TEXT,
+        comment TEXT NOT NULL DEFAULT '',
+        claim TEXT,
+        status TEXT NOT NULL,
+        review_note TEXT,
+        reviewed_by TEXT,
+        reviewed_at TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+    );
+    CREATE INDEX feedback_message ON feedback(message_id);
+    CREATE INDEX feedback_queue ON feedback(kind, status, created_at);
+    CREATE INDEX feedback_kb ON feedback(kb_id);
+    """,
 ]
 
 

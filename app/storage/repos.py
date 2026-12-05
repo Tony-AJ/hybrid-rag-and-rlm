@@ -98,6 +98,7 @@ class KnowledgeBaseRepo:
         with self.db.transaction() as cur:
             entities = cur.execute("DELETE FROM entities WHERE kb_id = ?", (kb_id,)).rowcount
             traces = cur.execute("DELETE FROM traces WHERE kb_id = ?", (kb_id,)).rowcount
+            feedback = cur.execute("DELETE FROM feedback WHERE kb_id = ?", (kb_id,)).rowcount
             messages = cur.execute("DELETE FROM messages WHERE kb_id = ?", (kb_id,)).rowcount
             conversations = cur.execute("DELETE FROM conversations WHERE kb_id = ?", (kb_id,)).rowcount
             cur.execute("DELETE FROM knowledge_bases WHERE id = ?", (kb_id,))
@@ -106,6 +107,7 @@ class KnowledgeBaseRepo:
             "traces_removed": traces,
             "conversations_removed": conversations,
             "messages_removed": messages,
+            "feedback_removed": feedback,
         }
 
     def stats(self, kb_id: str) -> Dict[str, int]:
@@ -493,6 +495,7 @@ class ConversationRepo:
 
     def delete(self, conversation_id: str) -> int:
         with self.db.transaction() as cur:
+            cur.execute("DELETE FROM feedback WHERE conversation_id = ?", (conversation_id,))
             removed = cur.execute("DELETE FROM messages WHERE conversation_id = ?", (conversation_id,)).rowcount
             cur.execute("DELETE FROM conversations WHERE id = ?", (conversation_id,))
         return removed
@@ -544,6 +547,43 @@ class ConversationRepo:
             (conversation_id, limit, offset),
         )
         return {"total": total, "items": [self._message(r) for r in rows]}
+
+    def history(
+        self,
+        owner: Optional[str] = None,
+        kb_id: Optional[str] = None,
+        status: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> Dict[str, Any]:
+        """Messages across conversations, newest first; `owner` None means everyone's."""
+        where, params = [], []
+        if owner is not None:
+            where.append("c.owner = ?")
+            params.append(owner)
+        if kb_id is not None:
+            where.append("m.kb_id = ?")
+            params.append(kb_id)
+        if status is not None:
+            where.append("m.status = ?")
+            params.append(status)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
+        base = f"FROM messages m JOIN conversations c ON c.id = m.conversation_id{clause}"
+        total = self.db.one(f"SELECT COUNT(*) AS n {base}", tuple(params))["n"]
+        rows = self.db.query(
+            f"SELECT m.*, c.title AS conversation_title, c.owner AS owner {base}"
+            " ORDER BY m.created_at DESC, m.id LIMIT ? OFFSET ?",
+            (*params, limit, offset),
+        )
+        return {"total": total, "items": [self._message(r) for r in rows]}
+
+    def owner_of(self, message_id: str) -> Optional[Dict[str, Any]]:
+        row = self.db.one(
+            "SELECT m.id, m.conversation_id, m.kb_id, c.owner FROM messages m"
+            " JOIN conversations c ON c.id = m.conversation_id WHERE m.id = ?",
+            (message_id,),
+        )
+        return as_dict(row)
 
     def recent_questions(self, conversation_id: str, limit: int = 5) -> List[Dict[str, Any]]:
         """The latest user questions, newest first (follow-up context reads questions, never answers)."""
@@ -603,6 +643,129 @@ class ApiKeyRepo:
         return self.get(key_id)
 
 
+class FeedbackRepo:
+    """Ratings and "unsupported answer" reports on messages, and their review."""
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def get(self, feedback_id: str) -> Optional[Dict[str, Any]]:
+        return as_dict(self.db.one("SELECT * FROM feedback WHERE id = ?", (feedback_id,)))
+
+    def for_message(self, message_id: str, owner: Optional[str] = None) -> List[Dict[str, Any]]:
+        sql, params = "SELECT * FROM feedback WHERE message_id = ?", [message_id]
+        if owner is not None:
+            sql += " AND owner IS ?"
+            params.append(owner)
+        return [dict(r) for r in self.db.query(sql + " ORDER BY created_at, id", tuple(params))]
+
+    def rate(self, message: Dict[str, Any], owner: Optional[str], rating: str, comment: str) -> Dict[str, Any]:
+        """One rating per caller and message: a second rating replaces the first."""
+        stamp = now()
+        with self.db.transaction() as cur:
+            existing = cur.execute(
+                "SELECT id FROM feedback WHERE message_id = ? AND owner IS ? AND kind = 'rating'",
+                (message["id"], owner),
+            ).fetchone()
+            if existing:
+                cur.execute(
+                    "UPDATE feedback SET rating = ?, comment = ?, updated_at = ? WHERE id = ?",
+                    (rating, comment, stamp, existing["id"]),
+                )
+                feedback_id = existing["id"]
+            else:
+                feedback_id = new_id("fb")
+                cur.execute(
+                    "INSERT INTO feedback (id, message_id, conversation_id, kb_id, owner, kind, rating, comment,"
+                    " status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'rating', ?, ?, 'recorded', ?, ?)",
+                    (feedback_id, message["id"], message["conversation_id"], message["kb_id"], owner, rating,
+                     comment, stamp, stamp),
+                )  # fmt: skip
+        return self.get(feedback_id)
+
+    def report(
+        self, message: Dict[str, Any], owner: Optional[str], comment: str, claim: Optional[str]
+    ) -> Dict[str, Any]:
+        stamp = now()
+        row = {
+            "id": new_id("fb"),
+            "message_id": message["id"],
+            "conversation_id": message["conversation_id"],
+            "kb_id": message["kb_id"],
+            "owner": owner,
+            "comment": comment,
+            "claim": claim,
+            "stamp": stamp,
+        }
+        self.db.execute(
+            "INSERT INTO feedback (id, message_id, conversation_id, kb_id, owner, kind, comment, claim, status,"
+            " created_at, updated_at) VALUES (:id, :message_id, :conversation_id, :kb_id, :owner, 'unsupported',"
+            " :comment, :claim, 'open', :stamp, :stamp)",
+            row,
+        )
+        return self.get(row["id"])
+
+    def open_report(self, message_id: str, owner: Optional[str]) -> Optional[Dict[str, Any]]:
+        return as_dict(
+            self.db.one(
+                "SELECT * FROM feedback WHERE message_id = ? AND owner IS ? AND kind = 'unsupported'"
+                " AND status = 'open'",
+                (message_id, owner),
+            )
+        )
+
+    def queue(
+        self,
+        kind: Optional[str] = None,
+        status: Optional[str] = None,
+        kb_id: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> Dict[str, Any]:
+        where, params = [], []
+        for column, value in (("f.kind", kind), ("f.status", status), ("f.kb_id", kb_id)):
+            if value is not None:
+                where.append(f"{column} = ?")
+                params.append(value)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
+        base = f"FROM feedback f JOIN messages m ON m.id = f.message_id{clause}"
+        total = self.db.one(f"SELECT COUNT(*) AS n {base}", tuple(params))["n"]
+        rows = self.db.query(
+            "SELECT f.*, m.question, m.answer, m.status AS answer_status, m.reason AS answer_reason, m.trace_id,"
+            f" m.response {base} ORDER BY f.created_at DESC, f.id LIMIT ? OFFSET ?",
+            (*params, limit, offset),
+        )
+        items = []
+        for r in rows:
+            item = dict(r)
+            response = json.loads(item.pop("response") or "{}")
+            item["citations"] = response.get("citations") or []
+            item["uncertain"] = response.get("uncertain") or []
+            items.append(item)
+        return {"total": total, "items": items}
+
+    def summary(self) -> Dict[str, Any]:
+        rows = self.db.query(
+            "SELECT kind, status, rating, COUNT(*) AS n FROM feedback GROUP BY kind, status, rating ORDER BY 1, 2, 3"
+        )
+        out: Dict[str, Any] = {"ratings": {"up": 0, "down": 0}, "reports": {"open": 0, "reviewed": 0, "dismissed": 0}}
+        for r in rows:
+            if r["kind"] == "rating" and r["rating"] in out["ratings"]:
+                out["ratings"][r["rating"]] += r["n"]
+            elif r["kind"] == "unsupported":
+                out["reports"][r["status"]] = out["reports"].get(r["status"], 0) + r["n"]
+        return out
+
+    def review(self, feedback_id: str, status: str, note: str, reviewer: str) -> Optional[Dict[str, Any]]:
+        stamp = now()
+        self.db.execute(
+            "UPDATE feedback SET status = ?, review_note = ?, reviewed_by = ?, reviewed_at = ?, updated_at = ?"
+            " WHERE id = ?",
+            (status, note, reviewer, stamp, stamp, feedback_id),
+        )
+        return self.get(feedback_id)
+
+
 class Repos:
     """All repositories over one database."""
 
@@ -616,6 +779,7 @@ class Repos:
         self.traces = TraceRepo(db)
         self.conversations = ConversationRepo(db)
         self.api_keys = ApiKeyRepo(db)
+        self.feedback = FeedbackRepo(db)
 
     def delete_chunks(self, document_id: str) -> int:
         with self.db.transaction() as cur:

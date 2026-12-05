@@ -28,6 +28,7 @@ from app.routers import (
     conversations,
     documents,
     edges,
+    feedback,
     graph,
     health,
     llm,
@@ -106,6 +107,7 @@ PRODUCT_ROUTERS = (
     retrieval.router,
     answers.router,
     conversations.router,
+    feedback.router,
     traces.router,
     llm.router,
 )
