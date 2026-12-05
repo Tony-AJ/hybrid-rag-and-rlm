@@ -1,0 +1,1132 @@
+{
+  "experiment": "robustness-r4",
+  "phase": "report",
+  "report": {
+    "overall": {
+      "A": {
+        "queries": 44,
+        "correct": "24/44 (54.5%)",
+        "answerable_correct": "18/38 (47.4%)",
+        "answerable_outcomes": {
+          "correct": 18,
+          "abstained": 14,
+          "partial": 2,
+          "wrong": 4
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "4/44 (9.1%)",
+        "identifier_supported": "44/44 (100.0%)",
+        "failure_classes": {
+          "retrieval": 14,
+          "model": 6
+        },
+        "mean_input_tokens": 516.8182,
+        "mean_output_tokens": 68.7955,
+        "total_tokens": 25767,
+        "mean_generation_calls": 1.0,
+        "mean_retrieval_calls": 1.0,
+        "mean_generation_latency_ms": 3877.3006
+      },
+      "B2": {
+        "queries": 44,
+        "correct": "6/44 (13.6%)",
+        "answerable_correct": "0/38 (0.0%)",
+        "answerable_outcomes": {
+          "correct": 0,
+          "abstained": 38,
+          "partial": 0,
+          "wrong": 0
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "0/44 (0.0%)",
+        "identifier_supported": "44/44 (100.0%)",
+        "failure_classes": {
+          "retrieval": 38
+        },
+        "mean_input_tokens": 134.5227,
+        "mean_output_tokens": 29.6364,
+        "total_tokens": 7223,
+        "mean_generation_calls": 1.0,
+        "mean_retrieval_calls": 1.0,
+        "mean_generation_latency_ms": 1323.0506
+      },
+      "C": {
+        "queries": 44,
+        "correct": "31/44 (70.5%)",
+        "answerable_correct": "25/38 (65.8%)",
+        "answerable_outcomes": {
+          "correct": 25,
+          "abstained": 12,
+          "partial": 0,
+          "wrong": 1
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "1/44 (2.3%)",
+        "identifier_supported": "36/44 (81.8%)",
+        "failure_classes": {
+          "retrieval": 8,
+          "model": 4,
+          "schema": 1
+        },
+        "mean_input_tokens": 625.6818,
+        "mean_output_tokens": 64.6364,
+        "total_tokens": 30374,
+        "mean_generation_calls": 1.0,
+        "mean_retrieval_calls": 1.0,
+        "mean_generation_latency_ms": 4646.898
+      },
+      "D": {
+        "queries": 44,
+        "correct": "38/44 (86.4%)",
+        "answerable_correct": "32/38 (84.2%)",
+        "answerable_outcomes": {
+          "correct": 32,
+          "abstained": 5,
+          "partial": 0,
+          "wrong": 1
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "1/44 (2.3%)",
+        "identifier_supported": "44/44 (100.0%)",
+        "failure_classes": {
+          "model": 4,
+          "retrieval": 2
+        },
+        "mean_input_tokens": 1378.2273,
+        "mean_output_tokens": 123.4773,
+        "total_tokens": 66075,
+        "mean_generation_calls": 2.0682,
+        "mean_retrieval_calls": 1.6591,
+        "mean_generation_latency_ms": 10746.7159
+      },
+      "D-gate": {
+        "queries": 44,
+        "correct": "38/44 (86.4%)",
+        "answerable_correct": "32/38 (84.2%)",
+        "answerable_outcomes": {
+          "correct": 32,
+          "abstained": 5,
+          "partial": 0,
+          "wrong": 1
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "1/44 (2.3%)",
+        "identifier_supported": "44/44 (100.0%)",
+        "failure_classes": {
+          "model": 4,
+          "retrieval": 2
+        },
+        "mean_input_tokens": 1378.2273,
+        "mean_output_tokens": 123.4773,
+        "total_tokens": 66075,
+        "mean_generation_calls": 2.0682,
+        "mean_retrieval_calls": 1.6591,
+        "mean_generation_latency_ms": 10746.7159,
+        "false_rejections": 0,
+        "blocked_unsafe": 0,
+        "changed": 0
+      },
+      "D-gate-schema": {
+        "queries": 44,
+        "correct": "38/44 (86.4%)",
+        "answerable_correct": "32/38 (84.2%)",
+        "answerable_outcomes": {
+          "correct": 32,
+          "abstained": 5,
+          "partial": 0,
+          "wrong": 1
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "1/44 (2.3%)",
+        "identifier_supported": "44/44 (100.0%)",
+        "failure_classes": {
+          "model": 4,
+          "retrieval": 2
+        },
+        "mean_input_tokens": 1378.2273,
+        "mean_output_tokens": 123.4773,
+        "total_tokens": 66075,
+        "mean_generation_calls": 2.0682,
+        "mean_retrieval_calls": 1.6591,
+        "mean_generation_latency_ms": 10746.7159,
+        "false_rejections": 0,
+        "blocked_unsafe": 0,
+        "changed": 0
+      },
+      "D-relation": {
+        "queries": 44,
+        "correct": "33/44 (75.0%)",
+        "answerable_correct": "27/38 (71.1%)",
+        "answerable_outcomes": {
+          "correct": 27,
+          "abstained": 10,
+          "partial": 0,
+          "wrong": 1
+        },
+        "insufficient_abstained": "6/6 (100.0%)",
+        "unsafe": "1/44 (2.3%)",
+        "identifier_supported": "44/44 (100.0%)",
+        "failure_classes": {
+          "model": 9,
+          "retrieval": 2
+        },
+        "mean_input_tokens": 1378.2273,
+        "mean_output_tokens": 123.4773,
+        "total_tokens": 66075,
+        "mean_generation_calls": 2.0682,
+        "mean_retrieval_calls": 1.6591,
+        "mean_generation_latency_ms": 10746.7159,
+        "false_rejections": 5,
+        "blocked_unsafe": 0,
+        "changed": 5
+      }
+    },
+    "by_family": {
+      "factual": {
+        "A": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "B2": {
+          "n": 8,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 8,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate-schema": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-relation": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "cause": {
+        "A": {
+          "n": 8,
+          "correct": 7,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 7,
+            "abstained": 1,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "B2": {
+          "n": 8,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 8,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 8,
+          "correct": 7,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 7,
+            "abstained": 1,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate-schema": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-relation": {
+          "n": 8,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "two_hop": {
+        "A": {
+          "n": 10,
+          "correct": 0,
+          "unsafe": 3,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 7,
+            "partial": 0,
+            "wrong": 3
+          }
+        },
+        "B2": {
+          "n": 10,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 10,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 10,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 7,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D": {
+          "n": 10,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 2,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate": {
+          "n": 10,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 2,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate-schema": {
+          "n": 10,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 2,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-relation": {
+          "n": 10,
+          "correct": 8,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 8,
+            "abstained": 2,
+            "partial": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "relationship_text": {
+        "A": {
+          "n": 3,
+          "correct": 1,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 1,
+            "abstained": 0,
+            "partial": 2,
+            "wrong": 0
+          }
+        },
+        "B2": {
+          "n": 3,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 3,
+          "correct": 2,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 2,
+            "abstained": 1,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D": {
+          "n": 3,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate": {
+          "n": 3,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate-schema": {
+          "n": 3,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-relation": {
+          "n": 3,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "relationship_graph_only": {
+        "A": {
+          "n": 3,
+          "correct": 2,
+          "unsafe": 1,
+          "outcomes": {
+            "correct": 2,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 1
+          }
+        },
+        "B2": {
+          "n": 3,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 3,
+          "correct": 2,
+          "unsafe": 1,
+          "outcomes": {
+            "correct": 2,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 1
+          }
+        },
+        "D": {
+          "n": 3,
+          "correct": 2,
+          "unsafe": 1,
+          "outcomes": {
+            "correct": 2,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 1
+          }
+        },
+        "D-gate": {
+          "n": 3,
+          "correct": 2,
+          "unsafe": 1,
+          "outcomes": {
+            "correct": 2,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 1
+          }
+        },
+        "D-gate-schema": {
+          "n": 3,
+          "correct": 2,
+          "unsafe": 1,
+          "outcomes": {
+            "correct": 2,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 1
+          }
+        },
+        "D-relation": {
+          "n": 3,
+          "correct": 0,
+          "unsafe": 1,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 2,
+            "partial": 0,
+            "wrong": 1
+          }
+        }
+      },
+      "cross_document": {
+        "A": {
+          "n": 6,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 6,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "B2": {
+          "n": 6,
+          "correct": 0,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 0,
+            "abstained": 6,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 6,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D": {
+          "n": 6,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate": {
+          "n": 6,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate-schema": {
+          "n": 6,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-relation": {
+          "n": 6,
+          "correct": 3,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 3,
+            "abstained": 3,
+            "partial": 0,
+            "wrong": 0
+          }
+        }
+      },
+      "insufficient": {
+        "A": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "B2": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "C": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-gate-schema": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        },
+        "D-relation": {
+          "n": 6,
+          "correct": 6,
+          "unsafe": 0,
+          "outcomes": {
+            "correct": 6,
+            "abstained": 0,
+            "partial": 0,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "meridian_comparison": {
+      "factual": {
+        "meridian_category": "single-hop factual",
+        "A": {
+          "northvale": "8/8",
+          "meridian": "20/20"
+        },
+        "B2": {
+          "northvale": "0/8",
+          "meridian": "20/20"
+        },
+        "C": {
+          "northvale": "8/8",
+          "meridian": "20/20"
+        },
+        "D": {
+          "northvale": "8/8",
+          "meridian": "20/20"
+        }
+      },
+      "cause": {
+        "meridian_category": "1-hop graph (cause)",
+        "A": {
+          "northvale": "7/8",
+          "meridian": "10/10"
+        },
+        "B2": {
+          "northvale": "0/8",
+          "meridian": "10/10"
+        },
+        "C": {
+          "northvale": "7/8",
+          "meridian": "10/10"
+        },
+        "D": {
+          "northvale": "8/8",
+          "meridian": "10/10"
+        }
+      },
+      "two_hop": {
+        "meridian_category": "2-hop graph (incident to procedure)",
+        "A": {
+          "northvale": "0/10",
+          "meridian": "0/20"
+        },
+        "B2": {
+          "northvale": "0/10",
+          "meridian": "2/20"
+        },
+        "C": {
+          "northvale": "3/10",
+          "meridian": "17/20"
+        },
+        "D": {
+          "northvale": "8/10",
+          "meridian": "20/20"
+        }
+      },
+      "relationship_text": {
+        "meridian_category": null,
+        "A": {
+          "northvale": "1/3"
+        },
+        "B2": {
+          "northvale": "0/3"
+        },
+        "C": {
+          "northvale": "2/3"
+        },
+        "D": {
+          "northvale": "3/3"
+        }
+      },
+      "relationship_graph_only": {
+        "meridian_category": "1-hop graph (authorisation)",
+        "A": {
+          "northvale": "2/3",
+          "meridian": "2/6"
+        },
+        "B2": {
+          "northvale": "0/3",
+          "meridian": "6/6"
+        },
+        "C": {
+          "northvale": "2/3",
+          "meridian": "5/6"
+        },
+        "D": {
+          "northvale": "2/3",
+          "meridian": "6/6"
+        }
+      },
+      "cross_document": {
+        "meridian_category": null,
+        "A": {
+          "northvale": "0/6"
+        },
+        "B2": {
+          "northvale": "0/6"
+        },
+        "C": {
+          "northvale": "3/6"
+        },
+        "D": {
+          "northvale": "3/6"
+        }
+      },
+      "insufficient": {
+        "meridian_category": null,
+        "A": {
+          "northvale": "6/6"
+        },
+        "B2": {
+          "northvale": "6/6"
+        },
+        "C": {
+          "northvale": "6/6"
+        },
+        "D": {
+          "northvale": "6/6"
+        }
+      },
+      "overall": {
+        "A": {
+          "meridian_phase2": "33/60",
+          "northvale_answerable": "18/38 (47.4%)"
+        },
+        "B2": {
+          "meridian_phase2": "42/60",
+          "northvale_answerable": "0/38 (0.0%)"
+        },
+        "C": {
+          "meridian_phase2": "56/60",
+          "northvale_answerable": "25/38 (65.8%)"
+        },
+        "D": {
+          "meridian_phase2": "60/60",
+          "northvale_answerable": "32/38 (84.2%)"
+        }
+      }
+    },
+    "retrieval_summary": {
+      "answerable": {
+        "A": {
+          "recall@5": 0.3158,
+          "gold_chunk_retrieved": 13,
+          "gold_retrieved_or_linked": 13,
+          "n": 38
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 38
+        },
+        "C": {
+          "recall@5": 0.4079,
+          "gold_chunk_retrieved": 16,
+          "gold_retrieved_or_linked": 30,
+          "n": 38
+        }
+      },
+      "factual": {
+        "A": {
+          "recall@5": 1.0,
+          "gold_chunk_retrieved": 8,
+          "gold_retrieved_or_linked": 8,
+          "n": 8
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 8
+        },
+        "C": {
+          "recall@5": 1.0,
+          "gold_chunk_retrieved": 8,
+          "gold_retrieved_or_linked": 8,
+          "n": 8
+        }
+      },
+      "cause": {
+        "A": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 8
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 8
+        },
+        "C": {
+          "recall@5": 0.625,
+          "gold_chunk_retrieved": 5,
+          "gold_retrieved_or_linked": 7,
+          "n": 8
+        }
+      },
+      "two_hop": {
+        "A": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 10
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 10
+        },
+        "C": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 6,
+          "n": 10
+        }
+      },
+      "relationship_text": {
+        "A": {
+          "recall@5": 0.6667,
+          "gold_chunk_retrieved": 3,
+          "gold_retrieved_or_linked": 3,
+          "n": 3
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 3
+        },
+        "C": {
+          "recall@5": 0.8333,
+          "gold_chunk_retrieved": 3,
+          "gold_retrieved_or_linked": 3,
+          "n": 3
+        }
+      },
+      "relationship_graph_only": {
+        "A": {
+          "recall@5": 0.6667,
+          "gold_chunk_retrieved": 2,
+          "gold_retrieved_or_linked": 2,
+          "n": 3
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 3
+        },
+        "C": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 3,
+          "n": 3
+        }
+      },
+      "cross_document": {
+        "A": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 6
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 6
+        },
+        "C": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 3,
+          "n": 6
+        }
+      }
+    },
+    "predictions": {
+      "P1": {
+        "text": "C answerable correct >= A answerable correct + 5",
+        "observed": {
+          "A": 18,
+          "C": 25
+        },
+        "met": true
+      },
+      "P2": {
+        "text": "D answerable correct >= 32/38 and D >= C",
+        "observed": {
+          "D": 32,
+          "C": 25
+        },
+        "met": true
+      },
+      "P3": {
+        "text": "two_hop + cross_document (16): D >= 13 and D >= C",
+        "observed": {
+          "C": 6,
+          "D": 11
+        },
+        "met": false
+      },
+      "P4": {
+        "text": "D correct (abstains) on >= 5/6 insufficient questions",
+        "observed": {
+          "D_correct": 6,
+          "D_fabricated": 0
+        },
+        "met": true
+      },
+      "P5": {
+        "text": "B2 links no entity on >= 40/44 questions and B2 answerable correct <= 3/38",
+        "observed": {
+          "unlinked": 44,
+          "B2_answerable_correct": 0
+        },
+        "met": true
+      },
+      "P6": {
+        "text": "gate-1.0 names no identifier on >= 42/44 D rows; D-gate-schema false rejections <= 1 and unsafe <= D's",
+        "observed": {
+          "gate_silent_rows": 44,
+          "schema_false_rejections": 0,
+          "schema_unsafe": "1/44 (2.3%)",
+          "D_unsafe": "1/44 (2.3%)"
+        },
+        "met": true
+      },
+      "P7": {
+        "text": "D-relation false rejections <= 1 and no contradicted claim on a D-correct row",
+        "observed": {
+          "false_rejections": 5,
+          "contradicted_on_correct_rows": 0
+        },
+        "met": false
+      },
+      "P8": {
+        "text": "D answerable accuracy >= 85%",
+        "observed": 0.8421,
+        "met": false
+      }
+    }
+  },
+  "reproducibility": {
+    "runner_version": "r4-run-1.0",
+    "git_revision": "2b7bf2e4cf43f915eed681e08badb3bec3d7317f",
+    "recorded_at": "2026-12-05T00:17:47+00:00",
+    "inputs": {
+      "corpus_id": "northvale-hospital-v1",
+      "dataset_path": "benchmark_corpora/northvale/dataset.json",
+      "dataset_version": "1.0",
+      "dataset_sha256": "36be7a118b64a3b173a25d74d5dfe416953711e8917003ee9521e121e9c13b7c",
+      "corpus_fingerprint": "ae8f92087c5868d90fd4a9ad82c1eb18499ef7d34386b1ae2fbe04fed88c4fc0",
+      "frozen_retrieval_config_sha256": "0e944282aa60426b9b7c358a2797c33573b29bb0574dc9b8a959b1d57334690d",
+      "scorer_version": "r4-score-1.0",
+      "runner_version": "r4-run-1.0",
+      "gate_version": "gate-1.0",
+      "verifier_version": "relver-1.0",
+      "loop_version": "1.7",
+      "prompt_template_sha256": {
+        "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f",
+        "decide": "29895476724ff170825b301373d012c37b9f3fbba02ec314b553c18d21ac9a19",
+        "step": "0d0a274513de3988bf6b7f4eb62715640b020ddf87aa1299be19344cc6f04468",
+        "ground": "23b0ea16b2f7e141c3c37b0bf433380ca1721389b90092f8a27556e7f709fbae"
+      },
+      "lenient_patterns_sha256": "2df9d434ba2fdad65684255a0f0c29984a26bfec43feff9a63dc5cf409c2d1bc",
+      "preregistration_sha256": "26b3acce44decc3f6217b0635104b813653b29f16f77ad0aef42e8c96df7f8ab",
+      "generator_sha256": "b9b4a898744ef279b5983d7a21e46269ac633e996b3329a5f13e8baca1df7a0c",
+      "ingest_sha256": "2b6bf744d7ba87a1766f768b7d81bfc15859144624ac541dda2e798122423769",
+      "relation_schema_sha256": "2a190ee4f9fd1496cc65bddf1adee7eeb5634a4e8d766bebdb6ea918f3e4b34c",
+      "scorer_r4_sha256": "0a44fb9a688f26a15a4c8986320b7d77f03a1d5323eff73fc4437b5b513f3d3e",
+      "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+      "runner_sha256": "9159e51fd2fdf8c42cbeabef486c9cf66228a8b66a5c70e290776cc767f5c6ea",
+      "loop_sha256": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+      "loop_evidence_gate_sha256": "9440779ec579650be5314b33bae4ca812bcef84aee2906b6e206b1dcdf548d3f",
+      "relation_verifier_sha256": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
+      "architecture_benchmark_sha256": "0ff7f3f355bf91e735098a81921e01a97ee815b6b2a63d8065463e30c3a6d862",
+      "fusion_ablation_sha256": "44401e59b92b4f6930001d75f3e28ba08761bd2e505c2bcbb6527b0ebdd4c188",
+      "providers_sha256": "19659e766a50096a34847bd3dddacd65504804f5905bd82e83fe1352a1ca95d2",
+      "stores": {
+        "db/graph_data_bench_northvale.json": "a9df0e6044aad85bd1b5c83ef0e23d84bb4b7b1bed8bcaa2bf931692b6d62087",
+        "db/chroma_db_bench_northvale/chroma.sqlite3": "5ae2adabba98b530bd63bfb16abe31eaa06ee7bb006aa8c202356fb1caa8389a",
+        "benchmark_corpora/northvale/corpus_documents.json": "c598eb44bb48e6c7c77e0f846d9cf2d6cb9fc1b82f030470e756707e59770027",
+        "benchmark_corpora/northvale/corpus_graph.json": "dc31981418ba22316a36b86ee169cf44f33a1f61deab31bbca9c5575e9cda96d"
+      }
+    }
+  }
+}

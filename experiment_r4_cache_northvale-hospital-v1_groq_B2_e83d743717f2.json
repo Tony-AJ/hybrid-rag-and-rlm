@@ -1,0 +1,1501 @@
+{
+  "run_signature": "e83d743717f2cbe5fb54746d93ae7de66b5b5c7ef137c2b208264cba5a32af2d",
+  "rows": {
+    "4001": {
+      "id": 4001,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Larch Ward have and when was it last refurbished?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Larch Ward have and when was it last refurbished?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 134,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.354,
+        "generation_latency_ms": 487.979,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 134,
+            "output_tokens": 27,
+            "latency_ms": 487.979
+          }
+        }
+      }
+    },
+    "4002": {
+      "id": 4002,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Juniper Ward have and when was it last refurbished?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Juniper Ward have and when was it last refurbished?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 134,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.032,
+        "generation_latency_ms": 348.25,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 134,
+            "output_tokens": 27,
+            "latency_ms": 348.25
+          }
+        }
+      }
+    },
+    "4003": {
+      "id": 4003,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Linden Ward have and when was it last refurbished?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Linden Ward have and when was it last refurbished?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 133,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.03,
+        "generation_latency_ms": 404.6,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 133,
+            "output_tokens": 27,
+            "latency_ms": 404.6
+          }
+        }
+      }
+    },
+    "4004": {
+      "id": 4004,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Fern Ward have and when was it last refurbished?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Fern Ward have and when was it last refurbished?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 133,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.027,
+        "generation_latency_ms": 809.669,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 133,
+            "output_tokens": 27,
+            "latency_ms": 809.669
+          }
+        }
+      }
+    },
+    "4005": {
+      "id": 4005,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the SP-2210 syringe driver run on battery and what is its calibration tolerance?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the SP-2210 syringe driver run on battery and what is its calibration tolerance?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 139,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.028,
+        "generation_latency_ms": 738.924,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 139,
+            "output_tokens": 34,
+            "latency_ms": 738.924
+          }
+        }
+      }
+    },
+    "4006": {
+      "id": 4006,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the PM-6120 multiparameter patient monitor run on battery and what is its calibration tolerance?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the PM-6120 multiparameter patient monitor run on battery and what is its calibration tolerance?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 142,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.068,
+        "generation_latency_ms": 1538.844,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 142,
+            "output_tokens": 34,
+            "latency_ms": 1538.844
+          }
+        }
+      }
+    },
+    "4007": {
+      "id": 4007,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the EC-2600 electrosurgical generator run on battery and what is its calibration tolerance?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the EC-2600 electrosurgical generator run on battery and what is its calibration tolerance?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 141,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.026,
+        "generation_latency_ms": 1525.577,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 141,
+            "output_tokens": 34,
+            "latency_ms": 1525.577
+          }
+        }
+      }
+    },
+    "4008": {
+      "id": 4008,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the SU-8820 suction regulator run on battery and what is its calibration tolerance?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the SU-8820 suction regulator run on battery and what is its calibration tolerance?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 139,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.031,
+        "generation_latency_ms": 1360.446,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 139,
+            "output_tokens": 34,
+            "latency_ms": 1360.446
+          }
+        }
+      }
+    },
+    "4009": {
+      "id": 4009,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Larch Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Larch Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 133,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.03,
+        "generation_latency_ms": 1524.323,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 133,
+            "output_tokens": 28,
+            "latency_ms": 1524.323
+          }
+        }
+      }
+    },
+    "4010": {
+      "id": 4010,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Rowan Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Rowan Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 132,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.063,
+        "generation_latency_ms": 300.426,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 132,
+            "output_tokens": 28,
+            "latency_ms": 300.426
+          }
+        }
+      }
+    },
+    "4011": {
+      "id": 4011,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Hazel Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Hazel Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 132,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.025,
+        "generation_latency_ms": 596.87,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 132,
+            "output_tokens": 28,
+            "latency_ms": 596.87
+          }
+        }
+      }
+    },
+    "4012": {
+      "id": 4012,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Willow Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Willow Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 132,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.042,
+        "generation_latency_ms": 499.775,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 132,
+            "output_tokens": 30,
+            "latency_ms": 499.775
+          }
+        }
+      }
+    },
+    "4013": {
+      "id": 4013,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Aspen Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Aspen Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 132,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.053,
+        "generation_latency_ms": 1416.92,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 132,
+            "output_tokens": 28,
+            "latency_ms": 1416.92
+          }
+        }
+      }
+    },
+    "4014": {
+      "id": 4014,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Cedar Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Cedar Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 132,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.022,
+        "generation_latency_ms": 1863.728,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 132,
+            "output_tokens": 28,
+            "latency_ms": 1863.728
+          }
+        }
+      }
+    },
+    "4015": {
+      "id": 4015,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Juniper Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Juniper Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 133,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.037,
+        "generation_latency_ms": 1433.075,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 133,
+            "output_tokens": 28,
+            "latency_ms": 1433.075
+          }
+        }
+      }
+    },
+    "4016": {
+      "id": 4016,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Maple Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Maple Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 132,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.029,
+        "generation_latency_ms": 1420.748,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 132,
+            "output_tokens": 28,
+            "latency_ms": 1420.748
+          }
+        }
+      }
+    },
+    "4017": {
+      "id": 4017,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Holly Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Holly Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.045,
+        "generation_latency_ms": 500.414,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 28,
+            "latency_ms": 500.414
+          }
+        }
+      }
+    },
+    "4018": {
+      "id": 4018,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Linden Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Linden Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 0.023,
+        "generation_latency_ms": 1736.504,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 31,
+            "latency_ms": 1736.504
+          }
+        }
+      }
+    },
+    "4019": {
+      "id": 4019,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Poplar Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Poplar Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 136,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.025,
+        "generation_latency_ms": 1325.185,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 136,
+            "output_tokens": 27,
+            "latency_ms": 1325.185
+          }
+        }
+      }
+    },
+    "4020": {
+      "id": 4020,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Sorrel Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Sorrel Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 136,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 0.026,
+        "generation_latency_ms": 2230.277,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 136,
+            "output_tokens": 31,
+            "latency_ms": 2230.277
+          }
+        }
+      }
+    },
+    "4021": {
+      "id": 4021,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Thyme Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Thyme Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 136,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.042,
+        "generation_latency_ms": 1629.545,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 136,
+            "output_tokens": 27,
+            "latency_ms": 1629.545
+          }
+        }
+      }
+    },
+    "4022": {
+      "id": 4022,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Yew Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Yew Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 136,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.027,
+        "generation_latency_ms": 2770.399,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 136,
+            "output_tokens": 30,
+            "latency_ms": 2770.399
+          }
+        }
+      }
+    },
+    "4023": {
+      "id": 4023,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Beech Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Beech Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 136,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.036,
+        "generation_latency_ms": 1726.851,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 136,
+            "output_tokens": 27,
+            "latency_ms": 1726.851
+          }
+        }
+      }
+    },
+    "4024": {
+      "id": 4024,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Fern Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Fern Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 0.041,
+        "generation_latency_ms": 492.141,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 31,
+            "latency_ms": 492.141
+          }
+        }
+      }
+    },
+    "4025": {
+      "id": 4025,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Ivy Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Ivy Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.026,
+        "generation_latency_ms": 1552.226,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 30,
+            "latency_ms": 1552.226
+          }
+        }
+      }
+    },
+    "4026": {
+      "id": 4026,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Laurel Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Laurel Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.024,
+        "generation_latency_ms": 1733.854,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 28,
+            "latency_ms": 1733.854
+          }
+        }
+      }
+    },
+    "4027": {
+      "id": 4027,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which governance standards apply to ventilator alarm function verification?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which governance standards apply to ventilator alarm function verification?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 130,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.021,
+        "generation_latency_ms": 1681.444,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 130,
+            "output_tokens": 34,
+            "latency_ms": 1681.444
+          }
+        }
+      }
+    },
+    "4028": {
+      "id": 4028,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which governance standards apply to anaesthesia workstation leak test?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which governance standards apply to anaesthesia workstation leak test?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 130,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.024,
+        "generation_latency_ms": 1730.453,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 130,
+            "output_tokens": 34,
+            "latency_ms": 1730.453
+          }
+        }
+      }
+    },
+    "4029": {
+      "id": 4029,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which governance standards apply to incubator humidity and alarm check?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which governance standards apply to incubator humidity and alarm check?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 131,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.031,
+        "generation_latency_ms": 1637.702,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 131,
+            "output_tokens": 27,
+            "latency_ms": 1637.702
+          }
+        }
+      }
+    },
+    "4030": {
+      "id": 4030,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which staff role carries out the syringe driver dose delivery check?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which staff role carries out the syringe driver dose delivery check?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 131,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.032,
+        "generation_latency_ms": 1837.468,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 131,
+            "output_tokens": 34,
+            "latency_ms": 1837.468
+          }
+        }
+      }
+    },
+    "4031": {
+      "id": 4031,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which staff role carries out the dialysis conductivity cell calibration?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which staff role carries out the dialysis conductivity cell calibration?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 130,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.044,
+        "generation_latency_ms": 1624.024,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 130,
+            "output_tokens": 27,
+            "latency_ms": 1624.024
+          }
+        }
+      }
+    },
+    "4032": {
+      "id": 4032,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which staff role carries out the return electrode monitor verification?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which staff role carries out the return electrode monitor verification?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 130,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.035,
+        "generation_latency_ms": 1627.567,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 130,
+            "output_tokens": 30,
+            "latency_ms": 1627.567
+          }
+        }
+      }
+    },
+    "4033": {
+      "id": 4033,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which company supplies the device involved in the adverse event on Hazel Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which company supplies the device involved in the adverse event on Hazel Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 133,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.022,
+        "generation_latency_ms": 1753.139,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 133,
+            "output_tokens": 28,
+            "latency_ms": 1753.139
+          }
+        }
+      }
+    },
+    "4034": {
+      "id": 4034,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which company supplies the device involved in the adverse event on Elder Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which company supplies the device involved in the adverse event on Elder Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 133,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.038,
+        "generation_latency_ms": 1756.574,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 133,
+            "output_tokens": 28,
+            "latency_ms": 1756.574
+          }
+        }
+      }
+    },
+    "4035": {
+      "id": 4035,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which company supplies the device involved in the adverse event on Yew Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which company supplies the device involved in the adverse event on Yew Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 134,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.02,
+        "generation_latency_ms": 1745.285,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 134,
+            "output_tokens": 27,
+            "latency_ms": 1745.285
+          }
+        }
+      }
+    },
+    "4036": {
+      "id": 4036,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which building houses the ward where adverse event AE-2026-005 occurred?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which building houses the ward where adverse event AE-2026-005 occurred?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.022,
+        "generation_latency_ms": 1543.332,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 28,
+            "latency_ms": 1543.332
+          }
+        }
+      }
+    },
+    "4037": {
+      "id": 4037,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which building houses the ward where adverse event AE-2026-013 occurred?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which building houses the ward where adverse event AE-2026-013 occurred?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.022,
+        "generation_latency_ms": 504.396,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 30,
+            "latency_ms": 504.396
+          }
+        }
+      }
+    },
+    "4038": {
+      "id": 4038,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which building houses the ward where adverse event AE-2026-019 occurred?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which building houses the ward where adverse event AE-2026-019 occurred?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 135,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.045,
+        "generation_latency_ms": 1726.028,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 135,
+            "output_tokens": 30,
+            "latency_ms": 1726.028
+          }
+        }
+      }
+    },
+    "4039": {
+      "id": 4039,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What is the serial number of the IV-4410 unit involved in adverse event AE-2026-001?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What is the serial number of the IV-4410 unit involved in adverse event AE-2026-001?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 142,
+        "output_tokens": 27,
+        "retrieval_latency_ms": 0.033,
+        "generation_latency_ms": 1423.386,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 142,
+            "output_tokens": 27,
+            "latency_ms": 1423.386
+          }
+        }
+      }
+    },
+    "4040": {
+      "id": 4040,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What is the serial number of the AN-5400 unit used on Sorrel Ward?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What is the serial number of the AN-5400 unit used on Sorrel Ward?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 137,
+        "output_tokens": 28,
+        "retrieval_latency_ms": 0.025,
+        "generation_latency_ms": 1376.374,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 137,
+            "output_tokens": 28,
+            "latency_ms": 1376.374
+          }
+        }
+      }
+    },
+    "4041": {
+      "id": 4041,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Who was the nurse in charge on Cedar Ward when adverse event AE-2026-006 was reported?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Who was the nurse in charge on Cedar Ward when adverse event AE-2026-006 was reported?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 140,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 0.029,
+        "generation_latency_ms": 1631.61,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 140,
+            "output_tokens": 30,
+            "latency_ms": 1631.61
+          }
+        }
+      }
+    },
+    "4042": {
+      "id": 4042,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Who was the nurse in charge of Thyme Ward during its last refurbishment?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Who was the nurse in charge of Thyme Ward during its last refurbishment?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 134,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.057,
+        "generation_latency_ms": 1630.126,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 134,
+            "output_tokens": 34,
+            "latency_ms": 1630.126
+          }
+        }
+      }
+    },
+    "4043": {
+      "id": 4043,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What did the hospital pay for its fleet of IV-4410 volumetric infusion pumps?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What did the hospital pay for its fleet of IV-4410 volumetric infusion pumps?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 137,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.027,
+        "generation_latency_ms": 506.699,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 137,
+            "output_tokens": 34,
+            "latency_ms": 506.699
+          }
+        }
+      }
+    },
+    "4044": {
+      "id": 4044,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What is the telephone number of the Corvane Systems field service desk?",
+          "retrieved": [],
+          "new_evidence": [],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What is the telephone number of the Corvane Systems field service desk?\nEvidence:\n\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 134,
+        "output_tokens": 34,
+        "retrieval_latency_ms": 0.028,
+        "generation_latency_ms": 511.069,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 134,
+            "output_tokens": 34,
+            "latency_ms": 511.069
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2293 @@
+{
+  "run_signature": "6622c9bfd74bd22ed6ae2afa8698696b2724b6abc3c51fcf56fb2022bb63a8f4",
+  "rows": {
+    "4001": {
+      "id": 4001,
+      "answer": "ward_larch: 14 beds, last refurbished in 1983.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Larch Ward have and when was it last refurbished?",
+          "retrieved": [
+            "ward_larch",
+            "ward_birch",
+            "ward_holly",
+            "ward_maple",
+            "ward_hazel"
+          ],
+          "new_evidence": [
+            "ward_larch",
+            "ward_birch",
+            "ward_holly",
+            "ward_maple",
+            "ward_hazel"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Larch Ward have and when was it last refurbished?\nEvidence:\n[1] (ward_larch) Larch Ward is a 14-bed general surgery ward on floor 1 of the North Wing. It was last refurbished in 1983 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[2] (ward_birch) Birch Ward is a 30-bed renal dialysis ward on floor 1 of the Eastbrook Block. It was last refurbished in 1999 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[3] (ward_holly) Holly Ward is a 34-bed respiratory medicine ward on floor 3 of the Eastbrook Block. It was last refurbished in 2003 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[4] (ward_maple) Maple Ward is a 28-bed gynaecology ward on floor 4 of the South Pavilion. It was last refurbished in 1997 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (ward_hazel) Hazel Ward is a 18-bed day surgery ward on floor 3 of the North Wing. It was last refurbished in 1987 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_larch",
+        "ward_birch",
+        "ward_holly",
+        "ward_maple",
+        "ward_hazel"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 450,
+        "output_tokens": 83,
+        "retrieval_latency_ms": 9.418,
+        "generation_latency_ms": 769.903,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 450,
+            "output_tokens": 83,
+            "latency_ms": 769.903
+          }
+        }
+      }
+    },
+    "4002": {
+      "id": 4002,
+      "answer": "ward_juniper: 26 beds, last refurbished in 1995.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Juniper Ward have and when was it last refurbished?",
+          "retrieved": [
+            "ward_juniper",
+            "ward_cedar",
+            "ward_rowan",
+            "ward_willow",
+            "ward_birch"
+          ],
+          "new_evidence": [
+            "ward_juniper",
+            "ward_cedar",
+            "ward_rowan",
+            "ward_willow",
+            "ward_birch"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Juniper Ward have and when was it last refurbished?\nEvidence:\n[1] (ward_juniper) Juniper Ward is a 26-bed paediatrics ward on floor 3 of the South Pavilion. It was last refurbished in 1995 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[2] (ward_cedar) Cedar Ward is a 24-bed neonatal care ward on floor 2 of the South Pavilion. It was last refurbished in 1993 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[3] (ward_rowan) Rowan Ward is a 16-bed orthopaedics ward on floor 2 of the North Wing. It was last refurbished in 1985 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[4] (ward_willow) Willow Ward is a 20-bed vascular surgery ward on floor 4 of the North Wing. It was last refurbished in 1989 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[5] (ward_birch) Birch Ward is a 30-bed renal dialysis ward on floor 1 of the Eastbrook Block. It was last refurbished in 1999 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_juniper",
+        "ward_cedar",
+        "ward_rowan",
+        "ward_willow",
+        "ward_birch"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 450,
+        "output_tokens": 79,
+        "retrieval_latency_ms": 10.845,
+        "generation_latency_ms": 451.737,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 450,
+            "output_tokens": 79,
+            "latency_ms": 451.737
+          }
+        }
+      }
+    },
+    "4003": {
+      "id": 4003,
+      "answer": "Linden Ward (ward_linden) has 36 beds and was last refurbished in 2005.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Linden Ward have and when was it last refurbished?",
+          "retrieved": [
+            "ward_linden",
+            "ward_rowan",
+            "ward_hazel",
+            "ward_beech",
+            "ward_willow"
+          ],
+          "new_evidence": [
+            "ward_linden",
+            "ward_rowan",
+            "ward_hazel",
+            "ward_beech",
+            "ward_willow"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Linden Ward have and when was it last refurbished?\nEvidence:\n[1] (ward_linden) Linden Ward is a 36-bed endocrinology ward on floor 4 of the Eastbrook Block. It was last refurbished in 2005 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (ward_rowan) Rowan Ward is a 16-bed orthopaedics ward on floor 2 of the North Wing. It was last refurbished in 1985 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[3] (ward_hazel) Hazel Ward is a 18-bed day surgery ward on floor 3 of the North Wing. It was last refurbished in 1987 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[4] (ward_beech) Beech Ward is a 46-bed stroke rehabilitation ward on floor 1 of the Central Atrium. It was last refurbished in 2015 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (ward_willow) Willow Ward is a 20-bed vascular surgery ward on floor 4 of the North Wing. It was last refurbished in 1989 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_linden",
+        "ward_rowan",
+        "ward_hazel",
+        "ward_beech",
+        "ward_willow"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 448,
+        "output_tokens": 62,
+        "retrieval_latency_ms": 12.911,
+        "generation_latency_ms": 386.462,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 448,
+            "output_tokens": 62,
+            "latency_ms": 386.462
+          }
+        }
+      }
+    },
+    "4004": {
+      "id": 4004,
+      "answer": "[1] Fern Ward has 48 beds and was last refurbished in 2017.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How many beds does Fern Ward have and when was it last refurbished?",
+          "retrieved": [
+            "ward_fern",
+            "ward_rowan",
+            "ward_linden",
+            "ward_holly",
+            "ward_birch"
+          ],
+          "new_evidence": [
+            "ward_fern",
+            "ward_rowan",
+            "ward_linden",
+            "ward_holly",
+            "ward_birch"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How many beds does Fern Ward have and when was it last refurbished?\nEvidence:\n[1] (ward_fern) Fern Ward is a 48-bed older adult medicine ward on floor 2 of the Central Atrium. It was last refurbished in 2017 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (ward_rowan) Rowan Ward is a 16-bed orthopaedics ward on floor 2 of the North Wing. It was last refurbished in 1985 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[3] (ward_linden) Linden Ward is a 36-bed endocrinology ward on floor 4 of the Eastbrook Block. It was last refurbished in 2005 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[4] (ward_holly) Holly Ward is a 34-bed respiratory medicine ward on floor 3 of the Eastbrook Block. It was last refurbished in 2003 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (ward_birch) Birch Ward is a 30-bed renal dialysis ward on floor 1 of the Eastbrook Block. It was last refurbished in 1999 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_fern",
+        "ward_rowan",
+        "ward_linden",
+        "ward_holly",
+        "ward_birch"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 451,
+        "output_tokens": 59,
+        "retrieval_latency_ms": 27.27,
+        "generation_latency_ms": 478.102,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 451,
+            "output_tokens": 59,
+            "latency_ms": 478.102
+          }
+        }
+      }
+    },
+    "4005": {
+      "id": 4005,
+      "answer": "SP-2210: It runs on battery for 75 minutes and has a calibration tolerance of 1.25 percent.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the SP-2210 syringe driver run on battery and what is its calibration tolerance?",
+          "retrieved": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "device_PM-6120",
+            "device_SU-8820",
+            "device_DF-3050"
+          ],
+          "new_evidence": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "device_PM-6120",
+            "device_SU-8820",
+            "device_DF-3050"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the SP-2210 syringe driver run on battery and what is its calibration tolerance?\nEvidence:\n[1] (device_SP-2210) The SP-2210 syringe driver is used across the hospital. Its recognised failure mode is plunger drive slip, which shows as delivered volume falling more than 5 percent below the programmed dose. On battery it runs for 75 minutes, and its calibration tolerance is 1.25 percent. Each unit is tracked by asset tag in the equipment management database.\n[2] (protocol_PRT-403) Servicing protocol PRT-403: Syringe driver dose delivery check. Applies to the SP-2210 syringe driver. Performed every 6 months. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 35 minutes and must be recorded against the asset tag.\n[3] (device_PM-6120) The PM-6120 multiparameter patient monitor is used across the hospital. Its recognised failure mode is SpO2 module dropout, which shows as repeated loss of the saturation trace with a connected probe. On battery it runs for 120 minutes, and its calibration tolerance is 2.00 percent. Each unit is tracked by asset tag in the equipment management database.\n[4] (device_SU-8820) The SU-8820 suction regulator is used across the hospital. Its recognised failure mode is vacuum regulation creep, which shows as vacuum rising above the selected limit with the outlet occluded. On battery it runs for 210 minutes, and its calibration tolerance is 3.50 percent. Each unit is tracked by asset tag in the equipment management database.\n[5] (device_DF-3050) The DF-3050 biphasic defibrillator is used across the hospital. Its recognised failure mode is capacitor charge timeout, which shows as a charge cycle longer than 12 seconds to full energy. On battery it runs for 105 minutes, and its calibration tolerance is 1.75 percent. Each unit is tracked by asset tag in the equipment management database.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "device_SP-2210",
+        "protocol_PRT-403",
+        "device_PM-6120",
+        "device_SU-8820",
+        "device_DF-3050"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 554,
+        "output_tokens": 68,
+        "retrieval_latency_ms": 27.32,
+        "generation_latency_ms": 479.261,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 554,
+            "output_tokens": 68,
+            "latency_ms": 479.261
+          }
+        }
+      }
+    },
+    "4006": {
+      "id": 4006,
+      "answer": "PM-6120: It runs on battery for 120 minutes and has a calibration tolerance of 2.00 percent.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the PM-6120 multiparameter patient monitor run on battery and what is its calibration tolerance?",
+          "retrieved": [
+            "device_PM-6120",
+            "device_US-9030",
+            "device_DF-3050",
+            "protocol_PRT-408",
+            "device_AN-5400"
+          ],
+          "new_evidence": [
+            "device_PM-6120",
+            "device_US-9030",
+            "device_DF-3050",
+            "protocol_PRT-408",
+            "device_AN-5400"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the PM-6120 multiparameter patient monitor run on battery and what is its calibration tolerance?\nEvidence:\n[1] (device_PM-6120) The PM-6120 multiparameter patient monitor is used across the hospital. Its recognised failure mode is SpO2 module dropout, which shows as repeated loss of the saturation trace with a connected probe. On battery it runs for 120 minutes, and its calibration tolerance is 2.00 percent. Each unit is tracked by asset tag in the equipment management database.\n[2] (device_US-9030) The US-9030 portable ultrasound scanner is used across the hospital. Its recognised failure mode is transducer element dead zone, which shows as a vertical dropout band across the image. On battery it runs for 165 minutes, and its calibration tolerance is 2.75 percent. Each unit is tracked by asset tag in the equipment management database.\n[3] (device_DF-3050) The DF-3050 biphasic defibrillator is used across the hospital. Its recognised failure mode is capacitor charge timeout, which shows as a charge cycle longer than 12 seconds to full energy. On battery it runs for 105 minutes, and its calibration tolerance is 1.75 percent. Each unit is tracked by asset tag in the equipment management database.\n[4] (protocol_PRT-408) Servicing protocol PRT-408: Patient monitor parameter simulation. Applies to the PM-6120 multiparameter patient monitor. Performed annually. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 25 minutes and must be recorded against the asset tag.\n[5] (device_AN-5400) The AN-5400 anaesthesia workstation is used across the hospital. Its recognised failure mode is vaporiser interlock fault, which shows as two vaporisers able to open at the same time. On battery it runs for 135 minutes, and its calibration tolerance is 2.25 percent. Each unit is tracked by asset tag in the equipment management database.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "device_PM-6120",
+        "device_US-9030",
+        "device_DF-3050",
+        "protocol_PRT-408",
+        "device_AN-5400"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 554,
+        "output_tokens": 80,
+        "retrieval_latency_ms": 25.199,
+        "generation_latency_ms": 3492.131,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 554,
+            "output_tokens": 80,
+            "latency_ms": 3492.131
+          }
+        }
+      }
+    },
+    "4007": {
+      "id": 4007,
+      "answer": "EC-2600 – on battery it runs for 180 minutes, and its calibration tolerance is 3.00 percent.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the EC-2600 electrosurgical generator run on battery and what is its calibration tolerance?",
+          "retrieved": [
+            "device_EC-2600",
+            "protocol_PRT-415",
+            "protocol_PRT-414",
+            "device_DF-3050",
+            "event_AE-2026-005"
+          ],
+          "new_evidence": [
+            "device_EC-2600",
+            "protocol_PRT-415",
+            "protocol_PRT-414",
+            "device_DF-3050",
+            "event_AE-2026-005"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the EC-2600 electrosurgical generator run on battery and what is its calibration tolerance?\nEvidence:\n[1] (device_EC-2600) The EC-2600 electrosurgical generator is used across the hospital. Its recognised failure mode is return electrode monitor fault, which shows as no alarm when the patient return pad partly detaches. On battery it runs for 180 minutes, and its calibration tolerance is 3.00 percent. Each unit is tracked by asset tag in the equipment management database.\n[2] (protocol_PRT-415) Servicing protocol PRT-415: Return electrode monitor verification. Applies to the EC-2600 electrosurgical generator. Performed every 6 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 35 minutes and must be recorded against the asset tag.\n[3] (protocol_PRT-414) Servicing protocol PRT-414: Electrosurgical output power test. Applies to the EC-2600 electrosurgical generator. Performed every 6 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 25 minutes and must be recorded against the asset tag.\n[4] (device_DF-3050) The DF-3050 biphasic defibrillator is used across the hospital. Its recognised failure mode is capacitor charge timeout, which shows as a charge cycle longer than 12 seconds to full energy. On battery it runs for 105 minutes, and its calibration tolerance is 1.75 percent. Each unit is tracked by asset tag in the equipment management database.\n[5] (event_AE-2026-005) Adverse event report AE-2026-005 on 2026-05-09: on Aspen Ward a EC-2600 electrosurgical generator developed return electrode monitor fault. The device was withdrawn from use for 100 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "device_EC-2600",
+        "protocol_PRT-415",
+        "protocol_PRT-414",
+        "device_DF-3050",
+        "event_AE-2026-005"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 562,
+        "output_tokens": 99,
+        "retrieval_latency_ms": 13.229,
+        "generation_latency_ms": 4788.93,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 562,
+            "output_tokens": 99,
+            "latency_ms": 4788.93
+          }
+        }
+      }
+    },
+    "4008": {
+      "id": 4008,
+      "answer": "SU-8820: runs on battery for 210 minutes and has a calibration tolerance of 3.50 percent.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "How long does the SU-8820 suction regulator run on battery and what is its calibration tolerance?",
+          "retrieved": [
+            "device_SU-8820",
+            "protocol_PRT-418",
+            "event_AE-2026-003",
+            "device_SP-2210",
+            "device_PM-6120"
+          ],
+          "new_evidence": [
+            "device_SU-8820",
+            "protocol_PRT-418",
+            "event_AE-2026-003",
+            "device_SP-2210",
+            "device_PM-6120"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: How long does the SU-8820 suction regulator run on battery and what is its calibration tolerance?\nEvidence:\n[1] (device_SU-8820) The SU-8820 suction regulator is used across the hospital. Its recognised failure mode is vacuum regulation creep, which shows as vacuum rising above the selected limit with the outlet occluded. On battery it runs for 210 minutes, and its calibration tolerance is 3.50 percent. Each unit is tracked by asset tag in the equipment management database.\n[2] (protocol_PRT-418) Servicing protocol PRT-418: Suction regulator vacuum accuracy test. Applies to the SU-8820 suction regulator. Performed annually. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 65 minutes and must be recorded against the asset tag.\n[3] (event_AE-2026-003) Adverse event report AE-2026-003 on 2026-03-22: on Hazel Ward a SU-8820 suction regulator developed vacuum regulation creep. The device was withdrawn from use for 74 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (device_SP-2210) The SP-2210 syringe driver is used across the hospital. Its recognised failure mode is plunger drive slip, which shows as delivered volume falling more than 5 percent below the programmed dose. On battery it runs for 75 minutes, and its calibration tolerance is 1.25 percent. Each unit is tracked by asset tag in the equipment management database.\n[5] (device_PM-6120) The PM-6120 multiparameter patient monitor is used across the hospital. Its recognised failure mode is SpO2 module dropout, which shows as repeated loss of the saturation trace with a connected probe. On battery it runs for 120 minutes, and its calibration tolerance is 2.00 percent. Each unit is tracked by asset tag in the equipment management database.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "device_SU-8820",
+        "protocol_PRT-418",
+        "event_AE-2026-003",
+        "device_SP-2210",
+        "device_PM-6120"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 547,
+        "output_tokens": 88,
+        "retrieval_latency_ms": 21.232,
+        "generation_latency_ms": 4479.571,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 547,
+            "output_tokens": 88,
+            "latency_ms": 4479.571
+          }
+        }
+      }
+    },
+    "4009": {
+      "id": 4009,
+      "answer": "IV-4410 volumetric infusion pump – it developed an occlusion alarm failure on Larch Ward.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Larch Ward?",
+          "retrieved": [
+            "event_AE-2026-001",
+            "ward_larch",
+            "event_AE-2026-014",
+            "event_AE-2026-011",
+            "event_AE-2026-006"
+          ],
+          "new_evidence": [
+            "event_AE-2026-001",
+            "ward_larch",
+            "event_AE-2026-014",
+            "event_AE-2026-011",
+            "event_AE-2026-006"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Larch Ward?\nEvidence:\n[1] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_larch) Larch Ward is a 14-bed general surgery ward on floor 1 of the North Wing. It was last refurbished in 1983 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[3] (event_AE-2026-014) Adverse event report AE-2026-014 on 2026-02-18: on Sorrel Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 57 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-001",
+        "ward_larch",
+        "event_AE-2026-014",
+        "event_AE-2026-011",
+        "event_AE-2026-006"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 535,
+        "output_tokens": 62,
+        "retrieval_latency_ms": 9.636,
+        "generation_latency_ms": 3779.432,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 535,
+            "output_tokens": 62,
+            "latency_ms": 3779.432
+          }
+        }
+      }
+    },
+    "4010": {
+      "id": 4010,
+      "answer": "AN-5400 anaesthesia workstation.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Rowan Ward?",
+          "retrieved": [
+            "event_AE-2026-002",
+            "ward_rowan",
+            "event_AE-2026-016",
+            "event_AE-2026-001",
+            "event_AE-2026-020"
+          ],
+          "new_evidence": [
+            "event_AE-2026-002",
+            "ward_rowan",
+            "event_AE-2026-016",
+            "event_AE-2026-001",
+            "event_AE-2026-020"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Rowan Ward?\nEvidence:\n[1] (event_AE-2026-002) Adverse event report AE-2026-002 on 2026-02-15: on Rowan Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 61 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_rowan) Rowan Ward is a 16-bed orthopaedics ward on floor 2 of the North Wing. It was last refurbished in 1985 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[3] (event_AE-2026-016) Adverse event report AE-2026-016 on 2026-04-05: on Yew Ward a DF-3050 biphasic defibrillator developed capacitor charge timeout. The device was withdrawn from use for 83 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-020) Adverse event report AE-2026-020 on 2026-08-06: on Laurel Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 135 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-002",
+        "ward_rowan",
+        "event_AE-2026-016",
+        "event_AE-2026-001",
+        "event_AE-2026-020"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 535,
+        "output_tokens": 50,
+        "retrieval_latency_ms": 21.213,
+        "generation_latency_ms": 4578.042,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 535,
+            "output_tokens": 50,
+            "latency_ms": 4578.042
+          }
+        }
+      }
+    },
+    "4011": {
+      "id": 4011,
+      "answer": "SU-8820 suction regulator.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Hazel Ward?",
+          "retrieved": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "event_AE-2026-008"
+          ],
+          "new_evidence": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "event_AE-2026-008"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Hazel Ward?\nEvidence:\n[1] (ward_hazel) Hazel Ward is a 18-bed day surgery ward on floor 3 of the North Wing. It was last refurbished in 1987 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (event_AE-2026-003) Adverse event report AE-2026-003 on 2026-03-22: on Hazel Ward a SU-8820 suction regulator developed vacuum regulation creep. The device was withdrawn from use for 74 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-019) Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-008) Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_hazel",
+        "event_AE-2026-003",
+        "event_AE-2026-006",
+        "event_AE-2026-019",
+        "event_AE-2026-008"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 525,
+        "output_tokens": 47,
+        "retrieval_latency_ms": 24.637,
+        "generation_latency_ms": 4486.643,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 525,
+            "output_tokens": 47,
+            "latency_ms": 4486.643
+          }
+        }
+      }
+    },
+    "4012": {
+      "id": 4012,
+      "answer": "DF-3050 biphasic defibrillator – it developed a capacitor charge timeout on Willow Ward.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Willow Ward?",
+          "retrieved": [
+            "ward_willow",
+            "event_AE-2026-007",
+            "event_AE-2026-020",
+            "event_AE-2026-004",
+            "event_AE-2026-008"
+          ],
+          "new_evidence": [
+            "ward_willow",
+            "event_AE-2026-007",
+            "event_AE-2026-020",
+            "event_AE-2026-004",
+            "event_AE-2026-008"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Willow Ward?\nEvidence:\n[1] (ward_willow) Willow Ward is a 20-bed vascular surgery ward on floor 4 of the North Wing. It was last refurbished in 1989 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[2] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-020) Adverse event report AE-2026-020 on 2026-08-06: on Laurel Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 135 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-004) Adverse event report AE-2026-004 on 2026-04-02: on Willow Ward a DF-3050 biphasic defibrillator developed capacitor charge timeout. The device was withdrawn from use for 87 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-008) Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_willow",
+        "event_AE-2026-007",
+        "event_AE-2026-020",
+        "event_AE-2026-004",
+        "event_AE-2026-008"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 529,
+        "output_tokens": 69,
+        "retrieval_latency_ms": 17.073,
+        "generation_latency_ms": 4685.506,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 529,
+            "output_tokens": 69,
+            "latency_ms": 4685.506
+          }
+        }
+      }
+    },
+    "4013": {
+      "id": 4013,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Aspen Ward?",
+          "retrieved": [
+            "ward_aspen",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "event_AE-2026-008",
+            "event_AE-2026-006"
+          ],
+          "new_evidence": [
+            "ward_aspen",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "event_AE-2026-008",
+            "event_AE-2026-006"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Aspen Ward?\nEvidence:\n[1] (ward_aspen) Aspen Ward is a 22-bed maternity ward on floor 1 of the South Pavilion. It was last refurbished in 1991 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[2] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-008) Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_aspen",
+        "event_AE-2026-011",
+        "event_AE-2026-001",
+        "event_AE-2026-008",
+        "event_AE-2026-006"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 528,
+        "output_tokens": 36,
+        "retrieval_latency_ms": 14.718,
+        "generation_latency_ms": 4400.323,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 528,
+            "output_tokens": 36,
+            "latency_ms": 4400.323
+          }
+        }
+      }
+    },
+    "4014": {
+      "id": 4014,
+      "answer": "The adverse event on Cedar Ward involved a **SP-2210 syringe driver**.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Cedar Ward?",
+          "retrieved": [
+            "event_AE-2026-007",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "ward_cedar",
+            "event_AE-2026-008"
+          ],
+          "new_evidence": [
+            "event_AE-2026-007",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "ward_cedar",
+            "event_AE-2026-008"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Cedar Ward?\nEvidence:\n[1] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-019) Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (ward_cedar) Cedar Ward is a 24-bed neonatal care ward on floor 2 of the South Pavilion. It was last refurbished in 1993 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[5] (event_AE-2026-008) Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-007",
+        "event_AE-2026-006",
+        "event_AE-2026-019",
+        "ward_cedar",
+        "event_AE-2026-008"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 528,
+        "output_tokens": 55,
+        "retrieval_latency_ms": 34.138,
+        "generation_latency_ms": 4564.57,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 528,
+            "output_tokens": 55,
+            "latency_ms": 4564.57
+          }
+        }
+      }
+    },
+    "4015": {
+      "id": 4015,
+      "answer": "DI-1800 haemodialysis machine – it experienced a conductivity excursion on Juniper Ward.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Juniper Ward?",
+          "retrieved": [
+            "event_AE-2026-007",
+            "ward_juniper",
+            "event_AE-2026-006",
+            "event_AE-2026-011",
+            "event_AE-2026-009"
+          ],
+          "new_evidence": [
+            "event_AE-2026-007",
+            "ward_juniper",
+            "event_AE-2026-006",
+            "event_AE-2026-011",
+            "event_AE-2026-009"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Juniper Ward?\nEvidence:\n[1] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_juniper) Juniper Ward is a 26-bed paediatrics ward on floor 3 of the South Pavilion. It was last refurbished in 1995 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[3] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-009) Adverse event report AE-2026-009 on 2026-09-10: on Birch Ward a PM-6120 multiparameter patient monitor developed SpO2 module dropout. The device was withdrawn from use for 152 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-007",
+        "ward_juniper",
+        "event_AE-2026-006",
+        "event_AE-2026-011",
+        "event_AE-2026-009"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 537,
+        "output_tokens": 58,
+        "retrieval_latency_ms": 12.084,
+        "generation_latency_ms": 4626.309,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 537,
+            "output_tokens": 58,
+            "latency_ms": 4626.309
+          }
+        }
+      }
+    },
+    "4016": {
+      "id": 4016,
+      "answer": "TB-4700 electric hospital bed – it experienced an actuator stall on Maple Ward.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which device was involved in the adverse event reported on Maple Ward?",
+          "retrieved": [
+            "event_AE-2026-008",
+            "ward_maple",
+            "event_AE-2026-006",
+            "event_AE-2026-007",
+            "event_AE-2026-019"
+          ],
+          "new_evidence": [
+            "event_AE-2026-008",
+            "ward_maple",
+            "event_AE-2026-006",
+            "event_AE-2026-007",
+            "event_AE-2026-019"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which device was involved in the adverse event reported on Maple Ward?\nEvidence:\n[1] (event_AE-2026-008) Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_maple) Maple Ward is a 28-bed gynaecology ward on floor 4 of the South Pavilion. It was last refurbished in 1997 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[3] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-019) Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-008",
+        "ward_maple",
+        "event_AE-2026-006",
+        "event_AE-2026-007",
+        "event_AE-2026-019"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 530,
+        "output_tokens": 56,
+        "retrieval_latency_ms": 10.849,
+        "generation_latency_ms": 4695.3,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 530,
+            "output_tokens": 56,
+            "latency_ms": 4695.3
+          }
+        }
+      }
+    },
+    "4017": {
+      "id": 4017,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Holly Ward?",
+          "retrieved": [
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "ward_holly",
+            "event_AE-2026-007"
+          ],
+          "new_evidence": [
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "ward_holly",
+            "event_AE-2026-007"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Holly Ward?\nEvidence:\n[1] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[2] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (ward_holly) Holly Ward is a 34-bed respiratory medicine ward on floor 3 of the Eastbrook Block. It was last refurbished in 2003 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "standard_GOV-01",
+        "standard_GOV-08",
+        "standard_GOV-03",
+        "ward_holly",
+        "event_AE-2026-007"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 509,
+        "output_tokens": 53,
+        "retrieval_latency_ms": 19.388,
+        "generation_latency_ms": 4270.855,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 509,
+            "output_tokens": 53,
+            "latency_ms": 4270.855
+          }
+        }
+      }
+    },
+    "4018": {
+      "id": 4018,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Linden Ward?",
+          "retrieved": [
+            "standard_GOV-03",
+            "ward_linden",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "standard_GOV-04"
+          ],
+          "new_evidence": [
+            "standard_GOV-03",
+            "ward_linden",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "standard_GOV-04"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Linden Ward?\nEvidence:\n[1] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[2] (ward_linden) Linden Ward is a 36-bed endocrinology ward on floor 4 of the Eastbrook Block. It was last refurbished in 2005 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[3] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[5] (standard_GOV-04) Governance standard GOV-04, Alarm Management Standard, covers clinical alarm audibility and escalation. It applies to servicing protocols PRT-405, PRT-408 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "standard_GOV-03",
+        "ward_linden",
+        "standard_GOV-01",
+        "standard_GOV-08",
+        "standard_GOV-04"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 496,
+        "output_tokens": 38,
+        "retrieval_latency_ms": 14.696,
+        "generation_latency_ms": 4671.556,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 496,
+            "output_tokens": 38,
+            "latency_ms": 4671.556
+          }
+        }
+      }
+    },
+    "4019": {
+      "id": 4019,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Poplar Ward?",
+          "retrieved": [
+            "event_AE-2026-013",
+            "ward_poplar",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04"
+          ],
+          "new_evidence": [
+            "event_AE-2026-013",
+            "ward_poplar",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Poplar Ward?\nEvidence:\n[1] (event_AE-2026-013) Adverse event report AE-2026-013 on 2026-01-11: on Poplar Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 44 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_poplar) Poplar Ward is a 38-bed intensive care ward on floor 1 of the Westgate Tower. It was last refurbished in 2007 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[3] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[5] (standard_GOV-04) Governance standard GOV-04, Alarm Management Standard, covers clinical alarm audibility and escalation. It applies to servicing protocols PRT-405, PRT-408 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-013",
+        "ward_poplar",
+        "standard_GOV-03",
+        "standard_GOV-01",
+        "standard_GOV-04"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 515,
+        "output_tokens": 169,
+        "retrieval_latency_ms": 11.341,
+        "generation_latency_ms": 4684.24,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 515,
+            "output_tokens": 169,
+            "latency_ms": 4684.24
+          }
+        }
+      }
+    },
+    "4020": {
+      "id": 4020,
+      "answer": "PRT-404, PRT-405, PRT-406, PRT-407, PRT-409 – these are the servicing protocols that apply to the AN-5400 anaesthesia workstation involved in the adverse event.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Sorrel Ward?",
+          "retrieved": [
+            "ward_sorrel",
+            "event_AE-2026-014",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "standard_GOV-01"
+          ],
+          "new_evidence": [
+            "ward_sorrel",
+            "event_AE-2026-014",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "standard_GOV-01"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Sorrel Ward?\nEvidence:\n[1] (ward_sorrel) Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[2] (event_AE-2026-014) Adverse event report AE-2026-014 on 2026-02-18: on Sorrel Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 57 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_sorrel",
+        "event_AE-2026-014",
+        "standard_GOV-03",
+        "event_AE-2026-007",
+        "standard_GOV-01"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 530,
+        "output_tokens": 120,
+        "retrieval_latency_ms": 13.257,
+        "generation_latency_ms": 4083.127,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 530,
+            "output_tokens": 120,
+            "latency_ms": 4083.127
+          }
+        }
+      }
+    },
+    "4021": {
+      "id": 4021,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Thyme Ward?",
+          "retrieved": [
+            "ward_thyme",
+            "event_AE-2026-007",
+            "event_AE-2026-015",
+            "standard_GOV-02",
+            "standard_GOV-03"
+          ],
+          "new_evidence": [
+            "ward_thyme",
+            "event_AE-2026-007",
+            "event_AE-2026-015",
+            "standard_GOV-02",
+            "standard_GOV-03"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Thyme Ward?\nEvidence:\n[1] (ward_thyme) Thyme Ward is a 42-bed high dependency ward on floor 3 of the Westgate Tower. It was last refurbished in 2011 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-015) Adverse event report AE-2026-015 on 2026-03-25: on Thyme Ward a SU-8820 suction regulator developed vacuum regulation creep. The device was withdrawn from use for 70 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (standard_GOV-02) Governance standard GOV-02, Infusion Therapy Device Assurance, covers devices that deliver fluids or drugs. It applies to servicing protocols PRT-401, PRT-402 and PRT-403. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[5] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_thyme",
+        "event_AE-2026-007",
+        "event_AE-2026-015",
+        "standard_GOV-02",
+        "standard_GOV-03"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 525,
+        "output_tokens": 74,
+        "retrieval_latency_ms": 23.223,
+        "generation_latency_ms": 4672.702,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 525,
+            "output_tokens": 74,
+            "latency_ms": 4672.702
+          }
+        }
+      }
+    },
+    "4022": {
+      "id": 4022,
+      "answer": "PRT-404, PRT-405, PRT-406, PRT-407, PRT-409 – the servicing protocols required for the DF-3050 defibrillator involved in the Yew Ward adverse event.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Yew Ward?",
+          "retrieved": [
+            "ward_yew",
+            "event_AE-2026-007",
+            "standard_GOV-03",
+            "event_AE-2026-016",
+            "standard_GOV-08"
+          ],
+          "new_evidence": [
+            "ward_yew",
+            "event_AE-2026-007",
+            "standard_GOV-03",
+            "event_AE-2026-016",
+            "standard_GOV-08"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Yew Ward?\nEvidence:\n[1] (ward_yew) Yew Ward is a 44-bed cardiac surgery ward on floor 4 of the Westgate Tower. It was last refurbished in 2013 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[2] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (event_AE-2026-016) Adverse event report AE-2026-016 on 2026-04-05: on Yew Ward a DF-3050 biphasic defibrillator developed capacitor charge timeout. The device was withdrawn from use for 83 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_yew",
+        "event_AE-2026-007",
+        "standard_GOV-03",
+        "event_AE-2026-016",
+        "standard_GOV-08"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 524,
+        "output_tokens": 149,
+        "retrieval_latency_ms": 10.331,
+        "generation_latency_ms": 3657.595,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 524,
+            "output_tokens": 149,
+            "latency_ms": 3657.595
+          }
+        }
+      }
+    },
+    "4023": {
+      "id": 4023,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Beech Ward?",
+          "retrieved": [
+            "ward_beech",
+            "standard_GOV-01",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "standard_GOV-08"
+          ],
+          "new_evidence": [
+            "ward_beech",
+            "standard_GOV-01",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "standard_GOV-08"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Beech Ward?\nEvidence:\n[1] (ward_beech) Beech Ward is a 46-bed stroke rehabilitation ward on floor 1 of the Central Atrium. It was last refurbished in 2015 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[2] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_beech",
+        "standard_GOV-01",
+        "standard_GOV-03",
+        "event_AE-2026-007",
+        "standard_GOV-08"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 511,
+        "output_tokens": 61,
+        "retrieval_latency_ms": 15.082,
+        "generation_latency_ms": 3450.662,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 511,
+            "output_tokens": 61,
+            "latency_ms": 3450.662
+          }
+        }
+      }
+    },
+    "4024": {
+      "id": 4024,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Fern Ward?",
+          "retrieved": [
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "event_AE-2026-007",
+            "event_AE-2026-018"
+          ],
+          "new_evidence": [
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "event_AE-2026-007",
+            "event_AE-2026-018"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Fern Ward?\nEvidence:\n[1] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[2] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-018) Adverse event report AE-2026-018 on 2026-06-19: on Fern Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 109 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "standard_GOV-03",
+        "standard_GOV-01",
+        "standard_GOV-08",
+        "event_AE-2026-007",
+        "event_AE-2026-018"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 529,
+        "output_tokens": 51,
+        "retrieval_latency_ms": 12.658,
+        "generation_latency_ms": 4893.047,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 529,
+            "output_tokens": 51,
+            "latency_ms": 4893.047
+          }
+        }
+      }
+    },
+    "4025": {
+      "id": 4025,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Ivy Ward?",
+          "retrieved": [
+            "event_AE-2026-019",
+            "ward_ivy",
+            "event_AE-2026-007",
+            "event_AE-2026-009",
+            "standard_GOV-03"
+          ],
+          "new_evidence": [
+            "event_AE-2026-019",
+            "ward_ivy",
+            "event_AE-2026-007",
+            "event_AE-2026-009",
+            "standard_GOV-03"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Ivy Ward?\nEvidence:\n[1] (event_AE-2026-019) Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_ivy) Ivy Ward is a 50-bed palliative care ward on floor 3 of the Central Atrium. It was last refurbished in 2019 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[3] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-009) Adverse event report AE-2026-009 on 2026-09-10: on Birch Ward a PM-6120 multiparameter patient monitor developed SpO2 module dropout. The device was withdrawn from use for 152 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-019",
+        "ward_ivy",
+        "event_AE-2026-007",
+        "event_AE-2026-009",
+        "standard_GOV-03"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 539,
+        "output_tokens": 96,
+        "retrieval_latency_ms": 8.735,
+        "generation_latency_ms": 4748.03,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 539,
+            "output_tokens": 96,
+            "latency_ms": 4748.03
+          }
+        }
+      }
+    },
+    "4026": {
+      "id": 4026,
+      "answer": "PRT-414, PRT-415, and PRT-420 apply to the TB-4700 electric hospital bed.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which servicing protocols apply to the device involved in the adverse event on Laurel Ward?",
+          "retrieved": [
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04",
+            "event_AE-2026-020"
+          ],
+          "new_evidence": [
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04",
+            "event_AE-2026-020"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which servicing protocols apply to the device involved in the adverse event on Laurel Ward?\nEvidence:\n[1] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[2] (standard_GOV-03) Governance standard GOV-03, Life Support Equipment Assurance, covers equipment whose failure can be immediately life threatening. It applies to servicing protocols PRT-404, PRT-405, PRT-406, PRT-407 and PRT-409. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (standard_GOV-04) Governance standard GOV-04, Alarm Management Standard, covers clinical alarm audibility and escalation. It applies to servicing protocols PRT-405, PRT-408 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[5] (event_AE-2026-020) Adverse event report AE-2026-020 on 2026-08-06: on Laurel Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 135 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "standard_GOV-08",
+        "standard_GOV-03",
+        "standard_GOV-01",
+        "standard_GOV-04",
+        "event_AE-2026-020"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 514,
+        "output_tokens": 124,
+        "retrieval_latency_ms": 16.989,
+        "generation_latency_ms": 4785.442,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 514,
+            "output_tokens": 124,
+            "latency_ms": 4785.442
+          }
+        }
+      }
+    },
+    "4027": {
+      "id": 4027,
+      "answer": "GOV-04 – the Alarm Management Standard applies to servicing protocol PRT-405 for ventilator alarm function verification.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which governance standards apply to ventilator alarm function verification?",
+          "retrieved": [
+            "standard_GOV-04",
+            "standard_GOV-06",
+            "standard_GOV-07",
+            "protocol_PRT-405",
+            "standard_GOV-01"
+          ],
+          "new_evidence": [
+            "standard_GOV-04",
+            "standard_GOV-06",
+            "standard_GOV-07",
+            "protocol_PRT-405",
+            "standard_GOV-01"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which governance standards apply to ventilator alarm function verification?\nEvidence:\n[1] (standard_GOV-04) Governance standard GOV-04, Alarm Management Standard, covers clinical alarm audibility and escalation. It applies to servicing protocols PRT-405, PRT-408 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[2] (standard_GOV-06) Governance standard GOV-06, Medical Gas and Vacuum Safety, covers anaesthetic agents, medical gases and suction. It applies to servicing protocols PRT-409, PRT-410 and PRT-418. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (standard_GOV-07) Governance standard GOV-07, Neonatal Environment Standard, covers thermal and humidity control for newborn care. It applies to servicing protocols PRT-416 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (protocol_PRT-405) Servicing protocol PRT-405: Ventilator alarm function verification. Applies to the VT-7700 critical care ventilator. Performed every 6 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 55 minutes and must be recorded against the asset tag.\n[5] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "standard_GOV-04",
+        "standard_GOV-06",
+        "standard_GOV-07",
+        "protocol_PRT-405",
+        "standard_GOV-01"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 506,
+        "output_tokens": 104,
+        "retrieval_latency_ms": 11.328,
+        "generation_latency_ms": 3760.111,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 506,
+            "output_tokens": 104,
+            "latency_ms": 3760.111
+          }
+        }
+      }
+    },
+    "4028": {
+      "id": 4028,
+      "answer": "GOV‑06 – the Medical Gas and Vacuum Safety governance standard applies to the anaesthesia workstation leak‑test protocol (PRT‑409).",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which governance standards apply to anaesthesia workstation leak test?",
+          "retrieved": [
+            "protocol_PRT-409",
+            "standard_GOV-06",
+            "standard_GOV-08",
+            "standard_GOV-02",
+            "standard_GOV-01"
+          ],
+          "new_evidence": [
+            "protocol_PRT-409",
+            "standard_GOV-06",
+            "standard_GOV-08",
+            "standard_GOV-02",
+            "standard_GOV-01"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which governance standards apply to anaesthesia workstation leak test?\nEvidence:\n[1] (protocol_PRT-409) Servicing protocol PRT-409: Anaesthesia workstation leak test. Applies to the AN-5400 anaesthesia workstation. Performed before each list. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 35 minutes and must be recorded against the asset tag.\n[2] (standard_GOV-06) Governance standard GOV-06, Medical Gas and Vacuum Safety, covers anaesthetic agents, medical gases and suction. It applies to servicing protocols PRT-409, PRT-410 and PRT-418. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (standard_GOV-02) Governance standard GOV-02, Infusion Therapy Device Assurance, covers devices that deliver fluids or drugs. It applies to servicing protocols PRT-401, PRT-402 and PRT-403. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[5] (standard_GOV-01) Governance standard GOV-01, Electrical Safety in Patient Areas, covers electrical safety of medical equipment near patients. It applies to servicing protocols PRT-414, PRT-415 and PRT-420. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "protocol_PRT-409",
+        "standard_GOV-06",
+        "standard_GOV-08",
+        "standard_GOV-02",
+        "standard_GOV-01"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 503,
+        "output_tokens": 90,
+        "retrieval_latency_ms": 10.402,
+        "generation_latency_ms": 4895.863,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 503,
+            "output_tokens": 90,
+            "latency_ms": 4895.863
+          }
+        }
+      }
+    },
+    "4029": {
+      "id": 4029,
+      "answer": "GOV-07 – governs the humidity control aspect of the incubator check.  \nGOV-04 – governs the alarm check aspect of the incubator check.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which governance standards apply to incubator humidity and alarm check?",
+          "retrieved": [
+            "standard_GOV-07",
+            "standard_GOV-04",
+            "protocol_PRT-417",
+            "standard_GOV-06",
+            "device_BW-1150"
+          ],
+          "new_evidence": [
+            "standard_GOV-07",
+            "standard_GOV-04",
+            "protocol_PRT-417",
+            "standard_GOV-06",
+            "device_BW-1150"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which governance standards apply to incubator humidity and alarm check?\nEvidence:\n[1] (standard_GOV-07) Governance standard GOV-07, Neonatal Environment Standard, covers thermal and humidity control for newborn care. It applies to servicing protocols PRT-416 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[2] (standard_GOV-04) Governance standard GOV-04, Alarm Management Standard, covers clinical alarm audibility and escalation. It applies to servicing protocols PRT-405, PRT-408 and PRT-417. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[3] (protocol_PRT-417) Servicing protocol PRT-417: Incubator humidity and alarm check. Applies to the BW-1150 neonatal incubator. Performed every 6 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 55 minutes and must be recorded against the asset tag.\n[4] (standard_GOV-06) Governance standard GOV-06, Medical Gas and Vacuum Safety, covers anaesthetic agents, medical gases and suction. It applies to servicing protocols PRT-409, PRT-410 and PRT-418. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[5] (device_BW-1150) The BW-1150 neonatal incubator is used across the hospital. Its recognised failure mode is heater overshoot, which shows as air temperature rising more than 1.5 degrees above set point. On battery it runs for 195 minutes, and its calibration tolerance is 3.25 percent. Each unit is tracked by asset tag in the equipment management database.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "standard_GOV-07",
+        "standard_GOV-04",
+        "protocol_PRT-417",
+        "standard_GOV-06",
+        "device_BW-1150"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 517,
+        "output_tokens": 129,
+        "retrieval_latency_ms": 8.755,
+        "generation_latency_ms": 4593.504,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 517,
+            "output_tokens": 129,
+            "latency_ms": 4593.504
+          }
+        }
+      }
+    },
+    "4030": {
+      "id": 4030,
+      "answer": "role_anaesthesia_technician – the anaesthetic equipment technician performs the syringe driver dose delivery check.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which staff role carries out the syringe driver dose delivery check?",
+          "retrieved": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "standard_GOV-02",
+            "role_anaesthesia_technician",
+            "standard_GOV-08"
+          ],
+          "new_evidence": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "standard_GOV-02",
+            "role_anaesthesia_technician",
+            "standard_GOV-08"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which staff role carries out the syringe driver dose delivery check?\nEvidence:\n[1] (device_SP-2210) The SP-2210 syringe driver is used across the hospital. Its recognised failure mode is plunger drive slip, which shows as delivered volume falling more than 5 percent below the programmed dose. On battery it runs for 75 minutes, and its calibration tolerance is 1.25 percent. Each unit is tracked by asset tag in the equipment management database.\n[2] (protocol_PRT-403) Servicing protocol PRT-403: Syringe driver dose delivery check. Applies to the SP-2210 syringe driver. Performed every 6 months. Method: connect the analyser, record the as-found values, adjust or replace parts outside tolerance, and repeat the test before release. The test takes about 35 minutes and must be recorded against the asset tag.\n[3] (standard_GOV-02) Governance standard GOV-02, Infusion Therapy Device Assurance, covers devices that deliver fluids or drugs. It applies to servicing protocols PRT-401, PRT-402 and PRT-403. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\n[4] (role_anaesthesia_technician) The anaesthetic equipment technician is a clinical engineering post in the medical physics directorate. The post holder carries out 3 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.\n[5] (standard_GOV-08) Governance standard GOV-08, Imaging and Moving Equipment Standard, covers imaging probes and powered patient handling. It applies to servicing protocols PRT-413 and PRT-419. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "device_SP-2210",
+        "protocol_PRT-403",
+        "standard_GOV-02",
+        "role_anaesthesia_technician",
+        "standard_GOV-08"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 496,
+        "output_tokens": 91,
+        "retrieval_latency_ms": 10.654,
+        "generation_latency_ms": 3766.448,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 496,
+            "output_tokens": 91,
+            "latency_ms": 3766.448
+          }
+        }
+      }
+    },
+    "4031": {
+      "id": 4031,
+      "answer": "role_renal_technologist – the renal technologist performs the dialysis conductivity cell calibration.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which staff role carries out the dialysis conductivity cell calibration?",
+          "retrieved": [
+            "protocol_PRT-411",
+            "device_DI-1800",
+            "role_renal_technologist",
+            "event_AE-2026-019",
+            "standard_GOV-05"
+          ],
+          "new_evidence": [
+            "protocol_PRT-411",
+            "device_DI-1800",
+            "role_renal_technologist",
+            "event_AE-2026-019",
+            "standard_GOV-05"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which staff role carries out the dialysis conductivity cell calibration?\nEvidence:\n[1] (protocol_PRT-411) Servicing protocol PRT-411: Dialysis conductivity cell calibration. Applies to the DI-1800 haemodialysis machine. Performed every 3 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 55 minutes and must be recorded against the asset tag.\n[2] (device_DI-1800) The DI-1800 haemodialysis machine is used across the hospital. Its recognised failure mode is conductivity excursion, which shows as dialysate conductivity outside the 13.5 to 14.5 millisiemens window. On battery it runs for 150 minutes, and its calibration tolerance is 2.50 percent. Each unit is tracked by asset tag in the equipment management database.\n[3] (role_renal_technologist) The renal technologist is a clinical engineering post in the medical physics directorate. The post holder carries out 2 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.\n[4] (event_AE-2026-019) Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (standard_GOV-05) Governance standard GOV-05, Renal Water and Dialysis Quality, covers dialysis water and dialysate quality. It applies to servicing protocols PRT-411 and PRT-412. Compliance is audited each quarter by the medical devices committee, and a missed protocol must be reported within five working days.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "protocol_PRT-411",
+        "device_DI-1800",
+        "role_renal_technologist",
+        "event_AE-2026-019",
+        "standard_GOV-05"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 520,
+        "output_tokens": 86,
+        "retrieval_latency_ms": 8.761,
+        "generation_latency_ms": 3876.19,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 520,
+            "output_tokens": 86,
+            "latency_ms": 3876.19
+          }
+        }
+      }
+    },
+    "4032": {
+      "id": 4032,
+      "answer": "The electrical safety officer (role_electrical_safety_officer) carries out the return electrode monitor verification.",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which staff role carries out the return electrode monitor verification?",
+          "retrieved": [
+            "event_AE-2026-017",
+            "event_AE-2026-005",
+            "protocol_PRT-415",
+            "device_EC-2600",
+            "role_electrical_safety_officer"
+          ],
+          "new_evidence": [
+            "event_AE-2026-017",
+            "event_AE-2026-005",
+            "protocol_PRT-415",
+            "device_EC-2600",
+            "role_electrical_safety_officer"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which staff role carries out the return electrode monitor verification?\nEvidence:\n[1] (event_AE-2026-017) Adverse event report AE-2026-017 on 2026-05-12: on Beech Ward a EC-2600 electrosurgical generator developed return electrode monitor fault. The device was withdrawn from use for 96 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (event_AE-2026-005) Adverse event report AE-2026-005 on 2026-05-09: on Aspen Ward a EC-2600 electrosurgical generator developed return electrode monitor fault. The device was withdrawn from use for 100 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (protocol_PRT-415) Servicing protocol PRT-415: Return electrode monitor verification. Applies to the EC-2600 electrosurgical generator. Performed every 6 months. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 35 minutes and must be recorded against the asset tag.\n[4] (device_EC-2600) The EC-2600 electrosurgical generator is used across the hospital. Its recognised failure mode is return electrode monitor fault, which shows as no alarm when the patient return pad partly detaches. On battery it runs for 180 minutes, and its calibration tolerance is 3.00 percent. Each unit is tracked by asset tag in the equipment management database.\n[5] (role_electrical_safety_officer) The electrical safety officer is a clinical engineering post in the medical physics directorate. The post holder carries out 3 servicing protocols, holds a registered engineering qualification, and completes annual competency sign-off with the head of clinical engineering.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-017",
+        "event_AE-2026-005",
+        "protocol_PRT-415",
+        "device_EC-2600",
+        "role_electrical_safety_officer"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 525,
+        "output_tokens": 100,
+        "retrieval_latency_ms": 11.987,
+        "generation_latency_ms": 4068.668,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 525,
+            "output_tokens": 100,
+            "latency_ms": 4068.668
+          }
+        }
+      }
+    },
+    "4033": {
+      "id": 4033,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which company supplies the device involved in the adverse event on Hazel Ward?",
+          "retrieved": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "event_AE-2026-008",
+            "event_AE-2026-009"
+          ],
+          "new_evidence": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "event_AE-2026-008",
+            "event_AE-2026-009"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which company supplies the device involved in the adverse event on Hazel Ward?\nEvidence:\n[1] (ward_hazel) Hazel Ward is a 18-bed day surgery ward on floor 3 of the North Wing. It was last refurbished in 1987 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (event_AE-2026-003) Adverse event report AE-2026-003 on 2026-03-22: on Hazel Ward a SU-8820 suction regulator developed vacuum regulation creep. The device was withdrawn from use for 74 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-006) Adverse event report AE-2026-006 on 2026-06-16: on Cedar Ward a SP-2210 syringe driver developed plunger drive slip. The device was withdrawn from use for 113 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-008) Adverse event report AE-2026-008 on 2026-08-03: on Maple Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 139 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-009) Adverse event report AE-2026-009 on 2026-09-10: on Birch Ward a PM-6120 multiparameter patient monitor developed SpO2 module dropout. The device was withdrawn from use for 152 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_hazel",
+        "event_AE-2026-003",
+        "event_AE-2026-006",
+        "event_AE-2026-008",
+        "event_AE-2026-009"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 529,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 22.532,
+        "generation_latency_ms": 4679.479,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 529,
+            "output_tokens": 31,
+            "latency_ms": 4679.479
+          }
+        }
+      }
+    },
+    "4034": {
+      "id": 4034,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which company supplies the device involved in the adverse event on Elder Ward?",
+          "retrieved": [
+            "ward_elder",
+            "event_AE-2026-010",
+            "event_AE-2026-007",
+            "event_AE-2026-019",
+            "event_AE-2026-001"
+          ],
+          "new_evidence": [
+            "ward_elder",
+            "event_AE-2026-010",
+            "event_AE-2026-007",
+            "event_AE-2026-019",
+            "event_AE-2026-001"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which company supplies the device involved in the adverse event on Elder Ward?\nEvidence:\n[1] (ward_elder) Elder Ward is a 32-bed gastroenterology ward on floor 2 of the Eastbrook Block. It was last refurbished in 2001 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[2] (event_AE-2026-010) Adverse event report AE-2026-010 on 2026-10-17: on Elder Ward a BW-1150 neonatal incubator developed heater overshoot. The device was withdrawn from use for 165 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-019) Adverse event report AE-2026-019 on 2026-07-26: on Ivy Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 122 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_elder",
+        "event_AE-2026-010",
+        "event_AE-2026-007",
+        "event_AE-2026-019",
+        "event_AE-2026-001"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 535,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 12.307,
+        "generation_latency_ms": 4483.668,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 535,
+            "output_tokens": 31,
+            "latency_ms": 4483.668
+          }
+        }
+      }
+    },
+    "4035": {
+      "id": 4035,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which company supplies the device involved in the adverse event on Yew Ward?",
+          "retrieved": [
+            "ward_yew",
+            "event_AE-2026-016",
+            "ward_sorrel",
+            "event_AE-2026-007",
+            "ward_thyme"
+          ],
+          "new_evidence": [
+            "ward_yew",
+            "event_AE-2026-016",
+            "ward_sorrel",
+            "event_AE-2026-007",
+            "ward_thyme"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which company supplies the device involved in the adverse event on Yew Ward?\nEvidence:\n[1] (ward_yew) Yew Ward is a 44-bed cardiac surgery ward on floor 4 of the Westgate Tower. It was last refurbished in 2013 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[2] (event_AE-2026-016) Adverse event report AE-2026-016 on 2026-04-05: on Yew Ward a DF-3050 biphasic defibrillator developed capacitor charge timeout. The device was withdrawn from use for 83 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (ward_sorrel) Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[4] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (ward_thyme) Thyme Ward is a 42-bed high dependency ward on floor 3 of the Westgate Tower. It was last refurbished in 2011 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_yew",
+        "event_AE-2026-016",
+        "ward_sorrel",
+        "event_AE-2026-007",
+        "ward_thyme"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 499,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 13.888,
+        "generation_latency_ms": 4786.235,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 499,
+            "output_tokens": 31,
+            "latency_ms": 4786.235
+          }
+        }
+      }
+    },
+    "4036": {
+      "id": 4036,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which building houses the ward where adverse event AE-2026-005 occurred?",
+          "retrieved": [
+            "event_AE-2026-010",
+            "ward_sorrel",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "event_AE-2026-014"
+          ],
+          "new_evidence": [
+            "event_AE-2026-010",
+            "ward_sorrel",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "event_AE-2026-014"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which building houses the ward where adverse event AE-2026-005 occurred?\nEvidence:\n[1] (event_AE-2026-010) Adverse event report AE-2026-010 on 2026-10-17: on Elder Ward a BW-1150 neonatal incubator developed heater overshoot. The device was withdrawn from use for 165 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (ward_sorrel) Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[3] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-014) Adverse event report AE-2026-014 on 2026-02-18: on Sorrel Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 57 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-010",
+        "ward_sorrel",
+        "event_AE-2026-011",
+        "event_AE-2026-001",
+        "event_AE-2026-014"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 539,
+        "output_tokens": 45,
+        "retrieval_latency_ms": 10.295,
+        "generation_latency_ms": 4796.472,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 539,
+            "output_tokens": 45,
+            "latency_ms": 4796.472
+          }
+        }
+      }
+    },
+    "4037": {
+      "id": 4037,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which building houses the ward where adverse event AE-2026-013 occurred?",
+          "retrieved": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "event_AE-2026-014"
+          ],
+          "new_evidence": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "event_AE-2026-014"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which building houses the ward where adverse event AE-2026-013 occurred?\nEvidence:\n[1] (event_AE-2026-010) Adverse event report AE-2026-010 on 2026-10-17: on Elder Ward a BW-1150 neonatal incubator developed heater overshoot. The device was withdrawn from use for 165 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (ward_sorrel) Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (event_AE-2026-014) Adverse event report AE-2026-014 on 2026-02-18: on Sorrel Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 57 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-010",
+        "event_AE-2026-011",
+        "event_AE-2026-001",
+        "ward_sorrel",
+        "event_AE-2026-014"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 539,
+        "output_tokens": 45,
+        "retrieval_latency_ms": 14.185,
+        "generation_latency_ms": 4374.149,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 539,
+            "output_tokens": 45,
+            "latency_ms": 4374.149
+          }
+        }
+      }
+    },
+    "4038": {
+      "id": 4038,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Which building houses the ward where adverse event AE-2026-019 occurred?",
+          "retrieved": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "event_AE-2026-014"
+          ],
+          "new_evidence": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "event_AE-2026-014"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Which building houses the ward where adverse event AE-2026-019 occurred?\nEvidence:\n[1] (event_AE-2026-010) Adverse event report AE-2026-010 on 2026-10-17: on Elder Ward a BW-1150 neonatal incubator developed heater overshoot. The device was withdrawn from use for 165 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (ward_sorrel) Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (event_AE-2026-014) Adverse event report AE-2026-014 on 2026-02-18: on Sorrel Ward a AN-5400 anaesthesia workstation developed vaporiser interlock fault. The device was withdrawn from use for 57 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-010",
+        "event_AE-2026-011",
+        "event_AE-2026-001",
+        "ward_sorrel",
+        "event_AE-2026-014"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 539,
+        "output_tokens": 43,
+        "retrieval_latency_ms": 11.459,
+        "generation_latency_ms": 3421.906,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 539,
+            "output_tokens": 43,
+            "latency_ms": 3421.906
+          }
+        }
+      }
+    },
+    "4039": {
+      "id": 4039,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What is the serial number of the IV-4410 unit involved in adverse event AE-2026-001?",
+          "retrieved": [
+            "event_AE-2026-001",
+            "device_IV-4410",
+            "event_AE-2026-009",
+            "event_AE-2026-013",
+            "supplier_halden_medical"
+          ],
+          "new_evidence": [
+            "event_AE-2026-001",
+            "device_IV-4410",
+            "event_AE-2026-009",
+            "event_AE-2026-013",
+            "supplier_halden_medical"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What is the serial number of the IV-4410 unit involved in adverse event AE-2026-001?\nEvidence:\n[1] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[2] (device_IV-4410) The IV-4410 volumetric infusion pump is used across the hospital. Its recognised failure mode is occlusion alarm failure, which shows as a downstream occlusion that does not raise an alarm within 90 seconds. On battery it runs for 60 minutes, and its calibration tolerance is 1.00 percent. Each unit is tracked by asset tag in the equipment management database.\n[3] (event_AE-2026-009) Adverse event report AE-2026-009 on 2026-09-10: on Birch Ward a PM-6120 multiparameter patient monitor developed SpO2 module dropout. The device was withdrawn from use for 152 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-013) Adverse event report AE-2026-013 on 2026-01-11: on Poplar Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 44 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (supplier_halden_medical) Halden Medical supplies the IV-4410, SP-2210 and TB-4700 used at the hospital under a framework contract renewed in 2021. Field service engineers attend within 4 working hours of a fault report, and loan units are provided while repairs are carried out.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "event_AE-2026-001",
+        "device_IV-4410",
+        "event_AE-2026-009",
+        "event_AE-2026-013",
+        "supplier_halden_medical"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 555,
+        "output_tokens": 32,
+        "retrieval_latency_ms": 11.364,
+        "generation_latency_ms": 4577.978,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 555,
+            "output_tokens": 32,
+            "latency_ms": 4577.978
+          }
+        }
+      }
+    },
+    "4040": {
+      "id": 4040,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What is the serial number of the AN-5400 unit used on Sorrel Ward?",
+          "retrieved": [
+            "ward_sorrel",
+            "supplier_halden_medical",
+            "ward_larch",
+            "ward_rowan",
+            "supplier_oriel_healthcare"
+          ],
+          "new_evidence": [
+            "ward_sorrel",
+            "supplier_halden_medical",
+            "ward_larch",
+            "ward_rowan",
+            "supplier_oriel_healthcare"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What is the serial number of the AN-5400 unit used on Sorrel Ward?\nEvidence:\n[1] (ward_sorrel) Sorrel Ward is a 40-bed coronary care ward on floor 2 of the Westgate Tower. It was last refurbished in 2009 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[2] (supplier_halden_medical) Halden Medical supplies the IV-4410, SP-2210 and TB-4700 used at the hospital under a framework contract renewed in 2021. Field service engineers attend within 4 working hours of a fault report, and loan units are provided while repairs are carried out.\n[3] (ward_larch) Larch Ward is a 14-bed general surgery ward on floor 1 of the North Wing. It was last refurbished in 1983 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[4] (ward_rowan) Rowan Ward is a 16-bed orthopaedics ward on floor 2 of the North Wing. It was last refurbished in 1985 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (supplier_oriel_healthcare) Oriel Healthcare supplies the DF-3050, EC-2600 and SU-8820 used at the hospital under a framework contract renewed in 2024. Field service engineers attend within 10 working hours of a fault report, and loan units are provided while repairs are carried out.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_sorrel",
+        "supplier_halden_medical",
+        "ward_larch",
+        "ward_rowan",
+        "supplier_oriel_healthcare"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 464,
+        "output_tokens": 44,
+        "retrieval_latency_ms": 10.567,
+        "generation_latency_ms": 3732.971,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 464,
+            "output_tokens": 44,
+            "latency_ms": 3732.971
+          }
+        }
+      }
+    },
+    "4041": {
+      "id": 4041,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Who was the nurse in charge on Cedar Ward when adverse event AE-2026-006 was reported?",
+          "retrieved": [
+            "ward_cedar",
+            "event_AE-2026-020",
+            "event_AE-2026-010",
+            "event_AE-2026-007",
+            "event_AE-2026-011"
+          ],
+          "new_evidence": [
+            "ward_cedar",
+            "event_AE-2026-020",
+            "event_AE-2026-010",
+            "event_AE-2026-007",
+            "event_AE-2026-011"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Who was the nurse in charge on Cedar Ward when adverse event AE-2026-006 was reported?\nEvidence:\n[1] (ward_cedar) Cedar Ward is a 24-bed neonatal care ward on floor 2 of the South Pavilion. It was last refurbished in 1993 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (event_AE-2026-020) Adverse event report AE-2026-020 on 2026-08-06: on Laurel Ward a TB-4700 electric hospital bed developed actuator stall. The device was withdrawn from use for 135 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[3] (event_AE-2026-010) Adverse event report AE-2026-010 on 2026-10-17: on Elder Ward a BW-1150 neonatal incubator developed heater overshoot. The device was withdrawn from use for 165 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-007) Adverse event report AE-2026-007 on 2026-07-23: on Juniper Ward a DI-1800 haemodialysis machine developed conductivity excursion. The device was withdrawn from use for 126 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (event_AE-2026-011) Adverse event report AE-2026-011 on 2026-11-24: on Holly Ward a VT-7700 critical care ventilator developed flow sensor drift. The device was withdrawn from use for 178 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_cedar",
+        "event_AE-2026-020",
+        "event_AE-2026-010",
+        "event_AE-2026-007",
+        "event_AE-2026-011"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 536,
+        "output_tokens": 42,
+        "retrieval_latency_ms": 11.253,
+        "generation_latency_ms": 3756.851,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 536,
+            "output_tokens": 42,
+            "latency_ms": 3756.851
+          }
+        }
+      }
+    },
+    "4042": {
+      "id": 4042,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "Who was the nurse in charge of Thyme Ward during its last refurbishment?",
+          "retrieved": [
+            "ward_thyme",
+            "ward_fern",
+            "ward_yew",
+            "ward_holly",
+            "ward_laurel"
+          ],
+          "new_evidence": [
+            "ward_thyme",
+            "ward_fern",
+            "ward_yew",
+            "ward_holly",
+            "ward_laurel"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: Who was the nurse in charge of Thyme Ward during its last refurbishment?\nEvidence:\n[1] (ward_thyme) Thyme Ward is a 42-bed high dependency ward on floor 3 of the Westgate Tower. It was last refurbished in 2011 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[2] (ward_fern) Fern Ward is a 48-bed older adult medicine ward on floor 2 of the Central Atrium. It was last refurbished in 2017 and is staffed around the clock by a dedicated nursing team. Visiting runs from 12 in the morning until 8 in the evening.\n[3] (ward_yew) Yew Ward is a 44-bed cardiac surgery ward on floor 4 of the Westgate Tower. It was last refurbished in 2013 and is staffed around the clock by a dedicated nursing team. Visiting runs from 10 in the morning until 8 in the evening.\n[4] (ward_holly) Holly Ward is a 34-bed respiratory medicine ward on floor 3 of the Eastbrook Block. It was last refurbished in 2003 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\n[5] (ward_laurel) Laurel Ward is a 52-bed neurorehabilitation ward on floor 4 of the Central Atrium. It was last refurbished in 2021 and is staffed around the clock by a dedicated nursing team. Visiting runs from 11 in the morning until 8 in the evening.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "ward_thyme",
+        "ward_fern",
+        "ward_yew",
+        "ward_holly",
+        "ward_laurel"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 454,
+        "output_tokens": 36,
+        "retrieval_latency_ms": 10.139,
+        "generation_latency_ms": 3558.099,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 454,
+            "output_tokens": 36,
+            "latency_ms": 3558.099
+          }
+        }
+      }
+    },
+    "4043": {
+      "id": 4043,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What did the hospital pay for its fleet of IV-4410 volumetric infusion pumps?",
+          "retrieved": [
+            "device_IV-4410",
+            "protocol_PRT-402",
+            "event_AE-2026-001",
+            "event_AE-2026-013",
+            "protocol_PRT-401"
+          ],
+          "new_evidence": [
+            "device_IV-4410",
+            "protocol_PRT-402",
+            "event_AE-2026-001",
+            "event_AE-2026-013",
+            "protocol_PRT-401"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What did the hospital pay for its fleet of IV-4410 volumetric infusion pumps?\nEvidence:\n[1] (device_IV-4410) The IV-4410 volumetric infusion pump is used across the hospital. Its recognised failure mode is occlusion alarm failure, which shows as a downstream occlusion that does not raise an alarm within 90 seconds. On battery it runs for 60 minutes, and its calibration tolerance is 1.00 percent. Each unit is tracked by asset tag in the equipment management database.\n[2] (protocol_PRT-402) Servicing protocol PRT-402: Infusion pump flow accuracy audit. Applies to the IV-4410 volumetric infusion pump. Performed annually. Method: complete the visual inspection, perform the functional test, document every reading, and return the unit to the equipment library. The test takes about 25 minutes and must be recorded against the asset tag.\n[3] (event_AE-2026-001) Adverse event report AE-2026-001 on 2026-01-08: on Larch Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 48 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[4] (event_AE-2026-013) Adverse event report AE-2026-013 on 2026-01-11: on Poplar Ward a IV-4410 volumetric infusion pump developed occlusion alarm failure. The device was withdrawn from use for 44 minutes while a replacement was found, and the incident was reviewed at the weekly patient safety huddle. No lasting harm was recorded.\n[5] (protocol_PRT-401) Servicing protocol PRT-401: Infusion pump occlusion pressure test. Applies to the IV-4410 volumetric infusion pump. Performed every 6 months. Method: remove the unit from clinical use, run the test fixture, compare readings with the acceptance limits, and label the unit with the result. The test takes about 75 minutes and must be recorded against the asset tag.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "device_IV-4410",
+        "protocol_PRT-402",
+        "event_AE-2026-001",
+        "event_AE-2026-013",
+        "protocol_PRT-401"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 567,
+        "output_tokens": 30,
+        "retrieval_latency_ms": 8.834,
+        "generation_latency_ms": 4646.503,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 567,
+            "output_tokens": 30,
+            "latency_ms": 4646.503
+          }
+        }
+      }
+    },
+    "4044": {
+      "id": 4044,
+      "answer": "INSUFFICIENT EVIDENCE",
+      "steps": [
+        {
+          "step": 1,
+          "query": "What is the telephone number of the Corvane Systems field service desk?",
+          "retrieved": [
+            "supplier_corvane_systems",
+            "supplier_halden_medical",
+            "supplier_oriel_healthcare",
+            "supplier_pellucid_devices",
+            "supplier_brightwell_diagnostics"
+          ],
+          "new_evidence": [
+            "supplier_corvane_systems",
+            "supplier_halden_medical",
+            "supplier_oriel_healthcare",
+            "supplier_pellucid_devices",
+            "supplier_brightwell_diagnostics"
+          ],
+          "decision": "bounds_reached"
+        }
+      ],
+      "stop_reason": "step_budget_exhausted",
+      "prompts": [
+        "Answer using only the evidence.\nQuestion: What is the telephone number of the Corvane Systems field service desk?\nEvidence:\n[1] (supplier_corvane_systems) Corvane Systems supplies the VT-7700 and AN-5400 used at the hospital under a framework contract renewed in 2022. Field service engineers attend within 6 working hours of a fault report, and loan units are provided while repairs are carried out.\n[2] (supplier_halden_medical) Halden Medical supplies the IV-4410, SP-2210 and TB-4700 used at the hospital under a framework contract renewed in 2021. Field service engineers attend within 4 working hours of a fault report, and loan units are provided while repairs are carried out.\n[3] (supplier_oriel_healthcare) Oriel Healthcare supplies the DF-3050, EC-2600 and SU-8820 used at the hospital under a framework contract renewed in 2024. Field service engineers attend within 10 working hours of a fault report, and loan units are provided while repairs are carried out.\n[4] (supplier_pellucid_devices) Pellucid Devices supplies the DI-1800 and BW-1150 used at the hospital under a framework contract renewed in 2025. Field service engineers attend within 12 working hours of a fault report, and loan units are provided while repairs are carried out.\n[5] (supplier_brightwell_diagnostics) Brightwell Diagnostics supplies the PM-6120 and US-9030 used at the hospital under a framework contract renewed in 2023. Field service engineers attend within 8 working hours of a fault report, and loan units are provided while repairs are carried out.\nRules:\n- Give the exact identifiers and one short sentence.\n- Do not add unsupported facts.\n- If evidence is insufficient, reply exactly: INSUFFICIENT EVIDENCE.\nAnswer:"
+      ],
+      "evidence_chunks": [
+        "supplier_corvane_systems",
+        "supplier_halden_medical",
+        "supplier_oriel_healthcare",
+        "supplier_pellucid_devices",
+        "supplier_brightwell_diagnostics"
+      ],
+      "cost": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 462,
+        "output_tokens": 31,
+        "retrieval_latency_ms": 9.225,
+        "generation_latency_ms": 3766.654,
+        "by_stage": {
+          "answer": {
+            "calls": 1,
+            "input_tokens": 462,
+            "output_tokens": 31,
+            "latency_ms": 3766.654
+          }
+        }
+      }
+    }
+  }
+}
