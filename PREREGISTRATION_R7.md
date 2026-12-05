@@ -99,7 +99,7 @@ Consequences, fixed now:
   so a freed wrapper's id could be reused and the cached graph of another corpus returned. Item 7113 was checked
   against the wrong graph (with its own graph amb-1.0 enumerates both wards). Fixed by keeping the retriever
   alive with its graph. The recorded model answers are unchanged: the live phase is re-scored from the run cache
-  with no new model calls, after a re-freeze. Scores before the fix are kept in `experiment_r7_report_d3.json`.
+  with no new model calls, after a re-freeze. Results before the fix are kept in `experiment_r7_report_d3.json`.
 
 A hypothesis not met is reported as not met. Components whose hypothesis fails stay out of the production
 boundary. No threshold, scorer or component changes after the freeze; a fix would be R8.
