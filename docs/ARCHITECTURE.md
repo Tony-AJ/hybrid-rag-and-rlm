@@ -1,0 +1,119 @@
+# Architecture
+
+Status: Stage 7 (engineering foundation), 2026-12-05. This document describes how the
+repository is split and what each part may depend on. It also says which parts are
+reused by the product, which are research only, and which are duplicates. Design
+decisions are recorded as ADRs in [docs/adr/](adr/).
+
+## 1. Layers
+
+```
+            Frontend (React/Vite, Frontend/)  ──HTTP──▶  API (FastAPI, app/)
+                                                          │
+          ┌───────────────────────────────────────────────┼─────────────────────────────┐
+          │ application services (app/service.py today; split in Stages 8–10)            │
+          │  ingestion ─▶ parser ─▶ chunking ─▶ embedding ─▶ vector store (Chroma)        │
+          │                                   └──────────▶ graph store (NetworkX JSON)    │
+          │  retrieval (frozen hybrid) ─▶ RLM loop (rlm/loop.py) ─▶ verification ─▶ answer │
+          └───────────────────────────────────────────────┬─────────────────────────────┘
+                                                          │ read-only import
+                                   research (frozen): rlm/, experiments/, benchmark.py
+```
+
+**Dependency rule.** `app/` may import the research code read-only: the RLM loop, the
+providers, the evidence gate and relver. Research code must never import `app/`
+internals other than the service it benchmarks, `app.service.HybridRetrievalService`.
+Research code is never edited for product needs. A product change to a research
+component is a new module, which is re-validated against the frozen results. See
+[ADR-0001](adr/0001-research-code-boundary.md).
+
+## 2. Module inventory and classification
+
+**reusable** means product code keeps it. **research-only** means it is frozen, read by
+the product at most. **duplicate** means it is superseded and is not to be used for new
+work. **legacy** means it is kept for reference only.
+
+| Module | Role | Class | Notes |
+|---|---|---|---|
+| `app/main.py` | FastAPI app, middleware, router mounting | reusable | research routes mounted only with `ENABLE_RESEARCH_ROUTES` |
+| `app/config.py` | settings from the environment, with dev / test / prod profiles | reusable | the only place that reads configuration |
+| `app/observability.py` | logging, request ids, error schema, request timeout | reusable | |
+| `app/dependencies.py` | service singleton | reusable | |
+| `app/service.py` | node and edge CRUD, vector / graph / hybrid search, PDF upload-and-search | reusable, to be split | `hybrid_search` is the frozen retrieval formula (pipeline 2.0). Do not change its scoring. Upload, parsing and chunking move to an ingestion service in Stage 8 |
+| `app/vector_db.py` | Chroma wrapper and embedding | reusable | the embedding model is injectable; the default is the research model |
+| `app/models.py` | API schemas | reusable | |
+| `app/routers/{nodes,edges,search,graph,stats,pdf,health}.py` | HTTP endpoints | reusable | |
+| `app/routers/rlm.py` | RLM over the benchmark corpora, experiment viewer | research-only (dev) | imports `benchmark.py`. The product answer endpoint arrives in Stage 9 |
+| `graph_db/` | NetworkX graph with JSON persistence | reusable | see [ADR-0003](adr/0003-graph-store.md) |
+| `rlm/loop.py`, `rlm/providers.py` | RLM loop 1.7 and LLM providers | research-only, imported | frozen. The product wraps them and does not edit them |
+| `rlm/loop_evidence.py` (gate-1.0), `rlm/relation_verifier.py` (relver-1.0) | evidence gate, relation verifier | research-only, imported | approved by R6 (relver with title/alias labels). Product rules come from the ingested schema (Stage 10) |
+| `rlm/completeness.py`, 1.8-ea `ABSTAIN` | completeness check, loop variant | research-only, disabled | not adopted (R5, R1′) |
+| `rlm/evaluate.py`, `rlm/robustness_scoring*.py` | scorers | research-only | |
+| `experiments/`, `benchmark.py`, `benchmark_corpora/` | runners, benchmark harness, corpora | research-only | hashed by the freeze records |
+| `hybrid_retrieval.py`, `main.py` (root) | standalone hybrid retrieval demo | duplicate | superseded by `app/service.py`. Kept because the research manifest and the image include it |
+| `ingest_data.py`, `setup_graph.py` | sample-data population scripts | legacy | replaced by the ingestion pipeline in Stage 8 |
+| `vector_db/vector.py`, `vector_db/vector1.py` | early Chroma experiments (`vector1.py` uses OpenAI embeddings) | duplicate | superseded by `app/vector_db.py` |
+| `vector_db/utils/embedding_cost_calculator.py` | token cost script for a file that is not in the repo | legacy | |
+| `scripts/legacy/` | old smoke tests and debug scripts | legacy | |
+| `scripts/make_manifest.py`, `scripts/replay_all.py` | research reproduction | research tooling | |
+| `Frontend/` | React UI | reusable | `TestRunner` mirrors `scripts/legacy/devforge_test_case.py` |
+| `Dockerfile.*`, `docker-compose.yml`, `nginx.conf` | containers | reusable | the backend image carries no research code and no `.env` |
+
+## 3. Target service boundaries and interfaces
+
+These are the boundaries the product grows into. Each is a Python protocol; the first
+implementation is in-process. Stage numbers refer to [ROADMAP_REMAINING.md](../ROADMAP_REMAINING.md).
+
+| Boundary | Interface (sketch) | Today | Stage |
+|---|---|---|---|
+| API | FastAPI routers; error schema `{"error": {code, message, request_id, details}}` | `app/routers/` | 7 ✅ |
+| Storage (metadata) | `KnowledgeBaseRepo`, `DocumentRepo`: create/get/list/delete, plus status | none | 8, [ADR-0002](adr/0002-metadata-store.md) |
+| Ingestion | `ingest(kb_id, file) -> IngestionJob` and `job_status(id)` | inline in `process_pdf_and_search` | 8, [ADR-0004](adr/0004-ingestion-execution.md) |
+| Parser | `parse(path, mime) -> list[Page(text, page_no)]` | `pypdf` inline | 8 |
+| Chunking | `chunk(pages, size, overlap) -> list[Chunk(id, text, source, page, offset)]` | `RecursiveCharacterTextSplitter` inline | 8 |
+| Embedding | `embed(texts) -> list[vector]`, `dim` | `HuggingFaceEmbeddings` in `VectorDatabase` | 8 |
+| Vector store | `upsert(chunks)`, `search(query, k, filter)`, `delete(ids)`, `count()` | `app/vector_db.py` | 7 ✅ (`count`) |
+| Graph store | `add_node`, `add_edge(type, provenance)`, `neighbors`, `traverse(depth)` | `graph_db/` | 8 (typed relations with provenance) |
+| Retrieval | `retrieve(query, k) -> list[Evidence]`, using the frozen `no_hop0_graph` formula | `benchmark.build_service`, `rlm.loop` adapter | 9 |
+| RLM | `answer(question, retriever, provider, bounds) -> Trace` | `rlm/loop.py` (frozen) | 9 |
+| Verification | `gate(answer, evidence)`, `verify(answer, evidence, schema)`; flag `VERIFIER_ENABLED` | `rlm/loop_evidence.py`, `rlm/relation_verifier.py` | 10 |
+| Answer | `Answer(text, citations, abstained, verification)` | `AskResponse` (research) | 9 |
+| Evaluation | product eval set and scorer | research scorers | 14 |
+
+## 4. Cross-cutting foundation (Stage 7)
+
+- **Configuration.** All settings come from environment variables, validated at startup
+  by `app/config.py`. The `.env` file is read for local runs, and the real environment
+  wins. Profiles: `dev`; `test` (temporary stores, research routes off); `prod` (JSON
+  logs, research routes off, refuses the mock provider and wildcard CORS). Every
+  variable is listed in [.env.example](../.env.example); a test enforces this. See
+  [ADR-0005](adr/0005-configuration.md).
+- **Logging.** One root handler. Text logs in dev, JSON in prod. Every line carries the
+  request id, and every request gets an access log line with status and duration.
+- **Request ids.** `X-Request-ID` is propagated if it is a safe token, and generated
+  otherwise. It is returned on every response and included in every error body.
+- **Errors.** One schema for HTTP errors, validation errors (422 with details) and
+  unhandled errors. A 500 hides internals and logs the stack trace.
+- **Timeouts.** `REQUEST_TIMEOUT_S` gives a 504 to a request still running at the limit.
+  The worker thread of a sync endpoint cannot be cancelled, so its result is discarded.
+  `LLM_TIMEOUT_S` is reserved for the provider calls, and is wired into the answer
+  service in Stage 9.
+- **Health.** `/health` is liveness and touches no dependency. `/ready` is readiness:
+  the service is built and the store paths are writable; otherwise it returns 503 with
+  the failing checks.
+- **Uploads.** Client file names are reduced to a bare `.pdf` name, so they cannot
+  traverse paths. Size is capped by `MAX_UPLOAD_MB` (413).
+- **Quality gates.** `ruff check` and `ruff format --check` run over `app/`, `tests/`,
+  `scripts/` and `graph_db/`; frozen research code is excluded. GitHub Actions runs
+  lint, `pytest`, the research manifest check and the frontend build.
+
+## 5. Running from configuration alone
+
+```powershell
+copy .env.example .env      # set LLM_PROVIDER / keys as needed
+uvicorn app.main:app        # or: docker compose up --build
+curl localhost:8000/ready
+```
+
+With `ENABLE_RESEARCH_ROUTES=false`, which is the default outside dev and in the image,
+the application imports no benchmark code.

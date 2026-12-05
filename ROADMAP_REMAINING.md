@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6) and tagged `phase3-final` · next: Stage 7 (product foundation)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6) and tagged `phase3-final` · Stage 7 (engineering foundation) complete on `stage7-foundation` · next: Stage 8 (ingestion)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -44,7 +44,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R6, Phase 3 closed) | none |
-| Product (Stages 7–17) | Prototype pieces only | All 11 stages |
+| Product (Stages 7–17) | Stage 7 (foundation) | Stages 8–17 |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
 Rough effort: **~15–20% of the full roadmap complete.**
@@ -299,6 +299,31 @@ Rough effort: **~15–20% of the full roadmap complete.**
 ## Part B — Product development
 
 ### Stage 7 — Architecture and engineering foundation
+
+> **Status (2026-12-05): ✅ COMPLETE** on branch `stage7-foundation`.
+>
+> | Step | State |
+> |---|---|
+> | 1 Cleanup | ✅ Untracked 45 `__pycache__` files, the root `node_modules` lock, `backend.log` and `*_output*.txt`, and ignored them. Untracked the personal and third-party PDFs in `vector_db/books/` (local copies kept). **The repository is public and these PDFs are still in git history**: removing them needs a history rewrite and a force push, which the owner must decide. The root scratch scripts moved to `scripts/legacy/` |
+> | 2 Module review | ✅ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §2 classifies every module as reusable, research-only, duplicate or legacy (`vector_db/vector*.py` and root `hybrid_retrieval.py`/`main.py` are duplicates of `app/`) |
+> | 3 Architecture doc and ADRs | ✅ Boundaries and interfaces in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §3. ADRs: [0001](docs/adr/0001-research-code-boundary.md) frozen research code is imported read-only; [0002](docs/adr/0002-metadata-store.md) SQLite first, then Postgres for multi-user; [0003](docs/adr/0003-graph-store.md) keep NetworkX; [0004](docs/adr/0004-ingestion-execution.md) asynchronous ingestion with an in-process worker; [0005](docs/adr/0005-configuration.md) environment-only configuration |
+> | 4 Configuration | ✅ [app/config.py](app/config.py): 25 validated settings with dev / test / prod profiles, `.env` plus environment. Covers provider, model, embedding model and dimension, store paths, chunking, top-K, depth, RLM bounds, token limit, timeouts, verifier flag, research-routes flag and CORS. Every one is in [.env.example](.env.example) (enforced by a test). Defaults equal the frozen research configuration |
+> | 5 Foundation | ✅ JSON or text logging with request ids, access logs, `X-Request-ID`. `/health` (liveness) and `/ready` (readiness, 503 with the failing checks). One error schema. `REQUEST_TIMEOUT_S` returns 504. `ruff` lint and format. [GitHub Actions](.github/workflows/ci.yml): lint, pytest, research manifest, frontend build |
+>
+> **Fixed along the way:**
+> - `Dockerfile.backend` copied `.env`, with its keys, into the image. That line is removed, and `.dockerignore` now excludes `.env`, the PDFs and the research artefacts.
+> - The image could not start, because `app/routers/rlm.py` imports `benchmark.py`, which the image does not contain. Research routes are now behind a flag that is off in the image and outside dev.
+> - PDF upload allowed path traversal. Names are now reduced to a bare `.pdf` name, and size is capped by `MAX_UPLOAD_MB` (413).
+> - `test_api_compliance.py` deleted the developer's `db/chroma_db_service`. It now uses temporary stores, and its outdated hybrid-result assertions follow the pipeline 2.0 contract.
+> - `/rlm/status` looked up `GOOGLE_API_KEY` for Groq.
+>
+> **Verified:**
+> - 167 tests pass (previously 137 plus 1 failing file).
+> - `ruff` is clean, and the frontend builds.
+> - Under `APP_ENV=prod` the app starts from configuration alone, `/ready` returns 200, and no `benchmark` or `rlm` module is imported.
+> - `scripts/replay_all.py --replay` still passes after the reformat of `app/service.py` and `graph_db/`, which the frozen reproduction checks exercise.
+>
+> **Wired in later stages:** `LLM_TIMEOUT_S` and `VERIFIER_ENABLED` are defined and validated now. They take effect when the product answer path exists (Stages 9–10).
 
 **Goal:** separate research code from the application, and give the app a clean, configurable base.
 
