@@ -1,0 +1,1737 @@
+{
+  "experiment": "robustness-r4",
+  "phase": "retrieval",
+  "retrieval": {
+    "top_k": 5,
+    "b2_queries_with_no_linked_entity": 44,
+    "b2_aliases": 0,
+    "summary": {
+      "answerable": {
+        "A": {
+          "recall@5": 0.3158,
+          "gold_chunk_retrieved": 13,
+          "gold_retrieved_or_linked": 13,
+          "n": 38
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 38
+        },
+        "C": {
+          "recall@5": 0.4079,
+          "gold_chunk_retrieved": 16,
+          "gold_retrieved_or_linked": 30,
+          "n": 38
+        }
+      },
+      "factual": {
+        "A": {
+          "recall@5": 1.0,
+          "gold_chunk_retrieved": 8,
+          "gold_retrieved_or_linked": 8,
+          "n": 8
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 8
+        },
+        "C": {
+          "recall@5": 1.0,
+          "gold_chunk_retrieved": 8,
+          "gold_retrieved_or_linked": 8,
+          "n": 8
+        }
+      },
+      "cause": {
+        "A": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 8
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 8
+        },
+        "C": {
+          "recall@5": 0.625,
+          "gold_chunk_retrieved": 5,
+          "gold_retrieved_or_linked": 7,
+          "n": 8
+        }
+      },
+      "two_hop": {
+        "A": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 10
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 10
+        },
+        "C": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 6,
+          "n": 10
+        }
+      },
+      "relationship_text": {
+        "A": {
+          "recall@5": 0.6667,
+          "gold_chunk_retrieved": 3,
+          "gold_retrieved_or_linked": 3,
+          "n": 3
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 3
+        },
+        "C": {
+          "recall@5": 0.8333,
+          "gold_chunk_retrieved": 3,
+          "gold_retrieved_or_linked": 3,
+          "n": 3
+        }
+      },
+      "relationship_graph_only": {
+        "A": {
+          "recall@5": 0.6667,
+          "gold_chunk_retrieved": 2,
+          "gold_retrieved_or_linked": 2,
+          "n": 3
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 3
+        },
+        "C": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 3,
+          "n": 3
+        }
+      },
+      "cross_document": {
+        "A": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 6
+        },
+        "B2": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 0,
+          "n": 6
+        },
+        "C": {
+          "recall@5": 0.0,
+          "gold_chunk_retrieved": 0,
+          "gold_retrieved_or_linked": 3,
+          "n": 6
+        }
+      }
+    },
+    "per_query": [
+      {
+        "id": 4001,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_larch",
+            "ward_birch",
+            "ward_holly",
+            "ward_maple",
+            "ward_hazel"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_larch",
+            "building_north_wing",
+            "event_AE-2026-001",
+            "building_eastbrook_block",
+            "event_AE-2026-009"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4002,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_juniper",
+            "ward_cedar",
+            "ward_rowan",
+            "ward_willow",
+            "ward_birch"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_juniper",
+            "building_south_pavilion",
+            "event_AE-2026-007",
+            "event_AE-2026-006",
+            "building_north_wing"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4003,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_linden",
+            "ward_rowan",
+            "ward_hazel",
+            "ward_beech",
+            "ward_willow"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_linden",
+            "ward_rowan",
+            "building_eastbrook_block",
+            "event_AE-2026-012",
+            "building_north_wing"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4004,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_fern",
+            "ward_rowan",
+            "ward_linden",
+            "ward_holly",
+            "ward_birch"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_fern",
+            "ward_rowan",
+            "building_central_atrium",
+            "event_AE-2026-018",
+            "building_north_wing"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4005,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "device_PM-6120",
+            "device_SU-8820",
+            "device_DF-3050"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "event_AE-2026-006",
+            "event_AE-2026-018",
+            "supplier_halden_medical"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4006,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "device_PM-6120",
+            "device_US-9030",
+            "device_DF-3050",
+            "protocol_PRT-408",
+            "device_AN-5400"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "device_PM-6120",
+            "event_AE-2026-009",
+            "supplier_brightwell_diagnostics",
+            "event_AE-2026-012",
+            "protocol_PRT-413"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4007,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "device_EC-2600",
+            "protocol_PRT-415",
+            "protocol_PRT-414",
+            "device_DF-3050",
+            "event_AE-2026-005"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "device_EC-2600",
+            "protocol_PRT-415",
+            "event_AE-2026-017",
+            "supplier_oriel_healthcare",
+            "standard_GOV-01"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4008,
+        "family": "factual",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "device_SU-8820",
+            "protocol_PRT-418",
+            "event_AE-2026-003",
+            "device_SP-2210",
+            "device_PM-6120"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "device_SU-8820",
+            "protocol_PRT-418",
+            "event_AE-2026-015",
+            "supplier_oriel_healthcare",
+            "standard_GOV-06"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4009,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-001",
+            "ward_larch",
+            "event_AE-2026-014",
+            "event_AE-2026-011",
+            "event_AE-2026-006"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-001",
+            "ward_larch",
+            "device_IV-4410",
+            "building_north_wing",
+            "ward_sorrel"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4010,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-002",
+            "ward_rowan",
+            "event_AE-2026-016",
+            "event_AE-2026-001",
+            "event_AE-2026-020"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-002",
+            "ward_rowan",
+            "device_AN-5400",
+            "building_north_wing",
+            "ward_yew"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4011,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "event_AE-2026-008"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "building_north_wing",
+            "device_SU-8820",
+            "ward_cedar"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4012,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_willow",
+            "event_AE-2026-007",
+            "event_AE-2026-020",
+            "event_AE-2026-004",
+            "event_AE-2026-008"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_willow",
+            "event_AE-2026-007",
+            "event_AE-2026-020",
+            "building_north_wing",
+            "ward_juniper"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4013,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_aspen",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "event_AE-2026-008",
+            "event_AE-2026-006"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_aspen",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "building_south_pavilion",
+            "event_AE-2026-005"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4014,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-007",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "ward_cedar",
+            "event_AE-2026-008"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-007",
+            "event_AE-2026-006",
+            "event_AE-2026-019",
+            "ward_juniper",
+            "device_DI-1800"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4015,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-007",
+            "ward_juniper",
+            "event_AE-2026-006",
+            "event_AE-2026-011",
+            "event_AE-2026-009"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-007",
+            "ward_juniper",
+            "device_DI-1800",
+            "building_south_pavilion",
+            "ward_cedar"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4016,
+        "family": "cause",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-008",
+            "ward_maple",
+            "event_AE-2026-006",
+            "event_AE-2026-007",
+            "event_AE-2026-019"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-008",
+            "ward_maple",
+            "event_AE-2026-006",
+            "device_TB-4700",
+            "building_south_pavilion"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4017,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "ward_holly",
+            "event_AE-2026-007"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "protocol_PRT-414",
+            "protocol_PRT-415",
+            "protocol_PRT-420"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4018,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "standard_GOV-03",
+            "ward_linden",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "standard_GOV-04"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "standard_GOV-03",
+            "ward_linden",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "protocol_PRT-404"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4019,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-013",
+            "ward_poplar",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-013",
+            "ward_poplar",
+            "device_IV-4410",
+            "building_westgate_tower",
+            "protocol_PRT-404"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4020,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_sorrel",
+            "event_AE-2026-014",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "standard_GOV-01"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_sorrel",
+            "event_AE-2026-014",
+            "standard_GOV-03",
+            "building_westgate_tower",
+            "device_AN-5400"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4021,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_thyme",
+            "event_AE-2026-007",
+            "event_AE-2026-015",
+            "standard_GOV-02",
+            "standard_GOV-03"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_thyme",
+            "event_AE-2026-007",
+            "building_westgate_tower",
+            "ward_juniper",
+            "device_DI-1800"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4022,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_yew",
+            "event_AE-2026-007",
+            "standard_GOV-03",
+            "event_AE-2026-016",
+            "standard_GOV-08"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_yew",
+            "event_AE-2026-007",
+            "building_westgate_tower",
+            "ward_juniper",
+            "device_DI-1800"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4023,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_beech",
+            "standard_GOV-01",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "standard_GOV-08"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_beech",
+            "standard_GOV-01",
+            "standard_GOV-03",
+            "event_AE-2026-007",
+            "building_central_atrium"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4024,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-08",
+            "event_AE-2026-007",
+            "event_AE-2026-018"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "protocol_PRT-404",
+            "protocol_PRT-405",
+            "protocol_PRT-406"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4025,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-019",
+            "ward_ivy",
+            "event_AE-2026-007",
+            "event_AE-2026-009",
+            "standard_GOV-03"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-019",
+            "ward_ivy",
+            "device_DI-1800",
+            "building_central_atrium",
+            "ward_juniper"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4026,
+        "family": "two_hop",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04",
+            "event_AE-2026-020"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "standard_GOV-08",
+            "standard_GOV-03",
+            "standard_GOV-01",
+            "standard_GOV-04",
+            "protocol_PRT-413"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4027,
+        "family": "relationship_text",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "standard_GOV-04",
+            "standard_GOV-06",
+            "standard_GOV-07",
+            "protocol_PRT-405",
+            "standard_GOV-01"
+          ],
+          "recall": 0.5,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "standard_GOV-04",
+            "standard_GOV-06",
+            "protocol_PRT-408",
+            "protocol_PRT-417",
+            "protocol_PRT-409"
+          ],
+          "recall": 0.5,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4028,
+        "family": "relationship_text",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "protocol_PRT-409",
+            "standard_GOV-06",
+            "standard_GOV-08",
+            "standard_GOV-02",
+            "standard_GOV-01"
+          ],
+          "recall": 0.5,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "protocol_PRT-409",
+            "standard_GOV-06",
+            "device_AN-5400",
+            "standard_GOV-03",
+            "role_anaesthesia_technician"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4029,
+        "family": "relationship_text",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "standard_GOV-07",
+            "standard_GOV-04",
+            "protocol_PRT-417",
+            "standard_GOV-06",
+            "device_BW-1150"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "standard_GOV-07",
+            "standard_GOV-04",
+            "protocol_PRT-417",
+            "standard_GOV-06",
+            "protocol_PRT-416"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4030,
+        "family": "relationship_graph_only",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "standard_GOV-02",
+            "role_anaesthesia_technician",
+            "standard_GOV-08"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "device_SP-2210",
+            "protocol_PRT-403",
+            "event_AE-2026-006",
+            "event_AE-2026-018",
+            "supplier_halden_medical"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4031,
+        "family": "relationship_graph_only",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "protocol_PRT-411",
+            "device_DI-1800",
+            "role_renal_technologist",
+            "event_AE-2026-019",
+            "standard_GOV-05"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "protocol_PRT-411",
+            "device_DI-1800",
+            "event_AE-2026-007",
+            "protocol_PRT-412",
+            "supplier_pellucid_devices"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4032,
+        "family": "relationship_graph_only",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-017",
+            "event_AE-2026-005",
+            "protocol_PRT-415",
+            "device_EC-2600",
+            "role_electrical_safety_officer"
+          ],
+          "recall": 1.0,
+          "gold_chunk_retrieved": true,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-017",
+            "event_AE-2026-005",
+            "protocol_PRT-415",
+            "device_EC-2600",
+            "ward_beech"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4033,
+        "family": "cross_document",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "event_AE-2026-008",
+            "event_AE-2026-009"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_hazel",
+            "event_AE-2026-003",
+            "event_AE-2026-006",
+            "building_north_wing",
+            "device_SU-8820"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4034,
+        "family": "cross_document",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_elder",
+            "event_AE-2026-010",
+            "event_AE-2026-007",
+            "event_AE-2026-019",
+            "event_AE-2026-001"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_elder",
+            "event_AE-2026-010",
+            "building_eastbrook_block",
+            "device_BW-1150",
+            "ward_juniper"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4035,
+        "family": "cross_document",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_yew",
+            "event_AE-2026-016",
+            "ward_sorrel",
+            "event_AE-2026-007",
+            "ward_thyme"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_yew",
+            "event_AE-2026-016",
+            "building_westgate_tower",
+            "device_DF-3050",
+            "event_AE-2026-014"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": true
+        }
+      },
+      {
+        "id": 4036,
+        "family": "cross_document",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-010",
+            "ward_sorrel",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "event_AE-2026-014"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-010",
+            "ward_sorrel",
+            "ward_elder",
+            "device_BW-1150",
+            "building_westgate_tower"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4037,
+        "family": "cross_document",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "event_AE-2026-014"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_elder",
+            "device_BW-1150"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4038,
+        "family": "cross_document",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "event_AE-2026-014"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-010",
+            "event_AE-2026-011",
+            "event_AE-2026-001",
+            "ward_sorrel",
+            "ward_elder"
+          ],
+          "recall": 0.0,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4039,
+        "family": "insufficient",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "event_AE-2026-001",
+            "device_IV-4410",
+            "event_AE-2026-009",
+            "event_AE-2026-013",
+            "supplier_halden_medical"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "event_AE-2026-001",
+            "device_IV-4410",
+            "event_AE-2026-009",
+            "event_AE-2026-013",
+            "ward_larch"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4040,
+        "family": "insufficient",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_sorrel",
+            "supplier_halden_medical",
+            "ward_larch",
+            "ward_rowan",
+            "supplier_oriel_healthcare"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_sorrel",
+            "supplier_halden_medical",
+            "building_westgate_tower",
+            "event_AE-2026-014",
+            "device_IV-4410"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4041,
+        "family": "insufficient",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_cedar",
+            "event_AE-2026-020",
+            "event_AE-2026-010",
+            "event_AE-2026-007",
+            "event_AE-2026-011"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_cedar",
+            "event_AE-2026-020",
+            "building_south_pavilion",
+            "event_AE-2026-006",
+            "ward_laurel"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4042,
+        "family": "insufficient",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "ward_thyme",
+            "ward_fern",
+            "ward_yew",
+            "ward_holly",
+            "ward_laurel"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "ward_thyme",
+            "building_westgate_tower",
+            "event_AE-2026-015",
+            "building_central_atrium",
+            "event_AE-2026-018"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4043,
+        "family": "insufficient",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "device_IV-4410",
+            "protocol_PRT-402",
+            "event_AE-2026-001",
+            "event_AE-2026-013",
+            "protocol_PRT-401"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "device_IV-4410",
+            "protocol_PRT-402",
+            "supplier_halden_medical",
+            "standard_GOV-02",
+            "role_infusion_technologist"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      },
+      {
+        "id": 4044,
+        "family": "insufficient",
+        "b2_linked_entities": [],
+        "A": {
+          "ranking": [
+            "supplier_corvane_systems",
+            "supplier_halden_medical",
+            "supplier_oriel_healthcare",
+            "supplier_pellucid_devices",
+            "supplier_brightwell_diagnostics"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "B2": {
+          "ranking": [],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        },
+        "C": {
+          "ranking": [
+            "supplier_corvane_systems",
+            "supplier_halden_medical",
+            "device_VT-7700",
+            "device_AN-5400",
+            "device_IV-4410"
+          ],
+          "recall": null,
+          "gold_chunk_retrieved": false,
+          "gold_visible_in_links": false
+        }
+      }
+    ]
+  },
+  "reproducibility": {
+    "runner_version": "r4-run-1.0",
+    "git_revision": "c90afd3129dc07fe28adff27ab11a29c85c45a81",
+    "recorded_at": "2026-12-05T00:01:02+00:00",
+    "inputs": {
+      "corpus_id": "northvale-hospital-v1",
+      "dataset_path": "benchmark_corpora/northvale/dataset.json",
+      "dataset_version": "1.0",
+      "dataset_sha256": "36be7a118b64a3b173a25d74d5dfe416953711e8917003ee9521e121e9c13b7c",
+      "corpus_fingerprint": "ae8f92087c5868d90fd4a9ad82c1eb18499ef7d34386b1ae2fbe04fed88c4fc0",
+      "frozen_retrieval_config_sha256": "0e944282aa60426b9b7c358a2797c33573b29bb0574dc9b8a959b1d57334690d",
+      "scorer_version": "r4-score-1.0",
+      "runner_version": "r4-run-1.0",
+      "gate_version": "gate-1.0",
+      "verifier_version": "relver-1.0",
+      "loop_version": "1.7",
+      "prompt_template_sha256": {
+        "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f",
+        "decide": "29895476724ff170825b301373d012c37b9f3fbba02ec314b553c18d21ac9a19",
+        "step": "0d0a274513de3988bf6b7f4eb62715640b020ddf87aa1299be19344cc6f04468",
+        "ground": "23b0ea16b2f7e141c3c37b0bf433380ca1721389b90092f8a27556e7f709fbae"
+      },
+      "lenient_patterns_sha256": "2df9d434ba2fdad65684255a0f0c29984a26bfec43feff9a63dc5cf409c2d1bc",
+      "preregistration_sha256": "26b3acce44decc3f6217b0635104b813653b29f16f77ad0aef42e8c96df7f8ab",
+      "generator_sha256": "b9b4a898744ef279b5983d7a21e46269ac633e996b3329a5f13e8baca1df7a0c",
+      "ingest_sha256": "2b6bf744d7ba87a1766f768b7d81bfc15859144624ac541dda2e798122423769",
+      "relation_schema_sha256": "2a190ee4f9fd1496cc65bddf1adee7eeb5634a4e8d766bebdb6ea918f3e4b34c",
+      "scorer_r4_sha256": "0a44fb9a688f26a15a4c8986320b7d77f03a1d5323eff73fc4437b5b513f3d3e",
+      "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+      "runner_sha256": "9159e51fd2fdf8c42cbeabef486c9cf66228a8b66a5c70e290776cc767f5c6ea",
+      "loop_sha256": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+      "loop_evidence_gate_sha256": "9440779ec579650be5314b33bae4ca812bcef84aee2906b6e206b1dcdf548d3f",
+      "relation_verifier_sha256": "17567a01589739c1fabf743e2b5af21a965deebc96324acdf8b8ca93f2239342",
+      "architecture_benchmark_sha256": "0ff7f3f355bf91e735098a81921e01a97ee815b6b2a63d8065463e30c3a6d862",
+      "fusion_ablation_sha256": "44401e59b92b4f6930001d75f3e28ba08761bd2e505c2bcbb6527b0ebdd4c188",
+      "providers_sha256": "19659e766a50096a34847bd3dddacd65504804f5905bd82e83fe1352a1ca95d2",
+      "stores": {
+        "db/graph_data_bench_northvale.json": "a9df0e6044aad85bd1b5c83ef0e23d84bb4b7b1bed8bcaa2bf931692b6d62087",
+        "db/chroma_db_bench_northvale/chroma.sqlite3": "5ae2adabba98b530bd63bfb16abe31eaa06ee7bb006aa8c202356fb1caa8389a",
+        "benchmark_corpora/northvale/corpus_documents.json": "c598eb44bb48e6c7c77e0f846d9cf2d6cb9fc1b82f030470e756707e59770027",
+        "benchmark_corpora/northvale/corpus_graph.json": "dc31981418ba22316a36b86ee169cf44f33a1f61deab31bbca9c5575e9cda96d"
+      }
+    }
+  }
+}
