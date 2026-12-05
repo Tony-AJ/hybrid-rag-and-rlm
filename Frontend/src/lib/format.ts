@@ -121,3 +121,10 @@ export function reasonText(code?: string | null): string {
   if (!code) return ''
   return REASONS[code] || humanise(code) + '.'
 }
+
+/** Server messages are terse ("invalid or revoked API key"): start them with a capital, end with a stop. */
+export function sentence(text: string): string {
+  const t = text.trim()
+  if (!t) return t
+  return t.charAt(0).toUpperCase() + t.slice(1) + (/[.!?…]$/.test(t) ? '' : '.')
+}

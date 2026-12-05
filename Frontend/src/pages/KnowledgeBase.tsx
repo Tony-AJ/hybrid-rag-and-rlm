@@ -8,7 +8,7 @@ import { FileText, MoreHorizontal, Upload } from 'lucide-react'
 import { ApiError, del, get, patch, request, upload, type Chunk, type DocumentRow, type KBSettings, type KnowledgeBase } from '../lib/api'
 import { keys, useDocs, useKb } from '../lib/queries'
 import { useSession } from '../lib/session'
-import { ago, bytes, count, DOC_STATUS_COPY, humanise } from '../lib/format'
+import { ago, bytes, count, DOC_STATUS_COPY, humanise, sentence } from '../lib/format'
 import { Confirm, Dialog, Dot, Drawer, Empty, Field, Loading, PageHead, Problem, Tabs, useToast } from '../components/ui'
 
 const EXTENSIONS = ['.pdf', '.docx', '.md', '.markdown', '.txt']
@@ -51,7 +51,7 @@ function DropZone({ kbId }: { kbId: string }) {
             client.invalidateQueries({ queryKey: keys.kbs })
             setTimeout(() => setSending((s) => s.filter((x) => x.id !== id || x.error)), res.duplicate ? 6000 : 2500)
           })
-          .catch((e: ApiError) => set(id, { error: e.message }))
+          .catch((e: ApiError) => set(id, { error: sentence(e.message) }))
       }
     },
     [kbId, maxMb, client],

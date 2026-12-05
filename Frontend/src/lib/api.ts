@@ -43,6 +43,10 @@ async function decode(res: Response): Promise<never> {
     /* not JSON */
   }
   const err = body?.error
+  // a proxy (Vite in development, nginx in Docker) answers 500/502/503/504 without the API's
+  // JSON error body when the backend itself is down
+  if (!err && [500, 502, 503, 504].includes(res.status) && !body)
+    throw new ApiError(0, 'unreachable', 'The backend is not reachable through the proxy.')
   if (res.status === 401) window.dispatchEvent(new Event('gloss:locked'))
   const retry = Number(res.headers.get('Retry-After')) || undefined
   let message: string = err?.message || res.statusText || 'Request failed'

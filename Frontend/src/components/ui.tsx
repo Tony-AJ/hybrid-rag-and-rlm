@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import clsx from 'clsx'
 import { X } from 'lucide-react'
 import { ApiError } from '../lib/api'
-import { STATUS_COPY } from '../lib/format'
+import { sentence, STATUS_COPY } from '../lib/format'
 
 // ------------------------------------------------------------------ status stamp
 
@@ -86,12 +86,13 @@ export function Problem({ error, onRetry, compact }: { error: unknown; onRetry?:
   let hint = ''
   if (e?.status === 0) hint = 'Start the backend (uvicorn app.main:app) and try again.'
   else if (e?.status === 429) hint = e.retryAfter ? `Try again in ${e.retryAfter} s.` : 'Try again in a minute.'
+  else if (e?.status === 401) hint = 'Check the key, or ask an admin for a new one.'
   else if (e?.status === 403) hint = 'Your key does not have access to this. Ask an admin.'
   else if (e?.status === 404) hint = 'It may have been removed.'
   else if (e?.status && e.status >= 500) hint = 'The server could not finish this. Try again, or check the server log.'
   return (
     <div role="alert" className={clsx('rounded-md border-l-2 border-madder bg-madder-wash/60 text-sm', compact ? 'px-3 py-2' : 'px-4 py-3')}>
-      <p className="font-medium text-madder">{e?.message || String(error)}</p>
+      <p className="font-medium text-madder">{sentence(e?.message || String(error))}</p>
       {(hint || e?.requestId) && (
         <p className="mt-1 text-graphite">
           {hint}
