@@ -219,6 +219,8 @@ def get_conversation(
 ) -> Dict[str, Any]:
     conv = _conversation(svc, conversation_id, principal)
     page = svc.repos.conversations.messages(conversation_id, limit, offset)
+    for message in page["items"]:  # the caller's own rating and reports, so a client can show them
+        message["feedback"] = svc.repos.feedback.for_message(message["id"], principal.id)
     return {**conv, "messages": page["items"], "messages_total": page["total"], "limit": limit, "offset": offset}
 
 

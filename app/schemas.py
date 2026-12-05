@@ -214,13 +214,6 @@ class MessageOut(Open):
     created_at: str
 
 
-class ConversationDetail(ConversationOut):
-    messages: List[MessageOut]
-    messages_total: int
-    limit: int
-    offset: int
-
-
 class FeedbackOut(Open):
     id: str
     message_id: str
@@ -230,6 +223,17 @@ class FeedbackOut(Open):
     claim: Optional[str] = None
     status: Literal["recorded", "open", "reviewed", "dismissed"]
     created_at: str
+
+
+class ConversationMessage(MessageOut):
+    feedback: List[FeedbackOut] = []  # the caller's own rating and reports on this message
+
+
+class ConversationDetail(ConversationOut):
+    messages: List[ConversationMessage]
+    messages_total: int
+    limit: int
+    offset: int
 
 
 class MessageDetail(MessageOut):

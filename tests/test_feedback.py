@@ -44,6 +44,12 @@ def test_ratings(api):  # noqa: F811
     got = http.get(f"/v1/messages/{msg}", headers=bearer(alice)).json()
     assert got["answer"] and [f["rating"] for f in got["feedback"]] == ["down"]
     assert http.get(f"/v1/messages/{msg}", headers=bearer(bob)).status_code == 404
+    # the conversation carries the caller's own feedback on each message, never another caller's
+    conv = http.get("/v1/conversations", headers=bearer(alice)).json()["conversations"][0]["id"]
+    detail = http.get(f"/v1/conversations/{conv}", headers=bearer(alice)).json()
+    assert [f["rating"] for f in detail["messages"][0]["feedback"]] == ["down"]
+    admin_view = http.get(f"/v1/conversations/{conv}", headers=bearer(BOOT)).json()
+    assert admin_view["messages"][0]["feedback"] == []
 
 
 def test_reports_and_review_queue(api):  # noqa: F811

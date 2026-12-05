@@ -171,7 +171,7 @@ This takes the same options plus `question` and `kb_id`, and returns the [answer
 | Method | Path | Notes |
 |---|---|---|
 | GET | `/v1/conversations` | the caller's conversations (admins see all); `kb_id` filter; paged |
-| GET | `/v1/conversations/{id}` | with its messages (paged) |
+| GET | `/v1/conversations/{id}` | with its messages (paged); each message carries the caller's own `feedback` (rating, reports) |
 | PATCH | `/v1/conversations/{id}` | `{"title"}` |
 | DELETE | `/v1/conversations/{id}` | with its messages and their feedback |
 | GET | `/v1/history` | the caller's messages across conversations, newest first; `kb_id` and `status` filters |
