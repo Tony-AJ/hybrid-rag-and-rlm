@@ -28,9 +28,11 @@ from app.config import get_settings
 ROOT = Path(__file__).resolve().parents[2]
 
 import benchmark as bench  # noqa: E402
+from app import answer_checks  # noqa: E402
 from rlm import loop as rlm_loop  # noqa: E402
 from rlm.providers import (  # noqa: E402
     PROVIDERS,
+    REASONING_EFFORT_PROVIDERS,
     ProviderUnavailable,
     QuotaExceeded,
     build_provider,
@@ -96,6 +98,9 @@ class AskRequest(BaseModel):
     temperature: float = Field(default_factory=_setting("llm_temperature"))
     max_tokens: int = Field(default_factory=_setting("llm_max_tokens"))
     query_id: Optional[int] = None
+    checks: Optional[bool] = Field(
+        default=None, description="Run the answer checks; omitted = VERIFIER_ENABLED setting."
+    )
 
 
 class EvidenceChunk(BaseModel):
@@ -108,6 +113,8 @@ class EvidenceChunk(BaseModel):
 class AskResponse(BaseModel):
     question: str
     answer: str
+    raw_answer: str
+    checks: Dict[str, Any]
     provider: str
     model: str
     evaluative: bool
@@ -349,17 +356,21 @@ def ask(request: AskRequest) -> AskResponse:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     retriever = rlm_loop.FrozenRetriever(service, frozen)
 
+    settings = get_settings()
     try:
         provider = build_provider(
             request.provider,
             model=request.model,
             temperature=request.temperature,
             max_tokens=request.max_tokens,
+            reasoning_effort=settings.llm_reasoning_effort if request.provider in REASONING_EFFORT_PROVIDERS else None,
         )
     except ProviderUnavailable as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    provider = answer_checks.GuardedProvider(provider, settings.llm_timeout_s)
 
     if request.provider in HOSTED_PROVIDERS:
         try:
@@ -388,6 +399,8 @@ def ask(request: AskRequest) -> AskResponse:
                 ),
             },
         ) from exc
+    except answer_checks.LLMTimeout as exc:
+        raise HTTPException(status_code=504, detail=str(exc)) from exc
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=f"{type(exc).__name__}: {exc}") from exc
 
@@ -405,6 +418,12 @@ def ask(request: AskRequest) -> AskResponse:
             }
         evidence.append(EvidenceChunk(**chunk))
 
+    enabled = settings.verifier_enabled if request.checks is None else request.checks
+    checked = answer_checks.apply(
+        enabled, request.corpus_id, service, retriever, run.answer, request.question, provider.prompts
+    )
+    final_answer = checked["final_answer"]
+
     answer_evaluation = None
     gold_answer = None
     if request.query_id is not None:
@@ -414,12 +433,14 @@ def ask(request: AskRequest) -> AskResponse:
             from rlm.evaluate import score_answer, station_universe
 
             gold_answer = match["gold_answer"]
-            answer_evaluation = score_answer(run.answer, gold_answer, station_universe(service), request.question)
+            answer_evaluation = score_answer(final_answer, gold_answer, station_universe(service), request.question)
 
     record = run.as_record()
     return AskResponse(
         question=request.question,
-        answer=run.answer,
+        answer=final_answer,
+        raw_answer=run.answer,
+        checks=checked["checks"],
         provider=provider.config.provider,
         model=provider.config.model,
         evaluative=request.provider != "mock",

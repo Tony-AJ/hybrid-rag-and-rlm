@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6) and tagged `phase3-final` · Stage 7 (engineering foundation) complete on `stage7-foundation` · next: Stage 8 (ingestion)
+Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · next: Stage 8 (ingestion)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -24,6 +24,8 @@ This document lists every piece of work still needed to take the project from it
 | R5 (Stage 4) | Completeness check `cc-1.0` | Frozen `ed48089a…`; H1 not met (R3c 4/8), H2–H4 met. Flags exactly the 6 incomplete or abstained answers (0/20 false), recovers none: text search cannot enumerate relations. **Not adopted** |
 | Stage 6 | Phase 3 close | Final research answers, architecture comparison, threats to validity and provenance in `RLM_EXPERIMENTS.md`; `REPRODUCE.md`, `results_manifest.json`, `scripts/replay_all.py`; tag `phase3-final` |
 | R6 (Stage 5) | Integrated robustness (202 rows) | I = D + gate + relver: unsafe 39 → 6, must-abstain 21 → 36/36, accuracy unchanged; H1–H4, H6 met, H5 not (ambiguity 5/5 unsafe). Production boundary declared |
+| R7 (follow-up) | Missed targets: relver-1.1, idx-1.0, amb-1.0, cf-1.1 | H1–H4, H6, H7 met; H5 (conflicts) not met, 2/8 unsafe. Northvale D 32 → 37/38 and multi-hop 11 → 16/16 (R4 P3, P7, P8 now met); ambiguity unsafe 12 → 0/15; 192 recorded rows: good 164 → 173, unsafe 1, 0 false rejections |
+| R8 (follow-up) | Conflicts again: idx-1.1 (numbered references), new held-out set | H1–H3 met: conflicts unsafe 0/8 (D 4/8), controls 4/4 with 0 false flags, no harm |
 | Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
 
 ### Already in the codebase (product side, partial)
@@ -37,15 +39,15 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-No persistent document ingestion pipeline (PDF route only does upload-and-search in one call), no knowledge-base concept, no auth or multi-user isolation, no CI, no structured logging, no production config split, no verifier in the answer path, no product evaluation set, no deployment.
+No persistent document ingestion pipeline (PDF route only does upload-and-search in one call), no knowledge-base concept, no auth or multi-user isolation, no product evaluation set, no deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | All (R1–R6, Phase 3 closed) | none |
+| Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
 | Product (Stages 7–17) | Stage 7 (foundation) | Stages 8–17 |
-| Acceptance checklist (34 items) | ~4–5 | ~29–30 |
+| Acceptance checklist (34 items) | 10 | 24 |
 
 Rough effort: **~15–20% of the full roadmap complete.**
 
@@ -244,6 +246,10 @@ Rough effort: **~15–20% of the full roadmap complete.**
 > | Missing | ambiguity handling |
 > | Untested | conflicting documents |
 >
+> **Updated by R7/R8** (see `RLM_EXPERIMENTS.md`, "Phase 3 follow-up"): relver-1.1 with title aliases, exact-ID
+> retrieval idx-1.1 and ambiguity enumeration amb-1.0 are **approved**; conflict detection cf-1.1 is **approved
+> with conditions** (numeric attributes). Nothing is missing or untested any more.
+>
 > **Product requirements carried forward:**
 > - typed relations on every chunk;
 > - an exact-ID or keyword index;
@@ -323,7 +329,10 @@ Rough effort: **~15–20% of the full roadmap complete.**
 > - Under `APP_ENV=prod` the app starts from configuration alone, `/ready` returns 200, and no `benchmark` or `rlm` module is imported.
 > - `scripts/replay_all.py --replay` still passes after the reformat of `app/service.py` and `graph_db/`, which the frozen reproduction checks exercise.
 >
-> **Wired in later stages:** `LLM_TIMEOUT_S` and `VERIFIER_ENABLED` are defined and validated now. They take effect when the product answer path exists (Stages 9–10).
+> **Completed after review (2026-12-05):**
+> - `VERIFIER_ENABLED` is wired: [app/answer_checks.py](app/answer_checks.py) runs gate → relver-1.1 → amb-1.0 → cf-1.1 on every `/rlm/ask` answer (per-request override `checks`). The response carries `raw_answer` and a `checks` record; a corpus without a relation schema reports `applied: false` with the reason.
+> - `LLM_TIMEOUT_S` is wired: each model call is bounded by an app-level guard (the research providers are frozen) and a timeout returns 504. `LLM_REASONING_EFFORT` is passed to providers that support it.
+> - 189 tests pass, `ruff` is clean.
 
 **Goal:** separate research code from the application, and give the app a clean, configurable base.
 
@@ -570,11 +579,11 @@ Rough effort: **~15–20% of the full roadmap complete.**
 
 ### Research
 - [x] R2′-A decision documented (R2′b)
-- [ ] R3–R6 completed or explicitly closed with justification
+- [x] R3–R6 completed or explicitly closed with justification (and the missed targets closed by R7/R8)
 - [x] Phase 1 and Phase 2 baselines preserved
-- [x] Robustness hypotheses reported honestly (so far, R1–R2′b)
-- [ ] Research results reproducible from a documented package
-- [ ] Phase 3 formally closed
+- [x] Robustness hypotheses reported honestly (R1–R8, including those not met)
+- [x] Research results reproducible from a documented package (`REPRODUCE.md`, `scripts/replay_all.py`, `results_manifest.json`)
+- [x] Phase 3 formally closed (tag `phase3-final`)
 
 ### Core product
 - [ ] Document upload and parsing
@@ -583,9 +592,9 @@ Rough effort: **~15–20% of the full roadmap complete.**
 - [ ] Graph construction from uploaded documents
 - [ ] Hybrid retrieval as a service
 - [ ] RLM reasoning with limits
-- [ ] Evidence citations
-- [ ] Abstention
-- [ ] Validated verification behind a flag
+- [x] Evidence citations (research answer path)
+- [x] Abstention (research answer path)
+- [x] Validated verification behind a flag (`VERIFIER_ENABLED`)
 
 ### Application
 - [ ] Knowledge-base management
@@ -596,7 +605,7 @@ Rough effort: **~15–20% of the full roadmap complete.**
 - [ ] Multi-user isolation tested
 
 ### Production readiness
-- [ ] Automated tests pass in CI
+- [x] Automated tests pass in CI
 - [ ] Security tests pass
 - [ ] Performance measured
 - [ ] Cost per query measured
