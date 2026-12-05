@@ -124,6 +124,27 @@ MIGRATIONS: List[str] = [
     CREATE INDEX mentions_chunk ON mentions(chunk_id);
     CREATE INDEX documents_kb ON documents(kb_id, status);
     """,
+    # 3: answer traces (Stage 10 step 6), developer-only, pruned to TRACE_MAX_ROWS
+    """
+    CREATE TABLE traces (
+        id TEXT PRIMARY KEY,
+        kb_id TEXT,
+        question TEXT NOT NULL,
+        status TEXT NOT NULL,
+        reason TEXT,
+        error TEXT,
+        provider TEXT,
+        model TEXT,
+        input_tokens INTEGER NOT NULL DEFAULT 0,
+        output_tokens INTEGER NOT NULL DEFAULT 0,
+        latency_ms REAL,
+        request_id TEXT,
+        created_at TEXT NOT NULL,
+        record TEXT NOT NULL
+    );
+    CREATE INDEX traces_created ON traces(created_at);
+    CREATE INDEX traces_kb ON traces(kb_id, created_at);
+    """,
 ]
 
 

@@ -102,6 +102,8 @@ class Settings:
     verifier_enabled: bool = True  # answer checks on (gate, relver, ambiguity, conflicts)
     relation_verify: bool = True  # relver-1.1 step of the checks (R2'b: blocks wrong relations)
     enable_research_routes: bool = True  # /rlm benchmark and experiment endpoints
+    trace_store: bool = True  # persist answer traces (prompts, steps, decisions) for /traces
+    trace_max_rows: int = 5000  # oldest traces are pruned beyond this
     enable_debug_routes: bool = True  # /traces, /llm, /retrieval/debug (off in prod unless set)
 
     # HTTP
@@ -214,6 +216,11 @@ def validate(s: Settings) -> None:
     ):
         if getattr(s, name) <= 0:
             problems.append(f"{ENV_NAMES[name]} must be positive")
+    for name in ("rlm_max_steps", "rlm_max_retrievals"):
+        if getattr(s, name) > 10:
+            problems.append(f"{ENV_NAMES[name]} must be <= 10 (each step can call the model)")
+    if s.trace_max_rows < 0:
+        problems.append("TRACE_MAX_ROWS must be >= 0 (0 keeps every trace)")
     if not 0 <= s.chunk_overlap < s.chunk_size:
         problems.append("CHUNK_OVERLAP must be >= 0 and smaller than CHUNK_SIZE")
     if s.retrieval_max_depth < 0:

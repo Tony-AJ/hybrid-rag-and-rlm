@@ -22,7 +22,7 @@ import logging
 import re
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 from app.reasoning import loop as rloop
@@ -93,7 +93,7 @@ def _flat(fields: Dict[str, Any]) -> Dict[str, Any]:
     """Log-record extras: scalars as is, the rest summarised, never prompt text."""
     out: Dict[str, Any] = {}
     for key, value in fields.items():
-        if key in ("prompt", "text", "output"):
+        if key in ("prompt", "text", "output", "question", "query", "message", "record", "model", "limits"):
             continue
         if isinstance(value, (str, int, float, bool)) or value is None:
             out[f"f_{key}"] = value
@@ -388,3 +388,71 @@ def request_from_settings(settings: Any, **overrides: Any) -> AnswerRequest:
     }
     values.update({k: v for k, v in overrides.items() if v is not None})
     return AnswerRequest(**values)
+
+
+RESPONSE_FIELDS = (
+    "answer",
+    "status",
+    "abstained",
+    "reason",
+    "facts",
+    "uncertain",
+    "citations",
+    "documents",
+    "multi_document",
+    "checks",
+    "loop",
+    "usage",
+    "warnings",
+    "versions",
+)
+
+
+def trace_row(
+    trace: Trace,
+    request: AnswerRequest,
+    result: Optional[Dict[str, Any]] = None,
+    error: Optional[str] = None,
+    request_id: Optional[str] = None,
+) -> Dict[str, Any]:
+    """The stored trace: summary columns plus every step, prompt, evidence id and decision."""
+    run = trace.run
+    model = (
+        (result or {}).get("model")
+        or next((e.get("model") for e in trace.events if e["event"] == "request"), None)
+        or {}
+    )
+    usage = run.usage() if run is not None else {}
+    record = {
+        "request": asdict(request),
+        "events": trace.events,
+        "steps": run.steps if run is not None else [],
+        "prompts": run.prompts if run is not None else [],
+        "evidence": [
+            {
+                "chunk_id": c.get("node_id"),
+                "hop": c.get("hop"),
+                "retrieved_by_vector": c.get("retrieved_by_vector"),
+                "source": c.get("source"),
+            }
+            for c in (run.evidence if run is not None else [])
+        ],
+        "response": {k: result.get(k) for k in RESPONSE_FIELDS} if result is not None else None,
+    }
+    return {
+        "id": trace.answer_id,
+        "kb_id": request.kb_id,
+        "question": request.question,
+        "status": result["status"] if result is not None else "error",
+        "reason": result.get("reason") if result is not None else None,
+        "error": error,
+        "provider": model.get("provider"),
+        "model": model.get("model"),
+        "input_tokens": usage.get("input_tokens", 0),
+        "output_tokens": usage.get("output_tokens", 0),
+        "latency_ms": result.get("latency_ms")
+        if result is not None
+        else round((time.perf_counter() - trace.started) * 1000, 3),
+        "request_id": request_id,
+        "record": record,
+    }

@@ -321,6 +321,60 @@ class GraphRepo:
         return [dict(r) for r in rows]
 
 
+class TraceRepo:
+    """Answer traces (Stage 10 step 6): the summary columns plus the full record as JSON."""
+
+    SUMMARY = (
+        "id, kb_id, question, status, reason, error, provider, model, input_tokens, output_tokens,"
+        " latency_ms, request_id, created_at"
+    )
+
+    def __init__(self, db: Database):
+        self.db = db
+
+    def save(self, trace: Dict[str, Any], max_rows: int = 5000) -> None:
+        row = {k: trace.get(k) for k in self.SUMMARY.replace(" ", "").split(",")}
+        row["created_at"] = row["created_at"] or now()
+        row["input_tokens"] = row["input_tokens"] or 0
+        row["output_tokens"] = row["output_tokens"] or 0
+        row["record"] = json.dumps(trace.get("record") or {}, ensure_ascii=False, default=str)
+        with self.db.transaction() as cur:
+            cur.execute(
+                "INSERT OR REPLACE INTO traces VALUES (:id, :kb_id, :question, :status, :reason, :error,"
+                " :provider, :model, :input_tokens, :output_tokens, :latency_ms, :request_id, :created_at, :record)",
+                row,
+            )
+            if max_rows > 0:
+                cur.execute(
+                    "DELETE FROM traces WHERE id NOT IN (SELECT id FROM traces ORDER BY created_at DESC, id LIMIT ?)",
+                    (max_rows,),
+                )
+
+    def get(self, trace_id: str) -> Optional[Dict[str, Any]]:
+        row = as_dict(self.db.one("SELECT * FROM traces WHERE id = ?", (trace_id,)))
+        if row is not None:
+            row["record"] = json.loads(row["record"])
+        return row
+
+    def list(
+        self, kb_id: Optional[str] = None, status: Optional[str] = None, limit: int = 50, offset: int = 0
+    ) -> Dict[str, Any]:
+        where, params = [], []
+        if kb_id is not None:
+            where.append("kb_id = ?")
+            params.append(kb_id)
+        if status is not None:
+            where.append("status = ?")
+            params.append(status)
+        clause = (" WHERE " + " AND ".join(where)) if where else ""
+        total = self.db.one(f"SELECT COUNT(*) AS n FROM traces{clause}", tuple(params))["n"]
+        rows = self.db.query(
+            f"SELECT {self.SUMMARY} FROM traces{clause} ORDER BY created_at DESC, id LIMIT ? OFFSET ?",
+            (*params, limit, offset),
+        )
+        return {"total": total, "items": [dict(r) for r in rows]}
+
+
 class Repos:
     """All repositories over one database."""
 
@@ -331,6 +385,7 @@ class Repos:
         self.jobs = JobRepo(db)
         self.chunks = ChunkRepo(db)
         self.graph = GraphRepo(db)
+        self.traces = TraceRepo(db)
 
     def delete_chunks(self, document_id: str) -> int:
         with self.db.transaction() as cur:

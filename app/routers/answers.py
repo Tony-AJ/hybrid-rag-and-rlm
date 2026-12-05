@@ -25,6 +25,7 @@ from app.dependencies import get_ingestion, get_llm
 from app.ingestion.embedding import EmbeddingMismatch
 from app.ingestion.service import IngestionService
 from app.llm import providers
+from app.observability import request_id_var
 from app.reasoning import answers
 
 logger = logging.getLogger("app.answers")
@@ -63,8 +64,21 @@ def provider_error(exc: providers.LLMError) -> HTTPException:
     return HTTPException(503, f"{name} is unavailable")
 
 
+def store_trace(svc: IngestionService, row: Dict[str, Any]) -> bool:
+    """Persist a trace when TRACE_STORE is on. A store failure never fails the answer."""
+    settings = get_settings()
+    if not settings.trace_store:
+        return False
+    try:
+        svc.repos.traces.save(row, settings.trace_max_rows)
+        return True
+    except Exception:  # noqa: BLE001 - observability must not break answers
+        logger.exception("trace not stored", extra={"answer_id": row.get("id")})
+        return False
+
+
 def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
-    """Shared by the API and the trace store (which records the trace too)."""
+    """Validate, answer, store the trace, map model failures to HTTP statuses."""
     if body.kb_id is None:
         kb = svc.repos.kbs.by_name("default")
         if kb is None:
@@ -98,7 +112,11 @@ def run(body: AnswerIn, svc: IngestionService, provider: Any) -> Dict[str, Any]:
     except providers.LLMError as exc:
         logger.warning("answer failed: %s", exc.kind, extra={"answer_id": trace.answer_id, "provider": exc.provider})
         trace.log("failed", error=exc.kind, provider=exc.provider, message=str(exc)[:300])
+        store_trace(svc, answers.trace_row(trace, request, error=exc.kind, request_id=request_id_var.get()))
         raise provider_error(exc) from exc
+    result["trace_stored"] = store_trace(
+        svc, answers.trace_row(trace, request, result, request_id=request_id_var.get())
+    )
     return result
 
 
