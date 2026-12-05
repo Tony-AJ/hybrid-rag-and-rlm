@@ -1,6 +1,6 @@
 {
   "manifest_version": "manifest-1.0",
-  "head_at_build": "b52e55c5",
+  "head_at_build": "4fef6228",
   "model": {
     "provider": "groq",
     "model": "openai/gpt-oss-120b",
@@ -112,11 +112,11 @@
       "path": "PREREGISTRATION_R7.md",
       "experiment": "r7",
       "role": "preregistration",
-      "bytes": 7851,
-      "sha256": "72f068874e50ea252d80c3e7b67a37f6082984a59e769b3dcde424a4584d9fdb",
-      "lf_sha256": "72f068874e50ea252d80c3e7b67a37f6082984a59e769b3dcde424a4584d9fdb",
-      "git_blob": "6c88ab8a0b6c61c7e155e7a8585935a46ef451f7",
-      "commit": "eafbb595"
+      "bytes": 7852,
+      "sha256": "528347d769f41b9ceccf84a8f98131549725be44676ab5603faf043c4c882c87",
+      "lf_sha256": "528347d769f41b9ceccf84a8f98131549725be44676ab5603faf043c4c882c87",
+      "git_blob": "d5871d0d1546eda6e51f6c724f423b1f6d29f949",
+      "commit": "4fef6228"
     },
     {
       "path": "PREREGISTRATION_R8.md",
