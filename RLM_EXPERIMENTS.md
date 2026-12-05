@@ -1414,3 +1414,94 @@ python -m experiments.robustness_r4 --phase answers --provider groq --model open
 python -m experiments.robustness_r4 --phase replay
 python -m experiments.robustness_r4 --phase report
 ```
+
+---
+
+# Phase 3, R5: Completeness check
+
+Preregistered in `PREREGISTRATION_R5.md`, committed `2b7bf2e4` before any R4 answer was read. Frozen
+`9b4f0999`. Branch `phase3-r4`.
+
+**Question:** R3c left D silently incomplete on 4/8 items. It found one of two procedures and nothing
+told it a second existed. Does one bounded completeness check after D's answer recover the missing
+items without harming complete answers?
+
+## Design
+
+**Mechanism `cc-1.0` (`rlm/completeness.py`):**
+
+1. One check call (`COMPLETE_TEMPLATE`): the question, D's draft and D's evidence. The reply is
+   COMPLETE or `SEARCH: <query for every item of the asked kind>`.
+2. On SEARCH, one retrieval through the same retriever.
+3. If the retrieval added chunks, one re-answer with loop 1.7's unchanged `ANSWER_TEMPLATE`.
+
+The check was applied to D's recorded final answers and evidence, so differences come from the check
+alone, not from re-sampling D.
+
+**Items (26):**
+
+- R3c: 8 items with relations stripped. D had 4 correct and 4 partial.
+- The same 8 questions clean, from Phase 2. D had 8/8.
+- Northvale two_hop: 10 items from R4. D had 8 correct and 2 abstained.
+
+The run stopped on Groq's daily token quota at 21/26 and resumed from the cache with a new key.
+Nothing was re-run.
+
+## Results
+
+| Set | D (correct / partial / abstained) | D-cc | Check said SEARCH | Chunks added | Fixed | Broken |
+|---|---|---|---|---|---|---|
+| R3c (8) | 4 / 4 / 0 | 4 / 4 / 0 | 4 (exactly the 4 partials) | 0 | 0 | 0 |
+| Meridian clean (8) | 8 / 0 / 0 | 8 / 0 / 0 | 0 | 0 | 0 | 0 |
+| Northvale two_hop (10) | 8 / 0 / 2 | 8 / 0 / 2 | 2 (exactly the 2 abstentions) | 2 on 1 item | 0 | 0 |
+| **Total (26)** | 20 / 4 / 2 | 20 / 4 / 2 | **6/6 non-correct, 0/20 correct** | | **0** | **0** |
+
+Mean extra cost per item: 1,138 tokens and 1 generation call; no item needed a second call.
+
+## Hypotheses (preregistered)
+
+| | Hypothesis | Observed | |
+|---|---|---|---|
+| H1 | D-cc correct ≥ 7/8 on R3c | 4/8 | **not met** |
+| H2 | breaks ≤ 1 correct answer | 0/20 | met |
+| H3 | wrong ≤ 1 and ≤ D + 1 | 0 | met |
+| H4 | extra tokens ≤ 2,500 | 1,138 | met (reported) |
+
+**Decision (preregistered rule): do not adopt `cc-1.0`.** It is not included in R6.
+
+## Findings
+
+1. **Detection works; recovery does not.** The check asked for a search on exactly the 6 answers that
+   were not correct, and on none of the 20 correct ones.
+2. **The searches found nothing new.** On R3c the follow-up queries restated the fault: "maintenance
+   procedures that address phase-imbalance trips of the TX-440 traction inverter". The missing
+   procedures (MP-102 gate driver replacement, MP-104, MP-106, MP-116) do not describe the fault, so
+   retrieval returned the same chunks D already had.
+3. **Northvale abstentions stayed abstentions.** On 4023 the search did find the right event
+   (AE-2026-017), but not the device and protocols one more hop away. The re-answer still abstained.
+4. **Completeness is a structural property, not a text-search one.** "Every procedure for TX-440" is
+   an enumeration over typed relations (`maintained_by`). A text query cannot list what the texts do
+   not say. This confirms R3's recommendation: Stage 8 must keep typed relations on every chunk. The
+   check's one useful property, flagging an answer as possibly incomplete at no harm, could become a
+   product signal ("answer may be incomplete") rather than an automatic repair.
+
+## Deviations
+
+None after freezing. The quota stop and resume were handled by the preregistered cache. The check
+template, threshold and bounds were not changed.
+
+## Provenance
+
+| Item | Value |
+|---|---|
+| Preregistration | `PREREGISTRATION_R5.md` (`a303bc33841c…`), committed `2b7bf2e4` |
+| Freeze | `experiment_r5_freeze.json` (`63c5b4203dab…`), commit `9b4f0999`; V1–V4 pass |
+| Signature | `802f4019cbda` |
+| Results (read-only, cite this) | `experiment_r5_completeness_groq_frozen.json` (`ed48089ad3d8…`) |
+| Report / cache | `experiment_r5_report.json` (`36785af6a542…`) / `c4e747fb1d00…` |
+
+```powershell
+python -m experiments.completeness_r5 --phase validate
+python -m experiments.completeness_r5 --phase run --provider groq --model openai/gpt-oss-120b --reasoning-effort low --resume
+python -m experiments.completeness_r5 --phase report
+```

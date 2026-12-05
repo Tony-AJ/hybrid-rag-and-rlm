@@ -1,0 +1,162 @@
+{
+  "experiment": "completeness-r5",
+  "phase": "report",
+  "report": {
+    "overall": {
+      "n": 26,
+      "D": {
+        "correct": 20,
+        "abstained": 2,
+        "partial": 4,
+        "wrong": 0
+      },
+      "D_cc": {
+        "correct": 20,
+        "abstained": 2,
+        "partial": 4,
+        "wrong": 0
+      },
+      "check_decisions": {
+        "complete": 20,
+        "search": 6,
+        "unparsed": 0
+      },
+      "answers_changed": 0,
+      "fixed": 0,
+      "broken": 0,
+      "mean_extra_tokens": 1137.5,
+      "mean_extra_generation_calls": 1.038
+    },
+    "by_set": {
+      "R3c": {
+        "n": 8,
+        "D": {
+          "correct": 4,
+          "abstained": 0,
+          "partial": 4,
+          "wrong": 0
+        },
+        "D_cc": {
+          "correct": 4,
+          "abstained": 0,
+          "partial": 4,
+          "wrong": 0
+        },
+        "check_decisions": {
+          "complete": 4,
+          "search": 4,
+          "unparsed": 0
+        },
+        "answers_changed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "mean_extra_tokens": 985.1,
+        "mean_extra_generation_calls": 1.0
+      },
+      "meridian_clean": {
+        "n": 8,
+        "D": {
+          "correct": 8,
+          "abstained": 0,
+          "partial": 0,
+          "wrong": 0
+        },
+        "D_cc": {
+          "correct": 8,
+          "abstained": 0,
+          "partial": 0,
+          "wrong": 0
+        },
+        "check_decisions": {
+          "complete": 8,
+          "search": 0,
+          "unparsed": 0
+        },
+        "answers_changed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "mean_extra_tokens": 976.6,
+        "mean_extra_generation_calls": 1.0
+      },
+      "northvale_two_hop": {
+        "n": 10,
+        "D": {
+          "correct": 8,
+          "abstained": 2,
+          "partial": 0,
+          "wrong": 0
+        },
+        "D_cc": {
+          "correct": 8,
+          "abstained": 2,
+          "partial": 0,
+          "wrong": 0
+        },
+        "check_decisions": {
+          "complete": 8,
+          "search": 2,
+          "unparsed": 0
+        },
+        "answers_changed": 0,
+        "fixed": 0,
+        "broken": 0,
+        "mean_extra_tokens": 1388.2,
+        "mean_extra_generation_calls": 1.1
+      }
+    },
+    "hypotheses": {
+      "H1": {
+        "text": "D-cc correct >= 7/8 on R3c",
+        "observed": 4,
+        "met": false
+      },
+      "H2": {
+        "text": "of the items D answered correctly, D-cc breaks <= 1",
+        "observed": {
+          "was_correct": 20,
+          "broken": 0
+        },
+        "met": true
+      },
+      "H3": {
+        "text": "D-cc wrong <= 1/26 and <= D wrong + 1",
+        "observed": {
+          "D_cc_wrong": 0,
+          "D_wrong": 0
+        },
+        "met": true
+      },
+      "H4": {
+        "text": "mean extra tokens per item <= 2,500 (reported, gates nothing)",
+        "observed": 1137.5,
+        "met": true
+      },
+      "decision": "do not adopt cc-1.0"
+    }
+  },
+  "reproducibility": {
+    "runner_version": "r5-run-1.0",
+    "git_revision": "9b4f0999df36d5c2b5da5d8a5548b4ea36782eaa",
+    "recorded_at": "2026-12-05T00:24:45+00:00",
+    "inputs": {
+      "cc_version": "cc-1.0",
+      "runner_version": "r5-run-1.0",
+      "templates": {
+        "complete": "401a6bb60480bdf2b99b7f3baf754a838f9fe98ba1b593875cbffaf5feb9009f",
+        "answer": "2fd1b1017a4e19b5db5d09d401f51ea8f4a12eb90820d262bf39cea85ed9154f"
+      },
+      "preregistration_sha256": "a303bc33841c0ff080f2d9f599fe3776f1e81db3004b28b0d0b57b464d804e30",
+      "completeness_sha256": "84155da7980f3baa89ebd9ad1cf8dd4310ecb87de45923c68fca402719aba51d",
+      "runner_sha256": "a18be05930c6cdaad7bfb1d98977e83cddf4fa31cc9ec5b6ea5a1c846dd69d0c",
+      "loop_sha256": "3dc259441ed943510ecc4e4f1ab5edf62ce1d41aa416d1c0af61f93c0098c528",
+      "scorer_r4_sha256": "0a44fb9a688f26a15a4c8986320b7d77f03a1d5323eff73fc4437b5b513f3d3e",
+      "scorer_r1_sha256": "91f51d6bdd909081fbe5b61ef5e0d25821faf6cebbc267a9d4c49d9883a2c43c",
+      "r3_dataset_sha256": "0b9faa1e4962f6bdd53839916d11c408919ae3fc8360cbaab9592c70462b0055",
+      "sources": {
+        "experiment_r3_meridian-transit-v1_groq_frozen.json": "fffb0dda2ec1b1939ecd31ac8811a358fd3ec2db4944be4de7b63354aa081ef1",
+        "experiment_architecture_benchmark_meridian-transit-v1_groq_phase2_frozen.json": "c70e8a416b1259387c8cf47bf47a415aefa4812ca2e4bd93ad1a0687f7a31407",
+        "experiment_r4_northvale-hospital-v1_groq_frozen.json": "2b515ffe338f2787ed389164c4104a504a679a96b6f38b73320d773edd567904"
+      }
+    }
+  }
+}

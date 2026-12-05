@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · R4 (Stage 3) complete on `phase3-r4` · next: Stage 4 (R5)
+Status date: 2026-12-05 · R4 (Stage 3), R5 (Stage 4) complete on `phase3-r4` · next: Stage 5 (R6)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -21,6 +21,7 @@ This document lists every piece of work still needed to take the project from it
 | R2′b (= roadmap R2′-A) | Readable `maintained_by` contradictions | H1b 10/10, H2b 0/7, H3b 7→0; **verifier ready for production integration** (blocks wrong answers, does not repair) |
 | R3 (Stage 2) | Retrieval failures | Frozen `fffb0dda…`; P1–P6 all met. D 28/32 correct with 0 unsafe; recovers phrasing misses 8/8; lost Links leaves 4/8 silently incomplete |
 | R4 (Stage 3) | Domain generalisation (Northvale Hospital corpus) | Frozen `2b515ffe…`; P1, P2, P4–P6 met, P3/P7/P8 not. D 32/38 answerable, 6/6 abstentions, 1 unsafe; hybrid + RLM transfer unchanged; B2 and gate-1.0 extractor Meridian-bound; dense retrieval misses exact IDs |
+| R5 (Stage 4) | Completeness check `cc-1.0` | Frozen `ed48089a…`; H1 not met (R3c 4/8), H2–H4 met. Flags exactly the 6 incomplete or abstained answers (0/20 false), recovers none: text search cannot enumerate relations. **Not adopted** |
 | Stage 0 | Research protection | Branch-per-experiment, preregistrations, freeze records, hashes |
 
 ### Already in the codebase (product side, partial)
@@ -40,7 +41,7 @@ No persistent document ingestion pipeline (PDF route only does upload-and-search
 
 | Area | Done | Remaining |
 |---|---|---|
-| Research (Stages 0–6) | Stages 0, 1, 2 (R3), 3 (R4) | R5, R6, Phase 3 close |
+| Research (Stages 0–6) | Stages 0, 1, 2 (R3), 3 (R4), 4 (R5) | R6, Phase 3 close |
 | Product (Stages 7–17) | Prototype pieces only | All 11 stages |
 | Acceptance checklist (34 items) | ~4–5 | ~29–30 |
 
@@ -179,6 +180,19 @@ Rough effort: **~15–20% of the full roadmap complete.**
 3. Otherwise write a short "R5 closed: not necessary because…" note in `RLM_EXPERIMENTS.md`.
 
 **Done when:** one experiment is complete or R5 is closed with justification.
+
+> **Status: COMPLETE (2026-12-05, branch `phase3-r4`).** The chosen question was multi-hop completeness, R3's strongest open finding. Preregistered (`PREREGISTRATION_R5.md`), frozen, results in `RLM_EXPERIMENTS.md` → "Phase 3, R5".
+>
+> **What ran:** a check after D's answer (`cc-1.0`): one check call, then on SEARCH one retrieval and a re-answer, over 26 recorded D answers.
+>
+> **Results:**
+> - **Detection:** perfect. The check asked for a search on exactly the 6 non-correct answers and on none of the 20 correct ones.
+> - **Recovery:** zero. The searches restated the fault and returned chunks D already had.
+> - **Side effects:** 0 answers broken, 0 wrong, about 1.1k extra tokens per question.
+>
+> **Decision:** not adopted (H1 failed: R3c 4/8 against ≥ 7/8). Not included in R6.
+>
+> **What this changes for the product:** completeness must come from typed relations (Stage 8), not text search. The check could be kept as an "answer may be incomplete" flag (Stage 10 UI).
 
 **Usage cost:** zero if closed; medium if run.
 
