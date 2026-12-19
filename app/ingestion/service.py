@@ -257,6 +257,18 @@ class IngestionService:
         chunks = self.repos.delete_chunks(doc["id"])
         return {"chunks_removed": chunks, "vectors_removed": vectors, **graph}
 
+    def _reusable_vectors(self, doc: Dict[str, Any]) -> Dict[str, List[float]]:
+        """Vectors of chunks this run may produce again: the document's own (a re-ingest) and the version it
+        replaces. Keyed by chunk text, so only identical text reuses a vector."""
+        try:
+            reuse = self.vectors.vectors_by_text(doc["kb_id"], ids=self.repos.chunks.ids_for_document(doc["id"]))
+            if doc.get("replaces") and self.repos.documents.get(doc["replaces"]) is not None:
+                reuse.update(self.vectors.vectors_by_text(doc["kb_id"], where={"document_id": doc["replaces"]}))
+            return reuse
+        except Exception as exc:  # reuse is an optimisation: never let it fail an ingestion
+            log.warning("vector reuse skipped for %s: %s", doc["id"], exc)
+            return {}
+
     def _supersede(self, doc: Dict[str, Any], job: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Remove the version this document replaces, once this one is searchable."""
         old_id = doc.get("replaces")
@@ -306,6 +318,7 @@ class IngestionService:
             return out
 
         try:
+            reuse = step("collect_vectors", lambda: self._reusable_vectors(doc))
             previous = step("cleanup", lambda: self._remove_outputs(doc))
             data = Path(doc["stored_path"]).read_bytes()
             parsed = step("parse", lambda: parsers.parse(data, doc["media_type"]))
@@ -332,7 +345,7 @@ class IngestionService:
             embedded = step(
                 "embed",
                 lambda: self.vectors.add(
-                    doc["kb_id"], self.embedder, [c.id for c in chunks], [c.text for c in chunks], meta
+                    doc["kb_id"], self.embedder, [c.id for c in chunks], [c.text for c in chunks], meta, reuse
                 ),
             )
             extractor = self.extractor_factory()

@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security) and 14 (testing and quality assurance) complete and on `main` · next: Stage 15 (performance and cost)
+Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security), 14 (testing and quality assurance) and 15 (performance and cost) complete and on `main` · next: Stage 16 (deployment and operations)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -616,6 +616,17 @@ Rough effort: **~60% of the full roadmap complete.**
 
 ### Stage 15 — Performance and cost
 
+> **Status (2026-12-19): ✅ COMPLETE** on branch `stage15-performance`, merged to `main`. Numbers and method in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Ingestion (`5e535f9a`) | ✅ `scripts/perf_ingest.py`: 200-page PDF 4.17 s (48 pages/s), embedding 93% of the time, batch size no effect on CPU. **Vector reuse** for unchanged chunks (re-ingest and new versions): 200-page re-ingest 4.17 → 0.79 s. Model load 20 s, 452–558 MB |
+> | 2 Query (`8a400c4f`) | ✅ `scripts/perf_query.py`: system work p50 17.4 ms / p95 29.5 ms per new question (was ~22 ms), 8.6 ms repeated; checks 0.4 ms. Collection-handle cache and a 512-entry query-vector LRU |
+> | 3 Models and cost (`915c3d47`) | ✅ `QUESTION_MAX_INPUT_TOKENS` / `QUESTION_MAX_OUTPUT_TOKENS` cap each question; `LLM_PRICE_*_PER_MTOK` adds `cost_usd` to every answer (null when unset). gpt-oss-120b 27/40 (1 unsafe) vs 20b 24/40 (2 unsafe), ~760/110 tokens per question; 120b kept. $0.18–0.33 per 1000 questions at unverified listed prices |
+> | 4 Load (`403615af`) | ✅ `scripts/load_test.py` on a real server, mock model at 1.5 s per call, unique questions: ~11 answers/s at 32 users, 0 errors up to 64. The upload route blocked the event loop; fixed (mixed ask+upload 0.36 → 2.32 answers/s). Hard-kill restart: 6/6 queued documents complete |
+>
+> Carried forward: one SQLite connection behind a lock is the main wait after the model; ingestion and questions share CPUs (run ingestion in a separate worker, Stage 16); no GPU or multi-process runs; prices to be checked against the provider's page. **835 tests pass** (95.6% coverage of `app/`).
+
 **Goal:** known resource needs and cost per query at realistic load.
 
 **Main features**
@@ -704,8 +715,8 @@ Rough effort: **~60% of the full roadmap complete.**
 ### Production readiness
 - [x] Automated tests pass in CI
 - [x] Security tests pass (`test_security.py`, `test_accounts.py`, `test_privacy.py`, Stage 13)
-- [ ] Performance measured
-- [ ] Cost per query measured
+- [x] Performance measured ([docs/PERFORMANCE.md](docs/PERFORMANCE.md), Stage 15)
+- [x] Cost per query measured (`cost_usd` on each answer, per-question budgets, Stage 15)
 - [ ] Deployment stable
 - [ ] Monitoring and backups configured
 - [x] Recovery procedure tested (backup, verify and restore round trip, `test_security.py`, Stage 13)

@@ -399,9 +399,14 @@ class MockProvider:
     EVIDENCE = re.compile(r"^\[\d+\] \([^)]+\) (.*?)(?: Links: .*)?$", re.MULTILINE)
 
     def __init__(
-        self, script: Optional[Sequence[str]] = None, model: str = "mock-1", meter: Optional[UsageMeter] = None
+        self,
+        script: Optional[Sequence[str]] = None,
+        model: str = "mock-1",
+        meter: Optional[UsageMeter] = None,
+        latency_s: float = 0.0,
     ):
         self.name, self.model = "mock", model
+        self.latency_s = latency_s  # LLM_MOCK_LATENCY_MS: wait like a hosted model, for load tests
         self.script = list(script) if script is not None else None
         self.calls = 0
         self.prompts: List[str] = []
@@ -415,6 +420,8 @@ class MockProvider:
 
     def generate(self, prompt: str) -> Completion:
         self.prompts.append(prompt)
+        if self.latency_s > 0:
+            time.sleep(self.latency_s)
         if self.script is not None:
             text = self.script[min(self.calls, len(self.script) - 1)] if self.script else ""
         else:
@@ -474,9 +481,10 @@ def build(
     max_rate_limit_wait_s: float = 90.0,
     key_env: str = "",
     transport: Optional[httpx.BaseTransport] = None,
+    mock_latency_s: float = 0.0,
 ) -> Any:
     if name == "mock":
-        return MockProvider(model=model or "mock-1")
+        return MockProvider(model=model or "mock-1", latency_s=mock_latency_s)
     if name not in PRODUCT_PROVIDERS:
         raise ProviderUnavailable(
             f"provider {name!r} is available on the research route only; the product path supports {PRODUCT_PROVIDERS}",
@@ -512,7 +520,13 @@ def from_settings(settings: Any, transport: Optional[httpx.BaseTransport] = None
         max_rate_limit_wait_s=settings.llm_rate_limit_max_wait_s,
         transport=transport,
     )
-    primary = build(settings.llm_provider, settings.llm_model, settings.llm_base_url, **common)
+    primary = build(
+        settings.llm_provider,
+        settings.llm_model,
+        settings.llm_base_url,
+        mock_latency_s=getattr(settings, "llm_mock_latency_ms", 0) / 1000,
+        **common,
+    )
     if not settings.llm_fallback_provider:
         return primary
     fallback = build(

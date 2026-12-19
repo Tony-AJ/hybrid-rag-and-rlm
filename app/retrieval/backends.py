@@ -71,7 +71,10 @@ class KBBackend:
 
     # ------------------------------------------------------------ vector
     def embed(self, query: str) -> List[float]:
-        return self.ingestion.embedder.embed([query])[0]
+        embedder = self.ingestion.embedder
+        if hasattr(embedder, "embed_query"):
+            return embedder.embed_query(query)
+        return embedder.embed([query])[0]
 
     def vector(self, embedding: List[float], k: int) -> List[VectorHit]:
         if not self.document_ids:

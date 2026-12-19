@@ -1,0 +1,84 @@
+{
+  "questions": 38,
+  "top_k": 5,
+  "cold_first_pass_ms": {
+    "total": {
+      "p50": 17.4,
+      "p95": 29.5
+    },
+    "retrieval": {
+      "p50": 15.7,
+      "p95": 27.1
+    },
+    "generation": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "checks": {
+      "p50": 0.4,
+      "p95": 1.1
+    },
+    "rest": {
+      "p50": 0.9,
+      "p95": 3.2
+    },
+    "retrievals": {
+      "p50": 1,
+      "p95": 1
+    }
+  },
+  "warm_ms": {
+    "total": {
+      "p50": 8.6,
+      "p95": 13.3
+    },
+    "retrieval": {
+      "p50": 7.2,
+      "p95": 10.8
+    },
+    "generation": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "checks": {
+      "p50": 0.4,
+      "p95": 1.2
+    },
+    "rest": {
+      "p50": 1.1,
+      "p95": 2.1
+    },
+    "retrievals": {
+      "p50": 1,
+      "p95": 1
+    }
+  },
+  "warm_mean_total_ms": 8.7,
+  "profile_top_cumulative": [
+    "409943 function calls (388151 primitive calls) in 0.490 seconds",
+    "38    0.003    0.000    0.434    0.011 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\reasoning\\loop.py:210(run_loop)",
+    "38    0.001    0.000    0.396    0.010 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\reasoning\\retrievers.py:91(retrieve)",
+    "38    0.002    0.000    0.363    0.010 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\retrieval\\engine.py:108(run)",
+    "304    0.001    0.000    0.358    0.001 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\retrieval\\engine.py:73(step)",
+    "38    0.000    0.000    0.302    0.008 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\retrieval\\engine.py:124(<lambda>)",
+    "38    0.000    0.000    0.302    0.008 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\retrieval\\backends.py:79(vector)",
+    "38    0.000    0.000    0.301    0.008 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\ingestion\\embedding.py:218(search)",
+    "38    0.001    0.000    0.301    0.008 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\api\\models\\Collection.py:141(query)",
+    "2014/114    0.008    0.000    0.300    0.003 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\telemetry\\opentelemetry\\__init__.py:142(wrapper)",
+    "38    0.001    0.000    0.241    0.006 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\rate_limiting\\__init__.py:42(wrapper)",
+    "38    0.002    0.000    0.239    0.006 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\api\\segment.py:631(_query)",
+    "76    0.004    0.000    0.162    0.002 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\segment\\impl\\metadata\\sqlite.py:111(get_metadata)",
+    "1368    0.029    0.000    0.098    0.000 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\segment\\impl\\metadata\\sqlite.py:218(_records)",
+    "711    0.002    0.000    0.088    0.000 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\storage\\db.py:394(query)",
+    "1015    0.079    0.000    0.079    0.000 {method 'execute' of 'sqlite3.Connection' objects}",
+    "38    0.000    0.000    0.064    0.002 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\segment\\impl\\vector\\local_persistent_hnsw.py:334(query_vectors)",
+    "38    0.003    0.000    0.060    0.002 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\segment\\impl\\vector\\brute_force_index.py:120(query)",
+    "152    0.050    0.000    0.050    0.000 {method 'execute' of 'sqlite3.Cursor' objects}",
+    "423    0.001    0.000    0.049    0.000 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\retrieval\\backends.py:219(relations)",
+    "76    0.000    0.000    0.049    0.001 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\api\\models\\Collection.py:31(count)",
+    "423    0.004    0.000    0.049    0.000 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\app\\storage\\repos.py:407(relations_for_chunk)",
+    "76    0.001    0.000    0.048    0.001 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\chromadb\\api\\segment.py:622(_count)",
+    "76/38    0.008    0.000    0.047    0.001 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\numpy\\lib\\shape_base.py:267(apply_along_axis)",
+    "1368    0.003    0.000    0.046    0.000 C:\\Users\\user\\OneDrive\\Documents\\projects\\hybrid-rag-and-rlm\\.venv\\Lib\\site-packages\\pypika\\utils.py:48(_copy)"
+  ]
+}

@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
 
 from app import access
 from app import schemas as S
@@ -236,6 +237,17 @@ async def upload(
     svc: IngestionService = Depends(get_ingestion),
     principal: Principal = Depends(authenticate),
 ):
+    # Only reading the body is async. Everything else touches SQLite and the disk, so it runs in the threadpool:
+    # on the event loop it would stall every other request while it waits for the database lock (Stage 15).
+    data = await file.read(svc.max_upload_bytes + 1)
+    doc, job, duplicate = await run_in_threadpool(
+        _store_upload, request, svc, principal, file.filename or "", data, kb_id, replaces
+    )
+    body = {"document": doc, "job": job, "duplicate": duplicate}
+    return JSONResponse(body, status_code=200 if duplicate else 202)
+
+
+def _store_upload(request, svc, principal, filename, data, kb_id, replaces):
     if replaces:  # a new version goes to the knowledge base of the document it replaces
         old = access.document(svc, principal, replaces, "editor")
         kb_id = kb_id or old["kb_id"]
@@ -244,9 +256,7 @@ async def upload(
     else:  # the "default" knowledge base of the caller's default workspace, created by the first valid upload
         workspace_id = access.default_workspace(svc, principal)
         access.check_workspace(svc, principal, workspace_id, "editor")
-    data = await file.read(svc.max_upload_bytes + 1)
-    doc, job, duplicate = _errors(lambda: svc.upload(file.filename or "", data, kb_id, workspace_id, replaces))
-    kb = {"id": doc["kb_id"], "workspace_id": workspace_id}
+    doc, job, duplicate = _errors(lambda: svc.upload(filename, data, kb_id, workspace_id, replaces))
     if not duplicate:
         audit(
             svc,
@@ -254,13 +264,12 @@ async def upload(
             "document.upload",
             target_type="document",
             target_id=doc["id"],
-            workspace_id=kb["workspace_id"],
-            kb_id=kb["id"],
+            workspace_id=workspace_id,
+            kb_id=doc["kb_id"],
             size_bytes=doc["size_bytes"],
             **({"replaces": replaces, "version": doc["version"]} if replaces else {}),
         )
-    body = {"document": doc, "job": job, "duplicate": duplicate}
-    return JSONResponse(body, status_code=200 if duplicate else 202)
+    return doc, job, duplicate
 
 
 @router.get("/documents", response_model=S.DocumentList)
