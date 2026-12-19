@@ -1,43 +1,59 @@
-# ── Backend Dockerfile ──
-# FastAPI + ChromaDB + sentence-transformers + NetworkX
+# ── Backend image (Stage 16) ──
+# FastAPI product API: ingestion, hybrid retrieval, bounded reasoning, answer checks.
+#
+# - Python 3.12 and the exact pins CI tests (CPU torch + requirements-app.txt).
+# - The embedding model is downloaded at build time, so a container starts without
+#   network access to Hugging Face and without the ~20 s download.
+# - No user data is baked in: every store lives under /data (a volume), backups under /backups.
+# - Runs as an unprivileged user. Secrets come from the environment (env_file), never the image.
 
-FROM python:3.11-slim AS backend
+FROM python:3.12-slim AS base
 
-# System deps for building native extensions (numpy, tokenizers, etc.)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential gcc g++ \
-    && rm -rf /var/lib/apt/lists/*
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HF_HOME=/opt/hf
 
 WORKDIR /app
 
-# Install Poetry and export requirements
-COPY pyproject.toml poetry.lock ./
-RUN pip install --no-cache-dir poetry poetry-plugin-export \
-    && poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi --only main \
-    && pip uninstall -y poetry poetry-plugin-export
+COPY requirements-research.txt requirements-app.txt ./
+RUN pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu \
+    && pip install -r requirements-app.txt
 
-# Copy application code
+ARG EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('${EMBEDDING_MODEL}')" \
+    && chmod -R a+rX /opt/hf
+
+# Application code only. The research code (rlm/, benchmark.py, experiments/) is not in the
+# image, so the research routes stay off; the product path has its own checks (app/reasoning/checks).
+# tests/test_deploy_files.py fails if the app starts importing a local module not copied here.
 COPY app/ ./app/
 COPY graph_db/ ./graph_db/
-COPY vector_db/ ./vector_db/
-COPY hybrid_retrieval.py ./
-COPY ingest_data.py ./
-# Secrets are never baked into the image: docker-compose passes .env with env_file.
+COPY scripts/backup.py scripts/purge.py ./scripts/
 
-# The image carries the application only (no benchmark.py / rlm/ research code),
-# so the research routes are off. Every other setting comes from the environment.
-ENV APP_ENV=dev     ENABLE_RESEARCH_ROUTES=false     VECTOR_DB_PATH=/app/db/chroma_db_service     GRAPH_DB_PATH=/app/db/graph_data_service.json     UPLOAD_DIR=/app/vector_db/books
+RUN useradd --system --uid 10001 --home-dir /app app \
+    && mkdir -p /data /backups \
+    && chown app:app /data /backups
 
-# Create runtime directories
-RUN mkdir -p /app/db /app/vector_db/books
+ENV APP_ENV=prod \
+    ENABLE_RESEARCH_ROUTES=false \
+    HF_HUB_OFFLINE=1 \
+    DATABASE_URL=sqlite:////data/app.sqlite3 \
+    KB_STORE_DIR=/data/kb_chroma \
+    VECTOR_DB_PATH=/data/chroma_db_service \
+    GRAPH_DB_PATH=/data/graph_data_service.json \
+    UPLOAD_DIR=/data/uploads
 
-# Expose FastAPI port
+USER app
+VOLUME ["/data", "/backups"]
 EXPOSE 8000
 
-# Liveness: /health touches no dependency. Readiness (/ready) is for orchestrators.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3     CMD python -c "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status != 200)"
+# Liveness: /health touches no dependency. Orchestrators use /ready for traffic.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status != 200)"
 
-# Run the application
-# --no-access-log: the app logs method, path (no query string), status and time itself (app/observability.py)
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+# One process: the ingestion worker and the SQLite metadata store are in-process (ADR-0004).
+# --no-access-log: the app logs method, path (no query string), status and time itself.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", \
+     "--proxy-headers", "--forwarded-allow-ips", "*", "--timeout-graceful-shutdown", "20"]
