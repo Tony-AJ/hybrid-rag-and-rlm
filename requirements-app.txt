@@ -13,3 +13,4 @@ langchain-text-splitters==0.2.4
 posthog==7.0.1
 ruff==0.17.6
 pytest-cov==7.1.0
+psutil==7.2.2

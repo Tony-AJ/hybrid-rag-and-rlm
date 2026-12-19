@@ -1,0 +1,179 @@
+{
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gb": 11.7,
+    "gpu": false,
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "settings": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "chunk_size": 400,
+    "chunk_overlap": 40
+  },
+  "model_load_seconds": 20.0,
+  "rss_mb_after_model_load": 451.6,
+  "rss_mb_peak_seen": 558.1,
+  "rows": [
+    {
+      "file": "handbook-10.pdf",
+      "pages": 10,
+      "bytes": 7502,
+      "chunks": 20,
+      "entities": 30,
+      "relations": {
+        "supported": 10,
+        "unsupported": 0
+      },
+      "seconds": 0.53,
+      "pages_per_second": 19.0,
+      "chunks_per_second": 38.1,
+      "steps_ms": {
+        "collect_vectors": 1.4,
+        "cleanup": 1.9,
+        "parse": 153.5,
+        "chunk": 0.2,
+        "store_chunks": 4.7,
+        "embed": 274.0,
+        "extract": 1.6,
+        "verify": 0.3,
+        "store_graph": 6.2
+      },
+      "rss_mb_after": 500.9,
+      "reingest": {
+        "seconds": 0.16,
+        "embed_ms": 22.2,
+        "reused": 20,
+        "embedded": 0
+      }
+    },
+    {
+      "file": "handbook-50.pdf",
+      "pages": 50,
+      "bytes": 36523,
+      "chunks": 100,
+      "entities": 100,
+      "relations": {
+        "supported": 50,
+        "unsupported": 0
+      },
+      "seconds": 1.13,
+      "pages_per_second": 44.3,
+      "chunks_per_second": 88.7,
+      "steps_ms": {
+        "collect_vectors": 1.5,
+        "cleanup": 1.4,
+        "parse": 21.4,
+        "chunk": 0.3,
+        "store_chunks": 4.5,
+        "embed": 978.3,
+        "extract": 3.1,
+        "verify": 2.1,
+        "store_graph": 15.1
+      },
+      "rss_mb_after": 541.2,
+      "reingest": {
+        "seconds": 0.29,
+        "embed_ms": 76.5,
+        "reused": 100,
+        "embedded": 0
+      }
+    },
+    {
+      "file": "handbook-200.pdf",
+      "pages": 200,
+      "bytes": 146385,
+      "chunks": 400,
+      "entities": 250,
+      "relations": {
+        "supported": 200,
+        "unsupported": 0
+      },
+      "seconds": 4.17,
+      "pages_per_second": 47.9,
+      "chunks_per_second": 95.9,
+      "steps_ms": {
+        "collect_vectors": 2.3,
+        "cleanup": 2.3,
+        "parse": 108.3,
+        "chunk": 2.1,
+        "store_chunks": 17.1,
+        "embed": 3900.4,
+        "extract": 10.5,
+        "verify": 4.4,
+        "store_graph": 17.5
+      },
+      "rss_mb_after": 571.8,
+      "reingest": {
+        "seconds": 0.79,
+        "embed_ms": 307.4,
+        "reused": 400,
+        "embedded": 0
+      }
+    },
+    {
+      "file": "handbook-200.docx",
+      "pages": 200,
+      "bytes": 110347,
+      "chunks": 200,
+      "entities": 249,
+      "relations": {
+        "supported": 200,
+        "unsupported": 0
+      },
+      "seconds": 2.06,
+      "pages_per_second": 96.9,
+      "chunks_per_second": 96.9,
+      "steps_ms": {
+        "collect_vectors": 2.3,
+        "cleanup": 1.9,
+        "parse": 17.0,
+        "chunk": 2.3,
+        "store_chunks": 8.2,
+        "embed": 1885.1,
+        "extract": 7.4,
+        "verify": 3.0,
+        "store_graph": 18.1
+      },
+      "rss_mb_after": 571.5,
+      "reingest": {
+        "seconds": 0.62,
+        "embed_ms": 239.1,
+        "reused": 200,
+        "embedded": 0
+      }
+    },
+    {
+      "file": "handbook-200.md",
+      "pages": 200,
+      "bytes": 70268,
+      "chunks": 200,
+      "entities": 249,
+      "relations": {
+        "supported": 200,
+        "unsupported": 0
+      },
+      "seconds": 1.95,
+      "pages_per_second": 102.7,
+      "chunks_per_second": 102.7,
+      "steps_ms": {
+        "collect_vectors": 1.3,
+        "cleanup": 2.5,
+        "parse": 5.7,
+        "chunk": 2.3,
+        "store_chunks": 12.7,
+        "embed": 1760.2,
+        "extract": 15.5,
+        "verify": 4.7,
+        "store_graph": 32.9
+      },
+      "rss_mb_after": 557.5,
+      "reingest": {
+        "seconds": 0.62,
+        "embed_ms": 209.0,
+        "reused": 200,
+        "embedded": 0
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import threading
 import time
@@ -54,6 +55,10 @@ class HuggingFaceEmbedder:
         return out
 
 
+def text_key(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 class KBVectorStore:
     """Chroma collections, one per knowledge base, under one persistent directory."""
 
@@ -91,12 +96,25 @@ class KBVectorStore:
         return col
 
     def add(
-        self, kb_id: str, embedder: Embedder, ids: List[str], texts: List[str], metadatas: List[Dict[str, Any]]
+        self,
+        kb_id: str,
+        embedder: Embedder,
+        ids: List[str],
+        texts: List[str],
+        metadatas: List[Dict[str, Any]],
+        reuse: Optional[Dict[str, List[float]]] = None,
     ) -> Dict[str, float]:
+        """Embed and store chunks. `reuse` maps text_key(text) to a vector already computed for the same
+        text in this collection (same model, by construction), so unchanged chunks are not embedded again."""
         col = self.collection(kb_id, embedder)
+        reuse = reuse or {}
+        keys = [text_key(t) for t in texts]
+        missing = [i for i, k in enumerate(keys) if k not in reuse]
         started = time.perf_counter()
-        vectors = embedder.embed(texts)
+        fresh = embedder.embed([texts[i] for i in missing]) if missing else []
         seconds = time.perf_counter() - started
+        computed = dict(zip(missing, fresh, strict=False))
+        vectors = [computed[i] if i in computed else reuse[keys[i]] for i in range(len(texts))]
         bad = [i for i, v in zip(ids, vectors, strict=False) if len(v) != embedder.dim]
         if len(vectors) != len(ids) or bad:
             raise EmbeddingMismatch(f"{len(bad)} vectors do not have {embedder.dim} dimensions (e.g. {bad[:3]})")
@@ -110,8 +128,27 @@ class KBVectorStore:
             )
         return {
             "chunks": len(ids),
+            "embedded": len(missing),
+            "reused": len(ids) - len(missing),
             "embed_seconds": round(seconds, 3),
-            "chunks_per_second": round(len(ids) / seconds, 2) if seconds > 0 else None,
+            "chunks_per_second": round(len(missing) / seconds, 2) if seconds > 0 and missing else None,
+        }
+
+    def vectors_by_text(
+        self, kb_id: str, ids: Optional[List[str]] = None, where: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, List[float]]:
+        """Stored vectors keyed by text_key(chunk text), for reuse by add()."""
+        col = self.collection(kb_id)
+        if col is None or (ids is not None and not ids):
+            return {}
+        got = col.get(ids=ids, where=where, include=["documents", "embeddings"])
+        embeddings = got.get("embeddings")
+        if embeddings is None:
+            return {}
+        return {
+            text_key(text): [float(x) for x in vector]
+            for text, vector in zip(got.get("documents") or [], embeddings, strict=False)
+            if text is not None
         }
 
     def delete(self, kb_id: str, ids: List[str]) -> int:
