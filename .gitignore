@@ -37,3 +37,4 @@ backups/
 .coverage
 .coverage.*
 htmlcov/
+e2e-shots/
