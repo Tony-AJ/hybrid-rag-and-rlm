@@ -13,6 +13,7 @@ import hashlib
 import os
 import threading
 import time
+from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Protocol
 
@@ -35,6 +36,8 @@ class HuggingFaceEmbedder:
 
     _cache: Dict[str, Any] = {}
     _lock = threading.Lock()
+    _queries: "OrderedDict[tuple, List[float]]" = OrderedDict()
+    _query_lock = threading.Lock()
 
     def __init__(self, model: str, dim: int, batch_size: int = 32):
         self.model, self.dim, self.batch_size = model, dim, batch_size
@@ -54,6 +57,23 @@ class HuggingFaceEmbedder:
             out.extend(impl.embed_documents(texts[start : start + self.batch_size]))
         return out
 
+    def embed_query(self, text: str) -> List[float]:
+        """One query vector, from a small in-process LRU (a retry or a repeated loop search costs nothing)."""
+        key = (self.model, text)
+        with self._query_lock:
+            if key in self._queries:
+                self._queries.move_to_end(key)
+                return list(self._queries[key])
+        vector = self.embed([text])[0]
+        with self._query_lock:
+            self._queries[key] = vector
+            while len(self._queries) > QUERY_CACHE_SIZE:
+                self._queries.popitem(last=False)
+        return vector
+
+
+QUERY_CACHE_SIZE = 512
+
 
 def text_key(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -69,6 +89,7 @@ class KBVectorStore:
         self.root = root
         self.client = chromadb.PersistentClient(path=root)
         self._lock = threading.Lock()
+        self._handles: Dict[str, Any] = {}  # kb_id -> collection; listing every collection per search is slow
 
     @staticmethod
     def name(kb_id: str) -> str:
@@ -77,15 +98,24 @@ class KBVectorStore:
     def collection(self, kb_id: str, embedder: Optional[Embedder] = None):
         """The KB's collection; with an embedder, created if missing and checked for the same model."""
         with self._lock:
-            names = {c.name if hasattr(c, "name") else c for c in self.client.list_collections()}
-            if self.name(kb_id) not in names:
-                if embedder is None:
-                    return None
-                return self.client.create_collection(
-                    self.name(kb_id),
-                    metadata={"embedding_model": embedder.model, "embedding_dim": embedder.dim, "hnsw:space": "l2"},
-                )
-            col = self.client.get_collection(self.name(kb_id))
+            col = self._handles.get(kb_id)
+            if col is None:
+                names = {c.name if hasattr(c, "name") else c for c in self.client.list_collections()}
+                if self.name(kb_id) not in names:
+                    if embedder is None:
+                        return None
+                    col = self.client.create_collection(
+                        self.name(kb_id),
+                        metadata={
+                            "embedding_model": embedder.model,
+                            "embedding_dim": embedder.dim,
+                            "hnsw:space": "l2",
+                        },
+                    )
+                    self._handles[kb_id] = col
+                    return col
+                col = self.client.get_collection(self.name(kb_id))
+                self._handles[kb_id] = col
         if embedder is not None:
             meta = col.metadata or {}
             if meta.get("embedding_model") != embedder.model or int(meta.get("embedding_dim", -1)) != embedder.dim:
@@ -167,6 +197,7 @@ class KBVectorStore:
             return 0
         held = col.count()
         with self._lock:
+            self._handles.pop(kb_id, None)
             self.client.delete_collection(self.name(kb_id))
         return held
 

@@ -76,3 +76,31 @@ def test_reuse_failure_falls_back_to_embedding(tmp_path, monkeypatch):
     m = job_metrics(svc, doc["id"])
     assert svc.repos.documents.get(doc["id"])["status"] == "completed"
     assert m["reused"] == 0 and m["embedded"] == m["chunks"]
+
+
+def test_query_vectors_are_cached(monkeypatch):
+    from app.ingestion import embedding
+
+    emb = embedding.HuggingFaceEmbedder("fake-model-for-cache-test", 4)
+    calls = []
+    monkeypatch.setattr(emb, "embed", lambda texts: calls.append(texts) or [[0.1, 0.2, 0.3, 0.4] for _ in texts])
+    monkeypatch.setattr(embedding, "QUERY_CACHE_SIZE", 2)
+    emb._queries.clear()
+    assert emb.embed_query("a") == emb.embed_query("a") == [0.1, 0.2, 0.3, 0.4]
+    emb.embed_query("b")
+    emb.embed_query("c")  # evicts "a"
+    emb.embed_query("a")
+    assert calls == [["a"], ["b"], ["c"], ["a"]]
+    emb.embed_query("a")[0] = 9.0  # callers get a copy
+    assert emb.embed_query("a")[0] == 0.1
+
+
+def test_collection_handles_survive_drop_and_recreate(tmp_path):
+    from app.ingestion.embedding import KBVectorStore
+
+    store, emb = KBVectorStore(str(tmp_path / "c")), FakeEmbedder(dim=8)
+    store.add("k1", emb, ["a"], ["alpha text"], [{"document_id": "d"}])
+    assert store.collection("k1") is store.collection("k1")  # cached handle
+    assert store.drop("k1") == 1 and store.collection("k1") is None
+    store.add("k1", emb, ["b"], ["beta text"], [{"document_id": "d"}])
+    assert store.count("k1") == 1 and store.get("k1", ["b"])["ids"] == ["b"]
