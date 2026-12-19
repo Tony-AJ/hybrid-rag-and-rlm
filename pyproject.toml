@@ -63,3 +63,7 @@ ignore = [
 "app/vector_db.py" = ["E402"]
 "app/routers/rlm.py" = ["E402"]
 "tests/**" = ["B011", "E501"]  # long literal fixtures
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/routers/rlm.py", "app/routers/graph.py", "app/routers/stats.py", "app/routers/pdf.py"]

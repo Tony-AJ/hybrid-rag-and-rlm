@@ -46,8 +46,10 @@ jobs:
           path: ~/.cache/huggingface
           key: hf-all-MiniLM-L6-v2
 
-      - name: Tests
-        run: python -m pytest -q
+      - name: Tests (with a coverage floor on app/)
+        # 95.5% of app/ was covered when the floor was set (Stage 14). The Phase 1
+        # research routers are left out in pyproject.toml ([tool.coverage.run]).
+        run: python -m pytest -q --cov=app --cov-report=term:skip-covered --cov-fail-under=93
 
       - name: Research artefacts unchanged (content hashes)
         # Linux checkouts use LF; the manifest falls back to LF-normalised hashes and

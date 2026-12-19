@@ -12,3 +12,4 @@ python-multipart==0.0.9
 langchain-text-splitters==0.2.4
 posthog==7.0.1
 ruff==0.17.6
+pytest-cov==7.1.0
