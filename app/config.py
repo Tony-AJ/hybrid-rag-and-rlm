@@ -97,6 +97,12 @@ class Settings:
     # RLM loop bounds (loop 1.7)
     rlm_max_steps: int = 3
     rlm_max_retrievals: int = 3
+    # Cost (Stage 15): token budgets per question (a call that would pass them is not made) and the
+    # model's price per million tokens in USD, for the cost estimate on each answer (0 = not set)
+    question_max_input_tokens: int = 24000
+    question_max_output_tokens: int = 4000
+    llm_price_input_per_mtok: float = 0.0
+    llm_price_output_per_mtok: float = 0.0
 
     # Feature flags
     verifier_enabled: bool = True  # answer checks on (gate, relver, ambiguity, conflicts)
@@ -229,12 +235,16 @@ def validate(s: Settings) -> None:
         "llm_max_tokens",
         "rlm_max_steps",
         "rlm_max_retrievals",
+        "question_max_input_tokens",
+        "question_max_output_tokens",
     ):
         if getattr(s, name) <= 0:
             problems.append(f"{ENV_NAMES[name]} must be positive")
     for name in ("rlm_max_steps", "rlm_max_retrievals"):
         if getattr(s, name) > 10:
             problems.append(f"{ENV_NAMES[name]} must be <= 10 (each step can call the model)")
+    if s.llm_price_input_per_mtok < 0 or s.llm_price_output_per_mtok < 0:
+        problems.append("LLM_PRICE_INPUT_PER_MTOK and LLM_PRICE_OUTPUT_PER_MTOK must be >= 0 (0 means not set)")
     if s.rate_limit_per_min < 0 or s.rate_limit_model_per_min < 0:
         problems.append("RATE_LIMIT_PER_MIN and RATE_LIMIT_MODEL_PER_MIN must be >= 0 (0 turns the limit off)")
     if not 0 < s.session_ttl_hours <= 24 * 90:

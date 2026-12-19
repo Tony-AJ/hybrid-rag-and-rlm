@@ -66,6 +66,8 @@ class AnswerRequest:
     top_k: int = 5
     verify: bool = True
     relation_verify: bool = True
+    max_input_tokens: int = 24000
+    max_output_tokens: int = 4000
 
     def __post_init__(self) -> None:
         self.question = (self.question or "").strip()
@@ -287,7 +289,13 @@ def answer(
         if missing:
             warnings.append(f"not searched (not in this knowledge base or not completed): {missing}")
         scope = completed & set(request.document_ids)
-    limits = rloop.Limits(max_steps=request.max_steps, max_retrievals=request.max_retrievals, top_k=request.top_k)
+    limits = rloop.Limits(
+        max_steps=request.max_steps,
+        max_retrievals=request.max_retrievals,
+        top_k=request.top_k,
+        max_input_tokens=request.max_input_tokens,
+        max_output_tokens=request.max_output_tokens,
+    )
     describe = getattr(provider, "describe", None)
     model = describe() if callable(describe) else {"provider": getattr(provider, "name", "unknown")}
     trace.log(
@@ -327,7 +335,13 @@ def answer(
             **_empty_citations(),
             "loop": {"stop_reason": "empty_scope", "abstain_reason": "empty_scope", "steps": 0, "draft": None},
             "checks": {"applied": False},
-            "usage": {"retrieval_calls": 0, "generation_calls": 0, "input_tokens": 0, "output_tokens": 0},
+            "usage": {
+                "retrieval_calls": 0,
+                "generation_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "cost_usd": 0.0,
+            },
             "latency_ms": round((time.perf_counter() - started) * 1000, 3),
         }
 
@@ -408,11 +422,22 @@ def answer(
             "draft": run.answer if run.answer != final else None,
         },
         "checks": checked["checks"],
-        "usage": run.usage(),
+        "usage": with_cost(run.usage()),
         "latency_ms": round((time.perf_counter() - started) * 1000, 3),
     }
     trace.log("done", status=result["status"], abstained=abstained, reason=reason, latency_ms=result["latency_ms"])
     return result
+
+
+def with_cost(usage: Dict[str, Any]) -> Dict[str, Any]:
+    """Add `cost_usd` from LLM_PRICE_*_PER_MTOK; None when no price is set (the provider's price is unknown)."""
+    s = get_settings()
+    if s.llm_price_input_per_mtok <= 0 and s.llm_price_output_per_mtok <= 0:
+        return {**usage, "cost_usd": None}
+    cost = (
+        usage["input_tokens"] * s.llm_price_input_per_mtok + usage["output_tokens"] * s.llm_price_output_per_mtok
+    ) / 1e6
+    return {**usage, "cost_usd": round(cost, 6)}
 
 
 def request_from_settings(settings: Any, **overrides: Any) -> AnswerRequest:
@@ -422,6 +447,8 @@ def request_from_settings(settings: Any, **overrides: Any) -> AnswerRequest:
         "max_retrievals": settings.rlm_max_retrievals,
         "verify": settings.verifier_enabled,
         "relation_verify": settings.relation_verify,
+        "max_input_tokens": getattr(settings, "question_max_input_tokens", 24000),
+        "max_output_tokens": getattr(settings, "question_max_output_tokens", 4000),
     }
     values.update({k: v for k, v in overrides.items() if v is not None})
     return AnswerRequest(**values)
