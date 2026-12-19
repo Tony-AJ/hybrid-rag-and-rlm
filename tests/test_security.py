@@ -215,7 +215,7 @@ def test_backup_round_trip(tmp_path):
     folder = backup.create(db_url, str(source / "kb_chroma"), str(source / "uploads"), str(tmp_path / "backups"), "t")
     manifest = backup.verify(str(folder))
     assert manifest["counts"]["documents"] == 1 and manifest["counts"]["users"] == 1
-    assert manifest["schema_version"] == 8 and "metadata.sqlite3" in manifest["files"]
+    assert manifest["schema_version"] == 9 and "metadata.sqlite3" in manifest["files"]
 
     # restore somewhere else, as on a new machine
     target = tmp_path / "restored"

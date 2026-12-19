@@ -316,6 +316,12 @@ MIGRATIONS: List[str] = [
     UPDATE feedback SET owner = 'usr_' || substr(owner, 5) WHERE owner LIKE 'key\\_%' ESCAPE '\\';
     UPDATE feedback SET reviewed_by = 'usr_' || substr(reviewed_by, 5) WHERE reviewed_by LIKE 'key\\_%' ESCAPE '\\'
     """,
+    # 9 (Stage 14): document versions. A new version names the document it replaces; the old
+    # one is removed when the new one completes. `replaces` is kept as history, so no foreign key.
+    """
+    ALTER TABLE documents ADD COLUMN version INTEGER NOT NULL DEFAULT 1;
+    ALTER TABLE documents ADD COLUMN replaces TEXT;
+    """,
 ]
 
 SHARED_WORKSPACE = "ws_shared"

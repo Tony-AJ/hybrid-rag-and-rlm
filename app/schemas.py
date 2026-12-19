@@ -99,6 +99,8 @@ class DocumentOut(Open):
     title: Optional[str] = None
     page_count: Optional[int] = None
     chunk_count: int
+    version: int = 1
+    replaces: Optional[str] = None
     error: Optional[str] = None
     created_at: str
     updated_at: str

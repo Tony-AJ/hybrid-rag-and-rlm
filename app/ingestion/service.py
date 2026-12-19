@@ -149,11 +149,29 @@ class IngestionService:
 
     # ------------------------------------------------------------ upload
     def upload(
-        self, filename: str, data: bytes, kb_id: Optional[str] = None, workspace_id: str = SHARED_WORKSPACE
+        self,
+        filename: str,
+        data: bytes,
+        kb_id: Optional[str] = None,
+        workspace_id: str = SHARED_WORKSPACE,
+        replaces: Optional[str] = None,
     ) -> Tuple[Dict, Dict, bool]:
+        """Store a file and queue its ingestion. With `replaces`, the file is a new version of that
+        document: the old version keeps answering until the new one completes, then it is removed."""
         name = safe_name(filename)
         media_type = detect_media_type(name, data, self.max_upload_bytes)
         kb = self.kb(kb_id, workspace_id)
+        version, previous = 1, None
+        if replaces:
+            previous = self.document(replaces)
+            if previous["kb_id"] != kb["id"]:
+                raise Conflict("a new version must be uploaded to the knowledge base of the document it replaces")
+            pending = self.repos.db.one(
+                "SELECT id FROM documents WHERE replaces = ? AND status IN ('pending', 'processing')", (replaces,)
+            )
+            if pending:
+                raise Conflict(f"a new version of this document is already being ingested: {pending['id']}")
+            version = int(previous.get("version") or 1) + 1
         if kb["embedding_model"] != self.embedder.model:
             raise Conflict(
                 f"knowledge base {kb['name']} uses {kb['embedding_model']}; this server embeds with "
@@ -166,7 +184,14 @@ class IngestionService:
             return existing, jobs[-1] if jobs else None, True
 
         doc = self.repos.documents.create(
-            kb_id=kb["id"], filename=name, media_type=media_type, size_bytes=len(data), sha256=digest, stored_path=""
+            kb_id=kb["id"],
+            filename=name,
+            media_type=media_type,
+            size_bytes=len(data),
+            sha256=digest,
+            stored_path="",
+            version=version,
+            replaces=previous["id"] if previous else None,
         )
         folder = self.upload_dir / kb["id"]
         folder.mkdir(parents=True, exist_ok=True)
@@ -231,6 +256,19 @@ class IngestionService:
         graph = self.repos.graph.remove_document(doc["id"])
         chunks = self.repos.delete_chunks(doc["id"])
         return {"chunks_removed": chunks, "vectors_removed": vectors, **graph}
+
+    def _supersede(self, doc: Dict[str, Any], job: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Remove the version this document replaces, once this one is searchable."""
+        old_id = doc.get("replaces")
+        if not old_id or self.repos.documents.get(old_id) is None:
+            return None
+        try:
+            removed = self.delete(old_id)
+        except Conflict as exc:  # the old version is mid-reingest; it stays and the event says why
+            self.repos.jobs.event(job, "supersede_skipped", str(exc))
+            return None
+        self.repos.jobs.event(job, "superseded", old_id)
+        return removed
 
     def _wake(self) -> None:
         if self.on_job:
@@ -322,6 +360,9 @@ class IngestionService:
                 "entities": stored["entities"],
                 "replaced": previous,
             }
+            superseded = self._supersede(doc, job)
+            if superseded:
+                metrics["superseded"] = superseded
             self.repos.jobs.finish(job, "completed", metrics=metrics)
             log.info(
                 "ingested %s: %d chunks, %d entities, %d relations",
