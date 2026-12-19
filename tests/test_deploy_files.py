@@ -78,3 +78,11 @@ def test_proxy_accepts_the_largest_upload_and_sends_security_headers():
     for header in ("X-Content-Type-Options", "X-Frame-Options", "Content-Security-Policy", "Referrer-Policy"):
         assert f"add_header {header}" in NGINX
     assert "proxy_pass http://backend:8000/;" in NGINX and "listen 8080;" in NGINX
+
+
+def test_schema_reference_matches_the_migrations():
+    import subprocess
+    import sys
+
+    res = subprocess.run([sys.executable, str(ROOT / "scripts" / "dump_schema.py"), "--check"], capture_output=True)
+    assert res.returncode == 0, res.stderr.decode()

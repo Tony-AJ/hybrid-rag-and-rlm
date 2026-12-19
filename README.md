@@ -8,14 +8,44 @@
 [![Docker](https://img.shields.io/badge/Container-Docker%20Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Tests](https://img.shields.io/badge/Tests-Pytest%20Passing-success?logo=pytest&logoColor=white)](https://pytest.org/)
 
-A research-grade, production-ready **Hybrid Vector + Knowledge Graph Retrieval-Augmented Generation (RAG)** platform paired with a bounded **Retrieve-and-Reason Loop Model (RLM)**.
+Ask questions about your own documents and get answers where **every sentence is cited or marked as unsupported**. Documents become a knowledge base with both a vector index and a knowledge graph; a bounded **retrieve-and-reason loop (RLM)** searches them, a hosted or local model drafts the answer, and **deterministic checks** remove what the evidence doesn't support. The system retrieves and checks evidence; it does not train or fine-tune a model.
 
-By combining unstructured semantic similarity with structured multi-hop relational graph traversals, this system solves the context-fragmentation and multi-hop reasoning failures inherent to pure vector search. It features an explainable hybrid scoring pipeline, rigorous benchmarking harness, fusion ablation studies, a bounded reasoning loop with multi-provider LLM support (Google Gemini, Anthropic Claude, Mock), and an interactive React web studio.
+The project has two parts: a preregistered **research study** of vector, graph, hybrid and RLM architectures (Phases 1–3, R1–R8), and the **product** built from its results: the `/v1` API, the Gloss web app, multi-user workspaces, deployment and operations (Stages 7–17). Release **v1.0.0**.
+
+## At a glance
+
+![Gloss: a cited answer](docs/images/gloss-answer.png)
+
+| Result | Value | Source |
+|---|---|---|
+| Hybrid vs vector retrieval (60 questions) | recall@5 0.633 vs 0.375; single-pass accuracy 93% vs 55% | [RESEARCH.md](docs/RESEARCH.md) |
+| Hybrid + RLM loop | 60/60 correct; recovers 28/32 retrieval failures (single pass 16/32) | [RESEARCH.md](docs/RESEARCH.md) |
+| With the answer checks | 0 unsafe answers on missing evidence and wrong graph edges; 173/192 good, 1 unsafe on all recorded rows | [RESEARCH.md](docs/RESEARCH.md) |
+| Product evaluation (new corpus, 40 questions) | 27/40 correct, 1 unsafe, every no-evidence question abstained | [EVALUATION.md](docs/EVALUATION.md) |
+| Cost and speed | ~760 input / 110 output tokens per question, $0.18–0.33 per 1000 questions (prices unverified), p50 7 s | [PERFORMANCE.md](docs/PERFORMANCE.md) |
+| Quality gates | 852 tests, 95% coverage, browser smoke test and container staging test in CI | [CI](.github/workflows/ci.yml) |
+
+**Documentation**
+
+| For | Read |
+|---|---|
+| Using Gloss | [User guide](docs/USER_GUIDE.md) · [demo video](docs/demo/gloss-demo.webm) |
+| Running a server | [Deployment](docs/DEPLOYMENT.md) · [Admin guide](docs/ADMIN_GUIDE.md) · [Operations runbook](docs/OPERATIONS.md) · [Security](docs/SECURITY.md) |
+| Developers | [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Schema](docs/SCHEMA.md) · [Ingestion](docs/INGESTION.md) · [Retrieval](docs/RETRIEVAL.md) · [Reasoning](docs/REASONING.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [ADRs](docs/adr/) |
+| Research | [Summary](docs/RESEARCH.md) · [full record](RLM_EXPERIMENTS.md) · [reproduce](REPRODUCE.md) · [product evaluation](docs/EVALUATION.md) · [performance](docs/PERFORMANCE.md) |
+
+**Limitations.** The research corpora are synthetic and the cells are small; every result
+uses one model (`gpt-oss-120b`). On real-style documents the relation check over-blocks facts
+stated in tables or short "X is Y" sentences, and multi-step questions often stop one hop short
+([EVALUATION.md](docs/EVALUATION.md)). One server process with SQLite; no public deployment yet
+([DEPLOYMENT.md](docs/DEPLOYMENT.md#10-not-covered)). History and older sections below describe
+the research platform as it grew; the guides above are current.
 
 ---
 
 ## 📑 Table of Contents
 
+- [At a glance](#at-a-glance)
 - [Complete System Architecture](#-complete-system-architecture)
 - [Key Features](#-key-features)
 - [Product Platform: Knowledge Bases, Retrieval and Answers](#-product-platform-knowledge-bases-retrieval-and-answers)
@@ -308,7 +338,7 @@ With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: 
 
 ### Testing and product evaluation (Stage 14)
 
-- `python -m pytest` runs the unit, integration and end-to-end suites (835 tests; CI enforces 93% coverage of `app/`). `tests/test_e2e_scenarios.py` walks the roadmap's eleven user scenarios through `/v1`.
+- `python -m pytest` runs the unit, integration and end-to-end suites (852 tests; CI enforces 93% coverage of `app/`). `tests/test_e2e_scenarios.py` walks the roadmap's eleven user scenarios through `/v1`.
 - `python scripts/e2e_smoke.py` drives the Gloss app in Chromium against an isolated API (also a CI job).
 - **Document versions:** upload with `replaces=<document id>`; the old version answers until the new one is ready, then it is removed.
 - `python eval/product/product_eval.py --provider groq --model openai/gpt-oss-120b` measures answer quality on a separate corpus. Latest: 27/40 correct, 1 unsafe, every no-evidence question abstained. Details and known weaknesses in [docs/EVALUATION.md](docs/EVALUATION.md).

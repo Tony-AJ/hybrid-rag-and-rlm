@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "devforge_db"
-version = "0.1.0"
+version = "1.0.0"
 description = "Everything you need to know to get started with LangChain"
 authors = ["bhancock_ai <brandon@brandonhancock.io>"]
 

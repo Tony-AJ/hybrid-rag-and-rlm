@@ -17,11 +17,15 @@ const EMAIL = process.env.SMOKE_EMAIL
 const PASSWORD = process.env.SMOKE_PASSWORD
 const SHOTS = process.env.SMOKE_SHOTS || '.'
 const DOC = process.env.SMOKE_DOC
+// SMOKE_VIDEO: record the walk as a demo, slowed down so a viewer can follow it
+const VIDEO = process.env.SMOKE_VIDEO
 
 const problems = []
 const steps = []
-const browser = await chromium.launch()
-const page = await browser.newPage({ viewport: { width: 1360, height: 900 } })
+const browser = await chromium.launch(VIDEO ? { slowMo: 350 } : {})
+const viewport = { width: 1360, height: 900 }
+const context = await browser.newContext({ viewport, ...(VIDEO ? { recordVideo: { dir: VIDEO, size: viewport } } : {}) })
+const page = await context.newPage()
 page.on('pageerror', (e) => problems.push(`page error: ${e.message}`))
 page.on('console', (m) => {
   // 401s are the app asking for a session before sign-in; it handles them
@@ -96,6 +100,12 @@ try {
   }
 } catch {
   failed = true
+}
+const video = page.video()
+await context.close() // writes the video
+if (video) {
+  await video.saveAs(path.join(VIDEO, 'gloss-demo.webm'))
+  await video.delete()
 }
 await browser.close()
 console.log(JSON.stringify({ steps, problems }, null, 2))

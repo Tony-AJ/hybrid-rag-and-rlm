@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security), 14 (testing and quality assurance), 15 (performance and cost) and 16 (deployment and operations) complete and on `main` · next: Stage 17 (final documentation and release)
+Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security), 14 (testing and quality assurance), 15 (performance and cost), 16 (deployment and operations) and 17 (documentation and release, `v1.0.0`) complete and on `main` · open: public hosting, the `RELATION_VERIFY` default and the history rewrite (owner decisions)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -676,6 +676,15 @@ Rough effort: **~60% of the full roadmap complete.**
 
 ### Stage 17 — Final documentation and release
 
+> **Status (2026-12-19): ✅ COMPLETE** on branch `stage17-release`, merged to `main`, tagged `v1.0.0`.
+>
+> | Step | State |
+> |---|---|
+> | 1 Research (`abb3f32b`) | ✅ [docs/RESEARCH.md](docs/RESEARCH.md): problem, architectures, method, results, R1–R8, product evaluation, answers to the research questions, limitations, reproduction |
+> | 2 Technical (`de5d4767`) | ✅ `arch_image/arch.png` redrawn from `arch.svg` (`scripts/render_arch.py`); [docs/SCHEMA.md](docs/SCHEMA.md) generated from the migrations and checked by a test; [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) with Ollama and Docker setup |
+> | 3 Product (`57ccca64`) | ✅ [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) with screenshots; demo video [docs/demo/gloss-demo.webm](docs/demo/gloss-demo.webm) recorded by `scripts/e2e_smoke.py --video` |
+> | 4 Release | ✅ README "At a glance" (results, docs map, limitations), `LICENSE` (MIT, as the README stated), [CHANGELOG.md](CHANGELOG.md), version 1.0.0, tag `v1.0.0`. No GitHub release page: that needs a GitHub token |
+
 **Goal:** another developer can understand, install, run, evaluate and extend the system.
 
 **Main features**
@@ -733,14 +742,14 @@ Rough effort: **~60% of the full roadmap complete.**
 - [x] Recovery procedure tested (backup, verify and restore round trip, `test_security.py`, Stage 13)
 
 ### Release
-- [ ] Research documentation complete
-- [ ] Technical documentation complete
-- [ ] User guide complete
-- [x] README updated (through Stage 13; refreshed again at release)
-- [ ] Demo recorded
-- [ ] Versioned release published
+- [x] Research documentation complete ([docs/RESEARCH.md](docs/RESEARCH.md), Stage 17)
+- [x] Technical documentation complete (architecture, API, schema, deployment, troubleshooting, Stage 17)
+- [x] User guide complete ([docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md), Stage 17)
+- [x] README updated (release refresh, Stage 17)
+- [x] Demo recorded ([docs/demo/gloss-demo.webm](docs/demo/gloss-demo.webm), Stage 17)
+- [x] Versioned release published (tag `v1.0.0`, [CHANGELOG.md](CHANGELOG.md), Stage 17)
 
-**25 / 34 complete.**
+**33 / 34 complete.** Open: a stable public deployment (needs the owner's host and domain).
 
 ---
 
