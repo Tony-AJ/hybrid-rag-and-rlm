@@ -103,6 +103,7 @@ class Settings:
     question_max_output_tokens: int = 4000
     llm_price_input_per_mtok: float = 0.0
     llm_price_output_per_mtok: float = 0.0
+    llm_mock_latency_ms: int = 0  # the mock provider waits this long per call (load tests); prod refuses mock
 
     # Feature flags
     verifier_enabled: bool = True  # answer checks on (gate, relver, ambiguity, conflicts)
@@ -243,6 +244,8 @@ def validate(s: Settings) -> None:
     for name in ("rlm_max_steps", "rlm_max_retrievals"):
         if getattr(s, name) > 10:
             problems.append(f"{ENV_NAMES[name]} must be <= 10 (each step can call the model)")
+    if s.llm_mock_latency_ms < 0:
+        problems.append("LLM_MOCK_LATENCY_MS must be >= 0")
     if s.llm_price_input_per_mtok < 0 or s.llm_price_output_per_mtok < 0:
         problems.append("LLM_PRICE_INPUT_PER_MTOK and LLM_PRICE_OUTPUT_PER_MTOK must be >= 0 (0 means not set)")
     if s.rate_limit_per_min < 0 or s.rate_limit_model_per_min < 0:

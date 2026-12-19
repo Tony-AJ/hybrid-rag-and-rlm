@@ -50,8 +50,23 @@ def test_budgets_come_from_settings():
     [
         ({"QUESTION_MAX_INPUT_TOKENS": "0"}, "QUESTION_MAX_INPUT_TOKENS must be positive"),
         ({"LLM_PRICE_OUTPUT_PER_MTOK": "-1"}, "must be >= 0"),
+        ({"LLM_MOCK_LATENCY_MS": "-5"}, "LLM_MOCK_LATENCY_MS must be >= 0"),
     ],
 )
 def test_invalid_cost_settings_are_rejected(env, fragment):
     with pytest.raises(config.SettingsError, match=fragment):
         config.load_settings({"APP_ENV": "test", **env})
+
+
+def test_mock_latency_setting_makes_the_mock_wait():
+    import time
+
+    from app.llm import providers
+
+    s = config.load_settings({"APP_ENV": "test", "LLM_PROVIDER": "mock", "LLM_MOCK_LATENCY_MS": "120"})
+    mock = providers.from_settings(s)
+    assert isinstance(mock, providers.MockProvider) and mock.latency_s == pytest.approx(0.12)
+    t = time.perf_counter()
+    mock.generate("Question: x")
+    assert time.perf_counter() - t >= 0.1
+    assert providers.from_settings(config.load_settings({"APP_ENV": "test", "LLM_PROVIDER": "mock"})).latency_s == 0
