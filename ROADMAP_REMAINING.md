@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security), 14 (testing and quality assurance) and 15 (performance and cost) complete and on `main` · next: Stage 16 (deployment and operations)
+Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security), 14 (testing and quality assurance), 15 (performance and cost) and 16 (deployment and operations) complete and on `main` · next: Stage 17 (final documentation and release)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -646,6 +646,17 @@ Rough effort: **~60% of the full roadmap complete.**
 
 ### Stage 16 — Deployment and operations
 
+> **Status (2026-12-19): ✅ COMPLETE for the self-hosted container stack** on branch `stage16-deployment`, merged to `main`. Guides: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/OPERATIONS.md](docs/OPERATIONS.md).
+>
+> | Step | State |
+> |---|---|
+> | 1 Containers (`5d39b76b`) | ✅ Backend image rebuilt: Python 3.12 with the CI pins, embedding model baked in, app code only (the old image copied `vector_db/` with uploaded files), unprivileged, stores on `/data`. Frontend on unprivileged nginx with security headers. Compose: named volumes, health-gated startup, API not published, log rotation. `deploy/compose.https.yml` (Caddy) for HTTPS. `scripts/deploy_check.py` and `scripts/stack_test.py`; CI job `stack` |
+> | 2 Environment and monitoring (`6e51ff05`) | ✅ `GET /v1/admin/metrics` (JSON, Prometheus); online backups `POST /v1/admin/backups` under the ingestion write lock, scheduled daily in the image; `scripts/monitor.py` alerts (exit code, webhook) |
+> | 3 Release (`211cab72`) | ✅ Older code refuses a newer schema (`SchemaTooNew`); `/health` reports `APP_VERSION`; release and rollback procedure. Staging test: deploy, smoke, restart, crash, rebuild, backup, restore, version, monitor, provider outage, 13/13 |
+> | 4 Operations | ✅ Runbook: alerts and first steps, API down, 5xx, slow answers, ingestion, model provider, disk, backups, restore, security incidents |
+>
+> Not done: deployment to a public host (needs the owner's domain and host account); Postgres and several API processes (ADR-0002/0004). **851 tests pass** (95.5% coverage of `app/`).
+
 **Goal:** a stable, monitored, recoverable deployment.
 
 **Main features**
@@ -717,8 +728,8 @@ Rough effort: **~60% of the full roadmap complete.**
 - [x] Security tests pass (`test_security.py`, `test_accounts.py`, `test_privacy.py`, Stage 13)
 - [x] Performance measured ([docs/PERFORMANCE.md](docs/PERFORMANCE.md), Stage 15)
 - [x] Cost per query measured (`cost_usd` on each answer, per-question budgets, Stage 15)
-- [ ] Deployment stable
-- [ ] Monitoring and backups configured
+- [ ] Deployment stable (container stack tested in staging and CI on every push to `main`; no public host yet, Stage 16)
+- [x] Monitoring and backups configured (`/v1/admin/metrics`, `scripts/monitor.py`, daily backups with a tested restore, Stage 16)
 - [x] Recovery procedure tested (backup, verify and restore round trip, `test_security.py`, Stage 13)
 
 ### Release
