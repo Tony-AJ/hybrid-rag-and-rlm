@@ -305,10 +305,18 @@ With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: 
 
 ### Testing and product evaluation (Stage 14)
 
-- `python -m pytest` runs the unit, integration and end-to-end suites (811 tests; CI enforces 93% coverage of `app/`). `tests/test_e2e_scenarios.py` walks the roadmap's eleven user scenarios through `/v1`.
+- `python -m pytest` runs the unit, integration and end-to-end suites (835 tests; CI enforces 93% coverage of `app/`). `tests/test_e2e_scenarios.py` walks the roadmap's eleven user scenarios through `/v1`.
 - `python scripts/e2e_smoke.py` drives the Gloss app in Chromium against an isolated API (also a CI job).
 - **Document versions:** upload with `replaces=<document id>`; the old version answers until the new one is ready, then it is removed.
 - `python eval/product/product_eval.py --provider groq --model openai/gpt-oss-120b` measures answer quality on a separate corpus. Latest: 27/40 correct, 1 unsafe, every no-evidence question abstained. Details and known weaknesses in [docs/EVALUATION.md](docs/EVALUATION.md).
+
+### Performance and cost (Stage 15)
+
+- **Ingestion:** a 200-page PDF takes about 4 s on a 12-thread CPU without a GPU; embedding is 93% of that. Unchanged chunks keep their vectors, so re-ingesting or uploading a new version is about 5× faster.
+- **Questions:** the system's own work is ~17 ms p50 per question; the model's time (p50 ~7 s with Groq gpt-oss-120b) dominates.
+- **Cost:** about 760 input and 110 output tokens per question. `QUESTION_MAX_INPUT_TOKENS` / `QUESTION_MAX_OUTPUT_TOKENS` cap each question; set `LLM_PRICE_INPUT_PER_MTOK` / `LLM_PRICE_OUTPUT_PER_MTOK` and each answer reports `usage.cost_usd`.
+- **Load:** one server process answers ~11 questions/s at 32 concurrent users (model simulated at 1.5 s per call), with no errors up to 64; it recovers queued uploads after a hard kill.
+- Scripts: `scripts/perf_ingest.py`, `scripts/perf_query.py`, `scripts/load_test.py`. Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ### Accounts, workspaces and security (Stage 13)
 
@@ -346,6 +354,8 @@ The isolation statement, what is logged, the deployment checklist and the known 
 | `LOGIN_MAX_FAILURES`, `LOGIN_LOCKOUT_MIN`, `RATE_LIMIT_LOGIN_PER_MIN` | 5, 15, 10 | lockout and sign-in rate limit |
 | `LOG_CONTENT` | false | put question, answer and document text in logs |
 | `RETENTION_DAYS`, `AUDIT_RETENTION_DAYS` | 0, 365 | how long conversations, traces and audit events are kept (0 = for good) |
+| `QUESTION_MAX_INPUT_TOKENS`, `QUESTION_MAX_OUTPUT_TOKENS` | 24000, 4000 | token budget per question across all model calls |
+| `LLM_PRICE_INPUT_PER_MTOK`, `LLM_PRICE_OUTPUT_PER_MTOK` | 0, 0 | prices for `usage.cost_usd` (0 = not reported) |
 
 ### Validation of the product path
 
