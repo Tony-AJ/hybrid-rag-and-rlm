@@ -17,3 +17,7 @@ experiment_r7_*.json -text
 experiment_r8_*.json -text
 benchmark_corpora/meridian/conflict/** -text
 benchmark_corpora/r7c_ambiguity.json -text
+
+# Stage 14 product evaluation corpus: hashed byte for byte
+eval/product/corpus/** -text
+eval/product/versions/** -text
