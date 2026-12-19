@@ -99,6 +99,9 @@ Isolation. Every route that names a knowledge base, document, job, conversation 
 | POST | `/v1/admin/retention/purge` | `{"dry_run"?}` | removes conversations, traces, ended sessions and audit events past retention ([SECURITY.md](SECURITY.md#retention-and-deletion-policy)) |
 | GET | `/v1/admin/api-keys` | – | key records (never the key or its hash) |
 | DELETE | `/v1/admin/api-keys/{id}` | – | the revoked record; the key is refused from the next request on |
+| GET | `/v1/admin/metrics?format=json\|prometheus` | – | operational metrics: requests by route group and status, p50/p95 and 5xx over five minutes, model calls, tokens and errors, ingestion jobs, storage bytes, free disk, process memory, backup age ([DEPLOYMENT.md](DEPLOYMENT.md#7-monitoring-and-alerting)) |
+| POST | `/v1/admin/backups` | `{"label"?}` | 201: a consistent backup while the server runs (waits for the document being processed), then prunes beyond `BACKUP_KEEP` |
+| GET | `/v1/admin/backups` | – | backups newest first, with schema version and counts, plus `keep` and `interval_hours` |
 
 ```bash
 export ADMIN_API_KEY=…   # in the server environment

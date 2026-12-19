@@ -1,6 +1,6 @@
 """Browser smoke run of the Gloss app against an isolated backend (Stage 14 step 3).
 
-    python scripts/e2e_smoke.py [--shots DIR] [--keep]
+    python scripts/e2e_smoke.py [--shots DIR] [--keep] [--video DIR]
 
 Starts the API on :8000 with temporary data (auth on, the mock model, the ingestion
 worker), creates one admin account through the API, starts the Vite dev server on
@@ -65,6 +65,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--shots", default=None, help="folder for screenshots (default: a temporary folder)")
     parser.add_argument("--keep", action="store_true", help="keep the temporary data folder")
+    parser.add_argument("--video", default=None, help="record the walk, slowed down, as DIR/gloss-demo.webm")
     args = parser.parse_args()
 
     data = Path(tempfile.mkdtemp(prefix="gloss-smoke-"))
@@ -135,6 +136,7 @@ def main() -> int:
                 "SMOKE_PASSWORD": password,
                 "SMOKE_SHOTS": str(shots),
                 "SMOKE_DOC": str(doc),
+                **({"SMOKE_VIDEO": str(Path(args.video).resolve())} if args.video else {}),
             },
             capture_output=True,
             text=True,
