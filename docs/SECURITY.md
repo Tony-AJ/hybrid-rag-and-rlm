@@ -125,14 +125,14 @@ Restore checks the manifest first and refuses a damaged backup. It refuses to ov
 
 - `APP_ENV=prod`. This forces `AUTH_ENABLED=true`, turns debug and research routes off, and refuses wildcard CORS.
 - A long random `ADMIN_API_KEY`. Create named admin accounts, then keep the bootstrap key offline.
-- HTTPS in front of the app and the API.
+- HTTPS in front of the app and the API (`deploy/compose.https.yml`, see [DEPLOYMENT.md](DEPLOYMENT.md#4-https)).
 - `ALLOW_SIGNUP=false` unless the server is meant to be public.
-- A backup schedule (`scripts/backup.py create`), with backups stored encrypted.
+- A backup schedule (`BACKUP_INTERVAL_HOURS`, on by default in the image), with copies kept off the host and stored encrypted.
 - `RETENTION_DAYS` set to your policy.
 
 ## Known limits
 
 - No single sign-on (OAuth, OIDC or SAML), no email verification, no multi-factor authentication, and no self-service password reset. An admin resets passwords.
-- Rate limits and lockout counters for addresses are per process and in memory. Lockout counters for accounts are in the database. A shared limiter arrives with Stage 16.
-- One instance with SQLite. Postgres arrives with Stage 16 (ADR-0006).
+- Rate limits and lockout counters for addresses are per process and in memory. Lockout counters for accounts are in the database. This is enough for the single API process the deployment runs (Stage 16). Several processes would need a shared limiter.
+- One instance with SQLite. Postgres and several API processes need the job queue out of process (ADR-0002, ADR-0004, ADR-0006). Not done in Stage 16.
 - The personal PDFs committed early in this repository's history are still in the history. Removing them needs a history rewrite, which is pending the owner's decision.

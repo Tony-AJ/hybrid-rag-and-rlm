@@ -64,6 +64,10 @@ class Settings:
     max_upload_mb: int = 25
     database_url: str = "sqlite:///db/app.sqlite3"  # metadata store (ADR-0002)
     kb_store_dir: str = str(ROOT / "db" / "kb_chroma")  # per-knowledge-base vector collections
+    # Backups (Stage 16): where POST /v1/admin/backups and the schedule write, how often, how many kept
+    backup_dir: str = str(ROOT / "backups")
+    backup_interval_hours: float = 0.0  # 0: no scheduled backups (take them with the API or scripts/backup.py)
+    backup_keep: int = 14  # newest backups kept by the schedule and the API; 0 keeps all
 
     # Ingestion (Stage 8)
     ingestion_worker_enabled: bool = True  # in-process job worker (ADR-0004)
@@ -179,6 +183,7 @@ def load_settings(env: Optional[Mapping[str, str]] = None) -> Settings:
             upload_dir=str(scratch / "uploads"),
             database_url=f"sqlite:///{(scratch / 'app.sqlite3').as_posix()}",
             kb_store_dir=str(scratch / "kb_chroma"),
+            backup_dir=str(scratch / "backups"),
             ingestion_worker_enabled=False,
         )
 
@@ -244,6 +249,8 @@ def validate(s: Settings) -> None:
     for name in ("rlm_max_steps", "rlm_max_retrievals"):
         if getattr(s, name) > 10:
             problems.append(f"{ENV_NAMES[name]} must be <= 10 (each step can call the model)")
+    if s.backup_interval_hours < 0 or s.backup_keep < 0:
+        problems.append("BACKUP_INTERVAL_HOURS and BACKUP_KEEP must be >= 0")
     if s.llm_mock_latency_ms < 0:
         problems.append("LLM_MOCK_LATENCY_MS must be >= 0")
     if s.llm_price_input_per_mtok < 0 or s.llm_price_output_per_mtok < 0:

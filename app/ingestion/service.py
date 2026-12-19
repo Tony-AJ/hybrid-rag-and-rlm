@@ -18,7 +18,9 @@ from __future__ import annotations
 import hashlib
 import logging
 import shutil
+import threading
 import time
+from functools import wraps
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -38,6 +40,17 @@ class Conflict(RuntimeError):
 
 class NotFound(LookupError):
     pass
+
+
+def _writes(method):
+    """Hold the service's write lock: backups wait for it, so they never copy a half-written store."""
+
+    @wraps(method)
+    def locked(self, *args, **kwargs):
+        with self.write_lock:
+            return method(self, *args, **kwargs)
+
+    return locked
 
 
 class IngestionService:
@@ -61,6 +74,9 @@ class IngestionService:
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
         self.on_job: Optional[Callable[[], None]] = None  # worker wake-up
+        # Held while vectors, the graph or stored files change (processing, delete); a backup takes it (Stage 16).
+        # Uploads do not take it: they write a .part file and rename it, and backups skip .part files.
+        self.write_lock = threading.RLock()
 
     # ------------------------------------------------------------ versions
     def versions(self) -> Dict[str, str]:
@@ -124,6 +140,7 @@ class IngestionService:
             fields["settings"] = settings
         return self.repos.kbs.update(kb["id"], **fields) if fields else kb
 
+    @_writes
     def delete_kb(self, kb_id: str) -> Dict[str, Any]:
         """Delete a knowledge base with its documents, files, vectors, graph and traces."""
         kb = self.kb(kb_id)
@@ -237,6 +254,7 @@ class IngestionService:
         self._wake()
         return job
 
+    @_writes
     def delete(self, doc_id: str) -> Dict[str, Any]:
         doc = self.document(doc_id)
         if doc["status"] == "processing":
@@ -289,10 +307,11 @@ class IngestionService:
     # ------------------------------------------------------------ processing
     def run_next(self) -> Optional[Dict[str, Any]]:
         """Claim and process one pending job (the worker's step; tests call it directly)."""
-        job = self.repos.jobs.claim_next()
-        if job is None:
-            return None
-        self.process(job)
+        with self.write_lock:
+            job = self.repos.jobs.claim_next()
+            if job is None:
+                return None
+            self.process(job)
         return self.repos.jobs.get(job["id"])
 
     def run_pending(self) -> int:

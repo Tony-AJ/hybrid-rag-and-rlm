@@ -1,25 +1,70 @@
+# Production stack (Stage 16). See docs/DEPLOYMENT.md.
+#
+#   docker compose up -d --build                     # app on http://localhost:3000
+#   docker compose -f docker-compose.yml -f deploy/compose.https.yml up -d   # + HTTPS (Caddy)
+#
+# Settings and secrets come from .env (or ENV_FILE) (APP_ENV=prod needs LLM_PROVIDER, the provider key and
+# ADMIN_API_KEY). Data lives in named volumes and survives rebuilds and restarts.
+
+name: hybrid-rag
+
 services:
-  # ── FastAPI Backend ──
   backend:
     build:
       context: .
       dockerfile: Dockerfile.backend
-    ports:
-      - "8000:8000"
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
+    image: hybrid-rag-backend:${APP_VERSION:-local}
     env_file:
-      - .env
+      - ${ENV_FILE:-.env}
+    environment:
+      # The stores are inside the volume whatever .env says (paths in .env are for local runs)
+      DATABASE_URL: sqlite:////data/app.sqlite3
+      KB_STORE_DIR: /data/kb_chroma
+      VECTOR_DB_PATH: /data/chroma_db_service
+      GRAPH_DB_PATH: /data/graph_data_service.json
+      UPLOAD_DIR: /data/uploads
+      BACKUP_DIR: /backups  # a daily backup by default (BACKUP_INTERVAL_HOURS, BACKUP_KEEP in .env)
+      ENABLE_RESEARCH_ROUTES: "false"
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:3000}
     volumes:
-      - ./db:/app/db
-      - ./vector_db/books:/app/vector_db/books
+      - app-data:/data
+      - app-backups:/backups
+    # Not published to the host: the API is reached through the frontend proxy (/api/).
+    # For local debugging: docker compose run --service-ports, or add "127.0.0.1:8000:8000".
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=4).status != 200)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 4
+    stop_grace_period: 30s
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+    deploy:
+      resources:
+        limits: { memory: 2g }
 
-  # ── Vite React Frontend (via Nginx) ──
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
+    image: hybrid-rag-frontend:${APP_VERSION:-local}
     ports:
-      - "3000:80"
+      - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-3000}:8080"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  app-data:
+  app-backups:

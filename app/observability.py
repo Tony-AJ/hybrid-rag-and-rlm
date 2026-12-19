@@ -33,6 +33,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app import metrics
+
 request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
 _SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
@@ -120,6 +122,7 @@ def install(app: FastAPI, request_timeout_s: float) -> None:
                     status_code=504, content=error_body(504, f"request exceeded {request_timeout_s:g} s")
                 )
             response.headers["X-Request-ID"] = rid
+            metrics.REQUESTS.record(request.url.path, response.status_code, time.perf_counter() - started)
             access_logger.info(
                 "%s %s %s",
                 request.method,

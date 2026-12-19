@@ -243,6 +243,9 @@ The research system above is frozen. The product path (`app/ingestion`, `app/ret
 | 11 API | `/v1` API: knowledge-base management with answer settings, conversations with safe follow-up context and streaming, history, ratings and unsupported-answer reports with an admin review queue, API keys with roles, rate limits, typed OpenAPI | [docs/API.md](docs/API.md) |
 | 12 Frontend | Gloss web app on `/v1`: connect with a key, knowledge bases and uploads with live status, streamed answers with marked sentences, margin sources and a source drawer, follow-ups, map, passage search, history, ratings and reports, admin review, keys and traces | [Frontend/README.md](Frontend/README.md) |
 | 13 Security | people with email and password (scrypt, sessions, lockout), workspaces with viewer, editor and owner roles, knowledge bases owned by a workspace and isolated on every route, audit log, prompt-injection defence for retrieved text, log redaction, retention and purge, user erasure, backup and restore | [docs/SECURITY.md](docs/SECURITY.md) |
+| 14 Testing | unit, integration and end-to-end suites (all eleven roadmap scenarios via `/v1`), a browser smoke test in CI, a 93% coverage floor, and a product evaluation set separate from the research benchmark | [docs/EVALUATION.md](docs/EVALUATION.md) |
+| 15 Performance | ingestion and query profiles, vector reuse for unchanged chunks, query caches, per-question token budgets and a cost estimate on every answer, a load test with restart recovery | [docs/PERFORMANCE.md](docs/PERFORMANCE.md) |
+| 16 Deployment | production containers, HTTPS, metrics and alerting, online and scheduled backups with a tested restore, staging test in CI, release and rollback procedure, incident runbook | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/OPERATIONS.md](docs/OPERATIONS.md) |
 
 ### Ask a question over your documents
 
@@ -318,6 +321,14 @@ With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: 
 - **Load:** one server process answers ~11 questions/s at 32 concurrent users (model simulated at 1.5 s per call), with no errors up to 64; it recovers queued uploads after a hard kill.
 - Scripts: `scripts/perf_ingest.py`, `scripts/perf_query.py`, `scripts/load_test.py`. Details in [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
+### Deployment and operations (Stage 16)
+
+- **Containers:** `docker compose up -d --build` runs the API (unprivileged, embedding model in the image, no user data baked in) and Gloss behind nginx with security headers. Data lives in the `app-data` volume, backups in `app-backups`. `deploy/compose.https.yml` adds automatic HTTPS with Caddy.
+- **Monitoring:** `GET /v1/admin/metrics` (JSON or Prometheus) covers requests, latency, model errors and tokens, ingestion jobs, storage, disk and backup age. `scripts/monitor.py` turns those into alerts (exit code and webhook).
+- **Backups:** daily by default (`BACKUP_INTERVAL_HOURS`, `BACKUP_KEEP`), or on demand with `POST /v1/admin/backups`, consistent while the server runs.
+- **Releases:** `scripts/stack_test.py` deploys a staging stack and checks smoke, restart, crash, rebuild, backup, restore, monitoring and a provider outage (CI job `stack`). `scripts/deploy_check.py` checks any deployment through its public URL. Older code refuses a database from a newer release, so a rollback restores the pre-upgrade backup.
+- Guides: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/OPERATIONS.md](docs/OPERATIONS.md).
+
 ### Accounts, workspaces and security (Stage 13)
 
 - **People and sign-in.** An admin adds people (`POST /v1/admin/users`), or anyone signs up when `ALLOW_SIGNUP=true`. Passwords are hashed with scrypt. Sign-in returns a session token (`hrs_…`, only its SHA-256 is stored). Repeated failures lock the account for `LOGIN_LOCKOUT_MIN` minutes. Each person can create access keys (`hrr_…`) that act as them, never with more rights than they have.
@@ -356,6 +367,7 @@ The isolation statement, what is logged, the deployment checklist and the known 
 | `RETENTION_DAYS`, `AUDIT_RETENTION_DAYS` | 0, 365 | how long conversations, traces and audit events are kept (0 = for good) |
 | `QUESTION_MAX_INPUT_TOKENS`, `QUESTION_MAX_OUTPUT_TOKENS` | 24000, 4000 | token budget per question across all model calls |
 | `LLM_PRICE_INPUT_PER_MTOK`, `LLM_PRICE_OUTPUT_PER_MTOK` | 0, 0 | prices for `usage.cost_usd` (0 = not reported) |
+| `BACKUP_DIR`, `BACKUP_INTERVAL_HOURS`, `BACKUP_KEEP` | `backups/`, 0 (24 in the image), 14 | where backups go, how often the server takes one, how many are kept |
 
 ### Validation of the product path
 
@@ -847,15 +859,15 @@ VITE_API_URL=http://localhost:8000
 
 ### Option A: Docker Compose (Recommended)
 
-Run the entire stack (FastAPI Backend + Nginx-served React Frontend + Persistent Volumes) with a single command:
+Run the production stack (API + Gloss behind nginx, data in named volumes, daily backups) with one command. Set `APP_ENV=prod`, `LLM_PROVIDER`, the provider key and `ADMIN_API_KEY` in `.env` first:
 
 ```bash
-docker compose up --build
+docker compose up -d --build
 ```
 
-- **Frontend UI**: [http://localhost:3000](http://localhost:3000)
-- **FastAPI Backend**: [http://localhost:8000](http://localhost:8000)
-- **Interactive API Swagger Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Gloss**: [http://localhost:3000](http://localhost:3000) (sign in with **Use an access key** and the admin key)
+- **API**: through the same origin under `/api/` (e.g. `http://localhost:3000/api/ready`); the API port is not published
+- HTTPS, sizing, monitoring, backups, releases and rollback: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); incident steps: [docs/OPERATIONS.md](docs/OPERATIONS.md)
 
 ---
 

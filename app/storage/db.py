@@ -338,6 +338,10 @@ def sqlite_path(url: str) -> str:
     return str(resolved)
 
 
+class SchemaTooNew(RuntimeError):
+    """The database was migrated by a newer release than the running code."""
+
+
 class Database:
     """One SQLite connection guarded by a lock (one writer, like the graph store)."""
 
@@ -355,7 +359,14 @@ class Database:
                 "CREATE TABLE IF NOT EXISTS schema_version (version INTEGER PRIMARY KEY, applied_at TEXT)"
             )
             current = self._conn.execute("SELECT COALESCE(MAX(version), 0) FROM schema_version").fetchone()[0]
-            if current >= len(MIGRATIONS):
+            if current > len(MIGRATIONS):
+                # Data from a newer release: this code would misread it. Roll back by restoring the backup
+                # taken before the upgrade, or deploy the newer release again (docs/DEPLOYMENT.md, Stage 16).
+                raise SchemaTooNew(
+                    f"database schema {current} is newer than this release (schema {len(MIGRATIONS)}): "
+                    "restore the backup taken before the upgrade, or deploy the newer release"
+                )
+            if current == len(MIGRATIONS):
                 return len(MIGRATIONS)
             # A migration may rebuild a table (SQLite cannot drop a constraint in place). The documented
             # procedure: foreign keys off outside the transaction, rebuild, check every reference, commit.

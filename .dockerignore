@@ -1,43 +1,27 @@
-# Git
+# Only what the Dockerfiles COPY is needed; keep the build context small and free of data.
 .git
-.gitignore
-
-# Python
-__pycache__
-*.pyc
-*.pyo
-*.egg-info
+.github
+.venv
+venv
+**/__pycache__
+**/*.pyc
 .pytest_cache
-
-# Node
+.ruff_cache
+.coverage*
+htmlcov
 node_modules
 Frontend/node_modules
+Frontend/dist
+e2e-shots
 
-# IDE
-.vscode
-.idea
-
-# Runtime data (mounted as volumes)
-db/
-
-# Logs & test artifacts
-*.log
-*.txt
-benchmark_results.json
-results_query_*.json
-
-# Docs
-*.md
-!README.md
-
-# Secrets: passed at runtime with env_file, never copied into an image
+# Data, uploads, backups and secrets never enter an image
 .env
 .env.*
-
-# Uploaded and personal documents (mounted as a volume)
-vector_db/books/*.pdf
-
-# Research artefacts (not part of the application image)
+db/
+vector_db/
+backups/
+eval/results/
 experiment_*.json
 exp_*.json
-benchmark_corpora/
+results_*.json
+*.log

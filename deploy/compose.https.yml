@@ -1,0 +1,30 @@
+# HTTPS in front of the stack with Caddy (automatic Let's Encrypt certificates).
+#
+#   DOMAIN=gloss.example.org ACME_EMAIL=ops@example.org PUBLIC_ORIGIN=https://gloss.example.org \
+#     docker compose -f docker-compose.yml -f deploy/compose.https.yml up -d
+#
+# Needs a DNS A/AAAA record for DOMAIN pointing at the host, and ports 80 and 443 open.
+
+services:
+  frontend:
+    ports: !reset []
+
+  proxy:
+    image: caddy:2.8-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
