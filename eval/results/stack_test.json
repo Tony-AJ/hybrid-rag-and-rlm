@@ -4,13 +4,13 @@
     {
       "step": "build",
       "ok": true,
-      "seconds": 4.0,
+      "seconds": 5.2,
       "detail": "built"
     },
     {
       "step": "start",
       "ok": true,
-      "seconds": 12.5,
+      "seconds": 30.9,
       "detail": {
         "ready_after_s": 0.4
       }
@@ -18,7 +18,7 @@
     {
       "step": "smoke",
       "ok": true,
-      "seconds": 1.9,
+      "seconds": 4.6,
       "detail": {
         "ok": true,
         "passed": 7,
@@ -28,34 +28,34 @@
     {
       "step": "seed",
       "ok": true,
-      "seconds": 1.1,
+      "seconds": 1.2,
       "detail": {
-        "document": "doc_8adc051d494542a1"
+        "document": "doc_65a27683073a4e71"
       }
     },
     {
       "step": "restart",
       "ok": true,
-      "seconds": 12.5,
+      "seconds": 21.0,
       "detail": {
-        "ready_after_s": 10.2,
+        "ready_after_s": 18.1,
         "document": "present and searchable"
       }
     },
     {
       "step": "crash",
       "ok": true,
-      "seconds": 15.8,
+      "seconds": 17.7,
       "detail": {
         "restarted_by_policy": true,
-        "ready_after_s": 10.7,
+        "ready_after_s": 12.8,
         "document": "present and searchable"
       }
     },
     {
       "step": "recreate",
       "ok": true,
-      "seconds": 15.8,
+      "seconds": 22.4,
       "detail": {
         "ready_after_s": 0.5,
         "document": "present and searchable"
@@ -64,28 +64,47 @@
     {
       "step": "backup",
       "ok": true,
-      "seconds": 1.0,
+      "seconds": 1.5,
       "detail": {
-        "backup": "backup-20261219T102414Z-stack-test",
+        "backup": "backup-20261219T103624Z-stack-test",
         "verify": "ok: 7 files, schema 9, {'chunks': 1, 'conversations': 0, 'documents': 1, 'knowledge_bases': 1, 'users': 0}"
+      }
+    },
+    {
+      "step": "restore",
+      "ok": true,
+      "seconds": 22.0,
+      "detail": {
+        "restored": "backup-20261219T103624Z-stack-test",
+        "ready_after_s": 15.8,
+        "added_after_backup": "gone",
+        "document": "present and searchable"
+      }
+    },
+    {
+      "step": "version",
+      "ok": true,
+      "seconds": 0.5,
+      "detail": {
+        "version": "local"
       }
     },
     {
       "step": "monitor",
       "ok": true,
-      "seconds": 1.8,
+      "seconds": 2.1,
       "detail": {
         "documents": 1,
-        "requests": 6,
+        "requests": 7,
         "model_calls": 0,
         "disk_free_gb": 889.99,
-        "backup_age_hours": 0.0
+        "backup_age_hours": 0.01
       }
     },
     {
       "step": "provider_failure",
       "ok": true,
-      "seconds": 14.9,
+      "seconds": 22.0,
       "detail": {
         "ok": true,
         "passed": 7,

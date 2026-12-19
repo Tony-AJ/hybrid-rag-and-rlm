@@ -26,7 +26,8 @@ router = APIRouter(tags=["health"])
 @router.get("/health")
 def health() -> Dict[str, Any]:
     settings = get_settings()
-    return {"status": "ok", "env": settings.app_env}
+    # APP_VERSION is the release (the image's build argument), so a deploy or a rollback can be confirmed
+    return {"status": "ok", "env": settings.app_env, "version": os.environ.get("APP_VERSION", "dev")}
 
 
 def _writable(path: Path) -> bool:

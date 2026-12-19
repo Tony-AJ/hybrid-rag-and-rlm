@@ -12,6 +12,8 @@ the volumes of the main stack. Steps:
 4. crash: the API process is stopped from inside; the restart policy brings it back;
 5. `down` and `up` again (containers recreated): data in the named volume survives;
 6. an online backup through the API (POST /v1/admin/backups), verified inside the container;
+   then the runbook's restore (stop, restore with `compose run`, start): a document added after
+   the backup is gone and the rest is back; /health reports the release (APP_VERSION);
    scripts/monitor.py reports the stack healthy (ready, metrics, a fresh backup);
 7. provider failure: the backend is recreated with an unreachable model server;
    deploy_check --expect-provider-failure (answers 503, search still works);
@@ -83,7 +85,12 @@ def main() -> int:
     key = "stg-" + secrets.token_urlsafe(24)
     base = f"http://127.0.0.1:{args.port}"
     folder = Path(tempfile.mkdtemp(prefix="stack-test-"))
-    env = {**os.environ, "ENV_FILE": str(write_env(folder, key)), "HTTP_PORT": str(args.port), "APP_VERSION": os.environ.get("APP_VERSION", "local")}
+    env = {
+        **os.environ,
+        "ENV_FILE": str(write_env(folder, key)),
+        "HTTP_PORT": str(args.port),
+        "APP_VERSION": os.environ.get("APP_VERSION", "local"),
+    }
     env["PUBLIC_ORIGIN"] = base
     h = {"Authorization": f"Bearer {key}"}
     steps: List[Dict[str, Any]] = []
@@ -169,11 +176,35 @@ def main() -> int:
         res = httpx.post(base + "/api/v1/admin/backups", json={"label": "stack-test"}, headers=h, timeout=120)
         assert res.status_code == 201, res.text[:300]
         name = res.json()["name"]
+        state["backup"] = name
         verified = compose(
             env, "exec", "-T", "backend", "python", "scripts/backup.py", "verify", f"/backups/{name}", capture=True
         )
         assert verified.returncode == 0, verified.stdout[-300:]
         return {"backup": name, "verify": verified.stdout.strip()[-200:]}
+
+    def restore() -> Dict[str, Any]:
+        """The runbook's restore: a document added after the backup is gone, the earlier data is back."""
+        name = state["backup"]
+        files = {"file": ("after.md", b"# After\n\nThe Birch Lane reservoir holds 4 megalitres.\n", "text/markdown")}
+        res = httpx.post(base + "/api/v1/documents", data={"kb_id": state["kb"]}, files=files, headers=h, timeout=60)
+        after = res.json()["document"]["id"]
+        compose(env, "stop", "backend")
+        out = compose(
+            env, "run", "--rm", "--no-deps", "backend", "python", "scripts/backup.py", "restore", f"/backups/{name}",
+            "--force", capture=True,
+        )  # fmt: skip
+        assert out.returncode == 0, out.stderr[-300:]
+        compose(env, "start", "backend")
+        took = wait_healthy(env, base)
+        gone = httpx.get(f"{base}/api/v1/documents/{after}", headers=h, timeout=10).status_code
+        assert gone == 404, f"document added after the backup is still there ({gone})"
+        return {"restored": name, "ready_after_s": took, "added_after_backup": "gone", **still_there()}
+
+    def version() -> Dict[str, Any]:
+        got = httpx.get(base + "/api/health", timeout=10).json()
+        assert got["version"] == env["APP_VERSION"], got
+        return {"version": got["version"]}
 
     def monitor() -> Dict[str, Any]:
         res = subprocess.run(
@@ -203,6 +234,8 @@ def main() -> int:
         ok = ok and step("crash", crash)
         ok = ok and step("recreate", recreate)
         ok = ok and step("backup", backup)
+        ok = ok and step("restore", restore)
+        ok = ok and step("version", version)
         ok = ok and step("monitor", monitor)
         ok = ok and step("provider_failure", provider_failure)
     finally:

@@ -13,6 +13,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.backend
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
     image: hybrid-rag-backend:${APP_VERSION:-local}
     env_file:
       - ${ENV_FILE:-.env}

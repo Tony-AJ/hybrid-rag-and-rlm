@@ -219,3 +219,23 @@ def test_monitor_ignores_counters_from_before_a_restart():
     snap["backups"]["age_hours"] = None
     snap["process"]["uptime_s"] = 10  # restarted since the last check: counters started again
     assert monitor.evaluate({"status": "ready"}, snap, args, {"uptime_s": 5000, "model_errors": 0}) == []
+
+
+def test_older_code_refuses_a_database_from_a_newer_release(tmp_path):
+    from app.storage import db as dbmod
+
+    url = f"sqlite:///{(tmp_path / 'app.sqlite3').as_posix()}"
+    database = dbmod.Database(url)
+    assert database.migrate() == len(dbmod.MIGRATIONS)
+    database.execute("INSERT INTO schema_version VALUES (?, ?)", (len(dbmod.MIGRATIONS) + 1, "2027-01-01"))
+    with pytest.raises(dbmod.SchemaTooNew, match="newer than this release"):
+        dbmod.Database(url).migrate()
+
+
+def test_health_reports_the_release(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    monkeypatch.setenv("APP_VERSION", "v9.9.9")
+    assert TestClient(app).get("/health").json()["version"] == "v9.9.9"
