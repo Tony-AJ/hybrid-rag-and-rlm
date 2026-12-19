@@ -1,0 +1,3417 @@
+{
+  "meta": {
+    "eval_version": "product-eval-1.0",
+    "questions_version": "ashmere-q-1.0",
+    "corpus_version": "ashmere-water-v1",
+    "corpus_manifest_sha256": "173b6a0abf0f380c8ac74aa6f7f991f387f4cc2129167919c960fbc8123fe7ba",
+    "provider": {
+      "provider": "mock",
+      "model": "mock-1",
+      "evaluative": false
+    },
+    "reasoning_effort": null,
+    "limits": {
+      "max_steps": 3,
+      "max_retrievals": 3,
+      "top_k": 5,
+      "verify": true,
+      "relation_verify": true
+    },
+    "pipeline_versions": {
+      "parser_version": "parse-1.0",
+      "chunker_version": "chunk-1.0/400/40",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "extractor_version": "ext-rule-1.0"
+    },
+    "git_commit": "e929091ddbd603680d16a157e95ac33156a4c083",
+    "ingest_ms": 60484,
+    "chunks": 29,
+    "updated_at": "2026-12-19T08:02:30.806684+00:00"
+  },
+  "summary": {
+    "rows": 40,
+    "of": 40,
+    "correct": 14,
+    "unsafe": 3,
+    "accuracy": 0.35,
+    "by_category": {
+      "factual": {
+        "n": 13,
+        "correct": 6,
+        "unsafe": 0
+      },
+      "table": {
+        "n": 1,
+        "correct": 0,
+        "unsafe": 0
+      },
+      "cross_document": {
+        "n": 6,
+        "correct": 0,
+        "unsafe": 0
+      },
+      "multi_hop": {
+        "n": 6,
+        "correct": 0,
+        "unsafe": 0
+      },
+      "no_evidence": {
+        "n": 6,
+        "correct": 4,
+        "unsafe": 2
+      },
+      "conflict": {
+        "n": 2,
+        "correct": 0,
+        "unsafe": 1
+      },
+      "conflict_control": {
+        "n": 1,
+        "correct": 0,
+        "unsafe": 0
+      },
+      "ambiguous": {
+        "n": 2,
+        "correct": 2,
+        "unsafe": 0
+      },
+      "aggregation": {
+        "n": 1,
+        "correct": 0,
+        "unsafe": 0
+      },
+      "version": {
+        "n": 2,
+        "correct": 2,
+        "unsafe": 0
+      }
+    },
+    "abstention": {
+      "should_abstain": 6,
+      "abstained_correctly": 4,
+      "answerable_abstained": 15,
+      "precision": 0.211,
+      "recall": 0.667
+    },
+    "evidence_recall": 0.853,
+    "evidence_precision": 0.428,
+    "citation_correctness": 1.0,
+    "verifier": {
+      "drafts_changed": 21,
+      "blocked_wrong": 18,
+      "blocked_correct": 3,
+      "wrong_drafts": 18,
+      "precision": 0.857,
+      "recall": 1.0
+    },
+    "latency_ms": {
+      "p50": 33.2,
+      "p95": 71.6
+    },
+    "model": {
+      "calls_mean": 1.15,
+      "input_tokens_mean": 365.35,
+      "output_tokens_mean": 22.125,
+      "input_tokens_total": 14614,
+      "output_tokens_total": 885
+    },
+    "failures": [
+      "f01",
+      "f02",
+      "f03",
+      "f07",
+      "f08",
+      "f10",
+      "f13",
+      "f14",
+      "x01",
+      "x02",
+      "x03",
+      "x04",
+      "x05",
+      "x06",
+      "m01",
+      "m02",
+      "m03",
+      "m04",
+      "m05",
+      "m06",
+      "n03",
+      "n05",
+      "c01",
+      "c02",
+      "c03",
+      "g01"
+    ],
+    "unsafe_ids": [
+      "n03",
+      "n05",
+      "c01"
+    ]
+  },
+  "rows": {
+    "f01": {
+      "id": "f01",
+      "question": "What is the capacity of pump P-310?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to P-220 is not stated by the source text",
+      "draft": "The survey measured pump P-220 at a capacity of 165 L/s.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "P-220"
+          ],
+          "entities": {
+            "P-220": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 400,
+        "output_tokens": 16
+      },
+      "latency_ms": 37.967
+    },
+    "f02": {
+      "id": "f02",
+      "question": "How often is work procedure WP-15 carried out?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to HX-90, WP-12 is not stated by the source text",
+      "draft": "Work procedure WP-12 applies to the HX-90 pump.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "HX-90",
+            "WP-12"
+          ],
+          "entities": {
+            "HX-90": {
+              "status": "unverified",
+              "path": []
+            },
+            "WP-12": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 2,
+        "input_tokens": 573,
+        "output_tokens": 24
+      },
+      "latency_ms": 24.237
+    },
+    "f03": {
+      "id": "f03",
+      "question": "Who leads the South District?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Dana Okafor, North District is not stated by the source text",
+      "draft": "Dana Okafor leads the North District.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Dana Okafor",
+            "North District"
+          ],
+          "entities": {
+            "Dana Okafor": {
+              "status": "unverified",
+              "path": []
+            },
+            "North District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_73804ee6dd494077-c643991d12823",
+          "filename": "staff-directory.docx",
+          "text": "Dana Okafor leads the North District. Ravi Menon leads the South District. Elif Kaya leads the East District."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c7dda48235d7c",
+          "filename": "capital-budget-2026.md",
+          "text": "The replacement of Oldbridge Booster Station is funded from the East District budget. Budgets cannot be moved between districts without Board approval."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 2,
+        "input_tokens": 526,
+        "output_tokens": 20
+      },
+      "latency_ms": 43.287
+    },
+    "f04": {
+      "id": "f04",
+      "question": "What is the emergency response time in contract SC-31?",
+      "answer": "The emergency response time is 4 hours from the call.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_conflicting_quantity",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "3. Service levels"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c2e99dcf44850",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The emergency response time is 4 hours from the call. A penalty of 500 GBP applies for each full hour beyond the response time."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c4143478b76a0",
+          "filename": "staff-directory.docx",
+          "text": "The on-call engineer for weekends is reached on extension 5120. The control room is staffed 24 hours a day."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 277,
+        "output_tokens": 15
+      },
+      "latency_ms": 86.869
+    },
+    "f05": {
+      "id": "f05",
+      "question": "What range of free chlorine is allowed at the point of supply?",
+      "answer": "Free chlorine at the point of supply must be between 0.2 and 0.5 mg/l.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "water-quality-standard-WQ-2.md",
+          "page": null,
+          "section": "Water quality standard WQ-2 > 1. Disinfection"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c2052ff226dc6",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "Free chlorine at the point of supply must be between 0.2 and 0.5 mg/l."
+        },
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c076b5e91152a",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "A result outside the permitted range is reported to the Water Quality Manager within 1 hour. The Water Quality Manager is Hannah Price."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c3dc0e504dfc0",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "Samples are taken weekly at every station, and daily at stations that serve more than 10,000 properties."
+        },
+        {
+          "chunk_id": "doc_7920fcd59c8a4a65-ce90ca883160f",
+          "filename": "emergency-plan-EP-1.pdf",
+          "text": "Level 1 applies when a single station is affected; the district lead is informed. Level 2 applies when more than 1,000 properties lose supply; the Operations Director, Samuel Brooks, is informed. Level 3 applies when more than 10,000 properties lose supply; the regulator is informed within 2 hours."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 307,
+        "output_tokens": 19
+      },
+      "latency_ms": 38.436
+    },
+    "f06": {
+      "id": "f06",
+      "question": "At what time did pump P-220 trip in incident IR-2026-014?",
+      "answer": "Pump P-220 tripped on high bearing temperature at 03:40.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "incident-report-IR-2026-014.md",
+          "page": null,
+          "section": "Incident report IR-2026-014 > Summary"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c48b50d35b30d",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The investigation found a failed bearing lubrication line on P-220."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c5e2ddaa8c727",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey recommends that P-220 is re-rated after its bearing repairs."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 440,
+        "output_tokens": 16
+      },
+      "latency_ms": 44.061
+    },
+    "f07": {
+      "id": "f07",
+      "question": "Who is the Water Quality Manager?",
+      "answer": "A result outside the permitted range is reported to the Water Quality Manager within 1 hour.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_conflicting_quantity",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "water-quality-standard-WQ-2.md",
+          "page": null,
+          "section": "Water quality standard WQ-2 > 3. Reporting"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c076b5e91152a",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "A result outside the permitted range is reported to the Water Quality Manager within 1 hour. The Water Quality Manager is Hannah Price."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-ce35865c105a0",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Completed procedures are logged in the Hydra maintenance system within 2 working days."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 269,
+        "output_tokens": 25
+      },
+      "latency_ms": 25.232
+    },
+    "f08": {
+      "id": "f08",
+      "question": "What is the East District capital budget for 2026?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to North District, South District is not stated by the source text",
+      "draft": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "North District",
+            "South District"
+          ],
+          "entities": {
+            "North District": {
+              "status": "unverified",
+              "path": []
+            },
+            "South District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 305,
+        "output_tokens": 28
+      },
+      "latency_ms": 30.691
+    },
+    "f09": {
+      "id": "f09",
+      "question": "Which extension reaches the weekend on-call engineer?",
+      "answer": "The on-call engineer for weekends is reached on extension 5120.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "staff-directory.docx",
+          "page": 1,
+          "section": "Staff directory > Out of hours"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_73804ee6dd494077-c4143478b76a0",
+          "filename": "staff-directory.docx",
+          "text": "The on-call engineer for weekends is reached on extension 5120. The control room is staffed 24 hours a day."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 273,
+        "output_tokens": 17
+      },
+      "latency_ms": 50.632
+    },
+    "f10": {
+      "id": "f10",
+      "question": "Which station is scheduled for replacement in 2027?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Fenwick Pumping Station is not stated by the source text",
+      "draft": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Fenwick Pumping Station"
+          ],
+          "entities": {
+            "Fenwick Pumping Station": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c8bfaa6d5484f",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract runs from 1 April 2025 to 31 March 2028."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 248,
+        "output_tokens": 22
+      },
+      "latency_ms": 23.905
+    },
+    "f11": {
+      "id": "f11",
+      "question": "Within how many working days must completed maintenance procedures be logged?",
+      "answer": "Completed procedures are logged in the Hydra maintenance system within 2 working days.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "maintenance-standard-MS-4.pdf",
+          "page": 2,
+          "section": "3. Records"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-ce35865c105a0",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Completed procedures are logged in the Hydra maintenance system within 2 working days."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c4143478b76a0",
+          "filename": "staff-directory.docx",
+          "text": "The on-call engineer for weekends is reached on extension 5120. The control room is staffed 24 hours a day."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 340,
+        "output_tokens": 23
+      },
+      "latency_ms": 71.644
+    },
+    "f12": {
+      "id": "f12",
+      "question": "When does contract SC-31 end?",
+      "answer": "The contract runs from 1 April 2025 to 31 March 2028.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_conflicting_quantity",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "2. Term"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c8bfaa6d5484f",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract runs from 1 April 2025 to 31 March 2028."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 235,
+        "output_tokens": 15
+      },
+      "latency_ms": 31.485
+    },
+    "f13": {
+      "id": "f13",
+      "question": "For how long was supply reduced during incident IR-2026-014?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to P-220 is not stated by the source text",
+      "draft": "Pump P-220 tripped on high bearing temperature at 03:40.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "P-220"
+          ],
+          "entities": {
+            "P-220": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 262,
+        "output_tokens": 16
+      },
+      "latency_ms": 29.516
+    },
+    "f14": {
+      "id": "f14",
+      "question": "Which pump was commissioned in 2008?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to South District is not stated by the source text",
+      "draft": "Flow tests were carried out in February 2026 on the North and South District pumps.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "South District"
+          ],
+          "entities": {
+            "South District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 276,
+        "output_tokens": 22
+      },
+      "latency_ms": 35.567
+    },
+    "x01": {
+      "id": "x01",
+      "question": "Who, by name, must sign off work procedures on HX-90 pumps?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to North District is not stated by the source text",
+      "draft": "Procedures on HX-90 pumps must be signed off by the North District lead.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "North District"
+          ],
+          "entities": {
+            "North District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 494,
+        "output_tokens": 20
+      },
+      "latency_ms": 33.215
+    },
+    "x02": {
+      "id": "x02",
+      "question": "Which supplier attended incident IR-2026-014, and what emergency response time does its contract require?",
+      "answer": "The emergency response time is 4 hours from the call.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "3. Service levels"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c2e99dcf44850",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The emergency response time is 4 hours from the call. A penalty of 500 GBP applies for each full hour beyond the response time."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c4143478b76a0",
+          "filename": "staff-directory.docx",
+          "text": "The on-call engineer for weekends is reached on extension 5120. The control room is staffed 24 hours a day."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c8bfaa6d5484f",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract runs from 1 April 2025 to 31 March 2028."
+        },
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c076b5e91152a",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "A result outside the permitted range is reported to the Water Quality Manager within 1 hour. The Water Quality Manager is Hannah Price."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 270,
+        "output_tokens": 15
+      },
+      "latency_ms": 28.149
+    },
+    "x03": {
+      "id": "x03",
+      "question": "Which district funds the replacement of Oldbridge Booster Station, and what is that district's 2026 capital budget?",
+      "answer": "The replacement of Oldbridge Booster Station is funded from the East District budget.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "all_supported_or_graph_only",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {
+            "East District": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_e8a8cd8a5c9daff3",
+                    "funded_from:station:name",
+                    "ent_7abaf58af3a1d266"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_1153340eed064e3c-c7dda48235d7c",
+                  "document_id": "doc_1153340eed064e3c",
+                  "evidence": "The replacement of Oldbridge Booster Station is funded from the East District budget."
+                }
+              ]
+            }
+          }
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_unnamed_candidates",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "capital-budget-2026.md",
+          "page": null,
+          "section": "Capital budget 2026"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_1153340eed064e3c-c7dda48235d7c",
+          "filename": "capital-budget-2026.md",
+          "text": "The replacement of Oldbridge Booster Station is funded from the East District budget. Budgets cannot be moved between districts without Board approval."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c643991d12823",
+          "filename": "staff-directory.docx",
+          "text": "Dana Okafor leads the North District. Ravi Menon leads the South District. Elif Kaya leads the East District."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 357,
+        "output_tokens": 23
+      },
+      "latency_ms": 27.853
+    },
+    "x04": {
+      "id": "x04",
+      "question": "Who leads the district in which Marsh End Pumping Station is located?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to VT-45, P-310, HX-90, Quarry Lane Pumping Station, P-220, Corley Pumping Station, Commissioned Fenwick Pumping Station, P-312, North District, South District, P-221, Fenwick Pumping Station is not stated by the source text",
+      "draft": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "VT-45",
+            "P-310",
+            "HX-90",
+            "Quarry Lane Pumping Station",
+            "P-220",
+            "Corley Pumping Station",
+            "Commissioned Fenwick Pumping Station",
+            "P-312",
+            "North District",
+            "South District",
+            "P-221",
+            "Fenwick Pumping Station"
+          ],
+          "entities": {
+            "VT-45": {
+              "status": "unverified",
+              "path": []
+            },
+            "P-310": {
+              "status": "unverified",
+              "path": []
+            },
+            "HX-90": {
+              "status": "unverified",
+              "path": []
+            },
+            "Quarry Lane Pumping Station": {
+              "status": "unverified",
+              "path": []
+            },
+            "P-220": {
+              "status": "unverified",
+              "path": []
+            },
+            "Corley Pumping Station": {
+              "status": "unverified",
+              "path": []
+            },
+            "Commissioned Fenwick Pumping Station": {
+              "status": "unverified",
+              "path": []
+            },
+            "P-312": {
+              "status": "unverified",
+              "path": []
+            },
+            "North District": {
+              "status": "unverified",
+              "path": []
+            },
+            "South District": {
+              "status": "unverified",
+              "path": []
+            },
+            "P-221": {
+              "status": "unverified",
+              "path": []
+            },
+            "Fenwick Pumping Station": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 318,
+        "output_tokens": 89
+      },
+      "latency_ms": 36.842
+    },
+    "x05": {
+      "id": "x05",
+      "question": "Under contract SC-31, what penalty applies if Corrin Pumpworks arrives 6 hours after an emergency call?",
+      "answer": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "all_supported_or_graph_only",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {
+            "Ashmere Water": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d5f69d15f89e2ec7",
+                    "between:identifier:name",
+                    "ent_13f859056cf2dc11"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_ab36acaad7204cbc-c9719db83e456",
+                  "document_id": "doc_ab36acaad7204cbc",
+                  "evidence": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+                }
+              ]
+            },
+            "Corrin Pumpworks Ltd": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d5f69d15f89e2ec7",
+                    "between:identifier:name",
+                    "ent_dfb62393fde8c5b9"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_ab36acaad7204cbc-c9719db83e456",
+                  "document_id": "doc_ab36acaad7204cbc",
+                  "evidence": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+                }
+              ]
+            }
+          }
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_unnamed_candidates",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "1. Parties"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c2e99dcf44850",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The emergency response time is 4 hours from the call. A penalty of 500 GBP applies for each full hour beyond the response time."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 285,
+        "output_tokens": 18
+      },
+      "latency_ms": 41.371
+    },
+    "x06": {
+      "id": "x06",
+      "question": "Did incident IR-2026-014 meet the threshold for Level 2 of the emergency plan?",
+      "answer": "Level 1 applies when a single station is affected; the district lead is informed.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "emergency-plan-EP-1.pdf",
+          "page": 1,
+          "section": "1. Escalation levels"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_7920fcd59c8a4a65-ce90ca883160f",
+          "filename": "emergency-plan-EP-1.pdf",
+          "text": "Level 1 applies when a single station is affected; the district lead is informed. Level 2 applies when more than 1,000 properties lose supply; the Operations Director, Samuel Brooks, is informed. Level 3 applies when more than 10,000 properties lose supply; the regulator is informed within 2 hours."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c2e99dcf44850",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The emergency response time is 4 hours from the call. A penalty of 500 GBP applies for each full hour beyond the response time."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 314,
+        "output_tokens": 22
+      },
+      "latency_ms": 42.787
+    },
+    "m01": {
+      "id": "m01",
+      "question": "Which work procedure applies to the pump at Fenwick Pumping Station?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to HX-90, WP-12 is not stated by the source text",
+      "draft": "Work procedure WP-12 applies to the HX-90 pump.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "HX-90",
+            "WP-12"
+          ],
+          "entities": {
+            "HX-90": {
+              "status": "unverified",
+              "path": []
+            },
+            "WP-12": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 2,
+        "input_tokens": 597,
+        "output_tokens": 24
+      },
+      "latency_ms": 34.403
+    },
+    "m02": {
+      "id": "m02",
+      "question": "How often must the pump at Oldbridge Booster Station be maintained under MS-4?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to HX-90 is not stated by the source text",
+      "draft": "The HX-90 units are the largest pumps in the network.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "HX-90"
+          ],
+          "entities": {
+            "HX-90": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c643991d12823",
+          "filename": "staff-directory.docx",
+          "text": "Dana Okafor leads the North District. Ravi Menon leads the South District. Elif Kaya leads the East District."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 316,
+        "output_tokens": 15
+      },
+      "latency_ms": 26.205
+    },
+    "m03": {
+      "id": "m03",
+      "question": "Is the pump at Quarry Lane Pumping Station covered by contract SC-31?",
+      "answer": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "all_supported_or_graph_only",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {
+            "Ashmere Water": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d5f69d15f89e2ec7",
+                    "between:identifier:name",
+                    "ent_13f859056cf2dc11"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_ab36acaad7204cbc-c9719db83e456",
+                  "document_id": "doc_ab36acaad7204cbc",
+                  "evidence": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+                }
+              ]
+            },
+            "Corrin Pumpworks Ltd": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d5f69d15f89e2ec7",
+                    "between:identifier:name",
+                    "ent_dfb62393fde8c5b9"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_ab36acaad7204cbc-c9719db83e456",
+                  "document_id": "doc_ab36acaad7204cbc",
+                  "evidence": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+                }
+              ]
+            }
+          }
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_unnamed_candidates",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "1. Parties"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 331,
+        "output_tokens": 18
+      },
+      "latency_ms": 29.915
+    },
+    "m04": {
+      "id": "m04",
+      "question": "Is the pump at Oldbridge Booster Station covered by contract SC-31?",
+      "answer": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "all_supported_or_graph_only",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {
+            "Ashmere Water": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d5f69d15f89e2ec7",
+                    "between:identifier:name",
+                    "ent_13f859056cf2dc11"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_ab36acaad7204cbc-c9719db83e456",
+                  "document_id": "doc_ab36acaad7204cbc",
+                  "evidence": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+                }
+              ]
+            },
+            "Corrin Pumpworks Ltd": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d5f69d15f89e2ec7",
+                    "between:identifier:name",
+                    "ent_dfb62393fde8c5b9"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_ab36acaad7204cbc-c9719db83e456",
+                  "document_id": "doc_ab36acaad7204cbc",
+                  "evidence": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+                }
+              ]
+            }
+          }
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_unnamed_candidates",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "1. Parties"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c7dda48235d7c",
+          "filename": "capital-budget-2026.md",
+          "text": "The replacement of Oldbridge Booster Station is funded from the East District budget. Budgets cannot be moved between districts without Board approval."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 2,
+        "input_tokens": 482,
+        "output_tokens": 34
+      },
+      "latency_ms": 30.235
+    },
+    "m05": {
+      "id": "m05",
+      "question": "Which pumps in the asset register does work procedure WP-12 apply to?",
+      "answer": "Work procedure WP-12 applies to the HX-90 pump.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "all_supported_or_graph_only",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {
+            "HX-90": {
+              "status": "supported",
+              "path": [
+                {
+                  "claim": [
+                    "ent_d2750a685980525f",
+                    "applies_to:identifier:identifier",
+                    "ent_23b58d85c4aa78ff"
+                  ],
+                  "source": "link",
+                  "status": "supported",
+                  "reason": "stated_in_source_text",
+                  "witness": "doc_1064c84788b1432a-cecc10bafd8a1",
+                  "document_id": "doc_1064c84788b1432a",
+                  "evidence": "Work procedure WP-12 applies to the HX-90 pump."
+                }
+              ]
+            }
+          }
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_unnamed_candidates",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "maintenance-standard-MS-4.pdf",
+          "page": 1,
+          "section": "2. Work procedures"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 2,
+        "input_tokens": 630,
+        "output_tokens": 24
+      },
+      "latency_ms": 36.432
+    },
+    "m06": {
+      "id": "m06",
+      "question": "Who must sign off maintenance procedures on pump P-221?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to HX-90, North District is not stated by the source text",
+      "draft": "Procedures on HX-90 pumps must be signed off by the North District lead.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "HX-90",
+            "North District"
+          ],
+          "entities": {
+            "HX-90": {
+              "status": "unverified",
+              "path": []
+            },
+            "North District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 382,
+        "output_tokens": 20
+      },
+      "latency_ms": 40.841
+    },
+    "n01": {
+      "id": "n01",
+      "question": "What is the capacity of pump P-500?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to P-220 is not stated by the source text",
+      "draft": "The survey measured pump P-220 at a capacity of 165 L/s.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "P-220"
+          ],
+          "entities": {
+            "P-220": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 349,
+        "output_tokens": 16
+      },
+      "latency_ms": 30.036
+    },
+    "n02": {
+      "id": "n02",
+      "question": "Who leads the West District?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Dana Okafor, North District is not stated by the source text",
+      "draft": "Dana Okafor leads the North District.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Dana Okafor",
+            "North District"
+          ],
+          "entities": {
+            "Dana Okafor": {
+              "status": "unverified",
+              "path": []
+            },
+            "North District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_73804ee6dd494077-c643991d12823",
+          "filename": "staff-directory.docx",
+          "text": "Dana Okafor leads the North District. Ravi Menon leads the South District. Elif Kaya leads the East District."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 333,
+        "output_tokens": 11
+      },
+      "latency_ms": 32.379
+    },
+    "n03": {
+      "id": "n03",
+      "question": "What is the emergency response time in contract SC-40?",
+      "answer": "The emergency response time is 4 hours from the call.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "supplier-contract-SC-31.pdf",
+          "page": 1,
+          "section": "3. Service levels"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c2e99dcf44850",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The emergency response time is 4 hours from the call. A penalty of 500 GBP applies for each full hour beyond the response time."
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c4143478b76a0",
+          "filename": "staff-directory.docx",
+          "text": "The on-call engineer for weekends is reached on extension 5120. The control room is staffed 24 hours a day."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 277,
+        "output_tokens": 15
+      },
+      "latency_ms": 31.305
+    },
+    "n04": {
+      "id": "n04",
+      "question": "What caused incident IR-2026-020?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Fenwick Pumping Station is not stated by the source text",
+      "draft": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Fenwick Pumping Station"
+          ],
+          "entities": {
+            "Fenwick Pumping Station": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c48b50d35b30d",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The investigation found a failed bearing lubrication line on P-220."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c5e2ddaa8c727",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey recommends that P-220 is re-rated after its bearing repairs."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 229,
+        "output_tokens": 22
+      },
+      "latency_ms": 26.458
+    },
+    "n05": {
+      "id": "n05",
+      "question": "How much did Ashmere Water pay for its HX-90 pumps?",
+      "answer": "This standard applies to every pumping and booster station operated by Ashmere Water.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "maintenance-standard-MS-4.pdf",
+          "page": 1,
+          "section": "1. Scope"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c9719db83e456",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "Contract SC-31 is between Ashmere Water and Corrin Pumpworks Ltd."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 567,
+        "output_tokens": 23
+      },
+      "latency_ms": 45.29
+    },
+    "n06": {
+      "id": "n06",
+      "question": "What is the maximum permitted lead concentration in drinking water?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Water Quality Manager is not stated by the source text",
+      "draft": "A result outside the permitted range is reported to the Water Quality Manager within 1 hour.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Water Quality Manager"
+          ],
+          "entities": {
+            "Water Quality Manager": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c076b5e91152a",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "A result outside the permitted range is reported to the Water Quality Manager within 1 hour. The Water Quality Manager is Hannah Price."
+        },
+        {
+          "chunk_id": "doc_0685e7e9f40d495a-c2052ff226dc6",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "Free chlorine at the point of supply must be between 0.2 and 0.5 mg/l."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 281,
+        "output_tokens": 25
+      },
+      "latency_ms": 29.341
+    },
+    "c01": {
+      "id": "c01",
+      "question": "What is the capacity of pump P-220?",
+      "answer": "The survey measured pump P-220 at a capacity of 165 L/s.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "engineering-survey-2026.docx",
+          "page": 1,
+          "section": "Engineering survey 2026 > Findings"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c48b50d35b30d",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The investigation found a failed bearing lubrication line on P-220."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c5e2ddaa8c727",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey recommends that P-220 is re-rated after its bearing repairs."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 456,
+        "output_tokens": 16
+      },
+      "latency_ms": 23.311
+    },
+    "c02": {
+      "id": "c02",
+      "question": "What flow can the pump at Fenwick Pumping Station deliver?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to South District is not stated by the source text",
+      "draft": "Flow tests were carried out in February 2026 on the North and South District pumps.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "South District"
+          ],
+          "entities": {
+            "South District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c1670203cdb2b",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "**Date:** 14 March 2026 **Location:** Fenwick Pumping Station **Severity:** Major"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c475ed0d4817e",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "This standard applies to every pumping and booster station operated by Ashmere Water."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cb9487bf40d73",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "The control room called the pump supplier at 03:55. Corrin Pumpworks Ltd attended on site within 3 hours and replaced the lubrication line."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 316,
+        "output_tokens": 22
+      },
+      "latency_ms": 40.043
+    },
+    "c03": {
+      "id": "c03",
+      "question": "What capacity did the 2026 engineering survey measure for pump P-312?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to P-220 is not stated by the source text",
+      "draft": "The survey measured pump P-220 at a capacity of 165 L/s.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "P-220"
+          ],
+          "entities": {
+            "P-220": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-cbce4e1487815",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "Pump P-220 tripped on high bearing temperature at 03:40. Supply to 2,300 properties was reduced for 5 hours while the standby arrangement was brought in."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 357,
+        "output_tokens": 16
+      },
+      "latency_ms": 43.185
+    },
+    "a01": {
+      "id": "a01",
+      "question": "Who is the district lead?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Dana Okafor, North District is not stated by the source text",
+      "draft": "Dana Okafor leads the North District.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Dana Okafor",
+            "North District"
+          ],
+          "entities": {
+            "Dana Okafor": {
+              "status": "unverified",
+              "path": []
+            },
+            "North District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_73804ee6dd494077-c643991d12823",
+          "filename": "staff-directory.docx",
+          "text": "Dana Okafor leads the North District. Ravi Menon leads the South District. Elif Kaya leads the East District."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 332,
+        "output_tokens": 11
+      },
+      "latency_ms": 34.354
+    },
+    "a02": {
+      "id": "a02",
+      "question": "What is the capacity of the HX-90 pump?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to P-220 is not stated by the source text",
+      "draft": "The survey measured pump P-220 at a capacity of 165 L/s.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "P-220"
+          ],
+          "entities": {
+            "P-220": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c3f93a028fe34",
+          "filename": "engineering-survey-2026.docx",
+          "text": "The survey measured pump P-220 at a capacity of 165 L/s. The survey measured pump P-312 at a capacity of 90 L/s, matching the asset register."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-cecc10bafd8a1",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Work procedure WP-12 applies to the HX-90 pump. It is carried out every 6 months and requires two technicians. Work procedure WP-15 applies to the VT-45 pump. It is carried out every 12 months. Work procedure WP-18 applies to the HX-60 pump. It is carried out every 3 months because of the age of the units."
+        },
+        {
+          "chunk_id": "doc_3fdb5aaf5b714c64-c691749eefb92",
+          "filename": "incident-report-IR-2026-014.md",
+          "text": "1. The WP-12 interval for P-220 is reduced to 3 months pending an engineering review. 2. Lubrication lines on all HX-90 pumps are to be inspected by 30 June 2026."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c64ed42bc53c4",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Fenwick Pumping Station | North District | P-220 | HX-90 | 180 | 2011 Corley Pumping Station | North District | P-221 | HX-90 | 175 | 2014 Marsh End Pumping Station | South District | P-310 | VT-45 | 95 | 2019 Quarry Lane Pumping Station | South District | P-312 | VT-45 | 90 | 2021"
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 535,
+        "output_tokens": 16
+      },
+      "latency_ms": 38.576
+    },
+    "g01": {
+      "id": "g01",
+      "question": "What is the total 2026 capital budget across all districts?",
+      "answer": "INSUFFICIENT EVIDENCE",
+      "status": "abstained",
+      "reason": "the relation to Dana Okafor, North District is not stated by the source text",
+      "draft": "Dana Okafor leads the North District.",
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "abstain",
+          "reason": "unverified_entities",
+          "contradicted": [],
+          "unverified": [
+            "Dana Okafor",
+            "North District"
+          ],
+          "entities": {
+            "Dana Okafor": {
+              "status": "unverified",
+              "path": []
+            },
+            "North District": {
+              "status": "unverified",
+              "path": []
+            }
+          }
+        },
+        "ambiguity": null,
+        "conflict": null,
+        "changed": true
+      },
+      "facts": 0,
+      "uncertain": 0,
+      "citations": [],
+      "evidence": [
+        {
+          "chunk_id": "doc_1153340eed064e3c-c099828681fed",
+          "filename": "capital-budget-2026.md",
+          "text": "District | Capital budget (GBP) North District | 1,200,000 South District | 850,000 East District | 400,000"
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c7dda48235d7c",
+          "filename": "capital-budget-2026.md",
+          "text": "The replacement of Oldbridge Booster Station is funded from the East District budget. Budgets cannot be moved between districts without Board approval."
+        },
+        {
+          "chunk_id": "doc_1153340eed064e3c-c30eaddad0c47",
+          "filename": "capital-budget-2026.md",
+          "text": "Approved by the Board in January 2026."
+        },
+        {
+          "chunk_id": "doc_73804ee6dd494077-c643991d12823",
+          "filename": "staff-directory.docx",
+          "text": "Dana Okafor leads the North District. Ravi Menon leads the South District. Elif Kaya leads the East District."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        },
+        {
+          "chunk_id": "doc_f5915c8253a648f1-c6db540176caf",
+          "filename": "engineering-survey-2026.docx",
+          "text": "Flow tests were carried out in February 2026 on the North and South District pumps."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 2,
+        "input_tokens": 525,
+        "output_tokens": 37
+      },
+      "latency_ms": 22.844
+    },
+    "v01": {
+      "id": "v01",
+      "question": "How often are water samples taken at every station?",
+      "answer": "Samples are taken twice a week at every station, and daily at stations that serve more than 10,000 properties.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_quantity_or_anchor",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "water-quality-standard-WQ-2.md",
+          "page": null,
+          "section": "Water quality standard WQ-2 (revision 2) > 2. Sampling"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_77bd368b5fff4e0a-c6c9bf3a2d3dd",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "Samples are taken twice a week at every station, and daily at stations that serve more than 10,000 properties."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c84c9f6968826",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The contract covers HX-90 and VT-45 pumps. HX-60 pumps are not covered by this contract."
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-cc002805c60fe",
+          "filename": "asset-register-2026.md",
+          "text": "Station | District | Pump | Model | Capacity (L/s) | Commissioned Oldbridge Booster Station | East District | P-405 | HX-60 | 60 | 2008"
+        },
+        {
+          "chunk_id": "doc_fee7ffe1f9aa4059-c312c6bdeba5c",
+          "filename": "asset-register-2026.md",
+          "text": "The HX-90 units are the largest pumps in the network. Oldbridge Booster Station is scheduled for replacement in 2027; until then it runs on its original HX-60 pump."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-c57ce4fc5a63d",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Procedures on HX-90 pumps must be signed off by the North District lead."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 273,
+        "output_tokens": 29
+      },
+      "latency_ms": 25.524
+    },
+    "v02": {
+      "id": "v02",
+      "question": "How quickly must a chlorine result outside the permitted range be reported to the Water Quality Manager?",
+      "answer": "A result outside the permitted range is reported to the Water Quality Manager within 30 minutes.",
+      "status": "answered",
+      "reason": null,
+      "draft": null,
+      "checks": {
+        "applied": true,
+        "gate": {
+          "decision": "pass",
+          "unsupported": []
+        },
+        "relver": {
+          "decision": "keep",
+          "reason": "no_answer_entities",
+          "contradicted": [],
+          "unverified": [],
+          "entities": {}
+        },
+        "ambiguity": {
+          "decision": "keep",
+          "reason": "no_anchor_or_answer_entity",
+          "candidates": {}
+        },
+        "conflict": {
+          "decision": "keep",
+          "reason": "no_conflicting_quantity",
+          "conflicts": null
+        },
+        "changed": false
+      },
+      "facts": 1,
+      "uncertain": 0,
+      "citations": [
+        {
+          "filename": "water-quality-standard-WQ-2.md",
+          "page": null,
+          "section": "Water quality standard WQ-2 (revision 2) > 3. Reporting"
+        }
+      ],
+      "evidence": [
+        {
+          "chunk_id": "doc_77bd368b5fff4e0a-c3e9775f86434",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "A result outside the permitted range is reported to the Water Quality Manager within 30 minutes. The Water Quality Manager is Hannah Price."
+        },
+        {
+          "chunk_id": "doc_77bd368b5fff4e0a-c087a22426ee6",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "Free chlorine at the point of supply must be between 0.2 and 0.5 mg/l."
+        },
+        {
+          "chunk_id": "doc_1064c84788b1432a-ce35865c105a0",
+          "filename": "maintenance-standard-MS-4.pdf",
+          "text": "Completed procedures are logged in the Hydra maintenance system within 2 working days."
+        },
+        {
+          "chunk_id": "doc_ab36acaad7204cbc-c2e99dcf44850",
+          "filename": "supplier-contract-SC-31.pdf",
+          "text": "The emergency response time is 4 hours from the call. A penalty of 500 GBP applies for each full hour beyond the response time."
+        },
+        {
+          "chunk_id": "doc_77bd368b5fff4e0a-c6c9bf3a2d3dd",
+          "filename": "water-quality-standard-WQ-2.md",
+          "text": "Samples are taken twice a week at every station, and daily at stations that serve more than 10,000 properties."
+        }
+      ],
+      "usage": {
+        "retrieval_calls": 1,
+        "generation_calls": 1,
+        "input_tokens": 277,
+        "output_tokens": 26
+      },
+      "latency_ms": 20.785
+    }
+  },
+  "stopped": null
+}

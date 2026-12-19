@@ -32,3 +32,9 @@ db/
 # Uploaded and personal documents: never commit. Only the sample doc*.txt files are tracked.
 vector_db/books/*.pdf
 backups/
+
+# coverage data
+.coverage
+.coverage.*
+htmlcov/
+e2e-shots/

@@ -1,6 +1,6 @@
 # Hybrid RAG + RLM — Remaining Work
 
-Status date: 2026-12-05 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application) and 13 (storage, multi-user support and security) complete and on `main` · next: Stage 14 (testing and quality assurance)
+Status date: 2026-12-19 · Research complete: Phase 3 closed (Stage 6, tag `phase3-final`), and every missed target closed by R7/R8 · Stage 7 complete, including the answer checks and LLM timeout · Stages 8 (ingestion), 9 (retrieval engine), 10 (reasoning over knowledge bases), 11 (product API), 12 (frontend application), 13 (storage, multi-user support and security) and 14 (testing and quality assurance) complete and on `main` · next: Stage 15 (performance and cost)
 
 This document lists every piece of work still needed to take the project from its current research state to a validated, deployable product. Each stage lists its **goal**, **main features**, **steps**, and **done when** (exit condition). Stages are ordered; finish and freeze one before starting the next.
 
@@ -39,14 +39,14 @@ This document lists every piece of work still needed to take the project from it
 
 ### Missing on the product side (summary)
 
-The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). The Gloss web app runs the whole workflow on that API (Stage 12). Accounts, workspaces, per-workspace isolation, audit, retention and backups were added in Stage 13. Still missing: a product evaluation set, performance and cost measurement, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
+The `/v1` API covers the whole workflow, with API keys, roles and rate limits (Stages 10–11). The Gloss web app runs the whole workflow on that API (Stage 12). Accounts, workspaces, per-workspace isolation, audit, retention and backups were added in Stage 13. Stage 14 added the end-to-end scenarios, a browser smoke run in CI, document versions and a product evaluation set ([docs/EVALUATION.md](docs/EVALUATION.md)). Still missing: performance and cost measurement, and deployment. (CI, structured logging, the config split and the answer checks were added in Stage 7.)
 
 ### Overall progress
 
 | Area | Done | Remaining |
 |---|---|---|
 | Research (Stages 0–6) | All (R1–R8, Phase 3 closed, missed targets closed) | none |
-| Product (Stages 7–17) | Stages 7 (foundation), 8 (ingestion), 9 (retrieval), 10 (reasoning), 11 (API), 12 (frontend), 13 (security) | Stages 14–17 |
+| Product (Stages 7–17) | Stages 7 (foundation), 8 (ingestion), 9 (retrieval), 10 (reasoning), 11 (API), 12 (frontend), 13 (security), 14 (testing) | Stages 15–17 |
 | Acceptance checklist (34 items) | 25 | 9 |
 
 Rough effort: **~60% of the full roadmap complete.**
@@ -575,6 +575,17 @@ Rough effort: **~60% of the full roadmap complete.**
 ---
 
 ### Stage 14 — Testing and quality assurance
+
+> **Status (2026-12-19): ✅ COMPLETE** on branch `stage14-testing`, merged to `main`.
+>
+> | Step | State |
+> |---|---|
+> | 1 Unit (`4133fa44`) | ✅ `tests/test_unit_edges.py` (17): text encodings, fenced code, setext headings, tables, blank PDF pages, encrypted, truncated and fake PDF and DOCX files, readiness with broken stores. CI fails under 93% coverage of `app/` (95.5%; Phase 1 research routers omitted) |
+> | 2 Integration and end to end (`a4be7cbe`) | ✅ `tests/test_e2e_scenarios.py` (18) runs all eleven scenarios through `/v1` with auth on. The version scenario found a gap: a changed file sat next to its old version and contradicted it. **Document versions** added: migration 9, upload with `replaces=<id>`, the old version answers until the new one completes and is then removed |
+> | 3 Backend ↔ frontend (`e929091d`) | ✅ `tests/test_frontend_contract.py`: every `/v1` call in the frontend (64) is a backend route. `scripts/e2e_smoke.py` + `Frontend/e2e/smoke.mjs`: Playwright signs in, creates a knowledge base, uploads, asks, opens the cited source, visits history, workspaces, account and audit; CI job `e2e` |
+> | 4 Quality (`1633b6e6`, live run) | ✅ Product evaluation set `ashmere-water-v1` / `ashmere-q-1.0` (fictional water utility, 9 documents in three formats, 40 questions, a version replacement mid-run). Groq `gpt-oss-120b`: **27/40 correct, 1 unsafe**, no-evidence 6/6, evidence recall 0.88, citations 1.00, verifier precision 0.22 (7 correct drafts blocked), multi-hop 0/6, p50 7 s. Replay without relation verification: 31/40, 2 unsafe — owner decision. See [docs/EVALUATION.md](docs/EVALUATION.md) |
+>
+> Findings carried forward: relver-1.1 and the rule extractor do not transfer to table rows and copula sentences (R4 again); multi-hop retrieval stops one hop short on this corpus; the conflict check misses table-versus-prose conflicts; questions about one table cell miss the row. **811 tests pass** (95.5% coverage of `app/`), `ruff`, ESLint and the frontend build clean.
 
 **Goal:** verify the whole application, not only the research modules.
 

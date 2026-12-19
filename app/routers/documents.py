@@ -232,16 +232,20 @@ async def upload(
     request: Request,
     file: UploadFile = File(...),
     kb_id: Optional[str] = Form(None),
+    replaces: Optional[str] = Form(None, description="id of the document this file is a new version of"),
     svc: IngestionService = Depends(get_ingestion),
     principal: Principal = Depends(authenticate),
 ):
+    if replaces:  # a new version goes to the knowledge base of the document it replaces
+        old = access.document(svc, principal, replaces, "editor")
+        kb_id = kb_id or old["kb_id"]
     if kb_id:
         workspace_id = access.kb(svc, principal, kb_id, "editor")["workspace_id"]
     else:  # the "default" knowledge base of the caller's default workspace, created by the first valid upload
         workspace_id = access.default_workspace(svc, principal)
         access.check_workspace(svc, principal, workspace_id, "editor")
     data = await file.read(svc.max_upload_bytes + 1)
-    doc, job, duplicate = _errors(lambda: svc.upload(file.filename or "", data, kb_id, workspace_id))
+    doc, job, duplicate = _errors(lambda: svc.upload(file.filename or "", data, kb_id, workspace_id, replaces))
     kb = {"id": doc["kb_id"], "workspace_id": workspace_id}
     if not duplicate:
         audit(
@@ -253,6 +257,7 @@ async def upload(
             workspace_id=kb["workspace_id"],
             kb_id=kb["id"],
             size_bytes=doc["size_bytes"],
+            **({"replaces": replaces, "version": doc["version"]} if replaces else {}),
         )
     body = {"document": doc, "job": job, "duplicate": duplicate}
     return JSONResponse(body, status_code=200 if duplicate else 202)

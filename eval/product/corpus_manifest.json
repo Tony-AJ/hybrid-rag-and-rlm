@@ -1,0 +1,15 @@
+{
+  "corpus_version": "ashmere-water-v1",
+  "files": {
+    "corpus/asset-register-2026.md": "ccda13ec144b3e2ce0124b9befc4cc89220d963a55de1902855c6534456100e3",
+    "corpus/capital-budget-2026.md": "b111e04cf4111c837adbd63010abd99048efc8eb49c18e8a8aa3e85500b8fbdb",
+    "corpus/emergency-plan-EP-1.pdf": "57c70c57b8618360b131dac9de82f3d5967dfb00e0d347f00774de39b77aaf40",
+    "corpus/engineering-survey-2026.docx": "73e9b65d102311d3920902f7c23ccf6188e81096e05ebbfc2ea4cc60eb56dfda",
+    "corpus/incident-report-IR-2026-014.md": "0de1cba91e503f278bee0042d1fc23166140019ca40b9b972f4f1c4161b215bf",
+    "corpus/maintenance-standard-MS-4.pdf": "d0caefb7daf1c52af4f24d77734d218da8b172c7e8eed729b1e6e5d2b589321f",
+    "corpus/staff-directory.docx": "5bd0b1f8fb9efe0d6e7d695d18c5728c54dc936cfa7d59005679509bf43de13c",
+    "corpus/supplier-contract-SC-31.pdf": "d118fef742a4436bdc1161051da42ccccb94df4a0645e60f43998c906054b3bf",
+    "corpus/water-quality-standard-WQ-2.md": "17221c5bf3fb33720773a9b7726e689b49a9dd7cc31465d0b45fc690876a7b42",
+    "versions/water-quality-standard-WQ-2.md": "c234080d7b0046c999bb5a0b13ba5a3cbbece937caee6e0bd71d8f7a90e96a7c"
+  }
+}

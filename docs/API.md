@@ -136,7 +136,7 @@ Unknown keys are rejected (422).
 
 | Method | Path | Notes |
 |---|---|---|
-| POST | `/v1/documents` | multipart `file` and `kb_id` (omitted: the `default` KB, created on first upload). Returns 202 with the document and job. Re-uploading the same content returns 200 with `duplicate: true`. Errors: 413 (size), 415 (type), 409 (embedding model mismatch). |
+| POST | `/v1/documents` | multipart `file` and `kb_id` (omitted: the `default` KB, created on first upload). Returns 202 with the document and job. Re-uploading the same content returns 200 with `duplicate: true`. A new version: add `replaces=<document id>`; the new document gets `version` n+1 and `replaces`, the old version keeps answering until the new one completes and is then removed (a failed new version leaves the old one in place). Errors: 413 (size), 415 (type), 409 (embedding model mismatch, `replaces` in another knowledge base, or a newer version already being ingested). |
 | GET | `/v1/documents` | paged; `kb_id` and `status` filters; `stale` lists the pipeline versions that changed since ingestion |
 | GET | `/v1/documents/{id}` | with its jobs |
 | GET | `/v1/documents/{id}/chunks` | chunks with page, section, offsets and relations |

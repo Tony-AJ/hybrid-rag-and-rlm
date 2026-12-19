@@ -49,7 +49,7 @@ def test_migration_8_keeps_existing_data_shared(tmp_path):
     path = tmp_path / "v7.sqlite3"
     _schema_7(path)
     db = Database(f"sqlite:///{path.as_posix()}")
-    assert db.schema_version() == len(MIGRATIONS) == 8
+    assert db.schema_version() == len(MIGRATIONS) == 9
     repos = Repos(db)
 
     kb = repos.kbs.get("kb_1")
@@ -77,7 +77,7 @@ def test_migration_8_keeps_existing_data_shared(tmp_path):
         )
     db.close()
     reopened = Database(f"sqlite:///{path.as_posix()}")
-    assert reopened.schema_version() == 8
+    assert reopened.schema_version() == 9
 
 
 def test_names_are_unique_per_workspace():

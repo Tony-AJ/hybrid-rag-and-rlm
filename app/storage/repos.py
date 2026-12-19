@@ -167,6 +167,8 @@ class DocumentRepo:
             "chunk_count": 0,
             "entity_count": 0,
             "relation_count": 0,
+            "version": 1,
+            "replaces": None,
             "parser_version": None,
             "chunker_version": None,
             "embedding_model": None,

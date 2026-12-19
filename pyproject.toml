@@ -46,7 +46,7 @@ target-version = "py310"
 # Lint the application, tests and tooling. Frozen research code (experiments/, rlm/,
 # benchmark.py, benchmark_corpora/) is hashed by the Phase 3 freeze records and is
 # not reformatted; scripts/legacy/ is reference-only.
-include = ["app/**/*.py", "tests/**/*.py", "scripts/*.py", "graph_db/**/*.py"]
+include = ["app/**/*.py", "tests/**/*.py", "scripts/*.py", "graph_db/**/*.py", "eval/**/*.py"]
 extend-exclude = ["scripts/legacy", "experiments", "rlm", "benchmark.py", "benchmark_corpora", "vector_db"]
 
 [tool.ruff.lint]
@@ -63,3 +63,7 @@ ignore = [
 "app/vector_db.py" = ["E402"]
 "app/routers/rlm.py" = ["E402"]
 "tests/**" = ["B011", "E501"]  # long literal fixtures
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/routers/rlm.py", "app/routers/graph.py", "app/routers/stats.py", "app/routers/pdf.py"]
