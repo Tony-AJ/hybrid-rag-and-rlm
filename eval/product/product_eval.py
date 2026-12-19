@@ -278,6 +278,8 @@ def main() -> int:
     parser.add_argument("--summary", action="store_true", help="rescore the results file only")
     parser.add_argument("--only", default="", help="comma-separated question ids")
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):  # model output has typographic characters a cp1252 console lacks
+        stream.reconfigure(errors="backslashreplace")
 
     spec = json.loads(QUESTIONS.read_text(encoding="utf-8"))
     items = spec["questions"]

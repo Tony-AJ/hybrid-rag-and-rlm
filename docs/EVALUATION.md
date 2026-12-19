@@ -46,7 +46,18 @@ The corpus is fictional and written for this purpose, so it may be sent to a hos
 | Run | Correct | Unsafe | Evidence recall | Evidence precision | Citations | Verifier P / R | p50 / p95 | Tokens in / out per question |
 |---|---|---|---|---|---|---|---|---|
 | mock (floor, not a model) | 14/40 | 3 | 0.868 | 0.418 | 1.000 | 0.857 / 1.000 | 31 / 59 ms | 372 / 22 |
-| groq `openai/gpt-oss-120b`, low effort | pending: the configured `GROQ_API_KEY` was rejected by Groq on 2026-12-19 | | | | | | | |
+| groq `openai/gpt-oss-120b`, low effort (2026-12-19) | **27/40** | **1** | 0.882 | 0.425 | 1.000 | 0.222 / 1.000 | 7.1 / 21.8 s | 760 / 108 (1.6 calls) |
+
+Live run by category: factual 11/13, table 0/1, cross-document 3/6, multi-hop 0/6, no evidence 6/6, conflict 1/2 (1 unsafe), conflict control 1/1, ambiguous 2/2, aggregation 1/1, version 2/2. Total use: 34.8k tokens for 40 questions. File: `eval/results/product_eval_groq-openai-gpt-oss-120b.json`.
+
+What the live run shows:
+
+- **No invented answers to missing facts.** All six no-evidence questions abstained, and so did both ambiguous ones.
+- **The relation verifier blocks correct answers on new documents.** Of the 9 drafts the checks changed, 7 were correct (f07, f10, x02, m03, m06, a01, a02) and 2 were wrong, so verifier precision is 0.22. `relver-1.1` abstains when an entity in the answer has no extracted relation path, and the rule extractor finds none in a table row ("P-310 | VT-45 | 95") or a copula sentence ("The Water Quality Manager is Hannah Price"). This is the R4 finding again: the verifier was tuned on Meridian. A replay of the recorded drafts with `RELATION_VERIFY=false` (no new model calls) gives **31/40 correct, 2 unsafe**: four more correct answers, and one more unsafe one, an invented cause for an incident that does not exist (n04). Whether to switch relation verification off for general documents is an owner decision; the default is unchanged.
+- **Multi-hop is the weak category (0/6).** Two correct drafts were blocked by the verifier (m03, m06). In the other four the model abstained (m02, m04), said the evidence does not say (m01), or answered half the chain (m05 names the model, not the pumps); three of those four saw only half the gold passages, so retrieval stopped one hop short.
+- **Conflict detection misses a table against prose.** c02 answered 180 L/s from the register and ignored the survey's 165 L/s. The conflict check compares sentences, and the register states its value in a table row.
+- **Citations are always right when present** (1.00), and the model cites chunk ids inline in a few answers (f06, x05): cosmetic, but visible to users.
+- **Latency** is dominated by the hosted model (p50 7 s, p95 22 s with retries), not by retrieval or the checks.
 
 The mock provider answers with the first sentence of the first passage, so its row is a floor for the plumbing and the checks, not a quality number. It does show three things that hold for any model:
 

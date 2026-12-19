@@ -303,6 +303,13 @@ With developer routes on, the full trace is at `GET /traces/{answer_id}`.
 
 With `AUTH_ENABLED` (forced on in prod), every `/v1` call needs `Authorization: Bearer <token>`: a session token from `POST /v1/auth/login` or an access key. The bootstrap admin key is `ADMIN_API_KEY`. Unversioned paths (`/answers`, `/documents`, …) still work as deprecated aliases.
 
+### Testing and product evaluation (Stage 14)
+
+- `python -m pytest` runs the unit, integration and end-to-end suites (811 tests; CI enforces 93% coverage of `app/`). `tests/test_e2e_scenarios.py` walks the roadmap's eleven user scenarios through `/v1`.
+- `python scripts/e2e_smoke.py` drives the Gloss app in Chromium against an isolated API (also a CI job).
+- **Document versions:** upload with `replaces=<document id>`; the old version answers until the new one is ready, then it is removed.
+- `python eval/product/product_eval.py --provider groq --model openai/gpt-oss-120b` measures answer quality on a separate corpus. Latest: 27/40 correct, 1 unsafe, every no-evidence question abstained. Details and known weaknesses in [docs/EVALUATION.md](docs/EVALUATION.md).
+
 ### Accounts, workspaces and security (Stage 13)
 
 - **People and sign-in.** An admin adds people (`POST /v1/admin/users`), or anyone signs up when `ALLOW_SIGNUP=true`. Passwords are hashed with scrypt. Sign-in returns a session token (`hrs_…`, only its SHA-256 is stored). Repeated failures lock the account for `LOGIN_LOCKOUT_MIN` minutes. Each person can create access keys (`hrr_…`) that act as them, never with more rights than they have.
