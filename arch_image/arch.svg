@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <!-- Source of arch_image/arch.png. Render: python scripts/render_arch.py -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2B2F33"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1F6F5C"/>
+    </marker>
+    <style>
+      .box { fill: #FFFFFF; stroke: #2B2F33; stroke-width: 2; }
+      .soft { fill: #F2F3EF; stroke: #9AA0A6; stroke-width: 1.5; }
+      .key { fill: #E6F1ED; stroke: #1F6F5C; stroke-width: 2.5; }
+      .store { fill: #FBFAF6; stroke: #2B2F33; stroke-width: 2; }
+      .t { font-size: 21px; font-weight: 600; fill: #1B1E21; }
+      .s { font-size: 15.5px; fill: #3C4246; }
+      .lane { font-size: 15px; font-weight: 700; letter-spacing: 2px; fill: #6B7378; }
+      .title { font-size: 34px; font-weight: 700; fill: #1B1E21; }
+      .sub { font-size: 18px; fill: #4A5055; }
+      .ln { stroke: #2B2F33; stroke-width: 2.2; fill: none; marker-end: url(#a); }
+      .lg { stroke: #1F6F5C; stroke-width: 2.6; fill: none; marker-end: url(#g); }
+      .dash { stroke: #6B7378; stroke-width: 1.8; fill: none; stroke-dasharray: 7 6; marker-end: url(#a); }
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#F7F7F4"/>
+  <text x="60" y="66" class="title">Hybrid RAG + RLM: system architecture</text>
+  <text x="60" y="98" class="sub">Knowledge bases from your documents · hybrid vector + graph retrieval · bounded reasoning loop · deterministic answer checks · cited answers or abstention</text>
+
+  <!-- Lane labels -->
+  <text x="60" y="150" class="lane">ACCESS</text>
+  <text x="60" y="352" class="lane">INGESTION</text>
+  <text x="60" y="582" class="lane">ANSWERING</text>
+  <text x="60" y="852" class="lane">STORAGE AND OPERATIONS</text>
+
+  <!-- ACCESS row -->
+  <rect x="60" y="166" width="250" height="120" rx="10" class="box"/>
+  <text x="80" y="203" class="t">People and scripts</text>
+  <text x="80" y="231" class="s">browser (Gloss web app)</text>
+  <text x="80" y="254" class="s">API keys, sessions</text>
+
+  <rect x="370" y="166" width="250" height="120" rx="10" class="soft"/>
+  <text x="390" y="203" class="t">Caddy (optional)</text>
+  <text x="390" y="231" class="s">HTTPS, Let's Encrypt, HSTS</text>
+
+  <rect x="680" y="166" width="330" height="120" rx="10" class="box"/>
+  <text x="700" y="203" class="t">nginx · Gloss frontend</text>
+  <text x="700" y="231" class="s">React app, security headers</text>
+  <text x="700" y="254" class="s">/api/* proxied to the API</text>
+
+  <rect x="1070" y="166" width="790" height="120" rx="10" class="box"/>
+  <text x="1090" y="203" class="t">FastAPI product API  /v1</text>
+  <text x="1090" y="231" class="s">sign-in, keys and roles · workspaces (viewer, editor, owner) · isolation on every route</text>
+  <text x="1090" y="254" class="s">rate limits · audit log · request ids, JSON logs · /health, /ready, /v1/admin/metrics</text>
+
+  <path d="M310,226 L366,226" class="ln"/>
+  <path d="M620,226 L676,226" class="ln"/>
+  <path d="M1010,226 L1066,226" class="ln"/>
+
+  <!-- INGESTION row -->
+  <rect x="60" y="368" width="200" height="140" rx="10" class="box"/>
+  <text x="80" y="404" class="t">Upload</text>
+  <text x="80" y="432" class="s">PDF, DOCX, MD, TXT</text>
+  <text x="80" y="455" class="s">validate, size limit</text>
+  <text x="80" y="478" class="s">versions (replaces)</text>
+
+  <rect x="310" y="368" width="200" height="140" rx="10" class="box"/>
+  <text x="330" y="404" class="t">Job queue</text>
+  <text x="330" y="432" class="s">in-process worker</text>
+  <text x="330" y="455" class="s">retry, re-ingest</text>
+  <text x="330" y="478" class="s">recovers after crash</text>
+
+  <rect x="560" y="368" width="220" height="140" rx="10" class="box"/>
+  <text x="580" y="404" class="t">Parse and chunk</text>
+  <text x="580" y="432" class="s">headings, tables, pages</text>
+  <text x="580" y="455" class="s">400-char chunks with</text>
+  <text x="580" y="478" class="s">page and section</text>
+
+  <rect x="830" y="368" width="230" height="140" rx="10" class="box"/>
+  <text x="850" y="404" class="t">Embed</text>
+  <text x="850" y="432" class="s">all-MiniLM-L6-v2 (CPU)</text>
+  <text x="850" y="455" class="s">unchanged chunks keep</text>
+  <text x="850" y="478" class="s">their vectors</text>
+
+  <rect x="1110" y="368" width="300" height="140" rx="10" class="box"/>
+  <text x="1130" y="404" class="t">Extract and verify</text>
+  <text x="1130" y="432" class="s">entities and typed relations</text>
+  <text x="1130" y="455" class="s">each relation checked against</text>
+  <text x="1130" y="478" class="s">its evidence sentence</text>
+
+  <path d="M260,438 L306,438" class="ln"/>
+  <path d="M510,438 L556,438" class="ln"/>
+  <path d="M780,438 L826,438" class="ln"/>
+  <path d="M1060,438 L1106,438" class="ln"/>
+
+  <!-- API down into both pipelines -->
+  <path d="M1110,286 L1110,322 L210,322 L210,364" class="ln"/>
+
+  <!-- ANSWERING row -->
+  <rect x="60" y="598" width="230" height="170" rx="10" class="box"/>
+  <text x="80" y="634" class="t">Question</text>
+  <text x="80" y="662" class="s">one knowledge base</text>
+  <text x="80" y="685" class="s">or a conversation</text>
+  <text x="80" y="708" class="s">with follow-up context</text>
+
+  <rect x="350" y="598" width="380" height="170" rx="10" class="key"/>
+  <text x="370" y="634" class="t">RLM loop (bounded)</text>
+  <text x="370" y="662" class="s">each step: SEARCH again or ANSWER</text>
+  <text x="370" y="685" class="s">at most 3 steps and 3 retrievals</text>
+  <text x="370" y="708" class="s">grounding reads the chunks links name</text>
+  <text x="370" y="731" class="s">token budget per question</text>
+
+  <rect x="790" y="598" width="380" height="170" rx="10" class="key"/>
+  <text x="810" y="634" class="t">Hybrid retrieval</text>
+  <text x="810" y="662" class="s">vector top-k + graph expansion (depth 2)</text>
+  <text x="810" y="685" class="s">fusion α 0.6 · β 0.4 · hop penalty 0.1</text>
+  <text x="810" y="708" class="s">exact-identifier matches</text>
+  <text x="810" y="731" class="s">scores, paths and sources per result</text>
+
+  <rect x="1230" y="598" width="290" height="170" rx="10" class="box"/>
+  <text x="1250" y="634" class="t">Language model</text>
+  <text x="1250" y="662" class="s">Groq gpt-oss-120b, Ollama</text>
+  <text x="1250" y="685" class="s">fallback provider</text>
+  <text x="1250" y="708" class="s">timeouts, retries, usage</text>
+  <text x="1250" y="731" class="s">and cost per answer</text>
+
+  <rect x="1580" y="598" width="280" height="170" rx="10" class="key"/>
+  <text x="1600" y="634" class="t">Answer checks</text>
+  <text x="1600" y="662" class="s">evidence gate</text>
+  <text x="1600" y="685" class="s">relation verification</text>
+  <text x="1600" y="708" class="s">ambiguity, conflicts</text>
+  <text x="1600" y="731" class="s">no model call, ~10–25 ms</text>
+
+  <path d="M290,683 L346,683" class="ln"/>
+  <path d="M730,662 L786,662" class="lg"/>
+  <path d="M786,712 L734,712" class="lg"/>
+  <path d="M640,768 C700,800 1290,800 1340,772" class="lg"/>
+  <path d="M1520,683 L1576,683" class="ln"/>
+
+  <text x="1020" y="812" class="s" text-anchor="middle">draft answer</text>
+
+  <rect x="1580" y="790" width="280" height="44" rx="8" class="soft"/>
+  <text x="1720" y="818" class="s" text-anchor="middle">cited facts · abstain · conflict · clarify</text>
+  <path d="M1720,768 L1720,786" class="ln"/>
+
+  <!-- API into answering -->
+  <path d="M1840,286 L1840,552 L230,552 L230,594" class="ln"/>
+
+  <!-- STORAGE row -->
+  <rect x="60" y="868" width="560" height="160" rx="10" class="store"/>
+  <text x="80" y="904" class="t">SQLite metadata (migrated, schema 9)</text>
+  <text x="80" y="932" class="s">users, workspaces, knowledge bases, documents and versions,</text>
+  <text x="80" y="955" class="s">chunks, entities and relations (the graph), jobs,</text>
+  <text x="80" y="978" class="s">conversations, feedback, traces, audit events</text>
+  <text x="80" y="1001" class="s">graph written by Extract, read by retrieval · volume /data</text>
+
+  <rect x="680" y="868" width="340" height="160" rx="10" class="store"/>
+  <text x="700" y="904" class="t">Chroma, one collection</text>
+  <text x="700" y="928" class="t">per knowledge base</text>
+  <text x="700" y="955" class="s">384-dim vectors</text>
+  <text x="700" y="978" class="s">uploaded files beside it</text>
+  <text x="700" y="1001" class="s">written by Embed · volume /data</text>
+
+  <rect x="1080" y="868" width="360" height="160" rx="10" class="store"/>
+  <text x="1100" y="904" class="t">Backups</text>
+  <text x="1100" y="932" class="s">online, consistent, verified</text>
+  <text x="1100" y="955" class="s">daily schedule, keep 14</text>
+  <text x="1100" y="978" class="s">tested restore and rollback</text>
+  <text x="1100" y="1001" class="s">volume /backups</text>
+
+  <rect x="1500" y="868" width="360" height="160" rx="10" class="store"/>
+  <text x="1520" y="904" class="t">Monitoring</text>
+  <text x="1520" y="932" class="s">metrics: latency, errors, model,</text>
+  <text x="1520" y="955" class="s">ingestion, disk, backup age</text>
+  <text x="1520" y="978" class="s">monitor.py alerts to a webhook</text>
+  <text x="1520" y="1001" class="s">Prometheus format</text>
+
+</svg>
