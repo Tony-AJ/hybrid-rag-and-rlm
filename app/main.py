@@ -21,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import observability
 from app.accounts import audit
 from app.auth import authenticate, require_admin
+from app.backup import Scheduler as BackupScheduler
 from app.config import get_settings
 from app.dependencies import get_ingestion, get_service, start_worker, stop_worker
 from app.retention import purge
@@ -72,12 +73,15 @@ async def lifespan(app: FastAPI):
         logger.exception("retention purge failed")
     if settings.ingestion_worker_enabled:
         start_worker()
+    backups = BackupScheduler(ingestion, settings)  # BACKUP_INTERVAL_HOURS > 0 only (Stage 16)
+    backups.start()
     # The model and stores are long-lived: move them out of the collector's reach so a
     # full collection does not pause requests for ~100 ms (measured in Stage 9).
     gc.collect()
     gc.freeze()
     logger.info("ready")
     yield
+    backups.stop()
     stop_worker()
 
 

@@ -23,6 +23,11 @@ sessions and revokes its keys). The last admin cannot be demoted or disabled.
 Retention (Stage 13): `GET /admin/retention` shows the settings and what a purge
 would remove; `POST /admin/retention/purge` removes it.
 
+Operations (Stage 16): `GET /admin/metrics` (JSON, or `?format=prometheus`) reports requests,
+latency, model calls and errors, ingestion jobs, storage, disk, process and backup age
+(app/metrics.py). `POST /admin/backups` takes a consistent backup while the server runs
+and prunes beyond BACKUP_KEEP; `GET /admin/backups` lists them.
+
 Audit log (Stage 13): `GET /admin/audit` lists security events, newest first:
 sign-ins and their failures, sign-ups, sign-outs, password changes, user and key
 changes, workspace and membership changes, knowledge base and document creation
@@ -37,9 +42,10 @@ import secrets
 from typing import Any, Dict, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from app import retention
+from app import backup, metrics, retention
 from app import schemas as S
 from app.accounts import MAX_PASSWORD, audit, hash_password, password_problem, stamp, utcnow
 from app.auth import Principal, new_key, require_admin
@@ -297,4 +303,40 @@ def retention_purge(body: PurgeIn, request: Request, svc: IngestionService = Dep
     out = retention.purge(svc.repos, settings.retention_days, settings.audit_retention_days, dry_run=body.dry_run)
     if not body.dry_run:
         audit(svc, request, "retention.purge", **out["removed"])
+    return out
+
+
+# ------------------------------------------------------------ operations (Stage 16)
+
+
+@router.get("/metrics")
+def operational_metrics(
+    format: Literal["json", "prometheus"] = "json", svc: IngestionService = Depends(get_ingestion)
+) -> Any:
+    snap = metrics.snapshot(svc, get_settings())
+    if format == "prometheus":
+        return PlainTextResponse(metrics.prometheus(snap), media_type="text/plain; version=0.0.4")
+    return snap
+
+
+class BackupIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: Optional[str] = Field(default=None, max_length=40, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+@router.get("/backups")
+def list_backups() -> Dict[str, Any]:
+    settings = get_settings()
+    rows = backup.list_backups(settings.backup_dir)
+    return {"backups": rows, "keep": settings.backup_keep, "interval_hours": settings.backup_interval_hours}
+
+
+@router.post("/backups", status_code=201, responses=S.error_responses(409))
+def take_backup(body: BackupIn, request: Request, svc: IngestionService = Depends(get_ingestion)) -> Dict[str, Any]:
+    try:
+        out = backup.take(svc, get_settings(), body.label)
+    except backup.BackupError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    audit(svc, request, "backup.create", target_type="backup", target_id=out["name"], pruned=len(out["pruned"]))
     return out

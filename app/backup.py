@@ -26,17 +26,21 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import shutil
 import sqlite3
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from app.storage.db import sqlite_path
 
 FORMAT = "hrr-backup-1"
 DB_FILE = "metadata.sqlite3"
 PARTS = {"kb_chroma": "kb_store_dir", "uploads": "upload_dir"}
+log = logging.getLogger("app.backup")
 
 
 class BackupError(RuntimeError):
@@ -86,7 +90,7 @@ def create(database_url: str, kb_store_dir: str, upload_dir: str, out_dir: str, 
         for part, setting in PARTS.items():
             folder = Path(sources[setting])
             if folder.is_dir():
-                shutil.copytree(folder, target / part)
+                shutil.copytree(folder, target / part, ignore=shutil.ignore_patterns("*.part"))
             else:
                 (target / part).mkdir()
         manifest = {
@@ -170,3 +174,86 @@ def restore(backup_dir: str, database_url: str, kb_store_dir: str, upload_dir: s
                 moved += 1
     dst.close()
     return {"restored_from": str(root), "schema_version": manifest["schema_version"], "paths_rewritten": moved}
+
+
+# ------------------------------------------------------------ online backups (Stage 16)
+
+
+def list_backups(out_dir: str) -> List[Dict[str, Any]]:
+    """Backups under `out_dir`, newest first, with what their manifests say (files are not re-hashed)."""
+    rows = []
+    for manifest_path in Path(out_dir).glob("backup-*/manifest.json") if Path(out_dir).is_dir() else []:
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        rows.append(
+            {
+                "name": manifest_path.parent.name,
+                "created_at": manifest.get("created_at"),
+                "schema_version": manifest.get("schema_version"),
+                "counts": manifest.get("counts", {}),
+                "files": len(manifest.get("files", {})),
+            }
+        )
+    return sorted(rows, key=lambda r: r["created_at"] or "", reverse=True)
+
+
+def prune(out_dir: str, keep: int) -> List[str]:
+    """Delete all but the newest `keep` backups (0 keeps all). Returns the names removed."""
+    if keep <= 0:
+        return []
+    removed = []
+    for row in list_backups(out_dir)[keep:]:
+        shutil.rmtree(Path(out_dir) / row["name"], ignore_errors=True)
+        removed.append(row["name"])
+    return removed
+
+
+def take(svc: Any, settings: Any, label: Optional[str] = None) -> Dict[str, Any]:
+    """A consistent backup while the server runs: no document is processed or deleted while it is taken
+    (the ingestion service's write lock), then the oldest beyond BACKUP_KEEP are pruned."""
+    started = time.perf_counter()
+    with svc.write_lock:
+        path = create(settings.database_url, settings.kb_store_dir, settings.upload_dir, settings.backup_dir, label)
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    pruned = prune(settings.backup_dir, settings.backup_keep)
+    return {
+        "name": path.name,
+        "schema_version": manifest["schema_version"],
+        "counts": manifest["counts"],
+        "files": len(manifest["files"]),
+        "seconds": round(time.perf_counter() - started, 2),
+        "pruned": pruned,
+    }
+
+
+class Scheduler:
+    """Takes a backup every BACKUP_INTERVAL_HOURS in a background thread (started with the server)."""
+
+    def __init__(self, svc: Any, settings: Any):
+        self.svc, self.settings = svc, settings
+        self._stop = threading.Event()
+        self._thread: Optional[threading.Thread] = None
+        self.last: Optional[Dict[str, Any]] = None
+
+    def start(self) -> None:
+        if self.settings.backup_interval_hours <= 0 or self._thread is not None:
+            return
+        self._thread = threading.Thread(target=self._loop, name="backup-scheduler", daemon=True)
+        self._thread.start()
+
+    def stop(self) -> None:
+        self._stop.set()
+        if self._thread:
+            self._thread.join(5)
+        self._thread = None
+
+    def _loop(self) -> None:
+        interval = self.settings.backup_interval_hours * 3600
+        while not self._stop.wait(interval):
+            try:
+                self.last = take(self.svc, self.settings, label="scheduled")
+                log.info("scheduled backup written", extra={"backup": self.last["name"], "pruned": self.last["pruned"]})
+            except Exception:  # noqa: BLE001 - a failed backup is logged (and visible in metrics), never fatal
+                log.exception("scheduled backup failed")

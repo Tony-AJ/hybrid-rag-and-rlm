@@ -11,7 +11,8 @@ the volumes of the main stack. Steps:
 3. upload a document, then `docker compose restart backend`: the document is still there;
 4. crash: the API process is stopped from inside; the restart policy brings it back;
 5. `down` and `up` again (containers recreated): data in the named volume survives;
-6. backup inside the container (scripts/backup.py create + verify into /backups);
+6. an online backup through the API (POST /v1/admin/backups), verified inside the container;
+   scripts/monitor.py reports the stack healthy (ready, metrics, a fresh backup);
 7. provider failure: the backend is recreated with an unreachable model server;
    deploy_check --expect-provider-failure (answers 503, search still works);
 8. `down -v` removes the staging containers and volumes (unless --keep).
@@ -82,7 +83,7 @@ def main() -> int:
     key = "stg-" + secrets.token_urlsafe(24)
     base = f"http://127.0.0.1:{args.port}"
     folder = Path(tempfile.mkdtemp(prefix="stack-test-"))
-    env = {**os.environ, "ENV_FILE": str(write_env(folder, key)), "HTTP_PORT": str(args.port), "APP_VERSION": "staging"}
+    env = {**os.environ, "ENV_FILE": str(write_env(folder, key)), "HTTP_PORT": str(args.port), "APP_VERSION": os.environ.get("APP_VERSION", "local")}
     env["PUBLIC_ORIGIN"] = base
     h = {"Authorization": f"Bearer {key}"}
     steps: List[Dict[str, Any]] = []
@@ -165,14 +166,25 @@ def main() -> int:
         return {"ready_after_s": took, **still_there()}
 
     def backup() -> Dict[str, Any]:
-        out = compose(
-            env, "exec", "-T", "backend", "python", "scripts/backup.py", "create", "--out", "/backups", "--label",
-            "stack-test", capture=True,
-        ).stdout  # fmt: skip
-        path = next(line.split(": ", 1)[1] for line in out.splitlines() if line.startswith("backup written: "))
-        verified = compose(env, "exec", "-T", "backend", "python", "scripts/backup.py", "verify", path, capture=True)
+        res = httpx.post(base + "/api/v1/admin/backups", json={"label": "stack-test"}, headers=h, timeout=120)
+        assert res.status_code == 201, res.text[:300]
+        name = res.json()["name"]
+        verified = compose(
+            env, "exec", "-T", "backend", "python", "scripts/backup.py", "verify", f"/backups/{name}", capture=True
+        )
         assert verified.returncode == 0, verified.stdout[-300:]
-        return {"backup": path, "verify": verified.stdout.strip()[-200:]}
+        return {"backup": name, "verify": verified.stdout.strip()[-200:]}
+
+    def monitor() -> Dict[str, Any]:
+        res = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "monitor.py"), "--url", base],
+            env={**env, "MONITOR_KEY": key},
+            text=True,
+            capture_output=True,
+        )
+        report = json.loads(res.stdout)
+        assert res.returncode == 0 and report["status"] == "ok", report
+        return report["summary"]
 
     def provider_failure() -> Dict[str, Any]:
         env["ENV_FILE"] = str(
@@ -191,6 +203,7 @@ def main() -> int:
         ok = ok and step("crash", crash)
         ok = ok and step("recreate", recreate)
         ok = ok and step("backup", backup)
+        ok = ok and step("monitor", monitor)
         ok = ok and step("provider_failure", provider_failure)
     finally:
         if not args.keep:

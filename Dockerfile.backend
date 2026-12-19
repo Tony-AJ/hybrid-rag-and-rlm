@@ -43,7 +43,10 @@ ENV APP_ENV=prod \
     KB_STORE_DIR=/data/kb_chroma \
     VECTOR_DB_PATH=/data/chroma_db_service \
     GRAPH_DB_PATH=/data/graph_data_service.json \
-    UPLOAD_DIR=/data/uploads
+    UPLOAD_DIR=/data/uploads \
+    BACKUP_DIR=/backups \
+    BACKUP_INTERVAL_HOURS=24 \
+    BACKUP_KEEP=14
 
 USER app
 VOLUME ["/data", "/backups"]

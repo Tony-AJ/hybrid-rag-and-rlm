@@ -2,9 +2,15 @@
   "ok": true,
   "steps": [
     {
+      "step": "build",
+      "ok": true,
+      "seconds": 4.0,
+      "detail": "built"
+    },
+    {
       "step": "start",
       "ok": true,
-      "seconds": 18.1,
+      "seconds": 12.5,
       "detail": {
         "ready_after_s": 0.4
       }
@@ -12,7 +18,7 @@
     {
       "step": "smoke",
       "ok": true,
-      "seconds": 2.6,
+      "seconds": 1.9,
       "detail": {
         "ok": true,
         "passed": 7,
@@ -22,52 +28,64 @@
     {
       "step": "seed",
       "ok": true,
-      "seconds": 1.2,
+      "seconds": 1.1,
       "detail": {
-        "document": "doc_83ff8999e9e44d27"
+        "document": "doc_8adc051d494542a1"
       }
     },
     {
       "step": "restart",
       "ok": true,
-      "seconds": 12.0,
+      "seconds": 12.5,
       "detail": {
-        "ready_after_s": 9.7,
+        "ready_after_s": 10.2,
         "document": "present and searchable"
       }
     },
     {
       "step": "crash",
       "ok": true,
-      "seconds": 11.7,
+      "seconds": 15.8,
       "detail": {
         "restarted_by_policy": true,
-        "ready_after_s": 7.3,
+        "ready_after_s": 10.7,
         "document": "present and searchable"
       }
     },
     {
       "step": "recreate",
       "ok": true,
-      "seconds": 15.4,
+      "seconds": 15.8,
       "detail": {
-        "ready_after_s": 0.4,
+        "ready_after_s": 0.5,
         "document": "present and searchable"
       }
     },
     {
       "step": "backup",
       "ok": true,
-      "seconds": 1.2,
+      "seconds": 1.0,
       "detail": {
-        "backup": "/backups/backup-20261219T101449Z-stack-test",
+        "backup": "backup-20261219T102414Z-stack-test",
         "verify": "ok: 7 files, schema 9, {'chunks': 1, 'conversations': 0, 'documents': 1, 'knowledge_bases': 1, 'users': 0}"
+      }
+    },
+    {
+      "step": "monitor",
+      "ok": true,
+      "seconds": 1.8,
+      "detail": {
+        "documents": 1,
+        "requests": 6,
+        "model_calls": 0,
+        "disk_free_gb": 889.99,
+        "backup_age_hours": 0.0
       }
     },
     {
       "step": "provider_failure",
       "ok": true,
-      "seconds": 10.6,
+      "seconds": 14.9,
       "detail": {
         "ok": true,
         "passed": 7,
